@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-11-30T04:09:40.263046+00:00",
+  "timestamp": "2026-11-30T06:05:00.717409+00:00",
   "mode": "changed-only",
   "dry_run": false,
-  "files_scanned": 17802,
+  "files_scanned": 17825,
   "issues_found_by_check": {
-    "jobposting_schema": 397,
-    "expired_job": 23,
+    "jobposting_schema": 398,
     "ai_marker_integrity": 13,
+    "expired_job": 4,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 181,
+  "issues_auto_fixed": 163,
   "unfixable": [
     {
       "file": "jobs/aai-apprentice-recruitment-2026-apply-online-for-graduate-diploma-apprentice-p/index.html",
@@ -2730,5 +2730,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               127 urls [ok]"
   ],
-  "duration_sec": 67.5
+  "duration_sec": 86.1
 }
