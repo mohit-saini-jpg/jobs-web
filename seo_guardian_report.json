@@ -1,14 +1,15 @@
 {
-  "timestamp": "2026-11-30T17:12:08.875896+00:00",
+  "timestamp": "2026-12-01T13:28:47.401903+00:00",
   "mode": "full-scan",
   "dry_run": false,
   "files_scanned": 20416,
   "issues_found_by_check": {
     "ai_marker_integrity": 13,
     "jobposting_schema": 239,
-    "sitemap_sync": 212
+    "expired_job": 141,
+    "sitemap_sync": 200
   },
-  "issues_auto_fixed": 12,
+  "issues_auto_fixed": 141,
   "unfixable": [
     {
       "file": "jobs/repco-bank-manager-recruitment-2026-apply-offline/index.html",
@@ -1913,6 +1914,12 @@
       "reason": "page on disk not in any sitemap: /jobs/join-indian-navy-102-btech-entry-january-2027-batch-apply-online-for-60-post/"
     },
     {
+      "file": "jobs/amrita-vishwa-vidyapeetham-faculty-in-department-of-english-recruitment-2026-app/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/amrita-vishwa-vidyapeetham-faculty-in-department-of-english-recruitment-2026-app/"
+    },
+    {
       "file": "jobs/iit-madras-project-research-scientist-recruitment-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -2043,6 +2050,12 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/iit-bhu-varanasi-assistant-project-engineer-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/kea-fda-sda-recruitment-2026-notification-out-apply-online-for-5431-posts/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/kea-fda-sda-recruitment-2026-notification-out-apply-online-for-5431-posts/"
     },
     {
       "file": "jobs/bssa-head-coach-recruitment-2026-apply-online/index.html",
@@ -2573,6 +2586,12 @@
       "reason": "page on disk not in any sitemap: /jobs/icmr-recruitment-2026-apply-online-for-senior-consultant-young-professional-ii/"
     },
     {
+      "file": "jobs/rcb-project-technical-support-iii-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/rcb-project-technical-support-iii-recruitment-2026-apply-online/"
+    },
+    {
       "file": "jobs/manit-bhopal-recruitment-2026-apply-online-for-research-associate-junior-resea/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -2631,6 +2650,12 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/prayagraj-ecce-educator-outsourcing-recruitment-2026/"
+    },
+    {
+      "file": "jobs/dlsa-para-legal-volunteers-recruitment-2026-apply-offline/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/dlsa-para-legal-volunteers-recruitment-2026-apply-offline/"
     },
     {
       "file": "jobs/smc-sports-coach-recruitment-2026-apply-online/index.html",
@@ -2697,30 +2722,6 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/iit-ropar-senior-project-associate-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/naini-aerospace-recruitment-2026-apply-offline-for-28-operator-ss-and-junior-a/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/naini-aerospace-recruitment-2026-apply-offline-for-28-operator-ss-and-junior-a/"
-    },
-    {
-      "file": "jobs/andaman-and-nicobar-administration-recruitment-2026-apply-offline-for-lecturers/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/andaman-and-nicobar-administration-recruitment-2026-apply-offline-for-lecturers/"
-    },
-    {
-      "file": "jobs/up-anganwadi-helper-recruitment-2026-apply-online-for-265-posts-in-azamgarh-di/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/up-anganwadi-helper-recruitment-2026-apply-online-for-265-posts-in-azamgarh-di/"
-    },
-    {
-      "file": "jobs/dmho-hanumakonda-recruitment-2026-apply-offline-for-lab-technician-and-stls-po/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dmho-hanumakonda-recruitment-2026-apply-offline-for-lab-technician-and-stls-po/"
     }
   ],
   "critical_unfixable": 0,
@@ -2729,5 +2730,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               115 urls [ok]"
   ],
-  "duration_sec": 55.2
+  "duration_sec": 83.0
 }
