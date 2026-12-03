@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-03T11:48:42.183095+00:00",
+  "timestamp": "2026-12-03T23:42:41.213991+00:00",
   "mode": "changed-only",
   "dry_run": false,
-  "files_scanned": 18317,
+  "files_scanned": 18462,
   "issues_found_by_check": {
-    "jobposting_schema": 407,
+    "jobposting_schema": 413,
     "ai_marker_integrity": 13,
-    "expired_job": 5,
+    "expired_job": 9,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 168,
+  "issues_auto_fixed": 176,
   "unfixable": [
     {
       "file": "jobs/aai-apprentice-recruitment-2026-apply-online-for-graduate-diploma-apprentice-p/index.html",
@@ -564,6 +564,12 @@
       "reason": "region differs on weak/bad signal (Delhi/110001 -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
+      "file": "jobs/echs-recruitment-2027-apply-offline-for-3-clerk-driver-and-more-posts/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Delhi/110001 -> Himachal Pradesh/171001 [L_DISTRICT]) — manual review"
+    },
+    {
       "file": "jobs/eil-associate-engineer-recruitment-2026-apply-online-for-87-posts/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -646,6 +652,12 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Delhi/110001 -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/gmc-mahabubabad-recruitment-2026-apply-offline-for-126-nursing-officer-fno-lab-a/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Delhi/110001 -> Telangana/500001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/gmdc-teacher-recruitment-2026-apply-online/index.html",
@@ -2760,5 +2772,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               124 urls [ok]"
   ],
-  "duration_sec": 82.3
+  "duration_sec": 69.3
 }
