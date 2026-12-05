@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-05T05:30:02.908865+00:00",
+  "timestamp": "2026-12-05T06:10:34.034907+00:00",
   "mode": "changed-only",
   "dry_run": false,
-  "files_scanned": 18462,
+  "files_scanned": 18639,
   "issues_found_by_check": {
-    "jobposting_schema": 413,
+    "jobposting_schema": 419,
     "ai_marker_integrity": 13,
-    "expired_job": 63,
+    "expired_job": 9,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 230,
+  "issues_auto_fixed": 179,
   "unfixable": [
     {
       "file": "jobs/aai-apprentice-recruitment-2026-apply-online-for-graduate-diploma-apprentice-p/index.html",
@@ -378,6 +378,12 @@
       "reason": "region differs on weak/bad signal (Delhi/110001 -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
     },
     {
+      "file": "jobs/collectorate-khagaria-pds-dealer-recruitment-2026-apply-offline-for-83-posts/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Delhi/110001 -> Bihar/800001 [L_DISTRICT]) — manual review"
+    },
+    {
       "file": "jobs/concor-general-manager-senior-general-manager-recruitment-2026-apply-offline/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -724,6 +730,12 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Delhi/110001 -> Andhra Pradesh/520001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/hwb-recruitment-2027-apply-online-for-15-scientific-officer-nurse-posts/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Delhi/110001 -> Rajasthan/302001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/icds-mainpur-recruitment-2026-apply-online-for-11-anganwadi-worker-anganwadi-hel/index.html",
@@ -1519,6 +1531,12 @@
     },
     {
       "file": "jobs/tnjfu-professor-of-practice-recruitment-2026-apply-offline/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Delhi/110001 -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/tnrd-cuddalore-panchayat-secretary-recruitment-2026-apply-online-for-72-posts/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Delhi/110001 -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
@@ -2770,7 +2788,7 @@
   "seo_clean": true,
   "notes": [
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
-    "build_sitemaps:   sitemap-pages.xml               124 urls [ok]"
+    "build_sitemaps:   sitemap-pages.xml               125 urls [ok]"
   ],
-  "duration_sec": 55.3
+  "duration_sec": 84.9
 }
