@@ -7,7 +7,7 @@ Remove repeated filler text from the built pages. Safe to run again and again.
   * "Related jobs" boxes that only repeat the list shown above them
   * generic second and third paragraphs of the "About ..." box on list pages
   * merged and nested scraped tables (see fix_tables.py)
-  * empty rows and the extra "Apply Now" / "Get Details" line inside job cards
+  * empty rows inside job cards
 
 It also links /page-design.css (the reading layout) into the same pages.
 
@@ -33,7 +33,6 @@ REL_RE = re.compile(r'<div class="rel-jobs"[^>]*>(?:(?!<div).)*?</div>', re.S)
 SEO_RE = re.compile(r'(<div class="seo-content"[^>]*>\s*<h2[^>]*>(?:(?!</h2>).)*</h2>\s*<p[^>]*>(?:(?!</p>).)*</p>)'
                     r'(?:\s*<p[^>]*>(?:(?!</p>|<a ).)*</p>)+(\s*</div>)', re.S)
 CARD_RE = re.compile(r'<article class="job-card".*?</article>', re.S)
-FOOTER_RE = re.compile(r'<div class="jc-footer">\s*<div class="jc-apply-hint">\s*(?:Apply Now|Get Details)\s*<i[^>]*></i>\s*</div>\s*</div>')
 ROW_RE = re.compile(r"<tr><th>((?:(?!</th>).)*)</th><td>((?:(?!</td>).)*)</td></tr>", re.S)
 EMPTY_VALUES = {"see full details", "see details", "see notification", "check notification", "n/a", "na", "-", ""}
 
@@ -111,8 +110,7 @@ def tidy_card(m):
             return "<tr><th>%s</th><td>%s</td></tr>" % (r.group(1).replace("Post Name", "Total Post"), r.group(2))
         return r.group(0)
 
-    card = FOOTER_RE.sub("", m.group(0))
-    card = ROW_RE.sub(row, card)
+    card = ROW_RE.sub(row, m.group(0))
     return card.replace('<table class="jc-info"></table>', "")
 
 
