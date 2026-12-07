@@ -6,6 +6,7 @@ Remove repeated filler text from the built pages. Safe to run again and again.
   * the job name repeated in front of every section heading (first one keeps it)
   * "Related jobs" boxes that only repeat the list shown above them
   * generic second and third paragraphs of the "About ..." box on list pages
+  * merged and nested scraped tables (see fix_tables.py)
   * empty rows and the extra "Apply Now" / "Get Details" line inside job cards
 
 It also links /page-design.css (the reading layout) into the same pages.
@@ -18,6 +19,8 @@ import hashlib
 import html
 import re
 import sys
+
+from fix_tables import fix_tables
 
 FOLDERS = ("jobs", "education", "state", "section", "category", "district",
            "qualification", "state-jobs")
@@ -130,6 +133,9 @@ def clean(page, folder, link):
     page = NOTICE_RE.sub(drop_notice, page)
     page = page.replace(HOME_CRUMB * 2, HOME_CRUMB, 1)
     page = shorten_headings(page)
+    page = fix_tables(page)
+    # The scraper's key name is not a useful heading.
+    page = page.replace('>Sections</h2>', '>Details</h2>')
     if '<article class="job-card"' in page:
         page = drop_duplicate_related(page)
         page = CARD_RE.sub(tidy_card, page)

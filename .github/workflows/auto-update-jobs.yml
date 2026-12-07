@@ -16,6 +16,7 @@ on:
       - 'generate_all.py'
       - 'scripts/fix_ai_duplication.py'
       - 'scripts/clean_pages.py'
+      - 'scripts/fix_tables.py'
       - 'page-design.css'
 
   schedule:
