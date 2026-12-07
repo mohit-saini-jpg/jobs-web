@@ -287,16 +287,29 @@ async function networkFirstJSON(req) {
 }
 
 // ══════════════════════════════════════════════════════════════
+// Weak mobile signal: fetch() can wait for a minute without failing,
+// which looks like a frozen app. After a few seconds use the saved copy
+// if there is one; the network result still updates the cache.
+// ══════════════════════════════════════════════════════════════
+const SLOW_NETWORK_MS = 4000;
+
+async function networkOrSaved(req, cacheName) {
+  const network = fetch(req, { cache: 'no-cache' }).then(async res => {
+    if (res.ok) (await caches.open(cacheName)).put(req, res.clone());
+    return res;
+  });
+  const slow = new Promise(resolve => setTimeout(resolve, SLOW_NETWORK_MS));
+  const first = await Promise.race([network, slow]);
+  if (first) return first;
+  return (await caches.match(req)) || network;
+}
+
+// ══════════════════════════════════════════════════════════════
 // STRATEGY: Network First → HTML pages
 // ══════════════════════════════════════════════════════════════
 async function networkFirstHTML(req) {
   try {
-    const res = await fetch(req, { cache: 'no-cache' });
-    if (res.ok || res.status === 304) {
-      const cache = await caches.open(CACHE.pages);
-      cache.put(req, res.clone());
-    }
-    return res;
+    return await networkOrSaved(req, CACHE.pages);
   } catch (_) {
     const cached = await caches.match(req);
     if (cached) return cached;
@@ -316,12 +329,7 @@ async function networkFirstHTML(req) {
 // ══════════════════════════════════════════════════════════════
 async function networkFirstStatic(req) {
   try {
-    const res = await fetch(req, { cache: 'no-cache' });
-    if (res.ok) {
-      const cache = await caches.open(CACHE.static);
-      cache.put(req, res.clone());
-    }
-    return res;
+    return await networkOrSaved(req, CACHE.static);
   } catch (_) {
     const cached = await caches.match(req);
     return cached || new Response('', { status: 408 });

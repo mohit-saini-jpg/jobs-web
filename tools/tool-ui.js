@@ -206,3 +206,38 @@
   }).observe(preview, { attributes: true, attributeFilter: ['class'] });
   if (result) new MutationObserver(paint).observe(result, { attributes: true, attributeFilter: ['class', 'style'] });
 })();
+
+/* Big files can freeze a phone, because all the work happens on the device.
+   Say so as soon as the file is picked, so it does not look like a hang. */
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(pointer: coarse)').matches) return;
+  var timer;
+  function check(files) {
+    var total = 0;
+    for (var i = 0; files && i < files.length; i++) total += files[i].size;
+    var video = files && files.length && /^video\//.test(files[0].type);
+    var limit = (video ? 80 : 25) * 1024 * 1024;
+    var note = document.getElementById('tsj-big-file');
+    if (total <= limit) { if (note) note.remove(); return; }
+    if (!note) {
+      note = document.createElement('div');
+      note.id = 'tsj-big-file';
+      note.setAttribute('role', 'status');
+      note.style.cssText = 'position:fixed;left:10px;right:10px;top:10px;z-index:100000;background:#fff7ed;' +
+        'border:1px solid #fdba74;border-radius:10px;padding:12px 14px;color:#7c2d12;font:600 14px/1.5 sans-serif;' +
+        'box-shadow:0 6px 20px rgba(0,0,0,.18)';
+      note.addEventListener('click', function () { note.remove(); });
+      document.body.appendChild(note);
+    }
+    note.textContent = '⏳ Badi file (' + Math.round(total / 1048576) + ' MB). Kaam hone mein samay lagega aur phone ' +
+      'thodi der ruk sakta hai. Screen band na karein. (Band karne ke liye yahan dabayein)';
+    clearTimeout(timer);
+    timer = setTimeout(function () { note.remove(); }, 15000);
+  }
+  document.addEventListener('change', function (e) {
+    if (e.target.type === 'file') check(e.target.files);
+  }, true);
+  document.addEventListener('drop', function (e) {
+    if (e.dataTransfer) check(e.dataTransfer.files);
+  }, true);
+})();
