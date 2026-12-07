@@ -1,0 +1,27 @@
+# SEO changelog
+
+## 7 December 2026 (branch `seo-audit`, local only, not pushed)
+
+Nothing changes on the live site until this branch is merged into `main`, pushed, and the pipeline has run.
+
+### Structured data and content honesty
+- `scripts/seo_pages.py` (new), run by `scripts/clean_pages.py` on every built page:
+  closed jobs lose `JobPosting`; salary stays only if a table on the page states it; default PIN, street,
+  region and year-end last date are dropped; the page's "Last Date" box decides `validThrough`;
+  invisible FAQ questions are dropped; `SpecialAnnouncement` and `Course` become `Article`;
+  AI salary boxes with default figures are removed.
+- `generate_all.py`: the same rules at the source.
+- `heal_jobposting_schema.py` no longer re-adds a region to pages without one.
+- `expire_jobs.py` also recognises the closed-job marker.
+- Workflows: the "Backfill JobPosting schema" step is removed; the other page-building workflows run the cleaner.
+- `checks/seo_policy.py` (new): SEO Guardian check for these rules, long titles and double canonicals.
+
+### Links, titles, speed
+- Redirected internal links point to the final page; dead job/section links become plain text.
+- "Government of India ... Recruitment" titles take the page heading.
+- Long job lists are drawn only where visible (`page-design.css`).
+
+### Tested
+- Dry run on 3,160 sample pages: valid JSON-LD everywhere, second run changes nothing.
+- Job, admit card, result, category and tool page samples checked.
+- `generate_all.py`: compiles; `build_schemas` tested on four sample inputs. **The full generator was not run.**
