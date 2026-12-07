@@ -1346,7 +1346,6 @@ var isFreeCrop=false;
 var quadUI=null;
 function initCropper(src){
   var img=document.getElementById('cropperImg');
-  img.src=src;
   if(cropperInst){cropperInst.destroy();cropperInst=null;}
   if(quadUI)quadUI.deactivate();
   isFreeCrop=false;
@@ -1357,6 +1356,7 @@ function initCropper(src){
   resetFineRotate();
   setFineRotateEnabled(true);
   img.onload=function(){
+    img.onload=null; // run once: a second Cropper on the same image never becomes ready
     if(!quadUI)quadUI=new QuadCropUI(document.getElementById('cropperWrap'),img);
     cropperInst=new Cropper(img,{
       aspectRatio:S.targetW/S.targetH,
@@ -1368,7 +1368,7 @@ function initCropper(src){
       minCropBoxWidth:60,minCropBoxHeight:60
     });
   };
-  if(img.complete&&img.naturalWidth>0)img.onload();
+  img.src=src; // set after onload is attached
 }
 
 function toggleFreeCrop(){

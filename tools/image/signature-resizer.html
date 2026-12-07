@@ -421,6 +421,8 @@
     // setting .files makes every listener on this input run, same as a real
     // OS-picker selection.
     if(zone){zone.addEventListener('dragover',e=>{e.preventDefault();zone.style.borderColor='var(--brand)';zone.style.background='var(--brand-light)';});zone.addEventListener('dragleave',()=>{zone.style.borderColor='';zone.style.background='';});zone.addEventListener('drop',e=>{e.preventDefault();zone.style.borderColor='';zone.style.background='';const f=e.dataTransfer.files[0];if(f){const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;inp.dispatchEvent(new Event('change'));}});}
+    // Tapping the box itself opens the gallery (the Camera/Gallery buttons keep their own action).
+    if(zone)zone.addEventListener('click',e=>{if(!e.target.closest('button,input'))inp.click();});
     // Android's Chrome file picker for a plain <input accept="image/*">
     // opens the OS Photo Picker, which has NO Camera option -- so a single
     // shared input can never offer "take a photo". Two explicit buttons:

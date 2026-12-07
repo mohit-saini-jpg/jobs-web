@@ -1767,6 +1767,7 @@ function initPageCropEditor(idx,opts){
   setFreeSelBtnState(wantFree);
   var img=G('cropperImg');
   img.onload=function(){
+    img.onload=null; // run once, even if called by hand below
     quadUI=new QuadCropUI(G('cropperWrap'),img);
     if(wantFree){quadUI.activate();pages[idx].freeSelect=true;}
     else{initRectCropper();pages[idx].freeSelect=false;}

@@ -458,13 +458,16 @@
     setProgress(2,'PDF load ho raha hai...');
     const pb=document.getElementById('process-btn');if(pb)pb.disabled=true;
     try{
-      const outBlob=await compressPdf(f, opts, setProgress);
+      let outBlob=await compressPdf(f, opts, setProgress);
+      // Text-only PDFs can grow when re-rendered as images: then give the original back.
+      const noGain=outBlob.size>=f.size;
+      if(noGain){outBlob=f;setProgress(100,'Ye PDF pehle se chhoti hai, isse aur compress nahi kiya ja sakta. Original file hi di gayi hai.');}
       const rc=document.getElementById('result-card');rc.classList.add('show');
       const sr=document.getElementById('stat-row');
       const savedPct=Math.max(0,Math.round((1-outBlob.size/f.size)*100));
       const extraStat=`<div class="stat-box"><div class="stat-val">${formatBytes(opts.targetBytes)}</div><div class="stat-lbl">Target Size</div></div><div class="stat-box"><div class="stat-val">${dpi} DPI</div><div class="stat-lbl">Image Quality</div></div>`;
       sr.innerHTML=`<div class="stat-box"><div class="stat-val">${formatBytes(f.size)}</div><div class="stat-lbl">Input Size</div></div>${extraStat}<div class="stat-box"><div class="stat-val">${formatBytes(outBlob.size)}</div><div class="stat-lbl">Output Size</div></div><div class="stat-box"><div class="stat-val">${savedPct}%</div><div class="stat-lbl">Saved</div></div>`;
-      document.getElementById('dl-btn').onclick=()=>{const u=URL.createObjectURL(outBlob);const a=document.createElement('a');a.href=u;a.download='compressed_'+f.name;a.click();URL.revokeObjectURL(u);};
+      document.getElementById('dl-btn').onclick=()=>{const u=URL.createObjectURL(outBlob);const a=document.createElement('a');a.href=u;a.download=(noGain?'':'compressed_')+f.name;a.click();URL.revokeObjectURL(u);};
     }catch(err){
       console.error(err);
       alert('Compress karne mein error aayi: '+(err&&err.message?err.message:'unknown error')+'. Kya file password-protected hai?');

@@ -884,6 +884,7 @@
     if(quadInst[idx])quadInst[idx].deactivate();
     setFreeSelBtnState(idx,false);
     img.onload=function(){
+      img.onload=null; // run once, even if called by hand below
       if(!quadInst[idx])quadInst[idx]=new QuadCropUI(G('cropWrap-'+idx),img,function(){scheduleLivePreview();});
       if(opts.keepFreeSelect){
         quadInst[idx].activate();

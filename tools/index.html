@@ -26,7 +26,7 @@
     document.head.appendChild(l);})();
   </script>
   <noscript><link rel="stylesheet" href="/fonts/fa/all.min.css?v=20260705fix"></noscript>
-  <link rel="stylesheet" href="styles.css">
+  
 
   <style>
     :root {
@@ -350,6 +350,43 @@
   </div>
 
   <!-- CATEGORY CARDS -->
+  <!-- ALL TOOLS: search + direct links -->
+  <style>
+    .at-search{width:100%;box-sizing:border-box;font-size:16px;padding:14px 16px;border:2px solid #c7d2fe;border-radius:14px;margin:0 0 14px;background:#fff;color:#111827}
+    .at-search:focus{outline:none;border-color:#2563eb}
+    .at-group{margin:0 0 18px}
+    .at-group h3{font-size:1rem;margin:0 0 8px;color:#111827}
+    .at-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+    .at-grid a{display:flex;align-items:center;min-height:48px;padding:8px 12px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;color:#111827;font-weight:700;font-size:.9rem;text-decoration:none}
+    .at-grid a:hover,.at-grid a:focus-visible{border-color:#2563eb;background:#eff6ff}
+    .at-grid a[hidden],.at-group[hidden]{display:none}
+  </style>
+  <div class="sec-heading"><i class="fa-solid fa-magnifying-glass" style="color:#1a56db;"></i> Tool Dhoondhein</div>
+  <input type="search" id="at-search" class="at-search" placeholder="Jaise: passport photo, PDF compress, signature" aria-label="Tool search">
+  <p id="at-none" hidden>Is naam ka koi tool nahi mila. Dusra shabd likhein.</p>
+  <div class="at-group"><h3>📄 PDF</h3><div class="at-grid"><a href="/tools/pdf/merge-pdf.html" data-k="combine">PDF Jodein (Merge)</a><a href="/tools/pdf/split-pdf.html" data-k="alag page">PDF Split</a><a href="/tools/pdf/compress-pdf.html" data-k="size chhota kb">PDF Compress</a><a href="/tools/pdf/pdf-to-word.html" data-k="docx">PDF to Word</a><a href="/tools/pdf/pdf-to-any-format.html" data-k="image">PDF to JPG / Text</a><a href="/tools/pdf/any-file-to-pdf.html" data-k="word text">File to PDF</a><a href="/tools/pdf/rotate-pdf.html" data-k="ghumayein">PDF Rotate</a><a href="/tools/pdf/reorder-pdf.html" data-k="reorder">PDF Page Order</a><a href="/tools/pdf/sign-pdf.html" data-k="signature">PDF Sign</a><a href="/tools/pdf/add-watermark.html" data-k="">PDF Watermark</a><a href="/tools/pdf/pdf-lock.html" data-k="password">PDF Lock</a><a href="/tools/pdf/pdf-unlock.html" data-k="password hatayein">PDF Unlock</a><a href="/tools/pdf/pdf-brightness.html" data-k="saaf dark">PDF Brightness</a></div></div>
+  <div class="at-group"><h3>🖼️ Photo</h3><div class="at-grid"><a href="/tools/image/passport-photo.html" data-k="form size">Passport Photo</a><a href="/tools/image/signature-resizer.html" data-k="sign kb">Signature Resize</a><a href="/tools/image/compress-image.html" data-k="kb size chhota">Photo Compress</a><a href="/tools/image/image-resizer.html" data-k="crop pixel">Photo Resize</a><a href="/tools/image/background-remove.html" data-k="bg remove">Background Hatayein</a><a href="/tools/image/document-scanner.html" data-k="scan pdf camera">Document Scanner</a><a href="/tools/image/image-to-pdf.html" data-k="jpg photo">Image to PDF</a><a href="/tools/image/photo-editor.html" data-k="">Photo Editor</a><a href="/tools/image/photo-enhancer.html" data-k="enhance quality">Photo Saaf Karein</a><a href="/tools/image/image-merge.html" data-k="merge aadhaar front back">Photo Jodein</a><a href="/tools/image/bulk-image-resize.html" data-k="many">Bulk Resize</a><a href="/tools/image/convert-any-format.html" data-k="format">Image Convert</a><a href="/tools/image/jpg-to-png.html" data-k="">JPG to PNG</a><a href="/tools/image/png-to-jpg.html" data-k="">PNG to JPG</a><a href="/tools/image/webp-to-jpg.html" data-k="">WEBP to JPG</a><a href="/tools/image/heic-to-jpg.html" data-k="iphone">HEIC to JPG</a><a href="/tools/image/file_converter.html" data-k="">File Converter</a></div></div>
+  <div class="at-group"><h3>🎬 Audio / Video</h3><div class="at-grid"><a href="/tools/av/video-compress.html" data-k="size chhota">Video Compress</a><a href="/tools/av/video-to-mp3.html" data-k="audio gaana">Video to MP3</a><a href="/tools/av/video-trim.html" data-k="trim">Video Cut</a><a href="/tools/av/video-convert.html" data-k="mp4">Video Convert</a><a href="/tools/av/video-editor.html" data-k="merge">Video Jodein</a><a href="/tools/av/video-studio.html" data-k="edit">Video Studio</a><a href="/tools/av/screen-recorder.html" data-k="record">Screen Recorder</a><a href="/tools/av/audio-trim.html" data-k="ringtone trim">Audio Cut</a><a href="/tools/av/audio-merge.html" data-k="merge">Audio Jodein</a><a href="/tools/av/audio-convert.html" data-k="mp3 wav">Audio Convert</a><a href="/tools/av/audio-studio.html" data-k="noise voice">Audio Studio</a></div></div>
+  <script>
+  (function () {
+    var box = document.getElementById('at-search');
+    box.addEventListener('input', function () {
+      var words = box.value.toLowerCase().split(/\s+/).filter(Boolean), total = 0;
+      document.querySelectorAll('.at-group').forEach(function (group) {
+        var shown = 0;
+        group.querySelectorAll('a').forEach(function (a) {
+          var text = (a.textContent + ' ' + a.getAttribute('data-k') + ' ' + a.getAttribute('href')).toLowerCase();
+          a.hidden = !words.every(function (w) { return text.indexOf(w) !== -1; });
+          if (!a.hidden) shown++;
+        });
+        group.hidden = !shown;
+        total += shown;
+      });
+      document.getElementById('at-none').hidden = total > 0;
+    });
+  })();
+  </script>
+
   <div class="sec-heading"><i class="fa-solid fa-layer-group" style="color:#1a56db;"></i> Tool Categories</div>
   <div class="cat-grid">
 
@@ -594,7 +631,7 @@
     </nav>
   </aside>
 
-<script src="script.js" defer></script>
+
 <script src="/tsj-version.js"?v=20260530023112 defer></script>
 <script src="/tsj-chat.js" defer></script>
 </body>
