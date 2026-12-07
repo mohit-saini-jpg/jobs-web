@@ -15,6 +15,8 @@ on:
       - 'dailyupdates.json'
       - 'generate_all.py'
       - 'scripts/fix_ai_duplication.py'
+      - 'scripts/clean_pages.py'
+      - 'page-design.css'
 
   schedule:
     - cron: '30 1 * * *'   # Daily 7:00 AM IST
@@ -400,6 +402,12 @@ jobs:
       - name: 🛡️ SEO Guardian — Validate & Auto-Heal
         continue-on-error: true
         run: python3 seo_guardian.py --changed-only
+
+      # Last step before the commit: removes repeated filler text from the
+      # built pages and links the reading layout (page-design.css).
+      - name: Clean pages and apply reading layout
+        continue-on-error: true
+        run: python3 scripts/clean_pages.py
 
       # ── STEP 9: ONE commit for everything ────────────────────────
       - name: 📤 Commit ALL changes (one atomic commit)

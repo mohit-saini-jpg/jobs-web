@@ -1,0 +1,76 @@
+/* Reading layout for job and list pages.
+   Linked into the built pages by scripts/clean_pages.py with a ?v= hash,
+   so it loads after styles.css and styles-detail.css and can be changed
+   without browsers keeping an old copy. */
+
+/* Floating +/- control covered the content; pinch zoom still works. */
+#tsj-szoom-ctrl{display:none!important}
+
+.pg-wrap,.cat-wrap{max-width:820px}
+
+/* Breadcrumb: one line, swipe if long */
+.bc{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:transparent;border:0;padding:6px 2px}
+.bc>*{flex-shrink:0}
+
+/* ---------- Job page ---------- */
+.pg-wrap .detail-header{display:flex;flex-direction:column;padding:16px 16px 0;border-radius:14px}
+.pg-wrap .detail-h1{order:1;font-size:1.25rem;line-height:1.35;letter-spacing:-.01em;margin:0 0 8px}
+.pg-wrap .detail-header .editorial-byline{order:2;font-size:.74rem;color:#64748b;margin:0}
+.pg-wrap .detail-header .stats-bar{order:3;margin:10px -16px 0}
+.pg-wrap .detail-header .dh-top{order:4;flex-direction:row;align-items:center;margin:0 -16px;padding:10px 16px;border-top:1px solid #e2e8f0}
+.pg-wrap .dh-share-lbl{background:none;color:#64748b;padding:0}
+
+:is(.pg-wrap,.detail-wrap) .sec-card{border-radius:14px;margin-bottom:14px;box-shadow:none;scroll-margin-top:70px}
+/* One calm heading style instead of a different gradient per section.
+   !important is needed because the colour is set inline in the page. */
+:is(.pg-wrap,.detail-wrap) .sec-head{background:#f1f5ff!important;border-bottom:1px solid #dbe4ff;border-left:4px solid #1d4ed8;padding:11px 14px;color:#1d4ed8}
+:is(.pg-wrap,.detail-wrap) .sec-head h2{color:#0f172a!important;font-size:1rem;font-weight:800;line-height:1.4}
+:is(.pg-wrap,.detail-wrap) .sec-head i{color:#1d4ed8}
+
+.pg-wrap .kv-table,.pg-wrap .data-table{font-size:.9rem;border-color:#d7deea}
+.pg-wrap .kv-table th,.pg-wrap .kv-table td,.pg-wrap .data-table th,.pg-wrap .data-table td{border-color:#d7deea;padding:10px 12px;line-height:1.55}
+.pg-wrap .kv-table td,.pg-wrap .data-table td{font-weight:500}
+.pg-wrap .data-table th{background:#f8fafc;color:#0f172a}
+.pg-wrap .hta-item,.pg-wrap .inst-box{font-size:.9rem;color:#334155}
+.pg-wrap .short-info{font-size:.92rem}
+/* Text boxes carry a near-black inline border; soften it. */
+:is(.pg-wrap,.detail-wrap) .sec-body>div[style*="#111"]{border-color:#d7deea!important}
+
+/* Important links: clear tap targets */
+.pg-wrap .lk-row{padding:12px 14px}
+.pg-wrap .lk-label{font-size:.92rem;font-weight:700}
+.pg-wrap .lk-open{border-color:transparent;min-height:42px;padding:10px 18px;font-size:.86rem}
+.pg-wrap .lk-apply{background:#15803d;color:#fff}
+.pg-wrap .lk-apply:hover{background:#166534}
+
+/* ---------- List pages ---------- */
+.cat-wrap{display:flex;flex-direction:column}
+.cat-wrap>*{order:2;min-width:0}
+.cat-wrap>.bc,.cat-wrap>.cat-h1,.cat-wrap>.cat-header,.cat-wrap>#catCount,.cat-wrap>.cat-count,.cat-wrap>.search-bar{order:0}
+.cat-wrap>#jobList{order:1}
+/* Share buttons come after the list, not before it. */
+.cat-wrap>.dh-share{order:3;justify-content:center;margin:14px 0!important}
+.cat-wrap .cat-h1{font-size:1.3rem;line-height:1.35}
+
+.cat-wrap .search-bar{margin:6px 0 10px}
+.cat-wrap .search-bar input{min-width:0;min-height:44px;font-size:1rem}
+
+.cat-wrap .job-card{border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:none}
+.cat-wrap .job-card:hover{border-color:#93c5fd}
+.cat-wrap .job-card-title{gap:10px;margin-bottom:0}
+.cat-wrap .job-card-title a{font-size:.98rem;font-weight:700;line-height:1.45}
+.cat-wrap .jc-sn{width:26px;height:26px;border-radius:8px;font-size:.76rem;background:#eef2ff;color:#1e3a8a}
+/* Details as a short line of chips instead of a boxed table */
+.cat-wrap .jc-info{display:block;border:0;margin:7px 0 0 36px;width:auto}
+.cat-wrap .jc-info tbody{display:flex;flex-wrap:wrap;gap:6px}
+.cat-wrap .jc-info tr{display:inline-flex;align-items:baseline;gap:5px;background:#f1f5f9;border-radius:6px;padding:3px 8px;max-width:100%}
+.cat-wrap .jc-info th,.cat-wrap .jc-info td{width:auto;border:0;padding:0;background:none;font-size:.76rem;line-height:1.5}
+.cat-wrap .jc-info th{color:#64748b;font-weight:600}
+.cat-wrap .jc-info th i{display:none}
+.cat-wrap .jc-info td{color:#0f172a;font-weight:700;min-width:0}
+
+.cat-wrap .seo-content{margin:16px 0 0!important;font-size:.88rem!important}
+
+@media(min-width:700px){
+  .pg-wrap .detail-h1{font-size:1.5rem}
+}
