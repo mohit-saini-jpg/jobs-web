@@ -8,6 +8,7 @@ Run from repo root:  python3 scripts/build_job_index.py
 import html
 import json
 import os
+import re
 import shutil
 from datetime import date, timedelta
 
@@ -37,7 +38,7 @@ def render(n, total, items):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>All Open Government Jobs{suffix} | Top Sarkari Jobs</title>
-<meta name="description" content="Full list of government job notifications that are currently open, newest first{suffix}.">
+<meta name="description" content="Full list of government job notifications that are currently open, newest first, with direct links to eligibility, last date and apply details{suffix}.">
 <link rel="canonical" href="{sm.BASE}{page_path(n)}">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/fonts/fa/all.min.css">
@@ -52,6 +53,7 @@ def render(n, total, items):
 {links}
 </ul>
 <nav aria-label="Pages">{pager}</nav>
+<p><a href="/all-jobs/education/">Education updates and qualification wise pages</a></p>
 </main>
 <div id="footerPlaceholder"></div>
 <script src="/tsj-config.js"></script>
@@ -61,6 +63,45 @@ def render(n, total, items):
 </body>
 </html>
 """
+
+
+def other_pages():
+    """(url, heading) of education and qualification pages, so each has a plain link."""
+    items = []
+    for url in sm.urls_from_dir("qualification") + sm.urls_from_dir("education", recursive=True):
+        if not sm.servable(url):
+            continue
+        with open(os.path.join(sm.ROOT, url[len(sm.BASE):].strip("/"), "index.html"),
+                  encoding="utf-8", errors="ignore") as f:
+            m = re.search(r"<h1[^>]*>(.*?)</h1>", f.read(), re.S)
+        if m:
+            items.append((url, " ".join(re.sub(r"<[^>]+>", " ", m.group(1)).split())))
+    return items
+
+
+def write_other():
+    items = other_pages()
+    if not items:
+        return
+    page = render(1, 1, items)
+    page = page.replace("<title>All Open Government Jobs", "<title>Education Updates and Qualification Pages")
+    page = page.replace("<h1>All Open Government Jobs", "<h1>Education Updates and Qualification Pages")
+    page = page.replace("Full list of government job notifications that are currently open, newest first, with direct links to eligibility, last date and apply details.",
+                        "All education updates (results, admit cards, admissions) and qualification wise government job pages on Top Sarkari Jobs.")
+    page = page.replace(f'href="{sm.BASE}/all-jobs/"', f'href="{sm.BASE}/all-jobs/education/"')
+    page = page.replace('<nav aria-label="Pages"><strong>1</strong></nav>', '<nav aria-label="Pages"><a href="/all-jobs/">All open jobs</a></nav>')
+    os.makedirs(os.path.join(OUT, "education"), exist_ok=True)
+    with open(os.path.join(OUT, "education", "index.html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(page)
+
+
+def write_llms_full(listed):
+    """llms.txt plus the newest open jobs, for AI search assistants."""
+    with open(os.path.join(sm.ROOT, "llms.txt"), encoding="utf-8") as f:
+        head = f.read().rstrip()
+    jobs = "\n".join(f"- [{html.unescape(t)}]({u})" for u, t in listed[:500])
+    with open(os.path.join(sm.ROOT, "llms-full.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(f"{head}\n\n## Open government jobs (newest first)\n\n{jobs}\n")
 
 
 def add_link(rel, before):
@@ -89,6 +130,8 @@ def main():
         if name.startswith("page-") and name[5:].isdigit() and int(name[5:]) > total:
             shutil.rmtree(os.path.join(OUT, name))
 
+    write_other()
+    write_llms_full(listed)
     add_link("index.html", "</main>")
     add_link(os.path.join("sitemap", "index.html"), "<!-- QUICK LINKS")
 

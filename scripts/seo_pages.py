@@ -88,7 +88,46 @@ def has_number(amount, text):
     return re.search(r"(?<!\d)%d(?!\d)" % int(float(amount)), text) is not None
 
 
-def fix_job(job, visible, heading, tables, shown):
+PAY_LABEL = re.compile(r"salary|pay\s*scale|pay\s*level|pay\s*matrix|pay\s*band|\bpay\b|remuneration|stipend|"
+                       r"emolument|honorarium|वेतन|मानदेय", re.I)
+NOT_PAY_LABEL = re.compile(r"fee|date|payment|last", re.I)
+# Figures that are not a monthly amount: leave the salary out rather than guess.
+NOT_MONTHLY = re.compile(r"per\s*annum|annum|\bp\.\s*a\b|per\s*year|yearly|lakh|\blpa\b|\bctc\b|per\s*day|daily|"
+                         r"per\s*hour|per\s*lecture|per\s*class|per\s*visit", re.I)
+AMOUNT = re.compile(r"(?<![\d.,])(?:\d{1,3}(?:,\d{2,3})+|\d{4,6})(?![\d,])")
+ROW_HTML = re.compile(r"<tr\b.*?</tr>", re.S)
+CELL_HTML = re.compile(r"<t([dh])\b[^>]*>(.*?)</t[dh]>", re.S)
+
+
+def pay_from_tables(body):
+    """(lowest, highest) monthly pay written in the page's tables, else None."""
+    found = []
+    for table in TABLE_RE.findall(body):
+        rows = [CELL_HTML.findall(r) for r in ROW_HTML.findall(table)]
+        column = None
+        for cells in rows:
+            texts = [plain(c) for _, c in cells]
+            if not texts:
+                continue
+            if all(kind == "h" for kind, _ in cells):
+                column = next((i for i, t in enumerate(texts)
+                               if PAY_LABEL.search(t) and not NOT_PAY_LABEL.search(t)), None)
+                continue
+            if len(texts) >= 2 and len(texts[0]) < 60 and PAY_LABEL.search(texts[0]) \
+                    and not NOT_PAY_LABEL.search(texts[0]):
+                found.append(texts[0] + " " + " ".join(texts[1:]))
+            elif column is not None and column < len(texts):
+                found.append(texts[column])
+    text = " ; ".join(found)
+    if not text or NOT_MONTHLY.search(text):
+        return None
+    text = re.sub(r"(?:grade\s*pay|\bGP\b)\D{0,8}[\d,]+", " ", text, flags=re.I)
+    amounts = [int(a.replace(",", "")) for a in AMOUNT.findall(text)]
+    amounts = [a for a in amounts if 3000 <= a <= 500000 and not 1990 <= a <= 2099]
+    return (min(amounts), max(amounts)) if amounts else None
+
+
+def fix_job(job, visible, heading, pay, shown):
     """Return (new JobPosting or None, closed date or None)."""
     valid = str(job.get("validThrough") or "")[:10]
     if shown and shown != valid:
@@ -109,11 +148,32 @@ def fix_job(job, visible, heading, tables, shown):
                 job.pop("applicationDeadline", None)
 
     digits = digits_of(visible)
-    value = (job.get("baseSalary") or {}).get("value") or {}
-    amounts = [value.get(k) for k in ("minValue", "maxValue", "value") if value.get(k) is not None]
-    # Salary counts as real only when a table on the page states it.
-    if "baseSalary" in job and not (amounts and all(has_number(a, tables) for a in amounts)):
-        del job["baseSalary"]
+    # Salary comes only from the pay rows of the notification tables on this page.
+    if pay:
+        job["baseSalary"] = {"@type": "MonetaryAmount", "currency": "INR",
+                             "value": {"@type": "QuantitativeValue", "minValue": pay[0],
+                                       "maxValue": pay[1], "unitText": "MONTH"}}
+    else:
+        job.pop("baseSalary", None)
+
+    # A job cannot have been posted in the future (the application start date was used).
+    if str(job.get("datePosted") or "")[:10] > TODAY:
+        job["datePosted"] = TODAY + "T00:00:00+05:30"
+    if "dateModified" in job and str(job["dateModified"])[:10] < str(job.get("datePosted") or "")[:10]:
+        job["dateModified"] = job["datePosted"]
+
+    low = heading.lower()
+    if re.search(r"\bapprentice", low):
+        job["employmentType"] = "INTERN"
+    elif re.search(r"\bpart[\s-]?time\b", low):
+        job["employmentType"] = "PART_TIME"
+    elif re.search(r"\bcontract(?:ual)?\b", low):
+        job["employmentType"] = "CONTRACTOR"
+
+    organisation = (job.get("hiringOrganization") or {}).get("name")
+    slug = str(job.get("url") or "").rstrip("/").rsplit("/", 1)[-1]
+    if "identifier" not in job and organisation and slug:
+        job["identifier"] = {"@type": "PropertyValue", "name": organisation, "value": slug}
 
     places = job.get("jobLocation")
     for place in places if isinstance(places, list) else [places]:
@@ -153,11 +213,10 @@ def fix_schema(page):
     body = page[page.find("</head>") + 1:]
     visible = plain(HIDDEN_RE.sub(" ", body))
     seen = squash(visible)
-    tables = digits_of(plain(" ".join(TABLE_RE.findall(body))))
+    pay = pay_from_tables(body)
     shown = last_date_shown(page)
     h1 = H1_RE.search(page)
-    title = TITLE_RE.search(page)
-    heading = " ".join(plain(m) for m in (h1.group(1) if h1 else "", title.group(2) if title else ""))
+    heading = plain(h1.group(1)) if h1 else ""  # not the title: it is rewritten later
 
     def block(m):
         try:
@@ -169,7 +228,7 @@ def fix_schema(page):
         before = json.dumps(node, sort_keys=True)
         kind = node.get("@type")
         if kind == "JobPosting":
-            node, closed = fix_job(node, visible, heading, tables, shown)
+            node, closed = fix_job(node, visible, heading, pay, shown)
             if closed:
                 return '<!--TSJ_CLOSED "validThrough":"%s"-->\n' % closed
         elif kind == "FAQPage":
@@ -266,21 +325,91 @@ def fix_links(page):
     return LINK_RE.sub(link, page)
 
 
+def shorten(text, limit):
+    if len(text) > limit:
+        text = text[:limit].rsplit(" ", 1)[0]
+        text = re.sub(r"(?:\s+(?:for|and|of|the|to|in|at|with|&|-|–))+$", "", text)
+    return text.rstrip(" ,-–|:")
+
+
+def words_of(text):
+    return {w for w in re.split(r"\W+", text.lower()) if len(w) > 2}
+
+
 def fix_title(page):
     title = TITLE_RE.search(page)
+    if not title:
+        return page
+    old = " ".join(html.unescape(title.group(2)).split())
+    new = old
     h1 = H1_RE.search(page)
-    if not title or not h1:
+    # A job page whose title shares little with its heading carries a generic, repeated title.
+    if h1 and 'class="detail-h1"' in page:
+        heading = plain(h1.group(1))
+        wanted = words_of(shorten(heading, 70))
+        generic = re.match(r"Government of India\b.*Recruitment", old)
+        if wanted and (generic or len(wanted & words_of(old)) < len(wanted) / 2):
+            new = shorten(heading, 70)
+            if len(new) + len(BRAND) <= 65:
+                new += BRAND
+    # Long titles: the site name is the part Google can do without.
+    if len(new) > 65 and new.endswith(BRAND):
+        new = new[:-len(BRAND)]
+    if new == old:
         return page
-    if not re.match(r"Government of India\b.*Recruitment", html.unescape(title.group(2)).strip()):
+    return page[:title.start(2)] + html.escape(new, quote=False) + page[title.end(2):]
+
+
+DESC_RE = re.compile(r'(<meta\s+name="description"\s+content=")([^"]*)(")')
+TAIL = "apply links on Top Sarkari Jobs."
+
+
+def stat(page, label):
+    m = re.search(r'<div class="stat-val"[^>]*>([^<]*)</div>\s*<div class="stat-lbl">%s</div>' % label, page)
+    value = plain(m.group(1)) if m else ""
+    return "" if value in ("", "—", "-") else value
+
+
+def fix_description(page):
+    desc = DESC_RE.search(page)
+    h1 = H1_RE.search(page)
+    if not desc or not h1:
         return page
-    name = plain(h1.group(1))
-    if len(name) > 70:
-        name = name[:70].rsplit(" ", 1)[0]
-    name = name.rstrip(" ,-–|:")
-    if len(name) + len(BRAND) <= 65:
-        name += BRAND
-    return page[:title.start(2)] + html.escape(name, quote=False) + page[title.end(2):]
+    old = html.unescape(desc.group(2)).strip()
+    heading = plain(h1.group(1))
+    if 'class="detail-h1"' in page:
+        if len(old) >= 110 and not old.startswith("The official notification does not"):
+            return page
+        new = heading.rstrip(" .-–") + "."
+        for label, text in (("Vacancies", "Vacancies"), ("Last Date", "Last date")):
+            if stat(page, label):
+                new += " %s: %s." % (text, stat(page, label))
+        new += " Eligibility, age limit, fee, selection process and official links."
+    else:
+        if len(old) >= 110 or TAIL in old:
+            return page
+        new = "%s Latest %s updates with last date, eligibility and %s" % (old, heading, TAIL)
+        new = new.strip()
+    new = shorten(new, 170)
+    if new == old:
+        return page
+    return page[:desc.start(2)] + html.escape(new, quote=True) + page[desc.end(2):]
+
+
+def fix_head(page):
+    """hreflang must name the canonical address; every indexable page needs one H1."""
+    canon = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', page)
+    if canon:
+        page = re.sub(r'(<link[^>]*\bhreflang="[^"]*"[^>]*\bhref=")[^"]*(")',
+                      lambda m: m.group(1) + canon.group(1) + m.group(2), page)
+    title = TITLE_RE.search(page)
+    if title and "<h1" not in page and 'content="noindex' not in page and '<main id="main">' in page:
+        name = plain(title.group(2)).replace(BRAND.strip(), "").rstrip(" |")
+        page = page.replace('<main id="main">', '<main id="main">\n<h1 style="font-size:1.15rem;margin:12px 16px">'
+                            "%s</h1>" % html.escape(name, quote=False), 1)
+    return page
 
 
 def fix(page):
-    return fix_title(fix_links(fix_schema(drop_made_up_salary(page))))
+    page = fix_links(fix_schema(drop_made_up_salary(page)))
+    return fix_description(fix_title(fix_head(page)))

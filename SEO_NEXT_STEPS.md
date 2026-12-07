@@ -8,8 +8,7 @@
 
 ## Aapka faisla chahiye
 - **696 `/vle/` pages** (lagbhag khali): `noindex` karein, ya har page par asli jaankari daalein. Salah: `noindex`.
-- **Change language**: security setting (CSP) me `https://translate.googleapis.com` (script) aur
-  `https://www.gstatic.com` (style) jodna hoga.
+- **Ek hi heading wale duplicate job pages**: ek ko asli maan kar baaki ka canonical us par karna.
 - **AI likha content**: AI sections ko rok dein ya har fact notification se milayein. Salah: naya salary,
   date ya fee AI se kabhi na likhwayein.
 - AI training bots (GPTBot, ClaudeBot, Google-Extended) ko allow rakhna hai ya nahi.
@@ -17,7 +16,7 @@
 ## 30 din
 - Rich Results Test me 5 job pages jaanchein.
 - Search Console "Job postings" aur "Page indexing" report har hafte dekhein.
-- Scraper ka time-limit fail theek karwayein.
+- Dekhein ki scraper ka run safal ho raha hai.
 - Bade list pages ko pages me baantein.
 
 ## 60 din

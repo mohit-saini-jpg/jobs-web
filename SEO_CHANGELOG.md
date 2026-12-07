@@ -25,3 +25,13 @@ Nothing changes on the live site until this branch is merged into `main`, pushed
 - Dry run on 3,160 sample pages: valid JSON-LD everywhere, second run changes nothing.
 - Job, admit card, result, category and tool page samples checked.
 - `generate_all.py`: compiles; `build_schemas` tested on four sample inputs. **The full generator was not run.**
+
+## 7 December 2026, second round
+- Salary in `JobPosting` comes from the pay rows of the page's tables, or is left out.
+- No future `datePosted`; `employmentType` for apprentice, part-time and contract posts; `identifier` added.
+- Generic job titles take the page heading; weak descriptions are rebuilt; `hreflang` follows the canonical.
+- `/vle/` pages get an H1; images on tool pages get `alt`.
+- List pages are smaller; `/all-jobs/education/` and `llms-full.txt` are built.
+- Scraper time limit 60 to 150 minutes.
+- Content Security Policy allows `translate.googleapis.com` (script) and `www.gstatic.com` (style).
+- `scripts/verify_seo.py` warns in the pipeline summary if an old problem returns.

@@ -25,7 +25,7 @@ from fix_tables import fix_tables
 from seo_pages import fix as fix_seo, fix_links
 
 FOLDERS = ("jobs", "education", "state", "section", "category", "district",
-           "qualification", "state-jobs")
+           "qualification", "state-jobs", "vle")
 LIST_FOLDERS = ("section", "category", "district", "qualification")
 
 NOTICE_RE = re.compile(r'<div class="notice"[^>]*>(?:(?!<div|</div>).){0,400}?</div>\s*', re.S)
@@ -36,6 +36,7 @@ SEO_RE = re.compile(r'(<div class="seo-content"[^>]*>\s*<h2[^>]*>(?:(?!</h2>).)*
                     r'(?:\s*<p[^>]*>(?:(?!</p>|<a ).)*</p>)+(\s*</div>)', re.S)
 CARD_RE = re.compile(r'<article class="job-card".*?</article>', re.S)
 ROW_RE = re.compile(r"<tr><th>((?:(?!</th>).)*)</th><td>((?:(?!</td>).)*)</td></tr>", re.S)
+LONG_DATA_RE = re.compile(r'( data-(?:qual|org|post)=")([^"]{121,})"')
 EMPTY_VALUES = {"see full details", "see details", "see notification", "check notification", "n/a", "na", "-", ""}
 
 
@@ -112,7 +113,9 @@ def tidy_card(m):
             return "<tr><th>%s</th><td>%s</td></tr>" % (r.group(1).replace("Post Name", "Total Post"), r.group(2))
         return r.group(0)
 
-    card = ROW_RE.sub(row, m.group(0))
+    # Hidden search text repeated whole paragraphs and made list pages several MB.
+    card = LONG_DATA_RE.sub(lambda a: a.group(1) + a.group(2)[:120].rsplit("&", 1)[0] + '"', m.group(0))
+    card = ROW_RE.sub(row, card)
     return card.replace('<table class="jc-info"></table>', "")
 
 

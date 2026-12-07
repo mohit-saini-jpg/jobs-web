@@ -26,17 +26,17 @@ These can lead to a Google structured-data manual action (assumption: none has b
 | 7 | High | `SpecialAnnouncement` (retired by Google) and `Course` to `Article` | 2,034 | Fixed |
 | 8 | High | Dead internal links (789 targets) and links through redirects (86 targets) | about 3,100 links | Fixed |
 | 9 | High | 696 `/vle/` pages: about 8 words, no H1, indexable (thin/doorway risk) | 696 | **Needs your decision** |
-| 10 | High | List pages of 1 to 4 MB (`/section/latest-notifications/` 4.0 MB) | 41 | Partly (lazy drawing); pagination open |
-| 11 | High | Scraper (FJA + Education): last 4 runs did not succeed, latest hit the 60 minute limit | freshness | Open |
-| 12 | High | Duplicate titles (1,586 groups) | 3,702 | Partly (generic "Government of India" ones) |
-| 13 | Medium | "Change language" is blocked by the site's own Content Security Policy | all | **Needs your OK** (security setting) |
-| 14 | Medium | Duplicate meta descriptions (582 groups) | 1,698 | Open |
-| 15 | Medium | Titles over 65 characters | 3,687 | Open (long, but they keep keywords) |
-| 16 | Medium | Descriptions under 110 characters | 765 | Open |
+| 10 | High | List pages of 1 to 4 MB | 41 | Partly: 4.0 MB to 2.7 MB; pagination open |
+| 11 | High | Scraper stopped by its 60 minute limit (697 district listings take about 45) | freshness | Fixed: limit 150 minutes (confirm on next run) |
+| 12 | High | Duplicate titles (1,586 groups) | 3,702 | Fixed where headings differ; pages with the same heading need a decision |
+| 13 | Medium | "Change language" blocked by the site's own Content Security Policy | all | Fixed (two Google Translate hosts allowed) |
+| 14 | Medium | Duplicate meta descriptions (582 groups) | 1,698 | Mostly fixed on job pages; `/vle/` open |
+| 15 | Medium | Titles over 65 characters | 3,687 | Partly: site name dropped from long ones |
+| 16 | Medium | Descriptions under 110 characters | 765 | Fixed |
 | 17 | Medium | `applicantLocationRequirements` on on-site jobs; `dateModified` set to build date | 14,108 / articles | Fixed |
-| 18 | Medium | Sitemap pages no internal link reaches (255), mostly `/education/` and `/qualification/` | 255 | Open |
+| 18 | Medium | Sitemap pages no internal link reaches | 255 | Fixed: `/all-jobs/education/` lists them |
 | 19 | Low | 10 sitemap URLs return 404 | 10 | Already handled: next sitemap build drops them |
-| 20 | Low | `llms-full.txt` does not exist | 1 | Not done (no proven benefit) |
+| 20 | Low | `llms-full.txt` missing | 1 | Fixed: built by the pipeline |
 
 ## A. Crawl and index
 - Good: one canonical per page, absolute `https://www`; non-www and http redirect (308, set by Vercel);
@@ -83,3 +83,9 @@ somewhere other than the canonical (Low). There is no separate Hindi version.
 No mixed content. HSTS and CSP are set. The only key found in code is the Firebase web key in `tsj-push.js`,
 which is meant to be public (check that Firebase rules and key restrictions are on: **not verified**).
 External links were not checked in this audit.
+
+## Later the same day: Search Console live test (UKSSSC 1694 posts)
+The item was valid, but `datePosted` was a future date (application start), and salary, PIN code and street
+address were default values. Fixed. `baseSalary` is now read from the pay rows of the notification tables and
+left out when the notification gives none. `postalCode` and `streetAddress` are left out: they are optional
+fields, so Search Console may list them as suggestions while the item stays valid.

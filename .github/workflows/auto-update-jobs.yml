@@ -398,6 +398,10 @@ jobs:
         continue-on-error: true
         run: python3 scripts/clean_pages.py
 
+      - name: Verify structured data (warns if an old SEO problem returns)
+        continue-on-error: true
+        run: python3 scripts/verify_seo.py | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
+
       # ── STEP 9: ONE commit for everything ────────────────────────
       - name: 📤 Commit ALL changes (one atomic commit)
         run: |
@@ -412,6 +416,7 @@ jobs:
           git add sitemap-categories.xml sitemap-states.xml sitemap-education.xml sitemap-districts.xml 2>/dev/null || true
           git add -u '*.html' 2>/dev/null || true
           git add all-jobs/ 2>/dev/null || true
+          git add llms-full.txt 2>/dev/null || true
           git add _redirects 2>/dev/null || true
           # ROOT CAUSE FIX (2026-07-18): build_redirect_map.py (step above) regenerates
           # redirect-map.js from _redirects on every run, but it was never staged here —

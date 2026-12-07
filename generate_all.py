@@ -446,7 +446,7 @@ def get_date_posted(slug, job_obj):
         raw = merged.get(k)
         if raw:
             nd = norm_date(raw)
-            if nd:
+            if nd and nd <= TODAY:   # an application that opens later is not a posting date
                 return nd
     if slug in _FIRST_SEEN and _FIRST_SEEN[slug]:
         return _FIRST_SEEN[slug]
