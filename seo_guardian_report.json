@@ -1,15 +1,14 @@
 {
-  "timestamp": "2026-12-07T05:19:57.105935+00:00",
+  "timestamp": "2026-12-07T11:01:42.542043+00:00",
   "mode": "changed-only",
   "dry_run": false,
-  "files_scanned": 18658,
+  "files_scanned": 18921,
   "issues_found_by_check": {
-    "jobposting_schema": 419,
-    "expired_job": 28,
+    "jobposting_schema": 426,
     "ai_marker_integrity": 13,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 198,
+  "issues_auto_fixed": 177,
   "unfixable": [
     {
       "file": "jobs/aai-apprentice-recruitment-2026-apply-online-for-graduate-diploma-apprentice-p/index.html",
@@ -1584,6 +1583,12 @@
       "reason": "region differs on weak/bad signal (Delhi/110001 -> Telangana/500001 [L_DISTRICT]) — manual review"
     },
     {
+      "file": "category/popular/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /category/popular/"
+    },
+    {
       "file": "jobs/aaal-synthetic-flight-instructor-recruitment-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -1908,6 +1913,12 @@
       "reason": "page on disk not in any sitemap: /jobs/acms-recruitment-2026-apply-online-for-lower-division-clerk-and-dissection-hall/"
     },
     {
+      "file": "jobs/acpc-gujarat-b-tech-mock-allotment-result-2026-to-be-released-on-june-17-at-guja/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/acpc-gujarat-b-tech-mock-allotment-result-2026-to-be-released-on-june-17-at-guja/"
+    },
+    {
       "file": "jobs/actrec-assistant-security-officer-recruitment-2026-walkin/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -2016,6 +2027,18 @@
       "reason": "page on disk not in any sitemap: /jobs/aeronautics-education-society-recruitment-2026-apply-offline-for-junior-lectur/"
     },
     {
+      "file": "jobs/afms-bsc-nursing-admission-online-form-83d4fb4ac6/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/afms-bsc-nursing-admission-online-form-83d4fb4ac6/"
+    },
+    {
+      "file": "jobs/afms-bsc-nursing-admission-online-form/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/afms-bsc-nursing-admission-online-form/"
+    },
+    {
       "file": "jobs/afms-ssc-medical-officer-recruitment-2026-notification-out-apply-online-for-12/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -2026,6 +2049,12 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/afms-ssc-medical-officer-recruitment-2026-short-notice-out-apply-online-for-120/"
+    },
+    {
+      "file": "jobs/agra-university-b-ed-1st-year-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/agra-university-b-ed-1st-year-result-2026-quick-overview/"
     },
     {
       "file": "jobs/agriculture-department-haveri-recruitment-2026-apply-offline-for-btm-atm-posts/index.html",
@@ -2044,6 +2073,12 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/aiahl-recruitment-2026-apply-online-for-chairman-managing-director-posts/"
+    },
+    {
+      "file": "jobs/aiapget-notification-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aiapget-notification-2026-overview/"
     },
     {
       "file": "jobs/aiasl-chief-executive-officer-recruitment-2026-apply-offline/index.html",
@@ -2746,49 +2781,13 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-recruitment-2026-apply-online-for-data-entry-operator-project-nurs/"
-    },
-    {
-      "file": "jobs/aiims-delhi-recruitment-2026-apply-online-for-deo-senior-research-fellow-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-recruitment-2026-apply-online-for-deo-senior-research-fellow-posts/"
-    },
-    {
-      "file": "jobs/aiims-delhi-recruitment-2026-apply-online-for-dtc-coordinator-field-coordinato/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-recruitment-2026-apply-online-for-dtc-coordinator-field-coordinato/"
-    },
-    {
-      "file": "jobs/aiims-delhi-recruitment-2026-apply-online-for-jrf-project-research-scientist-p/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-recruitment-2026-apply-online-for-jrf-project-research-scientist-p/"
-    },
-    {
-      "file": "jobs/aiims-delhi-recruitment-2026-apply-online-for-junior-research-fellow-and-senior/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-recruitment-2026-apply-online-for-junior-research-fellow-and-senior/"
-    },
-    {
-      "file": "jobs/aiims-delhi-recruitment-2026-apply-online-for-junior-research-fellow-project-r/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-recruitment-2026-apply-online-for-junior-research-fellow-project-r/"
-    },
-    {
-      "file": "jobs/aiims-delhi-recruitment-2026-apply-online-for-program-professional-ii-project/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-recruitment-2026-apply-online-for-program-professional-ii-project/"
     }
   ],
   "critical_unfixable": 0,
   "seo_clean": true,
   "notes": [
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
-    "build_sitemaps:   sitemap-pages.xml               125 urls [ok]"
+    "build_sitemaps:   sitemap-pages.xml               174 urls [ok]"
   ],
-  "duration_sec": 83.7
+  "duration_sec": 89.3
 }
