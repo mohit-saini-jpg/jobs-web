@@ -250,20 +250,16 @@ def fix_schema(page):
 SALARY_SECTION_RE = re.compile(
     r'<section class="sec-card"><div class="sec-head"[^>]*>(?:\s*<i[^>]*></i>)?\s*<h2[^>]*>[^<]*Salary Insights</h2>'
     r"(?:(?!</section>).)*</section>\s*", re.S)
-# Figures that were filled in by default when the notification gave no salary.
-MADE_UP = (("21700", "69100"), ("18000", "92300"))
-
-
 def drop_made_up_salary(page):
-    """Remove an AI "Salary Insights" box that repeats a default figure as fact."""
+    """Remove an AI "Salary Insights" box that quotes a figure the notification tables do not give."""
     if "Salary Insights" not in page:
         return page
     tables = digits_of(plain(" ".join(TABLE_RE.findall(page))))
 
     def box(m):
-        text = digits_of(plain(m.group(0)))
-        for low, high in MADE_UP:
-            if has_number(low, text) and has_number(high, text) and not has_number(high, tables):
+        for amount in AMOUNT.findall(plain(m.group(0))):
+            value = int(amount.replace(",", ""))
+            if 3000 <= value <= 500000 and not 1990 <= value <= 2099 and not has_number(value, tables):
                 return ""
         return m.group(0)
 
