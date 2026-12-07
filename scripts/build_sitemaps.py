@@ -87,6 +87,36 @@ def _is_expired_job(index_path):
     except Exception:
         return False
 
+# QUALITY GATE (2026-12): only substantial, unique job pages are advertised.
+# Pages that fail stay live and unchanged; they are just left out of the
+# sitemap and the /all-jobs/ listing.
+MIN_WORDS = 250
+_STRIP_RE = re.compile(r"<script.*?</script>|<style.*?</style>|<nav.*?</nav>|<footer.*?</footer>|<[^>]+>", re.S)
+_H1_RE = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S)
+
+def quality_job_urls(job_urls):
+    """Return ([(url, title)] newest first, {"thin": n, "duplicate": n})."""
+    def first_seen(u):
+        return str(_JOB_LASTMOD.get(u.rstrip("/").rsplit("/", 1)[-1]) or "")[:10]
+
+    kept, seen, skipped = [], set(), {"thin": 0, "duplicate": 0}
+    for u in sorted(job_urls, key=lambda u: (first_seen(u), u), reverse=True):
+        slug = u.rstrip("/").rsplit("/", 1)[-1]
+        with open(os.path.join(ROOT, "jobs", slug, "index.html"), encoding="utf-8", errors="ignore") as f:
+            page = f.read()
+        if len(_STRIP_RE.sub(" ", page).split()) < MIN_WORDS:
+            skipped["thin"] += 1
+            continue
+        m = _H1_RE.search(page)
+        title = " ".join(re.sub(r"<[^>]+>", " ", m.group(1)).split()) if m else ""
+        key = re.sub(r"\W+", " ", title).strip().lower()
+        if key and key in seen:
+            skipped["duplicate"] += 1
+            continue
+        seen.add(key)
+        kept.append((u, title or slug.replace("-", " ").title()))
+    return kept, skipped
+
 def has_index(p):
     return os.path.isfile(os.path.join(p, "index.html"))
 
@@ -166,7 +196,9 @@ def main():
     counts = {}
 
     # Jobs — live (non-expired) only; see _is_expired_job / _fresh_job_urls.
-    job_urls = urls_from_dir("jobs", exclude_expired=True)
+    listed, skipped = quality_job_urls(urls_from_dir("jobs", exclude_expired=True))
+    job_urls = sorted(u for u, _ in listed)
+    print(f"Quality gate left out: {skipped['thin']} thin, {skipped['duplicate']} duplicate-title job pages")
     counts["sitemap-jobs.xml"] = write_urlset(
         "sitemap-jobs.xml", job_urls, "weekly", "0.8")
     counts["sitemap-jobs-new.xml"] = write_urlset(
@@ -223,6 +255,9 @@ def main():
         if os.path.isdir(d) and has_index(d):
             core.append(f"{BASE}/{p}/")
     core += qual_urls
+    # /all-jobs/ listing pages (scripts/build_job_index.py)
+    if has_index(os.path.join(ROOT, "all-jobs")):
+        core += [f"{BASE}/all-jobs/"] + urls_from_dir("all-jobs")
 
     # sitemap-pages.xml — ALWAYS regenerate from clean core URLs so it can never
     # go stale and reintroduce legacy .html paths.
