@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "ignoreCommand": "node vercel-ignore.js",
   "rewrites": [
     {
       "source": "/vle/:state/:district/:slot(\\d+)/",
@@ -135,6 +136,35 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/api/og",
+      "has": [{ "type": "query", "key": "type", "value": "results" }],
+      "destination": "/og-results.png",
+      "statusCode": 302
+    },
+    {
+      "source": "/api/og",
+      "has": [{ "type": "query", "key": "type", "value": "admit" }],
+      "destination": "/og-admit.png",
+      "statusCode": 302
+    },
+    {
+      "source": "/api/og",
+      "has": [{ "type": "query", "key": "type", "value": "scheme" }],
+      "destination": "/og-scheme.png",
+      "statusCode": 302
+    },
+    {
+      "source": "/api/og",
+      "has": [{ "type": "query", "key": "type", "value": "study" }],
+      "destination": "/og-study.png",
+      "statusCode": 302
+    },
+    {
+      "source": "/api/og",
+      "destination": "/og-jobs.png",
+      "statusCode": 302
+    },
     {
       "source": "/vle/ambala/",
       "destination": "/vle/haryana/ambala/",

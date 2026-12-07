@@ -1,0 +1,15 @@
+# Build-time and pipeline-only files: GitHub Actions needs them, visitors don't.
+# Keeping them out of each deployment lowers Vercel Deployment Storage.
+.github
+.claude
+/scraper
+/scripts
+/supabase
+/docs
+/checks
+*.py
+*.md
+/merged_sarkari_data.json
+/posted_jobs.txt
+/seo_guardian_report.json
+/sitemap-cleanup-report.txt
