@@ -40,3 +40,8 @@ Nothing changes on the live site until this branch is merged into `main`, pushed
 - `/vle/` pages are `noindex,follow`.
 - `scripts/dedupe_canonical.py`: job pages with the same heading, last date, vacancies and place name one canonical (255 copies).
 - List pages show 100 full cards; older entries are one line each, still linked and searchable.
+
+## 7 December 2026, salary and address from official notifications
+- `scripts/extract_facts.py`: reads the official PDF of open jobs with Groq; a value is kept only if the quoted line is in the PDF and holds the same figures. 40 per pipeline run, stored in `data/job-facts.json`.
+- Accepted values are shown on the page ("From the Official Notification") and used in `JobPosting`.
+- Not yet run against real PDFs or the real AI.

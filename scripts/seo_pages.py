@@ -406,6 +406,91 @@ def fix_head(page):
     return page
 
 
+FACTS_FILE = "data/job-facts.json"
+FACTS_RE = re.compile(r"<!--TSJ_FACTS-->.*?<!--/TSJ_FACTS-->", re.S)
+JOB_URL_RE = re.compile(r'"@type": "JobPosting".*?"url": "[^"]*/jobs/([^"/]+)/"', re.S)
+
+
+def load_facts():
+    try:
+        with open(FACTS_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+FACTS = load_facts()
+
+
+def rupees(amount):
+    """25500 -> Rs. 25,500 (Indian grouping)."""
+    digits = str(amount)
+    head, tail = digits[:-3], digits[-3:]
+    head = re.sub(r"(?<=\d)(?=(?:\d\d)+$)", ",", head)
+    return "Rs. " + (head + "," if head else "") + tail
+
+
+def show_facts(page):
+    """Put salary and address read from the official PDF on the page, so the schema matches it."""
+    job = JOB_URL_RE.search(page)
+    facts = FACTS.get(job.group(1)) if job else None
+    if not facts or not (facts.get("salary") or facts.get("address")):
+        return page
+    bare = FACTS_RE.sub("", page)
+    rows = []
+    # A salary table already on the page wins over the PDF reading.
+    if facts.get("salary") and not pay_from_tables(bare):
+        low, high = facts["salary"]
+        amount = rupees(low) if low == high else "%s - %s" % (rupees(low), rupees(high))
+        rows.append(("Pay Scale", amount + " per month"))
+    address = facts.get("address")
+    if address:
+        parts = [address["street"], address.get("city"), address.get("state")]
+        rows.append(("Office Address", ", ".join(x for x in parts if x) + " - " + address["pin"]))
+    if not rows:
+        return page
+    box = ('<!--TSJ_FACTS--><section class="sec-card"><div class="sec-head"><h2>From the Official Notification</h2></div>'
+           '<div class="sec-body"><table class="kv-table">%s</table><p style="padding:8px 14px;margin:0">'
+           '<a href="%s" target="_blank" rel="noopener noreferrer">Official notification (PDF)</a></p></div></section>'
+           "<!--/TSJ_FACTS-->") % (
+        "".join("<tr><th>%s</th><td>%s</td></tr>" % (k, html.escape(v, quote=False)) for k, v in rows),
+        html.escape(facts["pdf"], quote=True))
+    if FACTS_RE.search(page):
+        return FACTS_RE.sub(lambda m: box, page, count=1)
+    return page.replace('<section class="sec-card"', box + '<section class="sec-card"', 1)
+
+
+def add_address(page):
+    """Copy the shown office address into JobPosting."""
+    shown = FACTS_RE.search(page)
+    job = JOB_URL_RE.search(page)
+    address = (FACTS.get(job.group(1)) or {}).get("address") if job else None
+    if not shown or not address or "Office Address" not in shown.group(0):
+        return page
+
+    def block(m):
+        try:
+            node = json.loads(m.group(1))
+        except ValueError:
+            return m.group(0)
+        if not isinstance(node, dict) or node.get("@type") != "JobPosting":
+            return m.group(0)
+        place = node.get("jobLocation")
+        if not isinstance(place, dict):
+            return m.group(0)
+        target = place.setdefault("address", {"@type": "PostalAddress", "addressCountry": "IN"})
+        target.update({"streetAddress": address["street"], "postalCode": address["pin"]})
+        if address.get("city"):
+            target["addressLocality"] = address["city"]
+        if address.get("state"):
+            target["addressRegion"] = address["state"]
+        text = json.dumps(node, ensure_ascii=False).replace("</", "<\\/")
+        return '<script type="application/ld+json">%s</script>\n' % text
+
+    return LD_RE.sub(block, page)
+
+
 def fix(page):
-    page = fix_links(fix_schema(drop_made_up_salary(page)))
+    page = fix_links(fix_schema(drop_made_up_salary(show_facts(page))))
+    page = add_address(page)
     return fix_description(fix_title(fix_head(page)))

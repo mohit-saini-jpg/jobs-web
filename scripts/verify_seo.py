@@ -32,8 +32,8 @@ def problems(page):
             yield "datePosted in the future"
         if node.get("validThrough") and str(node["validThrough"])[:10] < TODAY:
             yield "JobPosting on a closed job"
-        if re.search(r'"streetAddress"', block):
-            yield "made-up street address is back"
+        if re.search(r'"streetAddress"', block) and "Office Address" not in page:
+            yield "street address that the page does not show"
 
 
 def main():

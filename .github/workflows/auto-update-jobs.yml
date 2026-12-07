@@ -18,6 +18,7 @@ on:
       - 'scripts/clean_pages.py'
       - 'scripts/fix_tables.py'
       - 'scripts/seo_pages.py'
+      - 'scripts/extract_facts.py'
       - 'scripts/dedupe_canonical.py'
       - 'page-design.css'
 
@@ -167,6 +168,15 @@ jobs:
       - name: Repair cut-off page titles
         continue-on-error: true
         run: python3 scripts/repair_titles.py
+
+      - name: Read salary and address from official notification PDFs
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          pip install --quiet requests pypdf
+          python3 scripts/extract_facts.py --limit 40
 
       - name: Point duplicate job pages at one original
         run: python3 scripts/dedupe_canonical.py
