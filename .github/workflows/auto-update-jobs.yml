@@ -383,16 +383,6 @@ jobs:
         continue-on-error: true
         run: python3 scripts/build_chat_index.py
 
-      # ── STEP 8: SEO fixes (non-critical) ─────────────────────────
-      - name: 🔍 Run SEO fixes
-        continue-on-error: true
-        run: |
-          if [ -f "scripts/fix_seo.py" ]; then
-            python3 scripts/fix_seo.py && echo "✅ SEO fixes applied"
-          else
-            echo "ℹ️ scripts/fix_seo.py not found — skipping"
-          fi
-
       # ── STEP 8b: SEO Guardian — validate & auto-heal before ping ──
       # Runs AFTER all content/SEO fixes, BEFORE the commit, so its heals + report
       # are part of the same atomic commit. Writes SEO_CLEAN=true/false to
