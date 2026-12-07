@@ -666,6 +666,9 @@ def _reconstruct_job_from_html(html_content, title, slug):
                     job['salary_details']['pay_scale'] =                         f"{_sal['minValue']}-{_sal.get('maxValue', _sal['minValue'])}"
         except Exception:
             pass
+    _closed = re.search(r'TSJ_CLOSED "validThrough":"(\d{4}-\d{2}-\d{2})', html_content)
+    if _closed:
+        job['important_dates']['last_date_to_apply'] = _closed.group(1)
     # Infer category from slug keywords
     for _kw, _cat in [('admit', 'SR_Admit_Card'), ('result', 'SR_Result'),
                        ('answer-key', 'SR_Answer_Key'), ('syllabus', 'SR_Syllabus'),
@@ -4702,17 +4705,10 @@ _LEVEL_PAY = {1:18000,2:19900,3:21700,4:25500,5:29200,6:35400,
               13:123100,14:144200,15:182200,16:205400,17:225000,18:250000}
 
 def parse_salary(pay_str):
-    if not pay_str: return (18000, 92300)
-    lm = re.search(r'level[- ]?(\d+)', str(pay_str).lower())
-    if lm:
-        lvl = int(lm.group(1))
-        base = _LEVEL_PAY.get(lvl, 25000)
-        return (base, min(int(base * 2.5), 250000))
-    nums = [int(n.replace(',','')) for n in re.findall(r'[\d,]{4,}', str(pay_str))
-            if 5000 <= int(n.replace(',','')) <= 500000]
-    if len(nums) >= 2: return (min(nums), max(nums))
-    if len(nums) == 1: return (nums[0], min(int(nums[0]*2), 250000))
-    return (18000, 92300)
+    """(min, max) from figures actually written in the pay text, else None."""
+    nums = [int(n.replace(',','')) for n in re.findall(r'\d[\d,]{3,}', str(pay_str or ''))]
+    nums = [n for n in nums if 5000 <= n <= 500000]
+    return (min(nums), max(nums)) if nums else None
 
 def build_schemas(job_obj, canon_url, breadcrumbs, slug=None):
     bd    = job_obj.get('basic_details', {}) or {}
@@ -4870,6 +4866,14 @@ def build_schemas(job_obj, canon_url, breadcrumbs, slug=None):
         # last_updated field the visible details table already shows,
         # rather than the build date -- see the editorial byline below,
         # which used to disagree with this because it hardcoded TODAY.
+        # Only a place we actually found: "Delhi" is the fallback of the detection
+        # above, so it counts only when the job itself says Delhi.
+        _address = {'@type':'PostalAddress','addressCountry':'IN'}
+        if _address_region != 'Delhi' or 'delhi' in f"{loc} {title} {org}".lower():
+            _address['addressRegion'] = _address_region
+            _address['addressLocality'] = _loc_city or _address_region
+        elif _loc_city:
+            _address['addressLocality'] = _loc_city
         _lu_norm = norm_date(bd.get('last_updated', ''))
         _lu_iso  = _lu_norm or date_posted
         jp = {'@context':'https://schema.org','@type':'JobPosting','title':title,
@@ -4879,10 +4883,7 @@ def build_schemas(job_obj, canon_url, breadcrumbs, slug=None):
               'identifier':{'@type':'PropertyValue','name':org,
                             'value':safe(bd.get('advt_no','') or bd.get('notification_no','') or slug)},
               'hiringOrganization':_hiring_org,
-              'jobLocation':{'@type':'Place','address':{'@type':'PostalAddress','addressCountry':'IN',
-                  'addressLocality':(_loc_city or _address_region),'addressRegion':_address_region,
-                  'postalCode':_postal_code,'streetAddress':_street_address}},
-              'applicantLocationRequirements':{'@type':'Country','name':'India'},
+              'jobLocation':{'@type':'Place','address':_address},
               'author':{'@id':BASE_URL+'/#organization'},
               'publisher':{'@id':BASE_URL+'/#organization'}}
         # educationRequirements: map the job's own free-text qualification
@@ -4914,17 +4915,14 @@ def build_schemas(job_obj, canon_url, breadcrumbs, slug=None):
         if _edu_cred:
             jp['educationRequirements'] = {'@type':'EducationalOccupationalCredential',
                                             'credentialCategory':_edu_cred}
-        # SECURE FALLBACK: baseSalary — use pay_scale if available, else Govt default range
+        # baseSalary only from a pay figure in the source; never a default range.
         _pay_str = safe((job_obj.get('basic_details') or {}).get('pay_scale','') or
                         (job_obj.get('salary_details') or {}).get('pay_scale','') or
                         safe(ai_data.get('salary_range') or ''))
-        _sal_val = _pay_str if _pay_str and _pay_str not in ('null','None','N/A','') else ''
-        if _sal_val:
-            _sal_min, _sal_max = parse_salary(_sal_val)
-        else:
-            _sal_min, _sal_max = 21700, 69100  # Level 3-10 Govt default
-        jp['baseSalary'] = {'@type':'MonetaryAmount','currency':'INR',
-            'value':{'@type':'QuantitativeValue','minValue':_sal_min,'maxValue':_sal_max,'unitText':'MONTH'}}
+        _pay = parse_salary(_pay_str)
+        if _pay:
+            jp['baseSalary'] = {'@type':'MonetaryAmount','currency':'INR',
+                'value':{'@type':'QuantitativeValue','minValue':_pay[0],'maxValue':_pay[1],'unitText':'MONTH'}}
 
         # SECURE FALLBACK: validThrough — primary: last_date from dates dict
         # Secondary: ai_data.last_date, Tertiary: "As per Schedule" → year-end default
@@ -4942,12 +4940,6 @@ def build_schemas(job_obj, canon_url, breadcrumbs, slug=None):
                 if _ai_nd:
                     jp['validThrough'] = _ai_nd + 'T00:00:00+05:30'
                     jp['applicationDeadline'] = _ai_nd
-        # FINAL FALLBACK: if still no validThrough, use current year-end (31 Dec)
-        if 'validThrough' not in jp:
-            from datetime import datetime as _dt_vt
-            _cur_year = _dt_vt.now().year
-            jp['validThrough'] = f'{_cur_year}-12-31T00:00:00+05:30'
-            jp['applicationDeadline'] = f'{_cur_year}-12-31'
         # totalJobOpenings (numeric, from vacancies) per spec
         _vac_num = re.search(r'\d[\d,]*', str(vacancies or ''))
         if _vac_num:
@@ -4955,9 +4947,6 @@ def build_schemas(job_obj, canon_url, breadcrumbs, slug=None):
                 jp['totalJobOpenings'] = int(_vac_num.group().replace(',', ''))
             except ValueError:
                 pass
-        # speakable for voice-search SEO per spec
-        jp['speakable'] = {'@type':'SpeakableSpecification',
-                           'cssSelector':['.detail-h1', '.notice', '.stats-bar']}
         primary = jp
     else:
         # ── NON-JOB: intent-specific schema (9 types) ────────────────────────────
@@ -4967,7 +4956,7 @@ def build_schemas(job_obj, canon_url, breadcrumbs, slug=None):
             'description':      desc,
             'url':              canon_url,
             'datePublished':    date_posted_iso,
-            'dateModified':     TODAY_ISO,
+            'dateModified':     date_posted_iso,
             'author':           {'@type':'Organization',
                                  'name':'Top Sarkari Jobs Editorial Team',
                                  'url': BASE_URL + '/about/'},
@@ -4980,18 +4969,8 @@ def build_schemas(job_obj, canon_url, breadcrumbs, slug=None):
             'image':            BASE_URL + '/og-jobs.png',
         }
         if intent == 'result':
-            _ev_nd = norm_date(safe(dates.get('result_date','') or dates.get('marks_available',''))) or date_posted
-            primary = {
-                '@context':'https://schema.org','@type':'SpecialAnnouncement',
-                'name':title[:110],'text':desc,'datePosted':date_posted_iso,
-                'expires':f"{_ev_nd}T23:59:00+05:30",
-                'category':'https://www.wikidata.org/wiki/Q82799',
-                'announcementLocation':{'@type':'Organization','name':org,
-                    **({'url':_official_site_url} if _official_site_url else {})},
-                'url':canon_url,
-                **{k:v for k,v in _article_base.items()
-                   if k in ('datePublished','dateModified','author','publisher','mainEntityOfPage','image')},
-            }
+            primary = {**_article_base,'@type':'Article',
+                'about':{'@type':'Thing','name':f'{org} Result'}}
         elif intent == 'admitcard':
             # An admit-card notice is not an attendable event, so no Event markup.
             primary = {**_article_base,'@type':'Article',
@@ -5001,12 +4980,8 @@ def build_schemas(job_obj, canon_url, breadcrumbs, slug=None):
                 'about':{'@type':'Thing','name':f'{org} Answer Key'},
                 'keywords':f'answer key, {org}, {title[:60]}'}
         elif intent == 'syllabus':
-            primary = {
-                '@context':'https://schema.org','@type':'Course',
-                'name':title[:110],'description':desc,'url':canon_url,
-                'provider':{'@type':'Organization','name':org},
-                'educationalLevel':'Government Exam','inLanguage':'hi-IN',
-            }
+            primary = {**_article_base,'@type':'Article',
+                'about':{'@type':'Thing','name':f'{org} Syllabus'}}
         elif intent == 'admission':
             primary = {
                 '@context':'https://schema.org','@type':'EducationalOccupationalProgram',

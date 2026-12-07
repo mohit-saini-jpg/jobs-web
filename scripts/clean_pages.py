@@ -17,10 +17,12 @@ Run from repo root:  python3 scripts/clean_pages.py            (whole site)
 import glob
 import hashlib
 import html
+import os
 import re
 import sys
 
 from fix_tables import fix_tables
+from seo_pages import fix as fix_seo, fix_links
 
 FOLDERS = ("jobs", "education", "state", "section", "category", "district",
            "qualification", "state-jobs")
@@ -139,7 +141,11 @@ def clean(page, folder, link):
         page = CARD_RE.sub(tidy_card, page)
     if folder in LIST_FOLDERS:
         page = SEO_RE.sub(r"\1\2", page)
-    return page
+    return fix_seo(page)
+
+
+# Root pages that only need their internal links corrected.
+LINK_PAGES = ("sitemap.html", "latest-jobs-section.html")
 
 
 def main():
@@ -155,6 +161,15 @@ def main():
             with open(path, "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
                 f.write(new)
             changed += 1
+    for path in () if sys.argv[1:] else LINK_PAGES:
+        if not os.path.isfile(path):
+            continue
+        with open(path, encoding="utf-8", errors="surrogateescape", newline="") as f:
+            page = f.read()
+        new = fix_links(page)
+        if new != page:
+            with open(path, "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
+                f.write(new)
     print("Cleaned %d of %d pages" % (changed, len(paths)))
 
 

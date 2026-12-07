@@ -76,7 +76,8 @@ def get_valid_through(html):
 def is_expired_and_open(html, today=None):
     """True only if this page has a JobPosting with a past validThrough AND
     still shows the live apply CTA -- i.e. there's actually something to fix."""
-    if not any(mk in html for mk in _JOBPOSTING_MARKERS):
+    # TSJ_CLOSED: clean_pages.py removed the JobPosting of a closed job but kept its date.
+    if 'TSJ_CLOSED' not in html and not any(mk in html for mk in _JOBPOSTING_MARKERS):
         return False
     if _CLOSED_MARKER in html:
         return False  # already fixed

@@ -77,7 +77,6 @@ jobs:
           echo "Running unified generator..."
           python3 generate_all.py
           python3 fix_education_schema.py
-          python3 fix_jobposting_schema.py
           python3 fix_schema_dates.py
           python3 build_redirect_map.py
           python3 build_gone_map.py
@@ -87,6 +86,9 @@ jobs:
 
       - name: Fix AI duplication in built pages
         run: python3 scripts/fix_ai_duplication.py --apply
+
+      - name: Clean pages and correct structured data
+        run: python3 scripts/clean_pages.py
 
       - name: Inject dynamic SEO headings (orphan/legacy pages)
         run: python3 scripts/inject_dynamic_headings.py --apply

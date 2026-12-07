@@ -17,6 +17,7 @@ on:
       - 'scripts/fix_ai_duplication.py'
       - 'scripts/clean_pages.py'
       - 'scripts/fix_tables.py'
+      - 'scripts/seo_pages.py'
       - 'page-design.css'
 
   schedule:
@@ -136,9 +137,6 @@ jobs:
 
       - name: Education pages -> NewsArticle schema (admit card/result/answer key not JobPosting)
         run: python3 fix_education_schema.py
-
-      - name: Backfill JobPosting schema (streetAddress/addressRegion/postalCode/validThrough)
-        run: python3 fix_jobposting_schema.py
 
       - name: Normalize schema datetimes to ISO-8601 + timezone (no missing-timezone warnings)
         run: python3 fix_schema_dates.py

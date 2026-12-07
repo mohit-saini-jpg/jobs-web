@@ -347,7 +347,8 @@ def audit_page(path, idx, idx_keys):
         addr = ((jp.get('jobLocation') or {}).get('address') or {})
         cur_region = str(addr.get('addressRegion') or '')
         cur_pin = str(addr.get('postalCode') or '')
-        differs = (region != cur_region or pin != cur_pin)
+        # A page without a region was left empty on purpose (no place is known).
+        differs = bool(cur_region) and region != cur_region
         if differs and region_should_apply(level, slug):
             info['stale_region'] = True
             info['region_from'] = f"{cur_region}/{cur_pin}"

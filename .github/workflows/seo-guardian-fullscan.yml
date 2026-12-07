@@ -68,6 +68,9 @@ jobs:
         continue-on-error: true
         run: python3 seo_guardian.py --full-scan
 
+      - name: Clean pages and correct structured data
+        run: python3 scripts/clean_pages.py
+
       - name: 📤 Commit & push heals (if any)
         run: |
           git config user.name  "github-actions[bot]"
