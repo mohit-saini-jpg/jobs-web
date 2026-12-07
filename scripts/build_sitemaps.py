@@ -39,7 +39,9 @@ except Exception:
     _JOB_LASTMOD = {}
 
 def _lastmod_for(url):
-    """Return a real lastmod for /jobs/<slug>/ URLs from first-seen data."""
+    """Return a real lastmod for /jobs/<slug>/ URLs from first-seen data, or
+    None when the date is unknown. Stamping unknown pages with today's date
+    every run teaches Google to ignore lastmod for the whole site."""
     try:
         if "/jobs/" in url:
             slug = url.rstrip("/").rsplit("/", 1)[-1]
@@ -48,7 +50,7 @@ def _lastmod_for(url):
                 return str(d)[:10]
     except Exception:
         pass
-    return TODAY
+    return None
 
 # INDEXING FIX (2026-09-05): a small, fresh-only jobs sitemap. GSC showed
 # ~11.8K "not indexed" vs ~850 indexed, with ZERO new pages indexed in 30+
@@ -142,7 +144,9 @@ def write_urlset(path, urls, changefreq="weekly", priority="0.7"):
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in uniq:
-        lines.append(f'  <url><loc>{u}</loc><lastmod>{_lastmod_for(u)}</lastmod>'
+        d = _lastmod_for(u)
+        lastmod = f'<lastmod>{d}</lastmod>' if d else ''
+        lines.append(f'  <url><loc>{u}</loc>{lastmod}'
                      f'<changefreq>{changefreq}</changefreq><priority>{priority}</priority></url>')
     lines.append('</urlset>')
     with open(os.path.join(ROOT, path), "w", encoding="utf-8") as f:
