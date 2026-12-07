@@ -93,6 +93,8 @@ ul.tx-links a{display:inline-block;padding:9px 14px;border:1px solid #c7d2fe;bor
 .cat-wrap .search-bar input{min-width:0;min-height:44px;font-size:1rem}
 
 /* Job cards keep the page's own look: a boxed table with thin dark lines. */
+/* Long lists: the browser skips drawing cards that are off screen (faster first view and taps). */
+.cat-wrap .job-card{content-visibility:auto;contain-intrinsic-size:auto 300px}
 
 .cat-wrap .seo-content{margin:16px 0 0!important;font-size:.88rem!important}
 
