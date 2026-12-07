@@ -1,0 +1,72 @@
+/* One look for every tool page: calm colours, one main action, optional things folded away.
+   Loaded after each page's own styles. Behaviour lives in tool-ui.js. */
+body.tsj-ui { --ui-brand: #2554d8; --ui-brand-dark: #1b3fa8; --ui-ink: #101828; --ui-soft: #5b6475; --ui-line: #e3e8f2; --ui-tint: #eef3ff; --ui-ok: #0f8a4b; background: #f5f7fc; color: var(--ui-ink); }
+
+/* Short header: name of the tool and one line, nothing else */
+body.tsj-ui .tool-hero { background: #fff; color: var(--ui-ink); padding: 18px 16px 14px; border-bottom: 1px solid var(--ui-line); text-align: center; }
+body.tsj-ui .tool-hero::before, body.tsj-ui .tool-hero::after { display: none; }
+body.tsj-ui .tool-hero h1 { color: var(--ui-ink); font-size: clamp(1.35rem, 4vw, 1.8rem); margin: 6px 0 4px; }
+body.tsj-ui .tool-hero p { color: var(--ui-soft); font-size: .93rem; line-height: 1.5; margin: 0 auto; max-width: 560px; }
+body.tsj-ui .tool-hero .badges { display: none; }
+body.tsj-ui .tool-hero [class*="icon"] { width: 48px; height: 48px; min-height: 0; font-size: 1.5rem; margin: 0 auto; box-shadow: none; }
+
+body.tsj-ui .main-container { max-width: 760px; margin-left: auto; margin-right: auto; }
+body.tsj-ui .main-container:has(.adjust-layout, .output-adjust-grid, .crop-flex-wrap) { max-width: 1040px; }
+body.tsj-ui .card { background: #fff; border: 1px solid var(--ui-line); border-radius: 16px; box-shadow: 0 1px 3px rgba(16, 24, 40, .05); }
+body.tsj-ui .card > h3 { font-size: 1.02rem; color: var(--ui-ink); }
+
+/* Where am I: 1 file, 2 setting, 3 download */
+.tsj-steps { display: flex; gap: 6px; list-style: none; margin: 0 0 14px; padding: 0; }
+.tsj-steps li { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 6px; border-radius: 999px; background: #e9edf6; color: #5b6475; font-size: .82rem; font-weight: 700; text-align: center; }
+.tsj-steps li b { display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: 50%; background: #fff; font-size: .75rem; }
+.tsj-steps li.now { background: var(--ui-brand); color: #fff; }
+.tsj-steps li.now b { color: var(--ui-brand); }
+.tsj-steps li.done { background: #e2f5ea; color: var(--ui-ok); }
+
+/* Upload: a big box with a real looking button */
+body.tsj-ui .upload-zone { border: 2px dashed #b8c6ee; border-radius: 14px; background: var(--ui-tint); }
+body.tsj-ui .upload-zone:hover { border-color: var(--ui-brand); }
+.tsj-pick { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px; margin: 12px auto 2px; border-radius: 12px; background: var(--ui-brand); color: #fff; font-weight: 700; font-size: 1rem; }
+body.tsj-ui.tsj-has-file .upload-zone { padding: 14px !important; }
+body.tsj-ui.tsj-has-file .upload-zone .upload-icon, body.tsj-ui.tsj-has-file .upload-zone .upload-title, body.tsj-ui.tsj-has-file .upload-zone .upload-sub { display: none; }
+body.tsj-ui.tsj-has-file .tsj-pick { margin: 0 auto; background: #fff; color: var(--ui-brand); border: 1.5px solid var(--ui-brand); min-height: 40px; font-size: .9rem; }
+
+/* Controls */
+body.tsj-ui select, body.tsj-ui input[type=text], body.tsj-ui input[type=number], body.tsj-ui input[type=password] { border: 1.5px solid #d3daea; border-radius: 10px; min-height: 42px; background: #fff; color: var(--ui-ink); }
+body.tsj-ui .form-group > label { font-size: .84rem; font-weight: 700; color: #344054; text-transform: none; letter-spacing: 0; }
+body.tsj-ui .btn-primary, body.tsj-ui #process-btn { background: var(--ui-brand); color: #fff; border: 0; border-radius: 12px; min-height: 52px; font-size: 1.05rem; font-weight: 700; justify-content: center; }
+body.tsj-ui .btn-primary:hover, body.tsj-ui #process-btn:hover { background: var(--ui-brand-dark); }
+body.tsj-ui .btn-primary:disabled, body.tsj-ui #process-btn:disabled { opacity: .55; cursor: wait; }
+body.tsj-ui .action-row { gap: 10px; }
+body.tsj-ui .action-row > #process-btn { flex: 1 1 auto; }
+body.tsj-ui .action-row > #reset-btn { flex: 0 0 auto; background: transparent; border: 0; color: var(--ui-soft); font-weight: 600; min-height: 44px; }
+body.tsj-ui .btn-dl { background: var(--ui-ok); color: #fff; border: 0; border-radius: 12px; min-height: 54px; width: 100%; font-size: 1.1rem; font-weight: 800; justify-content: center; }
+body.tsj-ui #result-card { border: 2px solid #9fdcb9; background: #f4fcf7; }
+
+/* Nothing to set up until a file is chosen */
+.tsj-gated, .tsj-adv:not(.tsj-open), .tsj-about:not(.tsj-open) { display: none !important; }
+
+.tsj-more { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 46px; margin: 12px 0; padding: 0 14px; border: 1.5px dashed #c3cde4; border-radius: 12px; background: #fff; color: #344054; font: 700 .92rem/1.2 inherit; font-family: inherit; cursor: pointer; text-align: left; }
+.tsj-more::after { content: "＋"; font-size: 1.1rem; color: var(--ui-brand); }
+.tsj-more[aria-expanded="true"]::after { content: "－"; }
+.tsj-more:hover { border-color: var(--ui-brand); }
+
+@media (max-width: 640px) {
+  .tsj-steps li { font-size: .74rem; gap: 5px; }
+  body.tsj-ui .action-row > #reset-btn { width: 100%; }
+}
+
+/* Video Studio on phones: stack the four columns instead of squeezing them */
+@media (max-width: 700px) {
+  body.tsj-page-video-studio .app { display: flex !important; flex-direction: column; height: auto !important; min-height: 0; overflow: visible !important; }
+  body.tsj-page-video-studio .app > * { width: 100% !important; max-width: 100% !important; min-width: 0; flex: none; }
+  body.tsj-page-video-studio .sidebar { display: flex; flex-direction: row !important; order: 1; }
+  body.tsj-page-video-studio .sidebar .side-btn { flex: 1; min-height: 52px; }
+  body.tsj-page-video-studio .panel { order: 2; max-height: none !important; }
+  body.tsj-page-video-studio .main { order: 3; height: auto !important; }
+  body.tsj-page-video-studio .toolbar { flex-wrap: wrap; height: auto !important; }
+  body.tsj-page-video-studio .toolbar select { flex: 1 1 45%; min-height: 42px; }
+  body.tsj-page-video-studio .stage-outer { min-height: 240px; }
+  body.tsj-page-video-studio { height: auto !important; overflow: auto !important; }
+  body.tsj-page-audio-studio .hero [class*="badge"], body.tsj-page-audio-studio .hero [class*="chip"], body.tsj-page-audio-studio .hero [class*="pill"] { display: none; }
+}

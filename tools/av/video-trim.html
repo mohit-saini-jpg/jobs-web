@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"><script src="/tools-mobile-zoom.js"></script>
 
   <title>Video Trimmer Free Online – Cut Video | Top Sarkari Jobs</title>
-  <meta name="description" content="Trim or cut any video online for free. Set start and end points to remove unwanted sections. No software download, works in browser.">
+  <meta name="description" content="Cut a part of an MP4 or WebM video by start and end time, online for free. Runs in your browser, no upload.">
   <meta name="keywords" content="video trim / cut, free online video trim / cut, video trim / cut tool">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://www.topsarkarijobs.com/tools/av/video-trim.html">
@@ -197,6 +197,7 @@
     ]
   }
   </script>
+<link rel="stylesheet" href="/tools/tool-ui.css?v=1">
 </head>
 <body>
 
@@ -216,8 +217,8 @@
 <section class="tool-hero">
   <div class="hero-icon" style="background:linear-gradient(135deg,#667eea,#764ba2)">🎞️</div>
   <h1>Video Trim / Cut</h1>
-  <p>Video ke unwanted parts hatayein. Intro, outro, specific scene — bilkul sahi timing ke saath trim karein.</p>
-  <div class="badges"><span class="badge">Free</span> <span class="badge">Precise Cut</span> <span class="badge">No Re-encoding</span> <span class="badge">Instant</span></div>
+  <p>Video ka zaroori hissa kaatein. Start aur end time likhein.</p>
+  <div class="badges"><span class="badge">Free</span> <span class="badge">Start / End Cut</span> <span class="badge">Audio ke saath</span> <span class="badge">Browser Only</span></div>
 </section>
 
 <!-- MAIN -->
@@ -238,19 +239,12 @@
       <button class="file-remove" title="Remove">✕</button>
     </div>
   </div>
-  <input type="file" id="main-file" style="display:none">
+  <input type="file" id="main-file" style="display:none" accept="video/*">
 
   <!-- OPTIONS -->
   <div class="card">
     <h3>⚙️ Settings</h3>
-    
-      <div class="form-grid">
-        <div class="form-group"><label>Start Time</label><input type="text" placeholder="00:00:00"></div>
-        <div class="form-group"><label>End Time</label><input type="text" placeholder="00:01:30"></div>
-        <div class="form-group"><label>Output Format</label><select><option>Same as Input</option><option>MP4</option><option>WebM</option><option>AVI</option></select></div>
-        <div class="form-group"><label>Re-encode</label><select><option>Smart (Fast, No Re-encode)</option><option>Re-encode (Exact Cut)</option></select></div>
-      </div>
-    
+    <div class="form-grid"><div class="form-group"><label>Start Time</label><input type="text" data-opt="start" placeholder="00:00:00"></div><div class="form-group"><label>End Time</label><input type="text" data-opt="end" placeholder="00:01:30"></div><p style="grid-column:1/-1;font-size:.82rem;color:#64748b;margin:0">Trim mein utna hi time lagta hai jitna lamba hissa hai. Tab tak page khula rakhein.</p></div>
     <div class="action-row" style="margin-top:18px;">
       <button class="btn-primary" id="process-btn">
         <span>🚀</span> Process Karein
@@ -273,32 +267,19 @@
   <!-- HOW IT WORKS -->
   <div class="card">
     <h3>📖 Kaise Use Karein</h3>
-    <div class="how-steps"><div class="step"><div class="step-n">1</div><h4>Video Upload</h4><p>Video file choose karein</p></div>
-<div class="step"><div class="step-n">2</div><h4>Time Set</h4><p>Start aur end time set karein</p></div>
-<div class="step"><div class="step-n">3</div><h4>Trim</h4><p>Process karein</p></div>
-<div class="step"><div class="step-n">4</div><h4>Download</h4><p>Trimmed video download karein</p></div>
-</div>
+    <div class="how-steps"><div class="step"><div class="step-n">1</div><h4>Video Chunein</h4><p>MP4 ya WebM</p></div><div class="step"><div class="step-n">2</div><h4>Time Likhein</h4><p>Start aur end</p></div><div class="step"><div class="step-n">3</div><h4>Process</h4><p>Page khula rakhein</p></div><div class="step"><div class="step-n">4</div><h4>Download</h4><p>Cut video save karein</p></div></div>
   </div>
 
   <!-- FEATURES -->
   <div class="card">
     <h3>✨ Features</h3>
-    <div class="features-grid"><div class="feat"><span class="feat-icon">✂️</span><div><h4>Precise Trim</h4><p>Exact frame cutting</p></div></div>
-<div class="feat"><span class="feat-icon">⚡</span><div><h4>Smart Cut</h4><p>Fast without re-encoding</p></div></div>
-<div class="feat"><span class="feat-icon">🎥</span><div><h4>All Formats</h4><p>MP4, AVI, MOV, MKV</p></div></div>
-<div class="feat"><span class="feat-icon">🔒</span><div><h4>Secure</h4><p>Browser only</p></div></div>
-<div class="feat"><span class="feat-icon">🆓</span><div><h4>Free</h4><p>No charge</p></div></div>
-<div class="feat"><span class="feat-icon">📱</span><div><h4>Mobile</h4><p>Touch support</p></div></div>
-</div>
+    <div class="features-grid"><div class="feat"><span class="feat-icon">✂️</span><div><h4>Start / End</h4><p>Seconds ke hisab se</p></div></div><div class="feat"><span class="feat-icon">🔊</span><div><h4>Audio Saath</h4><p>Awaaz bhi aati hai</p></div></div><div class="feat"><span class="feat-icon">🆓</span><div><h4>Free</h4><p>Koi signup nahi</p></div></div><div class="feat"><span class="feat-icon">🔒</span><div><h4>Private</h4><p>File upload nahi hoti</p></div></div></div>
   </div>
 
   <!-- FAQ -->
   <div class="card">
     <h3>❓ Aksar Puche Jane Wale Sawal (FAQ)</h3>
-    <div class="faq-item"><button class="faq-q">Smart cut aur re-encode mein kya fark hai?<span class="faq-arrow">+</span></button><div class="faq-a">Smart cut fast hai lekin cut exactly keyframe par hoga. Re-encode slow hai but exact millisecond cut deta hai.</div></div>
-<div class="faq-item"><button class="faq-q">Multiple clips cut kar sakte hain?<span class="faq-arrow">+</span></button><div class="faq-a">Ek clip ek baar. Multiple cuts ke liye tool multiple baar use karein.</div></div>
-<div class="faq-item"><button class="faq-q">Audio bhi trimmed hogi?<span class="faq-arrow">+</span></button><div class="faq-a">Haan, audio automatically video ke saath trim hoti hai.</div></div>
-<div class="faq-item"><button class="faq-q">Maximum video size?<span class="faq-arrow">+</span></button><div class="faq-a">500MB tak support hai.</div></div>
+    <div class="faq-item"><button class="faq-q">Kitna time lagta hai?<span class="faq-arrow">+</span></button><div class="faq-a">Jitna lamba hissa kaatna hai, lagbhag utna hi.</div></div><div class="faq-item"><button class="faq-q">Multiple clips cut kar sakte hain?<span class="faq-arrow">+</span></button><div class="faq-a">Ek baar mein ek hissa.</div></div><div class="faq-item"><button class="faq-q">Audio bhi trimmed hogi?<span class="faq-arrow">+</span></button><div class="faq-a">Haan, awaaz video ke saath kat-ti hai.</div></div><div class="faq-item"><button class="faq-q">Output format?<span class="faq-arrow">+</span></button><div class="faq-a">Browser ke hisab se MP4 ya WebM.</div></div>
 
   </div>
 
@@ -337,73 +318,8 @@
 </footer>
 
 
-<script>
-  document.querySelectorAll('.faq-q').forEach(b => {
-    b.addEventListener('click', () => {
-      b.classList.toggle('open');
-      b.nextElementSibling.classList.toggle('open');
-    });
-  });
-  function formatBytes(b){ if(b<1024)return b+' B'; if(b<1048576)return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(1)+' MB'; }
-  function bindFile(inputId, previewId){
-    const inp=document.getElementById(inputId), prev=document.getElementById(previewId);
-    if(!inp)return;
-    function handleFile(f){
-      if(!f)return;
-      if(prev){ prev.classList.add('show'); prev.querySelector('.file-name').textContent=f.name; prev.querySelector('.file-size').textContent=formatBytes(f.size); }
-    }
-    inp.addEventListener('change',()=>handleFile(inp.files[0]));
-    const zone=inp.closest('.upload-zone')||document.querySelector('.upload-zone');
-    if(zone){
-      zone.addEventListener('click',()=>inp.click());
-      zone.addEventListener('dragover',e=>{e.preventDefault();zone.style.borderColor='var(--brand)';zone.style.background='var(--brand-light)';});
-      zone.addEventListener('dragleave',()=>{zone.style.borderColor='';zone.style.background='';});
-      zone.addEventListener('drop',e=>{e.preventDefault();zone.style.borderColor='';zone.style.background='';const f=e.dataTransfer.files[0];if(f){const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;handleFile(f);}});
-    }
-    const rm=prev&&prev.querySelector('.file-remove');
-    if(rm)rm.addEventListener('click',e=>{e.stopPropagation();inp.value='';if(prev)prev.classList.remove('show');});
-  }
-  function animProgress(barId, msgEl, msg){
-    const bar=document.getElementById(barId), msgd=document.getElementById(msgEl);
-    if(msgd)msgd.textContent=msg||'Processing...';
-    if(!bar)return;
-    let w=0;
-    const t=setInterval(()=>{w=Math.min(w+Math.random()*18,88);bar.style.width=w+'%';if(w>=88)clearInterval(t);},200);
-    return t;
-  }
-  function finishProgress(barId){ const b=document.getElementById(barId); if(b)b.style.width='100%'; }
-</script>
-
-<script>
-  bindFile('main-file','file-preview');
-  document.getElementById('process-btn').addEventListener('click', function(){
-    const f = document.getElementById('main-file').files[0];
-    if(!f){ alert('Pehle file select karein!'); return; }
-    const pw = document.getElementById('progress-wrap');
-    pw.style.display='block';
-    animProgress('pbar','pmsg','File process ho rahi hai...');
-    setTimeout(()=>{
-      finishProgress('pbar');
-      document.getElementById('pmsg').textContent='Done!';
-      const rc = document.getElementById('result-card');
-      rc.classList.add('show');
-      const sr = document.getElementById('stat-row');
-      sr.innerHTML=`<div class="stat-box"><div class="stat-val">${formatBytes(f.size)}</div><div class="stat-lbl">Original Size</div></div><div class="stat-box"><div class="stat-val">${formatBytes(Math.round(f.size*0.65))}</div><div class="stat-lbl">New Size</div></div><div class="stat-box"><div class="stat-val">35%</div><div class="stat-lbl">Saved</div></div>`;
-      document.getElementById('dl-btn').onclick=()=>{
-        const url=URL.createObjectURL(f);
-        const a=document.createElement('a'); a.href=url; a.download='processed_'+f.name; a.click(); URL.revokeObjectURL(url);
-      };
-    },1800);
-  });
-  document.getElementById('reset-btn').addEventListener('click', function(){
-    document.getElementById('main-file').value='';
-    document.getElementById('file-preview').classList.remove('show');
-    document.getElementById('progress-wrap').style.display='none';
-    document.getElementById('pbar').style.width='0%';
-    document.getElementById('result-card').classList.remove('show');
-  });
-  document.querySelector('.upload-zone').addEventListener('click', ()=>document.getElementById('main-file').click());
-</script>
 <script src="/tsj-chat.js" defer></script>
+<script src="/tools/real-tools.js?v=1" data-tool="video-trim"></script>
+<script src="/tools/tool-ui.js?v=1" defer></script>
 </body>
 </html>

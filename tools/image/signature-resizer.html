@@ -252,6 +252,7 @@
     ]
   }
   </script>
+<link rel="stylesheet" href="/tools/tool-ui.css?v=1">
 </head>
 <body>
 <nav class="navbar"><div class="nav-inner"><button class="nav-back" onclick="history.length>1?history.back():location.href=(document.querySelector('.nav-tools-link')||{}).href||'/tools/'" title="Back" aria-label="Go back" style="height:34px;border-radius:17px;border:1.5px solid var(--line);background:var(--mist);cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:center;color:var(--muted);font-size:.8rem;font-weight:700;flex-shrink:0;margin-right:2px;padding:0 12px 0 11px"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button>
@@ -421,6 +422,8 @@
     // setting .files makes every listener on this input run, same as a real
     // OS-picker selection.
     if(zone){zone.addEventListener('dragover',e=>{e.preventDefault();zone.style.borderColor='var(--brand)';zone.style.background='var(--brand-light)';});zone.addEventListener('dragleave',()=>{zone.style.borderColor='';zone.style.background='';});zone.addEventListener('drop',e=>{e.preventDefault();zone.style.borderColor='';zone.style.background='';const f=e.dataTransfer.files[0];if(f){const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;inp.dispatchEvent(new Event('change'));}});}
+    // Tapping the box itself opens the gallery (the Camera/Gallery buttons keep their own action).
+    if(zone)zone.addEventListener('click',e=>{if(!e.target.closest('button,input'))inp.click();});
     // Android's Chrome file picker for a plain <input accept="image/*">
     // opens the OS Photo Picker, which has NO Camera option -- so a single
     // shared input can never offer "take a photo". Two explicit buttons:
@@ -1020,4 +1023,5 @@
 </script>
 
 <script src="/tsj-chat.js" defer></script>
+<script src="/tools/tool-ui.js?v=1" defer></script>
 </body></html>

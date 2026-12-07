@@ -4,7 +4,7 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/tools-mobile-zoom.js"></script>
 
   <title>Image to PDF Converter Free Online – JPG PNG to PDF | Top Sarkari Jobs</title>
-  <meta name="description" content="Convert JPG, PNG or any image to PDF online for free. Combine multiple images into a single PDF document. No signup required.">
+  <meta name="description" content="Convert JPG, PNG and other images into one PDF online for free. Choose A4 or Letter page and margin. Runs in your browser, no upload.">
   <meta name="keywords" content="Image to PDF, free image to pdf, online image to pdf tool, image to pdf india">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://www.topsarkarijobs.com/tools/image/image-to-pdf.html">
@@ -190,6 +190,7 @@
     ]
   }
   </script>
+<link rel="stylesheet" href="/tools/tool-ui.css?v=1">
 </head>
 <body>
 <nav class="navbar"><div class="nav-inner"><button class="nav-back" onclick="history.length>1?history.back():location.href=(document.querySelector('.nav-tools-link')||{}).href||'/tools/'" title="Back" aria-label="Go back" style="height:34px;border-radius:17px;border:1.5px solid var(--line);background:var(--mist);cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:center;color:var(--muted);font-size:.8rem;font-weight:700;flex-shrink:0;margin-right:2px;padding:0 12px 0 11px"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button>
@@ -201,8 +202,8 @@
 
 <section class="tool-hero">
   <div class="hero-icon" style="background:linear-gradient(135deg,#667eea,#764ba2)">📄</div>
-  <h1>Image to PDF</h1><p>Multiple images ko ek PDF document mein compile karein. A4, Letter, ya custom page size choose karein.</p>
-  <div class="badges"><span class="badge">Free</span> <span class="badge">Multiple Images</span> <span class="badge">A4 Page</span> <span class="badge">Popular</span></div>
+  <h1>Image to PDF</h1><p>Ek ya kai photos ko ek PDF file mein badlein. A4, Letter ya photo ke size ka page chunein.</p>
+  <div class="badges"><span class="badge">Free</span> <span class="badge">Multiple Images</span> <span class="badge">A4 Page</span> <span class="badge">Browser Only</span></div>
 </section>
 
 <div class="main-container">
@@ -214,12 +215,12 @@
       <div class="upload-sub">Ya <b>Browse</b> karke select karein · image/*</div>
     </div>
     <div class="file-preview" id="file-preview"><span>📄</span><span class="file-name">—</span><span class="file-size">—</span><button class="file-remove">✕</button></div>
-    <input type="file" id="main-file" style="display:none" accept="image/*">
+    <input type="file" id="main-file" style="display:none" accept="image/*" multiple>
   </div>
 
   <div class="card">
     <h3>⚙️ Settings</h3>
-    <div class="form-grid"><div class="form-group"><label>Page Size</label><select><option>A4 (210x297mm)</option><option>Letter</option><option>A3</option><option>Fit to Image</option></select></div><div class="form-group"><label>Orientation</label><select><option>Portrait</option><option>Landscape</option><option>Auto</option></select></div><div class="form-group"><label>Margin (mm)</label><input type="number" value="10" min="0" max="50"></div><div class="form-group"><label>Image Fit</label><select><option>Fit to Page</option><option>Fill Page</option><option>Original Size</option></select></div></div>
+    <div class="form-grid"><div class="form-group"><label>Page Size</label><select data-opt="page"><option value="a4">A4</option><option value="letter">Letter</option><option value="image">Image jitna</option></select></div><div class="form-group"><label>Margin</label><select data-opt="margin"><option value="20">Chhota</option><option value="0">Bina margin</option><option value="40">Bada</option></select></div></div>
     <div class="action-row">
       <button class="btn-primary" id="process-btn"><span>🚀</span> Process Karein</button>
       <button class="btn-secondary" id="reset-btn">↺ Reset</button>
@@ -236,9 +237,9 @@
     <button class="btn-dl" id="dl-btn">⬇️ Download File</button>
   </div>
 
-  <div class="card"><h3>📖 Kaise Use Karein</h3><div class="how-steps"><div class="step"><div class="step-n">1</div><h4>Images Upload</h4><p>Ek ya multiple images choose karein</p></div><div class="step"><div class="step-n">2</div><h4>Page Settings</h4><p>Size aur orientation set karein</p></div><div class="step"><div class="step-n">3</div><h4>Arrange</h4><p>Order drag-drop se set karein</p></div><div class="step"><div class="step-n">4</div><h4>Download</h4><p>PDF download karein</p></div></div></div>
-  <div class="card"><h3>✨ Features</h3><div class="features-grid"><div class="feat"><span class="feat-icon">📑</span><div><h4>Multi-Image</h4><p>100 images ek PDF</p></div></div><div class="feat"><span class="feat-icon">📐</span><div><h4>Page Sizes</h4><p>A4, Letter, A3</p></div></div><div class="feat"><span class="feat-icon">🔄</span><div><h4>Auto Orient</h4><p>Smart orientation</p></div></div><div class="feat"><span class="feat-icon">🎨</span><div><h4>Margin</h4><p>Custom margin</p></div></div><div class="feat"><span class="feat-icon">🆓</span><div><h4>Free</h4><p>No charge</p></div></div><div class="feat"><span class="feat-icon">⚡</span><div><h4>Fast</h4><p>Quick</p></div></div></div></div>
-  <div class="card"><h3>❓ FAQ</h3><div class="faq-item"><button class="faq-q">Kitni images?<span class="fa">+</span></button><div class="faq-a">100 images tak ek PDF.</div></div><div class="faq-item"><button class="faq-q">PDF size?<span class="fa">+</span></button><div class="faq-a">Original quality par depend.</div></div><div class="faq-item"><button class="faq-q">Password-protected?<span class="fa">+</span></button><div class="faq-a">PDF Lock tool use karein.</div></div><div class="faq-item"><button class="faq-q">Order change?<span class="fa">+</span></button><div class="faq-a">Drag-drop se reorder.</div></div></div>
+  <div class="card"><h3>📖 Kaise Use Karein</h3><div class="how-steps"><div class="step"><div class="step-n">1</div><h4>Photos Chunein</h4><p>Ek saath 50 tak</p></div><div class="step"><div class="step-n">2</div><h4>Page Size</h4><p>A4, Letter ya image jitna</p></div><div class="step"><div class="step-n">3</div><h4>Process</h4><p>Button dabayein</p></div><div class="step"><div class="step-n">4</div><h4>Download</h4><p>PDF save karein</p></div></div></div>
+  <div class="card"><h3>✨ Features</h3><div class="features-grid"><div class="feat"><span class="feat-icon">📑</span><div><h4>Multi-Image</h4><p>50 photos ek PDF</p></div></div><div class="feat"><span class="feat-icon">📐</span><div><h4>Page Size</h4><p>A4, Letter, Image</p></div></div><div class="feat"><span class="feat-icon">🔄</span><div><h4>Auto Orient</h4><p>Chaudi photo, chauda page</p></div></div><div class="feat"><span class="feat-icon">🆓</span><div><h4>Free</h4><p>Koi signup nahi</p></div></div><div class="feat"><span class="feat-icon">🔒</span><div><h4>Private</h4><p>File upload nahi hoti</p></div></div></div></div>
+  <div class="card"><h3>❓ FAQ</h3><div class="faq-item"><button class="faq-q">Kitni images?<span class="fa">+</span></button><div class="faq-a">Ek PDF mein 50 images tak.</div></div><div class="faq-item"><button class="faq-q">Page ka order kya hoga?<span class="fa">+</span></button><div class="faq-a">Jis order mein files select hongi, usi order mein page banenge.</div></div><div class="faq-item"><button class="faq-q">PDF ka size zyada ho to?<span class="fa">+</span></button><div class="faq-a">PDF Compress tool use karein.</div></div><div class="faq-item"><button class="faq-q">Password lagana ho to?<span class="fa">+</span></button><div class="faq-a">PDF Lock tool use karein.</div></div></div>
   <div class="card"><h3>🔗 Related Tools</h3><div class="related-grid"><a href="/tools/pdf/any-file-to-pdf.html" class="rel-item"><span class="ri">🗂️</span><span>Any File to PDF</span></a><a href="/tools/pdf/pdf-to-any-format.html" class="rel-item"><span class="ri">🔄</span><span>PDF to Any Format</span></a><a href="/tools/pdf/compress-pdf.html" class="rel-item"><span class="ri">🗜️</span><span>Compress PDF</span></a><a href="/tools/pdf/merge-pdf.html" class="rel-item"><span class="ri">🔀</span><span>Merge PDF</span></a><a href="/tools/image/image-resizer.html" class="rel-item"><span class="ri">↔️</span><span>Resizer</span></a><a href="/tools/image/compress-image.html" class="rel-item"><span class="ri">🗜️</span><span>Compress Img</span></a><a href="/tools/image/image-resizer.html" class="rel-item"><span class="ri">✂️</span><span>Crop</span></a><a href="/tools/image/background-remove.html" class="rel-item"><span class="ri">🌊</span><span>BG Remove</span></a></div></div>
 
   <div class="secure-note"><p>🔒 100% Secure — Aapki files sirf aapke browser mein process hoti hain. Koi server par upload nahi hoti.</p></div>
@@ -252,45 +253,7 @@
   <div style="margin-top:6px"><a href="/tools/">All Tools</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></div>
 </footer>
 
-<script>
-  document.querySelectorAll('.faq-q').forEach(b=>{b.addEventListener('click',()=>{b.classList.toggle('open');b.nextElementSibling.classList.toggle('open');});});
-  function formatBytes(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(1)+' MB';}
-  function bindFile(inputId,previewId){
-    const inp=document.getElementById(inputId),prev=document.getElementById(previewId);
-    if(!inp)return;
-    function hf(f){if(!f)return;if(prev){prev.classList.add('show');prev.querySelector('.file-name').textContent=f.name;prev.querySelector('.file-size').textContent=formatBytes(f.size);}}
-    inp.addEventListener('change',()=>hf(inp.files[0]));
-    const zone=document.querySelector('.upload-zone');
-    if(zone){zone.addEventListener('click',()=>inp.click());zone.addEventListener('dragover',e=>{e.preventDefault();zone.style.borderColor='var(--brand)';zone.style.background='var(--brand-light)';});zone.addEventListener('dragleave',()=>{zone.style.borderColor='';zone.style.background='';});zone.addEventListener('drop',e=>{e.preventDefault();zone.style.borderColor='';zone.style.background='';const f=e.dataTransfer.files[0];if(f){const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;hf(f);}});}
-    const rm=prev&&prev.querySelector('.file-remove');if(rm)rm.addEventListener('click',e=>{e.stopPropagation();inp.value='';if(prev)prev.classList.remove('show');});
-  }
-  function runProcess(){
-    const inp=document.getElementById('main-file');
-    if(!inp||!inp.files[0]){alert('Pehle file select karein!');return;}
-    const f=inp.files[0];
-    const pw=document.getElementById('progress-wrap');pw.style.display='block';
-    const bar=document.getElementById('pbar');let w=0;
-    const t=setInterval(()=>{w=Math.min(w+Math.random()*18,88);bar.style.width=w+'%';if(w>=88)clearInterval(t);},200);
-    setTimeout(()=>{
-      bar.style.width='100%';document.getElementById('pmsg').textContent='Done!';
-      const rc=document.getElementById('result-card');rc.classList.add('show');
-      const sr=document.getElementById('stat-row');
-      sr.innerHTML=`<div class="stat-box"><div class="stat-val">${formatBytes(f.size)}</div><div class="stat-lbl">Input Size</div></div><div class="stat-box"><div class="stat-val">${formatBytes(Math.round(f.size*0.65))}</div><div class="stat-lbl">Output Size</div></div><div class="stat-box"><div class="stat-val">35%</div><div class="stat-lbl">Saved</div></div>`;
-      document.getElementById('dl-btn').onclick=()=>{const u=URL.createObjectURL(f);const a=document.createElement('a');a.href=u;a.download='processed_'+f.name;a.click();URL.revokeObjectURL(u);};
-    },1800);
-  }
-  document.addEventListener('DOMContentLoaded',()=>{
-    bindFile('main-file','file-preview');
-    const pb=document.getElementById('process-btn');if(pb)pb.addEventListener('click',runProcess);
-    const rb=document.getElementById('reset-btn');if(rb)rb.addEventListener('click',()=>{
-      document.getElementById('main-file').value='';
-      const fp=document.getElementById('file-preview');if(fp)fp.classList.remove('show');
-      document.getElementById('progress-wrap').style.display='none';
-      document.getElementById('pbar').style.width='0%';
-      const rc=document.getElementById('result-card');if(rc)rc.classList.remove('show');
-    });
-  });
-</script>
-
 <script src="/tsj-chat.js" defer></script>
+<script src="/tools/real-tools.js?v=1" data-tool="image-to-pdf"></script>
+<script src="/tools/tool-ui.js?v=1" defer></script>
 </body></html>

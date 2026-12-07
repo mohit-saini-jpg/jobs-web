@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"><script src="/tools-mobile-zoom.js"></script>
 
   <title>Video to MP3 Converter Free Online | Top Sarkari Jobs</title>
-  <meta name="description" content="Extract audio from any video file and convert to MP3 online for free. Supports MP4, AVI, MOV and more. Fast, no signup required.">
+  <meta name="description" content="Extract audio from an MP4 or WebM video and save it as MP3 or WAV online for free. Runs in your browser, no upload.">
   <meta name="keywords" content="video to mp3, free online video to mp3, video to mp3 tool">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://www.topsarkarijobs.com/tools/av/video-to-mp3.html">
@@ -197,6 +197,7 @@
     ]
   }
   </script>
+<link rel="stylesheet" href="/tools/tool-ui.css?v=1">
 </head>
 <body>
 
@@ -216,8 +217,8 @@
 <section class="tool-hero">
   <div class="hero-icon" style="background:linear-gradient(135deg,#ff6b6b,#feca57)">🎵</div>
   <h1>Video to MP3</h1>
-  <p>Kisi bhi video file se audio track extract karein. Podcast, music, speech — sab kuch MP3 mein convert karein.</p>
-  <div class="badges"><span class="badge">Free</span> <span class="badge">MP4 to MP3</span> <span class="badge">High Quality</span> <span class="badge">Instant</span></div>
+  <p>Video se awaaz nikaal kar MP3 ya WAV file banayein.</p>
+  <div class="badges"><span class="badge">Free</span> <span class="badge">MP4 to MP3</span> <span class="badge">High Quality</span> <span class="badge">Browser Only</span></div>
 </section>
 
 <!-- MAIN -->
@@ -238,19 +239,12 @@
       <button class="file-remove" title="Remove">✕</button>
     </div>
   </div>
-  <input type="file" id="main-file" style="display:none">
+  <input type="file" id="main-file" style="display:none" accept="video/*,audio/*">
 
   <!-- OPTIONS -->
   <div class="card">
     <h3>⚙️ Settings</h3>
-    
-      <div class="form-grid">
-        <div class="form-group"><label>Output Format</label><select><option>MP3</option><option>AAC (.m4a)</option><option>OGG</option><option>WAV</option></select></div>
-        <div class="form-group"><label>Audio Quality</label><select><option>320 kbps (Best)</option><option>192 kbps (High)</option><option>128 kbps (Standard)</option><option>96 kbps (Small File)</option></select></div>
-        <div class="form-group"><label>Start Time</label><input type="text" placeholder="00:00:00"></div>
-        <div class="form-group"><label>End Time</label><input type="text" placeholder="Full video"></div>
-      </div>
-    
+    <div class="form-grid"><div class="form-group"><label>Output Format</label><select data-opt="format"><option value="mp3">MP3</option><option value="wav">WAV</option></select></div><div class="form-group"><label>MP3 Quality</label><select data-opt="kbps"><option value="192">192 kbps (High)</option><option value="320">320 kbps (Best)</option><option value="128">128 kbps (Small)</option></select></div><div class="form-group"><label>Start Time (optional)</label><input type="text" data-opt="start" placeholder="00:00:00"></div><div class="form-group"><label>End Time (optional)</label><input type="text" data-opt="end" placeholder="Poori video"></div></div>
     <div class="action-row" style="margin-top:18px;">
       <button class="btn-primary" id="process-btn">
         <span>🚀</span> Process Karein
@@ -273,32 +267,19 @@
   <!-- HOW IT WORKS -->
   <div class="card">
     <h3>📖 Kaise Use Karein</h3>
-    <div class="how-steps"><div class="step"><div class="step-n">1</div><h4>Video Upload</h4><p>Video file choose karein</p></div>
-<div class="step"><div class="step-n">2</div><h4>Format & Quality</h4><p>Audio format set karein</p></div>
-<div class="step"><div class="step-n">3</div><h4>Extract</h4><p>Process karein</p></div>
-<div class="step"><div class="step-n">4</div><h4>Download</h4><p>Audio file download karein</p></div>
-</div>
+    <div class="how-steps"><div class="step"><div class="step-n">1</div><h4>Video Chunein</h4><p>MP4 ya WebM</p></div><div class="step"><div class="step-n">2</div><h4>Quality</h4><p>Format aur bitrate</p></div><div class="step"><div class="step-n">3</div><h4>Process</h4><p>Button dabayein</p></div><div class="step"><div class="step-n">4</div><h4>Download</h4><p>Audio save karein</p></div></div>
   </div>
 
   <!-- FEATURES -->
   <div class="card">
     <h3>✨ Features</h3>
-    <div class="features-grid"><div class="feat"><span class="feat-icon">🎵</span><div><h4>Pure Audio</h4><p>Clean audio extraction</p></div></div>
-<div class="feat"><span class="feat-icon">🎚️</span><div><h4>Bitrate</h4><p>320kbps tak quality</p></div></div>
-<div class="feat"><span class="feat-icon">✂️</span><div><h4>Time Range</h4><p>Specific part extract</p></div></div>
-<div class="feat"><span class="feat-icon">🔒</span><div><h4>Secure</h4><p>Local only</p></div></div>
-<div class="feat"><span class="feat-icon">🆓</span><div><h4>Free</h4><p>No charge</p></div></div>
-<div class="feat"><span class="feat-icon">⚡</span><div><h4>Fast</h4><p>Quick extraction</p></div></div>
-</div>
+    <div class="features-grid"><div class="feat"><span class="feat-icon">🎵</span><div><h4>MP3 / WAV</h4><p>Do format</p></div></div><div class="feat"><span class="feat-icon">🎚️</span><div><h4>Bitrate</h4><p>128, 192, 320 kbps</p></div></div><div class="feat"><span class="feat-icon">✂️</span><div><h4>Time Range</h4><p>Sirf chuna hua hissa</p></div></div><div class="feat"><span class="feat-icon">🆓</span><div><h4>Free</h4><p>Koi signup nahi</p></div></div><div class="feat"><span class="feat-icon">🔒</span><div><h4>Private</h4><p>File upload nahi hoti</p></div></div></div>
   </div>
 
   <!-- FAQ -->
   <div class="card">
     <h3>❓ Aksar Puche Jane Wale Sawal (FAQ)</h3>
-    <div class="faq-item"><button class="faq-q">MP3 bitrate kaunsa choose karein?<span class="faq-arrow">+</span></button><div class="faq-a">Sangeet ke liye 192-320 kbps, podcast/speech ke liye 128 kbps kaafi hai.</div></div>
-<div class="faq-item"><button class="faq-q">Video ki video track delete hogi?<span class="faq-arrow">+</span></button><div class="faq-a">Nahi, original video safe rehti hai. Sirf audio copy extract hoti hai.</div></div>
-<div class="faq-item"><button class="faq-q">Maximum video size?<span class="faq-arrow">+</span></button><div class="faq-a">500MB tak ki videos support hain.</div></div>
-<div class="faq-item"><button class="faq-q">Stereo ya mono?<span class="faq-arrow">+</span></button><div class="faq-a">Original audio channel preserve hota hai.</div></div>
+    <div class="faq-item"><button class="faq-q">MP3 bitrate kaunsa choose karein?<span class="faq-arrow">+</span></button><div class="faq-a">Gaane ke liye 192-320 kbps, bolne ki awaaz ke liye 128 kbps kaafi hai.</div></div><div class="faq-item"><button class="faq-q">Original video badlegi?<span class="faq-arrow">+</span></button><div class="faq-a">Nahi, original video waisi hi rehti hai.</div></div><div class="faq-item"><button class="faq-q">Badi video chalegi?<span class="faq-arrow">+</span></button><div class="faq-a">Ye aapke phone ya computer ki memory par depend karta hai.</div></div><div class="faq-item"><button class="faq-q">Video nahi chal rahi?<span class="faq-arrow">+</span></button><div class="faq-a">AVI ya MKV jaise format browser nahi padhta. MP4 ya WebM use karein.</div></div>
 
   </div>
 
@@ -337,73 +318,8 @@
 </footer>
 
 
-<script>
-  document.querySelectorAll('.faq-q').forEach(b => {
-    b.addEventListener('click', () => {
-      b.classList.toggle('open');
-      b.nextElementSibling.classList.toggle('open');
-    });
-  });
-  function formatBytes(b){ if(b<1024)return b+' B'; if(b<1048576)return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(1)+' MB'; }
-  function bindFile(inputId, previewId){
-    const inp=document.getElementById(inputId), prev=document.getElementById(previewId);
-    if(!inp)return;
-    function handleFile(f){
-      if(!f)return;
-      if(prev){ prev.classList.add('show'); prev.querySelector('.file-name').textContent=f.name; prev.querySelector('.file-size').textContent=formatBytes(f.size); }
-    }
-    inp.addEventListener('change',()=>handleFile(inp.files[0]));
-    const zone=inp.closest('.upload-zone')||document.querySelector('.upload-zone');
-    if(zone){
-      zone.addEventListener('click',()=>inp.click());
-      zone.addEventListener('dragover',e=>{e.preventDefault();zone.style.borderColor='var(--brand)';zone.style.background='var(--brand-light)';});
-      zone.addEventListener('dragleave',()=>{zone.style.borderColor='';zone.style.background='';});
-      zone.addEventListener('drop',e=>{e.preventDefault();zone.style.borderColor='';zone.style.background='';const f=e.dataTransfer.files[0];if(f){const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;handleFile(f);}});
-    }
-    const rm=prev&&prev.querySelector('.file-remove');
-    if(rm)rm.addEventListener('click',e=>{e.stopPropagation();inp.value='';if(prev)prev.classList.remove('show');});
-  }
-  function animProgress(barId, msgEl, msg){
-    const bar=document.getElementById(barId), msgd=document.getElementById(msgEl);
-    if(msgd)msgd.textContent=msg||'Processing...';
-    if(!bar)return;
-    let w=0;
-    const t=setInterval(()=>{w=Math.min(w+Math.random()*18,88);bar.style.width=w+'%';if(w>=88)clearInterval(t);},200);
-    return t;
-  }
-  function finishProgress(barId){ const b=document.getElementById(barId); if(b)b.style.width='100%'; }
-</script>
-
-<script>
-  bindFile('main-file','file-preview');
-  document.getElementById('process-btn').addEventListener('click', function(){
-    const f = document.getElementById('main-file').files[0];
-    if(!f){ alert('Pehle file select karein!'); return; }
-    const pw = document.getElementById('progress-wrap');
-    pw.style.display='block';
-    animProgress('pbar','pmsg','File process ho rahi hai...');
-    setTimeout(()=>{
-      finishProgress('pbar');
-      document.getElementById('pmsg').textContent='Done!';
-      const rc = document.getElementById('result-card');
-      rc.classList.add('show');
-      const sr = document.getElementById('stat-row');
-      sr.innerHTML=`<div class="stat-box"><div class="stat-val">${formatBytes(f.size)}</div><div class="stat-lbl">Original Size</div></div><div class="stat-box"><div class="stat-val">${formatBytes(Math.round(f.size*0.65))}</div><div class="stat-lbl">New Size</div></div><div class="stat-box"><div class="stat-val">35%</div><div class="stat-lbl">Saved</div></div>`;
-      document.getElementById('dl-btn').onclick=()=>{
-        const url=URL.createObjectURL(f);
-        const a=document.createElement('a'); a.href=url; a.download='processed_'+f.name; a.click(); URL.revokeObjectURL(url);
-      };
-    },1800);
-  });
-  document.getElementById('reset-btn').addEventListener('click', function(){
-    document.getElementById('main-file').value='';
-    document.getElementById('file-preview').classList.remove('show');
-    document.getElementById('progress-wrap').style.display='none';
-    document.getElementById('pbar').style.width='0%';
-    document.getElementById('result-card').classList.remove('show');
-  });
-  document.querySelector('.upload-zone').addEventListener('click', ()=>document.getElementById('main-file').click());
-</script>
 <script src="/tsj-chat.js" defer></script>
+<script src="/tools/real-tools.js?v=1" data-tool="video-to-mp3"></script>
+<script src="/tools/tool-ui.js?v=1" defer></script>
 </body>
 </html>

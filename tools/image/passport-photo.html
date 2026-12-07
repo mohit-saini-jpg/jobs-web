@@ -372,6 +372,7 @@ input[type=range]{width:100%;accent-color:var(--brand);height:4px;cursor:pointer
   .bg-preview-box:first-child{border-right:none;border-bottom:1px solid var(--line)}
 }
 </style>
+<link rel="stylesheet" href="/tools/tool-ui.css?v=1">
 </head>
 <body>
 
@@ -1346,7 +1347,6 @@ var isFreeCrop=false;
 var quadUI=null;
 function initCropper(src){
   var img=document.getElementById('cropperImg');
-  img.src=src;
   if(cropperInst){cropperInst.destroy();cropperInst=null;}
   if(quadUI)quadUI.deactivate();
   isFreeCrop=false;
@@ -1357,6 +1357,7 @@ function initCropper(src){
   resetFineRotate();
   setFineRotateEnabled(true);
   img.onload=function(){
+    img.onload=null; // run once: a second Cropper on the same image never becomes ready
     if(!quadUI)quadUI=new QuadCropUI(document.getElementById('cropperWrap'),img);
     cropperInst=new Cropper(img,{
       aspectRatio:S.targetW/S.targetH,
@@ -1368,7 +1369,7 @@ function initCropper(src){
       minCropBoxWidth:60,minCropBoxHeight:60
     });
   };
-  if(img.complete&&img.naturalWidth>0)img.onload();
+  img.src=src; // set after onload is attached
 }
 
 function toggleFreeCrop(){
@@ -3063,5 +3064,6 @@ if(exportDpiCustomEl)exportDpiCustomEl.addEventListener('input',onDpiChange);
 initEraseCanvas();
 </script>
 <script src="/tsj-chat.js" defer></script>
+<script src="/tools/tool-ui.js?v=1" defer></script>
 </body>
 </html>

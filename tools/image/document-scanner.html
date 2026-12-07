@@ -398,6 +398,7 @@ input[type=range]{width:100%;accent-color:var(--brand);height:4px;cursor:pointer
 .cropper-point.point-se{bottom:-14px !important;right:-14px !important}
 }
 </style>
+<link rel="stylesheet" href="/tools/tool-ui.css?v=1">
 </head>
 <body>
 
@@ -1767,6 +1768,7 @@ function initPageCropEditor(idx,opts){
   setFreeSelBtnState(wantFree);
   var img=G('cropperImg');
   img.onload=function(){
+    img.onload=null; // run once, even if called by hand below
     quadUI=new QuadCropUI(G('cropperWrap'),img);
     if(wantFree){quadUI.activate();pages[idx].freeSelect=true;}
     else{initRectCropper();pages[idx].freeSelect=false;}
@@ -2637,5 +2639,6 @@ function toggleFaq(btn){
 </script>
 <script src="/pwa-install.js?v=6.0" defer></script>
 <script src="/tsj-chat.js" defer></script>
+<script src="/tools/tool-ui.js?v=1" defer></script>
 </body>
 </html>
