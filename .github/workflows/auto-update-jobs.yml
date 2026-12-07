@@ -171,6 +171,11 @@ jobs:
       - name: Inject dynamic SEO headings (orphan/legacy pages)
         run: python3 scripts/inject_dynamic_headings.py --apply
 
+      # Expired jobs stay live but must not keep showing an "Apply" button.
+      - name: Mark closed applications on expired job pages
+        continue-on-error: true
+        run: python3 expire_jobs.py --fix
+
       - name: Fix lang attributes for English pages
         run: |
           find jobs category/study state education section qualification -name "index.html"             -exec sed -i 's/<html lang="hi-IN">/<html lang="en-IN">/g' {} + 2>/dev/null || true
