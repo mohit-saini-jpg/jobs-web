@@ -162,6 +162,10 @@ jobs:
       # run — excludes expired jobs (validThrough in the past) from
       # sitemap-jobs.xml and refreshes sitemap-jobs-new.xml (last 14 days,
       # listed first in sitemap-index.xml).
+      - name: Repair cut-off page titles
+        continue-on-error: true
+        run: python3 scripts/repair_titles.py
+
       - name: Build /all-jobs/ listing pages (internal links for every open job)
         continue-on-error: true
         run: python3 scripts/build_job_index.py

@@ -782,7 +782,11 @@ def patch_html(original: str, result: dict, facts: dict | None = None, intent: s
     ai_title = striptags(result.get("ai_title") or "").strip()
     if ai_title:
         site = " | Top Sarkari Jobs"
-        title_with_brand = (ai_title[:65-len(site)] + site) if len(ai_title) > 60 else (ai_title + site)
+        if len(ai_title) > 60:
+            # cut at a word boundary, never mid-word ("Admit Car")
+            room = 65 - len(site)
+            ai_title = ai_title[:room + 1].rsplit(" ", 1)[0].rstrip(" ,;:|-–(&")
+        title_with_brand = ai_title + site
         html = re.sub(
             r'(<title>)(.*?)(</title>)',
             lambda m: m.group(1) + e(title_with_brand) + m.group(3),

@@ -737,7 +737,7 @@
     },
     {
       "source": "/8th-pass-jobs/",
-      "destination": "/section/8th-pass-jobs/",
+      "destination": "/section/8th-pass/",
       "statusCode": 301
     },
     {
@@ -767,7 +767,7 @@
     },
     {
       "source": "/central-jobs/",
-      "destination": "/section/central-jobs/",
+      "destination": "/section/latest-jobs/",
       "statusCode": 301
     },
     {

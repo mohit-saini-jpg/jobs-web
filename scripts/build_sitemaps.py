@@ -158,6 +158,42 @@ def urls_from_dir(rel_root, changefreq="weekly", priority="0.7", recursive=False
                 out.append(f"{BASE}/{rel_root}/{name}/")
     return out
 
+# Only URLs that answer 200 and are their own canonical belong in a sitemap.
+def _moved_paths():
+    """Paths that vercel.json / _redirects redirect away, or that answer 410."""
+    out = set()
+    try:
+        with open(os.path.join(ROOT, "vercel.json"), encoding="utf-8") as f:
+            out |= {r["source"] for r in _json.load(f).get("redirects", []) if not r.get("has")}
+    except Exception as e:
+        print(f"WARNING: vercel.json redirects not read: {e}")
+    for name in ("_redirects", "_gone_urls.txt"):
+        try:
+            with open(os.path.join(ROOT, name), encoding="utf-8", errors="ignore") as f:
+                for line in f:
+                    parts = line.split()
+                    if parts and not parts[0].startswith("#") and "?" not in parts[0]:
+                        src = parts[0].replace(BASE, "")
+                        if len(parts) < 2 or parts[1].replace(BASE, "").rstrip("/") != src.rstrip("/"):
+                            out.add(src)
+        except FileNotFoundError:
+            pass
+    return {p.rstrip("/") + "/" for p in out}
+
+_MOVED = _moved_paths()
+_CANON_RE = re.compile(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', re.I)
+
+def servable(url):
+    rel = url[len(BASE):]
+    if rel != "/" and rel in _MOVED:
+        return False
+    index = os.path.join(ROOT, rel.strip("/"), "index.html")
+    if not os.path.isfile(index):
+        return False
+    with open(index, encoding="utf-8", errors="ignore") as f:
+        m = _CANON_RE.search(f.read())
+    return not m or m.group(1).rstrip("/") == url.rstrip("/")
+
 def write_urlset(path, urls, changefreq="weekly", priority="0.7"):
     # FIX #11: normalize trailing slash before dedup so /jobs/x and /jobs/x/
     # don't both appear; use per-job lastmod from first-seen data.
@@ -169,7 +205,7 @@ def write_urlset(path, urls, changefreq="weekly", priority="0.7"):
         if re.search(r'\.html/?$', u, re.I):
             continue
         nu = u.rstrip("/") + "/"
-        if nu not in seen:
+        if nu not in seen and servable(nu):
             seen.add(nu); uniq.append(nu)
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

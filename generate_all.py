@@ -2479,8 +2479,6 @@ def brand_help_faq(job_obj):
         a = (f"Ans: You can apply online through the official recruitment link "
              f"provided for {title} on {SITE}. Read the full notification and check "
              f"your eligibility before applying on the official portal.")
-    a += (" TopSarkariJobs began compiling verified government-job updates in 2020 "
-          "and launched online in 2025.")
     return {"question": q, "answer": a}
 
 
@@ -4995,25 +4993,9 @@ def build_schemas(job_obj, canon_url, breadcrumbs, slug=None):
                    if k in ('datePublished','dateModified','author','publisher','mainEntityOfPage','image')},
             }
         elif intent == 'admitcard':
-            _exam_nd = norm_date(safe(dates.get('exam_date','') or dates.get('written_exam_date','')))
-            _ac_nd   = norm_date(safe(dates.get('admit_card_date','') or dates.get('admit_card_available',''))) or date_posted
-            _org_url = _official_site_url or canon_url
-            primary = {
-                '@context':'https://schema.org','@type':'Event',
-                'name':title[:110],'description':desc,
-                'startDate':(f"{_exam_nd}T09:00:00+05:30" if _exam_nd else f"{_ac_nd}T00:00:00+05:30"),
-                'endDate':(f"{_exam_nd}T17:00:00+05:30" if _exam_nd else f"{_ac_nd}T23:59:00+05:30"),
-                'eventStatus':'https://schema.org/EventScheduled',
-                'eventAttendanceMode':'https://schema.org/OfflineEventAttendanceMode',
-                'location':{'@type':'Place',
-                    'name':loc if loc and loc!='India' else 'India (Multiple Centres)',
-                    'address':{'@type':'PostalAddress','addressCountry':'IN','addressLocality':loc}},
-                'organizer':{'@type':'Organization','name':org,'url':_org_url},
-                'performer':{'@type':'Organization','name':org,'url':_org_url},
-                'offers':{'@type':'Offer','url':canon_url,'price':'0','priceCurrency':'INR',
-                    'availability':'https://schema.org/InStock','validFrom':date_posted_iso},
-                'url':canon_url,'image':BASE_URL+'/og-jobs.png',
-            }
+            # An admit-card notice is not an attendable event, so no Event markup.
+            primary = {**_article_base,'@type':'Article',
+                'about':{'@type':'Thing','name':f'{org} Admit Card'}}
         elif intent == 'answerkey':
             primary = {**_article_base,'@type':'Article',
                 'about':{'@type':'Thing','name':f'{org} Answer Key'},
