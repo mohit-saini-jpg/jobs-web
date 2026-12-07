@@ -35,3 +35,8 @@ Nothing changes on the live site until this branch is merged into `main`, pushed
 - Scraper time limit 60 to 150 minutes.
 - Content Security Policy allows `translate.googleapis.com` (script) and `www.gstatic.com` (style).
 - `scripts/verify_seo.py` warns in the pipeline summary if an old problem returns.
+
+## 7 December 2026, third round
+- `/vle/` pages are `noindex,follow`.
+- `scripts/dedupe_canonical.py`: job pages with the same heading, last date, vacancies and place name one canonical (255 copies).
+- List pages show 100 full cards; older entries are one line each, still linked and searchable.

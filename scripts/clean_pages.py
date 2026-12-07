@@ -131,7 +131,43 @@ def drop_duplicate_related(page):
     return REL_RE.sub(check, page)
 
 
+FULL_CARDS = 100  # beyond this a card becomes one line; list pages were several MB
+HEAD_LINK_RE = re.compile(r'<h2>\s*<a href="([^"]+)">(.*?)</a>\s*</h2>', re.S)
+LAST_DATE_RE = re.compile(r"Last Date</th><td[^>]*>(.*?)</td>", re.S)
+ROBOTS_RE = re.compile(r'(<meta\s+name="robots"\s+content=")[^"]*(")')
+
+
+def one_line(card):
+    """A compact entry that keeps the link and stays findable by the page's search box."""
+    link = HEAD_LINK_RE.search(card)
+    if not link:
+        return card
+    opening = card[:card.find(">") + 1]
+    data = "".join(' %s="%s"' % (name, value[:80].rsplit("&", 1)[0])
+                   for name, value in re.findall(r'\b(data-(?:title|org|qual|post))="([^"]*)"', opening))
+    date = LAST_DATE_RE.search(card)
+    date = " ".join(plain(date.group(1))) if date else ""
+    return '<div class="job-card jc-mini"%s><a href="%s">%s</a>%s</div>' % (
+        data, link.group(1), link.group(2).strip(),
+        "<span>Last date: %s</span>" % html.escape(date) if date else "")
+
+
+def compact_long_list(page):
+    cards = list(CARD_RE.finditer(page))
+    if len(cards) <= FULL_CARDS:
+        return page
+    out, last = [], 0
+    for card in cards[FULL_CARDS:]:
+        out.append(page[last:card.start()])
+        out.append(one_line(card.group(0)))
+        last = card.end()
+    out.append(page[last:])
+    return "".join(out)
+
+
 def clean(page, folder, link):
+    if folder == "vle":  # near-empty notice boards: keep them out of Google for now
+        page = ROBOTS_RE.sub(r"\1noindex,follow\2", page)
     page = add_design(page, link)
     page = NOTICE_RE.sub(drop_notice, page)
     page = page.replace(HOME_CRUMB * 2, HOME_CRUMB, 1)
@@ -142,6 +178,7 @@ def clean(page, folder, link):
     if '<article class="job-card"' in page:
         page = drop_duplicate_related(page)
         page = CARD_RE.sub(tidy_card, page)
+        page = compact_long_list(page)
     if folder in LIST_FOLDERS:
         page = SEO_RE.sub(r"\1\2", page)
     return fix_seo(page)

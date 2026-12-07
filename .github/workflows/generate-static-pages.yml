@@ -88,7 +88,7 @@ jobs:
         run: python3 scripts/fix_ai_duplication.py --apply
 
       - name: Clean pages and correct structured data
-        run: python3 scripts/clean_pages.py
+        run: python3 scripts/clean_pages.py && python3 scripts/dedupe_canonical.py
 
       - name: Inject dynamic SEO headings (orphan/legacy pages)
         run: python3 scripts/inject_dynamic_headings.py --apply

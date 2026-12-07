@@ -7,8 +7,6 @@
 4. Bing Webmaster Tools me site Search Console se import karein.
 
 ## Aapka faisla chahiye
-- **696 `/vle/` pages** (lagbhag khali): `noindex` karein, ya har page par asli jaankari daalein. Salah: `noindex`.
-- **Ek hi heading wale duplicate job pages**: ek ko asli maan kar baaki ka canonical us par karna.
 - **AI likha content**: AI sections ko rok dein ya har fact notification se milayein. Salah: naya salary,
   date ya fee AI se kabhi na likhwayein.
 - AI training bots (GPTBot, ClaudeBot, Google-Extended) ko allow rakhna hai ya nahi.
@@ -17,7 +15,6 @@
 - Rich Results Test me 5 job pages jaanchein.
 - Search Console "Job postings" aur "Page indexing" report har hafte dekhein.
 - Dekhein ki scraper ka run safal ho raha hai.
-- Bade list pages ko pages me baantein.
 
 ## 60 din
 - Search Console ke queries se Hinglish headings aur FAQ banayein (asli sawalon par).

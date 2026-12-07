@@ -25,10 +25,10 @@ These can lead to a Google structured-data manual action (assumption: none has b
 | 6 | High | Drop year-end (31 Dec) last date; use the date the page shows | 4,489 | Fixed |
 | 7 | High | `SpecialAnnouncement` (retired by Google) and `Course` to `Article` | 2,034 | Fixed |
 | 8 | High | Dead internal links (789 targets) and links through redirects (86 targets) | about 3,100 links | Fixed |
-| 9 | High | 696 `/vle/` pages: about 8 words, no H1, indexable (thin/doorway risk) | 696 | **Needs your decision** |
-| 10 | High | List pages of 1 to 4 MB | 41 | Partly: 4.0 MB to 2.7 MB; pagination open |
+| 9 | High | 696 `/vle/` pages: about 8 words (thin) | 696 | Fixed: `noindex` for now (your choice) |
+| 10 | High | List pages of 1 to 4 MB | 41 | Fixed: 100 full cards, rest one line each (largest about 1 MB) |
 | 11 | High | Scraper stopped by its 60 minute limit (697 district listings take about 45) | freshness | Fixed: limit 150 minutes (confirm on next run) |
-| 12 | High | Duplicate titles (1,586 groups) | 3,702 | Fixed where headings differ; pages with the same heading need a decision |
+| 12 | High | Duplicate titles (1,586 groups) | 3,702 | Fixed: generic titles replaced; 255 copied job pages point to one original |
 | 13 | Medium | "Change language" blocked by the site's own Content Security Policy | all | Fixed (two Google Translate hosts allowed) |
 | 14 | Medium | Duplicate meta descriptions (582 groups) | 1,698 | Mostly fixed on job pages; `/vle/` open |
 | 15 | Medium | Titles over 65 characters | 3,687 | Partly: site name dropped from long ones |

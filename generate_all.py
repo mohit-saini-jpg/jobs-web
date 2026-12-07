@@ -9805,7 +9805,7 @@ for _vst, _vdistricts in VLE_STATE_DISTRICTS.items():
 <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes,maximum-scale=5.0"/>{VP_SNIPPET}
 <title>{e(_vd_title_tag)}</title>
 <meta name="description" content="{e(_vd_desc)}"/>
-<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"/>
+<meta name="robots" content="noindex,follow"/>
 <link rel="canonical" href="{e(_vd_canon)}"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Top Sarkari Jobs"/>
