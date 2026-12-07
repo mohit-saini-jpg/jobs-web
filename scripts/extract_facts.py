@@ -8,7 +8,12 @@ once). scripts/seo_pages.py shows accepted facts on the page and puts them in Jo
 
 Needs GROQ_API_KEY and the pypdf package.  Run from repo root:
     python3 scripts/extract_facts.py [--limit 40]
+
+Trial run that saves nothing and prints each value with the line it came from
+(asks for the key with hidden typing when GROQ_API_KEY is not set):
+    python scripts/extract_facts.py --preview --limit 5
 """
+import getpass
 import glob
 import io
 import json
@@ -98,8 +103,8 @@ def official_pdf(page):
 
 def candidates(done):
     """Open jobs that miss salary or address and link an official PDF, newest first."""
-    paths = sorted(glob.glob("jobs/*/index.html"), key=os.path.getmtime, reverse=True)
-    for path in paths:
+    found = []
+    for path in glob.glob("jobs/*/index.html"):
         slug = path.replace("\\", "/").split("/")[1]
         if slug in done:
             continue
@@ -110,7 +115,9 @@ def candidates(done):
             continue
         url = official_pdf(page)
         if url:
-            yield slug, url
+            posted = re.search(r'"datePosted": "(\d{4}-\d{2}-\d{2})', page)
+            found.append((posted.group(1) if posted else "", slug, url))
+    return [(slug, url) for _, slug, url in sorted(found, reverse=True)]
 
 
 def pdf_text(url):
@@ -141,7 +148,10 @@ def ask(extract, key):
 
 
 def main():
+    preview = "--preview" in sys.argv
     key = os.environ.get("GROQ_API_KEY", "").strip()
+    if not key and preview:
+        key = getpass.getpass("Groq API key (typing stays hidden), then Enter: ").strip()
     if not key:
         print("GROQ_API_KEY not set; nothing to do")
         return
@@ -168,10 +178,19 @@ def main():
                 if found:
                     entry["address"] = found
                     address += 1
+                if preview:
+                    print("\n%s\n  PDF: %s" % (slug, url))
+                    print("  salary : %s | line: %s" % (entry.get("salary"), answer.get("salary_quote")))
+                    print("  address: %s | line: %s" % (entry.get("address"), answer.get("address_quote")))
                 time.sleep(8)  # free tier: stay under the per-minute token limit
         except Exception as error:  # one bad PDF must not stop the run
             entry["error"] = str(error)[:120]
+        if preview and (entry.get("error") or len(entry) == 2):
+            print("\n%s\n  %s" % (slug, entry.get("error") or "nothing accepted (or the PDF has no readable text)"))
         facts[slug] = entry
+    if preview:
+        print("\nPreview only, nothing saved. Read %d: salary %d, address %d" % (read, salary, address))
+        return
     os.makedirs(os.path.dirname(FACTS_FILE), exist_ok=True)
     with open(FACTS_FILE, "w", encoding="utf-8", newline="\n") as f:
         json.dump(facts, f, ensure_ascii=False, indent=0, sort_keys=True)
