@@ -606,7 +606,8 @@ def add_address(page):
             target["addressLocality"] = address["city"]
         if address.get("state"):
             target["addressRegion"] = address["state"]
-        text = json.dumps(node, ensure_ascii=False).replace("</", "<\\/")
+        place["address"] = dict(sorted(target.items()))  # same order on every run
+        text =json.dumps(node, ensure_ascii=False).replace("</", "<\\/")
         return '<script type="application/ld+json">%s</script>\n' % text
 
     return LD_RE.sub(block, page)
