@@ -227,6 +227,9 @@ def fix_schema(page):
             return m.group(0)
         before = json.dumps(node, sort_keys=True)
         kind = node.get("@type")
+        for key in ("description", "text"):
+            if isinstance(node.get(key), str) and filled_in(node[key]):
+                node[key] = keep_proven(node[key], notification_figures(page)).strip() or heading
         if kind == "JobPosting":
             node, closed = fix_job(node, visible, heading, pay, shown)
             if closed:
@@ -234,6 +237,10 @@ def fix_schema(page):
         elif kind == "FAQPage":
             asked = [q for q in node.get("mainEntity") or []
                      if isinstance(q, dict) and squash(plain(str(q.get("name", "")))) in seen]
+            figures = notification_figures(page)
+            asked = [q for q in asked if not unproven(json.dumps(q, ensure_ascii=False), figures)]
+            if not asked:
+                return ""
             if not asked:
                 return ""
             node["mainEntity"] = asked
@@ -250,20 +257,108 @@ def fix_schema(page):
 SALARY_SECTION_RE = re.compile(
     r'<section class="sec-card"><div class="sec-head"[^>]*>(?:\s*<i[^>]*></i>)?\s*<h2[^>]*>[^<]*Salary Insights</h2>'
     r"(?:(?!</section>).)*</section>\s*", re.S)
-def drop_made_up_salary(page):
-    """Remove an AI "Salary Insights" box that quotes a figure the notification tables do not give."""
-    if "Salary Insights" not in page:
-        return page
-    tables = digits_of(plain(" ".join(TABLE_RE.findall(page))))
+AI_SPAN_RE = re.compile(r"(<!-- tsj-ai-enriched -->)(.*?)(<!-- tsj-ai-enriched -->)", re.S)
+CARD_HTML = re.compile(r'<section class="sec-card">(?:(?!</section>).)*</section>', re.S)
+FAQ_ITEM_RE = re.compile(r'<div class="faq-item"(?:(?!<div class="faq-item"|</section>|<!-- TSJ_AI_FAQ_END).)*', re.S)
+FAQ_HEAD = re.compile(r"<h2[^>]*>[^<]*(?:FAQ|Frequently Asked)", re.I)
+TEXT_RE = re.compile(r">([^<>]*\d[^<>]*)<")
+SENTENCE_RE = re.compile(r"(?<=[.!?।])(?<!Rs\.)(?<!rs\.)(?<!RS\.)(?<!No\.)(?<!Dr\.)\s+")
+SALARY_WORD = re.compile(r"salary|\bpay[\s-]*(?:scale|band|level|range)|stipend|remuneration|honorarium|package|वेतन", re.I)
+PAY_RANGE = re.compile(r"(?<![\d,.])(\d{2,3},?\d{3}|\d,\d{2},\d{3})\D{1,45}?(\d{2,3},?\d{3}|\d,\d{2},\d{3})(?![\d,]*\d)")
 
-    def box(m):
-        for amount in AMOUNT.findall(plain(m.group(0))):
+
+def filled_in(text):
+    """Ranges the generator filled in: a fixed default, or a top of 2 or 2.5 times the first figure."""
+    found = []
+    # Several scales in one text come from a notification (years and post counts are not scales).
+    several = sum(int(n.replace(",", "")) >= 10000 for n in AMOUNT.findall(text)) >= 4
+    for m in PAY_RANGE.finditer(text):
+        low, high = (int(n.replace(",", "")) for n in m.groups())
+        if (low, high) == (21700, 69100):
+            # That is the real Level 3 scale; a text that names the level is genuine.
+            if not several and not re.search(r"level|लेवल", text, re.I):
+                found.append((low, high))
+        elif (low, high) == (18000, 92300) or (low >= 10000 and not several and high in (low * 2, low * 2.5)):
+            found.append((low, high))
+    return found
+
+
+def notification_figures(page):
+    """Digits of the text that came from the notification: no AI sections, FAQ or intro."""
+    body = AI_SPAN_RE.sub(" ", page[page.find("</head>") + 1:])
+    cards = [c for c in CARD_HTML.findall(body) if not FAQ_HEAD.search(c)]
+    heads = re.findall(r'<h1\b.*?</h1>|<div class="stat-val".*?</div>', body, re.S)
+    return digits_of(plain(" ".join(cards + TABLE_RE.findall(body) + heads)))
+
+
+def unproven(text, figures, any_amount=False):
+    """Does this text give a pay figure that the notification does not?"""
+    if any(not has_number(n, figures) for pair in filled_in(text) for n in pair):
+        return True
+    if any_amount and SALARY_WORD.search(text):
+        for amount in AMOUNT.findall(text):
             value = int(amount.replace(",", ""))
-            if 3000 <= value <= 500000 and not 1990 <= value <= 2099 and not has_number(value, tables):
-                return ""
-        return m.group(0)
+            if 3000 <= value <= 500000 and not 1990 <= value <= 2099 and not has_number(value, figures):
+                return True
+    return False
 
-    return SALARY_SECTION_RE.sub(box, page)
+
+def keep_proven(text, figures, any_amount=False):
+    """The text without the sentences that give an unproven pay figure."""
+    if not unproven(text, figures, any_amount):
+        return text
+    return " ".join(s for s in SENTENCE_RE.split(text) if not unproven(s, figures, any_amount))
+
+
+def drop_made_up_salary(page):
+    """Remove pay figures that the AI text, FAQ, intro or description made up."""
+    if 'class="detail-h1"' not in page:
+        return page
+    ai = "tsj-ai-enriched" in page
+    if not ai and "Salary Insights" not in page and not PAY_RANGE.search(page):
+        return page
+    figures = notification_figures(page)
+
+    def clean_text(m, any_amount=False):
+        return ">" + html.escape(keep_proven(html.unescape(m.group(1)), figures, any_amount), quote=False) + "<" \
+            if unproven(html.unescape(m.group(1)), figures, any_amount) else m.group(0)
+
+    def card(m):
+        new = TEXT_RE.sub(lambda t: clean_text(t, True), m.group(0))
+        if new == m.group(0):
+            return new
+        # nothing left under the heading: drop the card
+        return new if plain(re.sub(r"<h2.*?</h2>", " ", new, flags=re.S)) else ""
+
+    page = SALARY_SECTION_RE.sub(lambda m: "" if unproven(plain(m.group(0)), figures, True) else m.group(0), page)
+    page = AI_SPAN_RE.sub(lambda m: m.group(1) + CARD_HTML.sub(card, m.group(2)) + m.group(3), page)
+    page = FAQ_ITEM_RE.sub(lambda m: closing_tags(m.group(0)) if unproven(plain(m.group(0)), figures) else m.group(0), page)
+
+    # Intro lines above the first section, and the description tags.
+    start, first = page.find("</head>"), page.find('<section class="sec-card"')
+    if start < first:
+        page = page[:start] + TEXT_RE.sub(clean_text, page[start:first]) + page[first:]
+
+    def meta(m):
+        text = html.unescape(m.group(2))
+        if not unproven(text, figures):
+            return m.group(0)
+        left = keep_proven(text, figures)
+        h1 = H1_RE.search(page)
+        if len(left) < 50 and h1:
+            left = plain(h1.group(1)).rstrip(" .-–") + ". Eligibility, last date, selection process and official links."
+        return m.group(1) + html.escape(left, quote=True) + m.group(3)
+
+    return META_TEXT_RE.sub(meta, page)
+
+
+META_TEXT_RE = re.compile(r'(<meta\s+(?:name|property)="(?:og:|twitter:)?description"\s+content=")([^"]*)(")')
+
+
+def closing_tags(item):
+    """What must stay when a FAQ item is removed: closing tags that belong to its parents."""
+    extra = item.count("</div>") - item.count("<div")
+    return "</div>" * max(0, extra)
 
 
 def load_redirects():
@@ -339,6 +434,8 @@ def fix_title(page):
     old = " ".join(html.unescape(title.group(2)).split())
     new = old
     h1 = H1_RE.search(page)
+    if h1 and filled_in(old) and unproven(old, notification_figures(page)):
+        new = shorten(plain(h1.group(1)), 70)
     # A job page whose title shares little with its heading carries a generic, repeated title.
     if h1 and 'class="detail-h1"' in page:
         heading = plain(h1.group(1))

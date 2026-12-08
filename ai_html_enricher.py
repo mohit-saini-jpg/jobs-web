@@ -258,6 +258,9 @@ def extract_facts(html: str, slug: str) -> dict:
                     v = sal.get("value",{})
                     if isinstance(v, dict):
                         mn = v.get("minValue",""); mx = v.get("maxValue","")
+                        # Old fill-in values (fixed default, or 2 / 2.5 times the minimum) are not notification data
+                        lo, hi = float(mn or 0), float(mx or 0)
+                        if (lo, hi) in ((21700, 69100), (18000, 92300)) or (lo and hi in (lo * 2, lo * 2.5)): mn = mx = ""
                         if mn or mx: facts["salary"] = f"{mn}-{mx}" if mx else str(mn)
                 break
         except: pass

@@ -662,7 +662,9 @@ def _reconstruct_job_from_html(html_content, title, slug):
                 if _d.get('validThrough', '')[:10]:
                     job['important_dates']['last_date_to_apply'] = _d['validThrough'][:10]
                 _sal = (_d.get('baseSalary') or {}).get('value', {})
-                if _sal.get('minValue'):
+                # Old fill-in values (fixed default, or 2 / 2.5 times the minimum) are not notification data
+                _lo, _hi = float(_sal.get('minValue') or 0), float(_sal.get('maxValue') or 0)
+                if _lo and (_lo, _hi) not in ((21700, 69100), (18000, 92300)) and _hi not in (_lo * 2, _lo * 2.5):
                     job['salary_details']['pay_scale'] =                         f"{_sal['minValue']}-{_sal.get('maxValue', _sal['minValue'])}"
         except Exception:
             pass
