@@ -102,7 +102,7 @@ SEO Guardian ke zariye chalta hai.
 | `scripts/build_job_index.py` | `/all-jobs/` pages | job pages -> `all-jobs/`, `data/seo-quality-report.json` | auto-update | internal linking |
 | `scripts/build_chat_index.py` | chat search index | data -> `chat-search-index.json` | auto-update | chat widget |
 | `build_search_index.py` | homepage search index | `jobs-index.json` -> `search-index.json` | auto-update, regen | search |
-| `build_unindexed_feed.py` | kam index hue pages ko homepage par | GSC state -> `data/unindexed_feed.json` | auto-update, regen | wo box |
+| `build_unindexed_feed.py` | homepage ka "Just Added" box: nayi, khuli jobs | job pages, GSC state -> `data/unindexed_feed.json` | auto-update, regen | wo box |
 | `build_redirect_map.py` | 301 map | `_redirects` -> `redirect-map.js`, `redirect-map-query.js` | auto-update, regen | **sab purane URL** |
 | `build_gone_map.py` | 410 map | `_gone_urls.txt` -> `gone-map.js` | auto-update, regen | zinda page 410 ho sakta hai |
 | `scripts/build_sitemaps.py` | **mukhya sitemap** | disk ke pages -> `sitemap*.xml` | auto-update, delete-old | Google indexing |
