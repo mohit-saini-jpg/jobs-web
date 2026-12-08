@@ -9,6 +9,8 @@ Remove repeated filler text from the built pages. Safe to run again and again.
   * merged and nested scraped tables (see fix_tables.py)
   * empty rows inside job cards
 
+List pages get one summary paragraph counted from their own cards (see hub_summary.py).
+
 It also links /page-design.css (the reading layout) into the same pages.
 
 Run from repo root:  python3 scripts/clean_pages.py            (whole site)
@@ -22,6 +24,7 @@ import re
 import sys
 
 from fix_tables import fix_tables
+from hub_summary import add_summary
 from seo_pages import fix as fix_seo, fix_links
 
 FOLDERS = ("jobs", "education", "state", "section", "category", "district",
@@ -52,11 +55,29 @@ def words(text):
 DESIGN_RE = re.compile(r'<link rel="stylesheet" href="/page-design\.css[^"]*"\s*/?>\s*')
 
 
+def file_version(name):
+    with open(name, "rb") as f:
+        text = b"\n".join(f.read().splitlines())  # same hash with LF or CRLF
+    return hashlib.sha1(text).hexdigest()[:8]
+
+
 def design_link():
-    with open("page-design.css", "rb") as f:
-        css = b"\n".join(f.read().splitlines())  # same hash with LF or CRLF
-    version = hashlib.sha1(css).hexdigest()[:8]
-    return '<link rel="stylesheet" href="/page-design.css?v=%s"/>\n' % version
+    return '<link rel="stylesheet" href="/page-design.css?v=%s"/>\n' % file_version("page-design.css")
+
+
+# The generator stamps these with the time of the run. The site carried 293 addresses of the
+# same file, and Googlebot spent 38% of its requests on them. The version now follows the content.
+SCRIPT_RE = re.compile(r'(src="/(tsj-init|tsj-footer-init|tsj-menu|faq-init)\.js)(?:\?v=[^"]*)?"')
+_versions = {}
+
+
+def stable_scripts(page):
+    def tag(m):
+        name = m.group(2) + ".js"
+        if name not in _versions:
+            _versions[name] = file_version(name)
+        return '%s?v=%s"' % (m.group(1), _versions[name])
+    return SCRIPT_RE.sub(tag, page)
 
 
 def add_design(page, link):
@@ -168,7 +189,7 @@ def compact_long_list(page):
 def clean(page, folder, link):
     if folder == "vle":  # near-empty notice boards: keep them out of Google for now
         page = ROBOTS_RE.sub(r"\1noindex,follow\2", page)
-    page = add_design(page, link)
+    page = stable_scripts(add_design(page, link))
     page = NOTICE_RE.sub(drop_notice, page)
     page = page.replace(HOME_CRUMB * 2, HOME_CRUMB, 1)
     page = shorten_headings(page)
@@ -181,7 +202,8 @@ def clean(page, folder, link):
         page = compact_long_list(page)
     if folder in LIST_FOLDERS:
         page = SEO_RE.sub(r"\1\2", page)
-    return fix_seo(page)
+    page = fix_seo(page)
+    return add_summary(page) if 'class="cat-h1"' in page and folder != "vle" else page
 
 
 # Root pages that only need their internal links corrected.

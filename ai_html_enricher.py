@@ -399,7 +399,7 @@ This page is about: {intent_label}
 PAGE FACTS:
 {facts_json}
 
-Never invent a salary, PIN code, address, date or fee. If it is not in PAGE FACTS,
+Never invent a salary, PIN code, address, date, fee, age limit or vacancy count. If it is not in PAGE FACTS,
 do not mention it, in any section or FAQ answer.
 
 Generate EXACTLY this JSON (no extra text, no markdown):

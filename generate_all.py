@@ -38,7 +38,7 @@ _ORG_SCHEMA_SHARED = {'@context':'https://schema.org','@type':'Organization','@i
             'caption':'Top Sarkari Jobs'},
     'image':{'@id':BASE_URL+'/#logo'},
     'description':'Top Sarkari Jobs (topsarkarijobs.com) is an independent platform for latest Government Jobs, Sarkari Naukri, Results, Admit Cards, Answer Keys and Admissions 2026, updated daily. It is not affiliated with any Government department, ministry, commission, or recruitment agency.',
-    'foundingDate':'2020','slogan':"India's No.1 Sarkari Jobs Portal",
+    'foundingDate':'2020','slogan':"Sarkari Jobs Information Portal",
     'areaServed':{'@type':'Country','name':'India'},
     'address':{'@type':'PostalAddress','addressCountry':'IN','addressLocality':'India'},
     'contactPoint':[{'@type':'ContactPoint','contactType':'customer support',
@@ -5627,7 +5627,7 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
     # number here (it differs by SC/ST/OBC/Gen category) and posts always
     # get a friendly fallback instead of a blank/dash when unknown.
     _share_intent = page_intent(job_obj)
-    _posts_txt = vacancies if (vacancies and vacancies not in ('—', '')) else 'Various Posts (Bumper Bharti)'
+    _posts_txt = vacancies if (vacancies and vacancies not in ('—', '')) else 'Various Posts'
     _fee_txt = 'Category Wise (Niche Diye Link Par Check Karein)'
     _last_date_txt = last_d if (last_d and last_d not in ('—', '')) else ''
     _hashtags = '#Topsarkarijobs #Topsarkarijob'
@@ -6024,7 +6024,7 @@ _STATE_SEO_CONTENT = {
 <p>APSLPRB police bharti, AP NHM health posts, AP DSC teacher recruitment aur APEPDCL technical posts : yeh AP ke top hiring departments hain 2026 mein. APPSC exam calendar follow karo aur Top Sarkari Jobs par Andhra Pradesh Recruitment 2026 ka poora update paao.</p>""",
 
   "Haryana": """<h2>About Haryana Government Jobs 2026</h2>
-<p>Haryana Sarkari Naukri 2026 ke liye yeh page sabse accurate aur updated source hai. HPSC (Haryana Public Service Commission) Haryana mein HCS, HPS aur other Group A B posts ke liye selection conduct karta hai. Gurugram, Faridabad, Ambala, Hisar, Karnal, Rohtak aur Panipat jaise industrial cities ke candidates badi tadaad mein Haryana Government Jobs 2026 ki taiyari mein jute hain.</p>
+<p>Haryana Sarkari Naukri 2026 ke liye is page par state ki nayi bhartiyan ek jagah milti hain. HPSC (Haryana Public Service Commission) Haryana mein HCS, HPS aur other Group A B posts ke liye selection conduct karta hai. Gurugram, Faridabad, Ambala, Hisar, Karnal, Rohtak aur Panipat jaise industrial cities ke candidates badi tadaad mein Haryana Government Jobs 2026 ki taiyari mein jute hain.</p>
 <p>HSIDC, Haryana Roadways, DHBVN aur UHBVN pramukh recruitment bodies hain. Haryana Police aur HSSC ke through constable, SI, patwari aur Gram Sachiv posts nikalte hain. PGIMS Rohtak aur Haryana NHM ke under staff nurse, ANM, lab technician aur medical officer posts aate hain. HBSE aur Haryana Shiksha Vibhag ke through PRT, TGT, PGT teacher recruitment hoti hai. Kurukshetra University, MDU Rohtak aur Chaudhary Devi Lal University mein bhi academic posts available hain 2026 mein.</p>
 <p>Haryana Recruitment 2026 mein 10th, 12th, ITI, Diploma, Graduate aur PG sabhi ke liye vacancies nikalti hain. Bhiwani, Sirsa, Rewari, Mahendragarh ke candidates bhi online form se easily apply kar sakte hain.</p>
 <h2>Latest Government Jobs in Haryana</h2>
@@ -6793,7 +6793,7 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
     if '/state/' in _share_url_l or '/state-jobs/' in _share_url_l:
         _share_lines = [
             '🏛️ Aapke Apne Rajy (State) Me Sarkari Naukri!', f'🚨 {_share_name} Latest Recruitment & Notifications', '',
-            f'📍 Location: {_share_name}', '💼 Vacancies: Bumper Openings', '',
+            f'📍 Location: {_share_name}', '💼 Vacancies: Various Posts', '',
             f'🎯 Apne hi rajya me job pane ka sunhara moka! {_share_name} ki sabhi latest sarkari bharti ek hi jagah check karein.', '',
             '⚡ Direct Online Form Links & Official PDF:', f'👉 {canon_url}', '',
             '🔔 Apne Rajy Ki Sabhi Latest Job Updates Abhi Dekhein!',
@@ -6811,7 +6811,7 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
     elif '/qualification/' in _share_url_l:
         _share_lines = [
             '🎓 Aapki Padhai Ke Hisab Se Sarkari Job!', f'🚨 {_share_name} Govt Jobs {YEAR}', '',
-            '💼 Total Vacancies: Bumper Openings (Various Posts)', '',
+            '💼 Total Vacancies: Various Posts', '',
             f'🎯 Kya aapne {_share_name} pass kar liya hai? Toh aapke liye sabse best Govt Jobs ki list aa gayi hai!', '',
             '⚡ Eligibility, Age Limit & Direct Apply Links:', f'👉 {canon_url}', '',
             '🔔 Bina Der Kiye Apni Qualification Ke According Form Bharein!',
@@ -6822,7 +6822,7 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
         # through build_listing_page but isn't one of the three above.
         _share_lines = [
             '⚡ Ek Hi Jagah Sabhi Latest Updates!', f'🚨 TopSarkariJobs - {_share_name} Hub', '',
-            '💡 100% Daily Verified Updates & Bumper Recruitment Notices', '',
+            '💡 Roz naye updates', '',
             '🎯 Aaj ki sabhi latest jobs, admit cards, aur results bina bhatke ek saath dekhne ke liye click karein!', '',
             '⚡ All Direct Links & Notifications:', f'👉 {canon_url}', '',
             '🔔 Aaj Hi Apni Favorite Jobs Ke Liye Form Bharein!',

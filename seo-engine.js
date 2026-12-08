@@ -213,7 +213,7 @@
 
       case 'home':
       default:
-        return '🏆 Top Sarkari Jobs ' + YEAR + ' – Latest Govt Jobs, Results, Admit Cards | India No.1';
+        return '🏆 Top Sarkari Jobs ' + YEAR + ' – Latest Govt Jobs, Results, Admit Cards';
     }
   }
 
@@ -241,7 +241,7 @@
 
       case 'home':
       default:
-        return '🏆 ' + SITE_NAME + ' ' + YEAR + ': India\'s No.1 source for latest Government Jobs, Sarkari Result, Admit Card, Answer Key & Online Forms. SSC, Railway, Banking, Police, UPSC – Updated Daily!';
+        return '🏆 ' + SITE_NAME + ' ' + YEAR + ': Information portal for latest Government Jobs, Sarkari Result, Admit Card, Answer Key & Online Forms. SSC, Railway, Banking, Police, UPSC – Updated Daily!';
     }
   }
 

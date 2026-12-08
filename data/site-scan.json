@@ -1,0 +1,139 @@
+{
+ "date": "2026-12-08",
+ "types": {
+  "root": {
+   "pages": 34
+  },
+  "all-jobs": {
+   "pages": 50,
+   "indexable": 50,
+   "in_sitemap": 50,
+   "closed": 0,
+   "open": 0,
+   "thin_under_250_unique": 0,
+   "no_official_link": 0,
+   "no_updated_line": 0,
+   "ai_words_share": 0.0
+  },
+  "category": {
+   "pages": 128,
+   "indexable": 128,
+   "in_sitemap": 127,
+   "closed": 0,
+   "open": 0,
+   "thin_under_250_unique": 65,
+   "no_official_link": 0,
+   "no_updated_line": 0,
+   "ai_words_share": 0.0
+  },
+  "district": {
+   "pages": 698,
+   "indexable": 698,
+   "in_sitemap": 698,
+   "closed": 0,
+   "open": 0,
+   "thin_under_250_unique": 659,
+   "no_official_link": 0,
+   "no_updated_line": 0,
+   "ai_words_share": 0.0
+  },
+  "education": {
+   "pages": 1871,
+   "indexable": 216,
+   "in_sitemap": 216,
+   "closed": 0,
+   "open": 0,
+   "thin_under_250_unique": 12,
+   "no_official_link": 10,
+   "no_updated_line": 0,
+   "ai_words_share": 0.0
+  },
+  "jobs": {
+   "pages": 17936,
+   "indexable": 17492,
+   "in_sitemap": 8064,
+   "closed": 9570,
+   "open": 1281,
+   "thin_under_250_unique": 77,
+   "no_official_link": 33,
+   "no_updated_line": 76,
+   "ai_words_share": 0.139
+  },
+  "qualification": {
+   "pages": 108,
+   "indexable": 108,
+   "in_sitemap": 108,
+   "closed": 0,
+   "open": 0,
+   "thin_under_250_unique": 45,
+   "no_official_link": 0,
+   "no_updated_line": 0,
+   "ai_words_share": 0.0
+  },
+  "section": {
+   "pages": 44,
+   "indexable": 44,
+   "in_sitemap": 36,
+   "closed": 0,
+   "open": 0,
+   "thin_under_250_unique": 10,
+   "no_official_link": 0,
+   "no_updated_line": 0,
+   "ai_words_share": 0.0
+  },
+  "state": {
+   "pages": 790,
+   "indexable": 790,
+   "in_sitemap": 1,
+   "closed": 774,
+   "open": 0,
+   "thin_under_250_unique": 0,
+   "no_official_link": 34,
+   "no_updated_line": 788,
+   "ai_words_share": 0.0
+  },
+  "state-jobs": {
+   "pages": 40,
+   "indexable": 40,
+   "in_sitemap": 38,
+   "closed": 0,
+   "open": 0,
+   "thin_under_250_unique": 5,
+   "no_official_link": 0,
+   "no_updated_line": 0,
+   "ai_words_share": 0.0
+  },
+  "tools": {
+   "pages": 48,
+   "indexable": 46,
+   "in_sitemap": 1,
+   "closed": 0,
+   "open": 0,
+   "thin_under_250_unique": 16,
+   "no_official_link": 0,
+   "no_updated_line": 0,
+   "ai_words_share": 0.0
+  },
+  "vle": {
+   "pages": 700,
+   "indexable": 0,
+   "in_sitemap": 0,
+   "closed": 0,
+   "open": 0,
+   "thin_under_250_unique": 0,
+   "no_official_link": 0,
+   "no_updated_line": 0,
+   "ai_words_share": 0.0
+  }
+ },
+ "duplicate_titles": 1582,
+ "duplicate_descriptions": 438,
+ "no_h1": 5,
+ "no_canonical": 12,
+ "closed_with_jobposting": 0,
+ "sitemap_urls": 9366,
+ "sitemap_in_two_files": 1294,
+ "sitemap_not_canonical_or_noindex": 10,
+ "sitemap_closed_jobs": 515,
+ "sitemap_without_internal_link": 17
+}

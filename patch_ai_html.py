@@ -79,7 +79,7 @@ def brand_help_faq(job_obj):
         a = (f"Ans: You can apply online through the official recruitment link "
              f"provided for {title} on {SITE}. Read the full notification and check "
              f"your eligibility before applying on the official portal.")
-    a += (" TopSarkariJobs began compiling verified government-job updates in 2020 "
+    a += (" TopSarkariJobs began compiling government-job updates in 2020 "
           "and launched online in 2025.")
     return {"question": q, "answer": a}
 

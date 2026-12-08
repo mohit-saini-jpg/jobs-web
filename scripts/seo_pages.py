@@ -16,6 +16,7 @@ import html
 import json
 import os
 import re
+from urllib.parse import quote
 
 BASE = "https://www.topsarkarijobs.com"
 BRAND = " | Top Sarkari Jobs"
@@ -241,8 +242,6 @@ def fix_schema(page):
             asked = [q for q in asked if not unproven(json.dumps(q, ensure_ascii=False), figures)]
             if not asked:
                 return ""
-            if not asked:
-                return ""
             node["mainEntity"] = asked
         elif kind in ("SpecialAnnouncement", "Course"):
             node = as_article(node)
@@ -291,9 +290,25 @@ def notification_figures(page):
     return digits_of(plain(" ".join(cards + TABLE_RE.findall(body) + heads)))
 
 
+# Vacancies, fee, age and dates: the AI text wrote "21-30 saal" or "fee Rs. 500" from habit.
+FACT_WORD = re.compile(r"vacanc|\bposts?\b|\bfees?\b|\bage\b|years old|\bsaal\b|last date|deadline|apply by|\bdate\b|"
+                       r"₹|\bRs\b|रिक्ति|शुल्क|आयु|तिथि|पद", re.I)
+FACT_NUMBER = re.compile(r"(?<![\w.,/])\d[\d,]*(?![\w/%+]|\s*(?:%|percent|marks|minutes|questions|wpm))")
+
+
+def made_up_fact(sentence, figures):
+    """Does this sentence give a vacancy count, fee, age or date figure the notification does not?"""
+    if not FACT_WORD.search(sentence):
+        return False
+    numbers = [int(n.replace(",", "")) for n in FACT_NUMBER.findall(sentence)]
+    return any(n >= 10 and not 2015 <= n <= 2035 and not has_number(n, figures) for n in numbers)
+
+
 def unproven(text, figures, any_amount=False):
     """Does this text give a pay figure that the notification does not?"""
     if any(not has_number(n, figures) for pair in filled_in(text) for n in pair):
+        return True
+    if any_amount and any(made_up_fact(s, figures) for s in SENTENCE_RE.split(text)):
         return True
     if any_amount and SALARY_WORD.search(text):
         for amount in AMOUNT.findall(text):
@@ -331,7 +346,13 @@ def drop_made_up_salary(page):
         return new if plain(re.sub(r"<h2.*?</h2>", " ", new, flags=re.S)) else ""
 
     page = SALARY_SECTION_RE.sub(lambda m: "" if unproven(plain(m.group(0)), figures, True) else m.group(0), page)
-    page = AI_SPAN_RE.sub(lambda m: m.group(1) + CARD_HTML.sub(card, m.group(2)) + m.group(3), page)
+    def ai_text(m):
+        # A question goes together with its answer; after that single sentences are checked.
+        text = FAQ_ITEM_RE.sub(lambda q: closing_tags(q.group(0)) if unproven(plain(q.group(0)), figures, True)
+                               else q.group(0), m.group(2))
+        return m.group(1) + CARD_HTML.sub(card, text) + m.group(3)
+
+    page = AI_SPAN_RE.sub(ai_text, page)
     page = FAQ_ITEM_RE.sub(lambda m: closing_tags(m.group(0)) if unproven(plain(m.group(0)), figures) else m.group(0), page)
 
     # Intro lines above the first section, and the description tags.
@@ -591,7 +612,41 @@ def add_address(page):
     return LD_RE.sub(block, page)
 
 
+AI_MARKER = "<!-- tsj-ai-enriched -->"
+AI_NOTE = ('<p class="ai-note" style="margin:10px 14px 4px;font-size:.82rem;color:#475569">Neeche ki jaankari AI ki '
+           "madad se likhi gayi hai. Apply karne se pehle official notification zaroor dekhein.</p>\n")
+
+
+def label_ai_text(page):
+    """One visible line above the first AI-written section."""
+    bare = page.replace(AI_NOTE, "")
+    at = bare.find(AI_MARKER)
+    span = AI_SPAN_RE.search(bare)
+    if at < 0 or not span or not plain(span.group(2)):
+        return bare
+    return bare[:at] + AI_NOTE + bare[at:]
+
+
+# Claims nobody can check ("No.1", "100% verified", "bumper") in headings, schema and share texts.
+CLAIMS = [(old, new) for a, b in (
+    ("💡 100% Daily Verified Updates & Bumper Recruitment Notices", "💡 Roz naye updates"),
+    ("Various Posts (Bumper Bharti)", "Various Posts"),
+    ("Vacancies: Bumper Openings (Various Posts)", "Vacancies: Various Posts"),
+    ("Vacancies: Bumper Openings", "Vacancies: Various Posts"),
+    ("India's No.1 Sarkari Jobs Portal", "Sarkari Jobs Information Portal"),
+    ("compiling verified government-job updates", "compiling government-job updates"),
+) for old, new in ((a, b), (html.escape(a, quote=False), b), (html.escape(a), b), (quote(a, safe=""), quote(b, safe="")))]
+
+
+def drop_claims(page):
+    for old, new in CLAIMS:
+        if old in page:
+            page = page.replace(old, new)
+    return page
+
+
 def fix(page):
-    page = fix_links(fix_schema(drop_made_up_salary(show_facts(page))))
+    page = label_ai_text(drop_made_up_salary(show_facts(drop_claims(page))))
+    page = fix_links(fix_schema(page))
     page = add_address(page)
     return fix_description(fix_title(fix_head(page)))
