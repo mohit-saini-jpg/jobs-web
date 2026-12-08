@@ -1,6 +1,6 @@
 # ══════════════════════════════════════════════════════════════════
 # FILE: .github/workflows/ai-patch-html.yml
-# PURPOSE: AI data existing HTML pages mein inject karo
+# PURPOSE: salary, office address (with PIN) and their FAQs, read from each\n#          open job's official notification PDF, added to the job page
 # TRIGGER: ai-nightly.yml complete hone ke baad automatically
 #          Ya manually run karo
 # ══════════════════════════════════════════════════════════════════
@@ -25,10 +25,10 @@ on:
   # Manual trigger bhi
   workflow_dispatch:
     inputs:
-      slug:
-        description: 'Single slug test (blank = all AI jobs)'
+      limit:
+        description: 'How many notification PDFs to read'
         required: false
-        default: ''
+        default: '150'
 
 concurrency:
   group: ai-patch-html
@@ -58,7 +58,7 @@ jobs:
   patch:
     needs: guard
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 90
     permissions:
       contents: write
 
@@ -82,22 +82,23 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: 🔧 Patch AI content into HTML files
+      # GROQ_API_KEY_FACTS is a second key, so the nightly enrichment does not
+      # use up the tokens this step needs. Without it the main key is used.
+      - name: 🔎 Read salary and address from official PDFs, update pages
+        timeout-minutes: 75
         env:
-          SLUG: ${{ github.event.inputs.slug || '' }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY_FACTS || secrets.GROQ_API_KEY }}
+          LIMIT: ${{ github.event.inputs.limit || '150' }}
         run: |
-          if [ -n "$SLUG" ]; then
-            python3 patch_ai_html.py --slug "$SLUG"
-          else
-            python3 patch_ai_html.py
-          fi
+          pip install --quiet requests pypdf
+          python3 scripts/extract_facts.py --limit "$LIMIT"
 
       - name: 💾 Commit patched HTML
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add jobs/
+          git add jobs/ data/job-facts.json
 
           if git diff --staged --quiet; then
             echo "No HTML changes (all pages already up-to-date)"
@@ -131,5 +132,5 @@ jobs:
       - name: 📊 Summary
         run: |
           echo "### 🔧 AI HTML Patcher" >> $GITHUB_STEP_SUMMARY
-          echo "- Patched HTML files committed to /jobs/" >> $GITHUB_STEP_SUMMARY
+          echo "- Salary/address pages committed to /jobs/" >> $GITHUB_STEP_SUMMARY
           echo "- Time (IST): $(TZ='Asia/Kolkata' date '+%Y-%m-%d %H:%M')" >> $GITHUB_STEP_SUMMARY

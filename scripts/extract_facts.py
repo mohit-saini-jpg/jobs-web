@@ -134,22 +134,57 @@ def pdf_text(url):
     return "\n".join((p.extract_text() or "") for p in reader.pages[:12])
 
 
-def ask(extract, key):
+def ask(extract, key, retry=3):
     import requests
     r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=60,
                       headers={"Authorization": "Bearer " + key},
                       json={"model": MODEL, "temperature": 0, "max_tokens": 900, "reasoning_effort": "low",
                             "response_format": {"type": "json_object"},
                             "messages": [{"role": "user", "content": PROMPT + extract}]})
+    if r.status_code in (401, 403):
+        sys.exit("Groq rejected the key (HTTP %d); update the GitHub secret" % r.status_code)
     if r.status_code == 429:
-        return None
+        # a per-minute limit clears by itself; a long wait means today's tokens are used up
+        wait = float(r.headers.get("retry-after") or 999)
+        if wait > 120 or not retry:
+            return None
+        time.sleep(wait + 1)
+        return ask(extract, key, retry - 1)
     r.raise_for_status()
     return json.loads(r.json()["choices"][0]["message"]["content"])
+
+
+def save(facts):
+    os.makedirs(os.path.dirname(FACTS_FILE), exist_ok=True)
+    with open(FACTS_FILE, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(facts, f, ensure_ascii=False, indent=0, sort_keys=True)
+
+
+def apply_to_pages(facts):
+    """Show every saved fact (table, questions, JobPosting) on its job page."""
+    import clean_pages as C
+    S.FACTS.clear()
+    S.FACTS.update(facts)
+    link, changed = C.design_link(), 0
+    for slug, entry in facts.items():
+        path = "jobs/%s/index.html" % slug
+        if not (entry.get("salary") or entry.get("address")) or not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8", newline="") as f:
+            page = f.read()
+        new = C.clean(page, "jobs", link)
+        if new != page:
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(new)
+            changed += 1
+    print("Pages updated with salary/address: %d" % changed)
 
 
 def main():
     preview = "--preview" in sys.argv
     key = os.environ.get("GROQ_API_KEY", "").strip()
+    if not key and not preview:
+        apply_to_pages(S.load_facts())
     if not key and preview:
         key = getpass.getpass("Groq API key (typing stays hidden), then Enter: ").strip()
     if not key:
@@ -188,13 +223,14 @@ def main():
         if preview and (entry.get("error") or len(entry) == 2):
             print("\n%s\n  %s" % (slug, entry.get("error") or "nothing accepted (or the PDF has no readable text)"))
         facts[slug] = entry
+        if not preview and read % 10 == 0:
+            save(facts)  # a time limit must not throw away what was read
     if preview:
         print("\nPreview only, nothing saved. Read %d: salary %d, address %d" % (read, salary, address))
         return
-    os.makedirs(os.path.dirname(FACTS_FILE), exist_ok=True)
-    with open(FACTS_FILE, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(facts, f, ensure_ascii=False, indent=0, sort_keys=True)
+    save(facts)
     print("Read %d notifications: salary found %d, address found %d" % (read, salary, address))
+    apply_to_pages(facts)
 
 
 if __name__ == "__main__":

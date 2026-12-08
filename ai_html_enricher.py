@@ -321,7 +321,7 @@ INTENT_FIELDS = {
     "job": {
         "who":      "<1-2 sentences on ideal candidate profile who should apply>",
         "prep":     "<2-3 actionable exam/interview preparation tips>",
-        "salary":   "<salary context, comparison with similar govt jobs, growth prospects>",
+        "salary":   "<pay and growth prospects. Quote an amount ONLY if it is in PAGE FACTS, never guess a figure>",
         "profile":  "<job role, day-to-day work, career growth>",
         "strategy": "<selection process strategy, what to focus on to get selected>",
     },
@@ -386,6 +386,9 @@ This page is about: {intent_label}
 
 PAGE FACTS:
 {facts_json}
+
+Never invent a salary, PIN code, address, date or fee. If it is not in PAGE FACTS,
+do not mention it, in any section or FAQ answer.
 
 Generate EXACTLY this JSON (no extra text, no markdown):
 {{

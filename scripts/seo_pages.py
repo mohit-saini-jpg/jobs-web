@@ -449,12 +449,16 @@ def show_facts(page):
         rows.append(("Office Address", ", ".join(x for x in parts if x) + " - " + address["pin"]))
     if not rows:
         return page
+    questions = {"Pay Scale": "What is the monthly pay for this recruitment?",
+                 "Office Address": "What is the address of the recruiting office?"}
+    faqs = "".join('<p style="padding:8px 14px 0;margin:0"><strong>%s</strong><br>%s, as written in the official '
+                   "notification.</p>" % (questions[k], html.escape(v, quote=False)) for k, v in rows)
     box = ('<!--TSJ_FACTS--><section class="sec-card"><div class="sec-head"><h2>From the Official Notification</h2></div>'
-           '<div class="sec-body"><table class="kv-table">%s</table><p style="padding:8px 14px;margin:0">'
+           '<div class="sec-body"><table class="kv-table">%s</table>%s<p style="padding:8px 14px;margin:0">'
            '<a href="%s" target="_blank" rel="noopener noreferrer">Official notification (PDF)</a></p></div></section>'
            "<!--/TSJ_FACTS-->") % (
         "".join("<tr><th>%s</th><td>%s</td></tr>" % (k, html.escape(v, quote=False)) for k, v in rows),
-        html.escape(facts["pdf"], quote=True))
+        faqs, html.escape(facts["pdf"], quote=True))
     if FACTS_RE.search(page):
         return FACTS_RE.sub(lambda m: box, page, count=1)
     return page.replace('<section class="sec-card"', box + '<section class="sec-card"', 1)
