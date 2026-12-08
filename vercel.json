@@ -319,11 +319,6 @@
       "statusCode": 301
     },
     {
-      "source": "/view.html",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
       "source": "/about.html",
       "destination": "/about/",
       "statusCode": 301
@@ -370,7 +365,7 @@
     },
     {
       "source": "/tools-audio-video.html",
-      "destination": "/tools/audio-video/",
+      "destination": "/tools/tools-audio-video.html",
       "statusCode": 301
     },
     {
@@ -684,11 +679,6 @@
       "statusCode": 301
     },
     {
-      "source": "/education-detail.html",
-      "destination": "/education/",
-      "statusCode": 301
-    },
-    {
       "source": "/latest-sarkari-jobs/",
       "destination": "/section/latest-jobs/",
       "statusCode": 301
@@ -715,7 +705,7 @@
     },
     {
       "source": "/ssc-jobs/",
-      "destination": "/section/ssc-jobs/",
+      "destination": "/section/latest-govt-jobs/",
       "statusCode": 301
     },
     {
@@ -830,7 +820,7 @@
     },
     {
       "source": "/admission/",
-      "destination": "/section/admission/",
+      "destination": "/section/admissions/",
       "statusCode": 301
     },
     {
