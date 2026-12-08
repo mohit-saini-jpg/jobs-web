@@ -52,6 +52,9 @@ gaye run me 0 page badle.
 ## Haal (8 December 2026)
 
 - Scraper: 5 December ke baad safal nahi (60 minute limit). Fix: 150 minute.
+- Auto Update `qualification/` ke naye pages commit nahi karta tha (sitemap me 404). Theek.
+- Auto Update ki time limit 25 se 60 minute.
+- `GROQ_API_KEY_FACTS` na ho to Enrichment chhote model ki limit Patcher ke liye chhodta hai.
 - Notification: har 10 minute set hai, din me lagbhag 2 baar chalta hai.
 - AI Salary Insights: kuch pages par anuman wali salary. Wajah: page ke schema me
   default salary (21700-69100) thi, jise AI ne sach maana.

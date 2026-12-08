@@ -44,7 +44,7 @@ concurrency:
   # false means overlapping triggers queue instead of cancelling each other;
   # a genuinely redundant later schedule fire still gets skipped in seconds
   # by the guard job below, but never at the cost of killing real work.
-  # timeout-minutes: 25 on the update job is the backstop against a hang.
+  # timeout-minutes: 60 on the update job is the backstop against a hang.
   cancel-in-progress: false
 
 jobs:
@@ -69,7 +69,7 @@ jobs:
     needs: guard
     if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     permissions:
       contents: write
 
@@ -422,6 +422,10 @@ jobs:
           git add -u '*.html' 2>/dev/null || true
           git add all-jobs/ 2>/dev/null || true
           git add llms-full.txt 2>/dev/null || true
+          # new hub pages go into the sitemap, so they must be committed too (else 404)
+          git add qualification/ 2>/dev/null || true
+          git add section/ 2>/dev/null || true
+          git add district/ 2>/dev/null || true
           git add _redirects 2>/dev/null || true
           # ROOT CAUSE FIX (2026-07-18): build_redirect_map.py (step above) regenerates
           # redirect-map.js from _redirects on every run, but it was never staged here —

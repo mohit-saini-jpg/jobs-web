@@ -89,7 +89,7 @@ jobs:
       # ── STEP: Unified FJA (qualification + state + district in one pass) ──
       - name: 🕷️ Run Unified FJA scraper
         working-directory: scraper
-        run: python scraper_unified_fja.py
+        run: python -u scraper_unified_fja.py
 
       - name: 💾 Commit + push (Unified FJA)
         id: commit_fja
@@ -114,7 +114,7 @@ jobs:
       # ── STEP: Education jobs ────────────────────────────────────────────
       - name: 🕷️ Run Education scraper
         working-directory: scraper
-        run: python scraper_education.py
+        run: python -u scraper_education.py
 
       - name: 💾 Commit + push (Education)
         id: commit_edu
