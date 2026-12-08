@@ -287,6 +287,10 @@ aapke PC se chalana is jaanch me nahi dikhta. **Mitane se pehle poochhein.**
 - `vle/` me slot number wale folder hain. Maujooda generator sirf district wali file likhta hai
   (andaza: purani files).
 
+- `scripts/validate.py` ka pehla check khali chalta hai: wo `jobs-index.json` ko list maanta hai,
+  par file dict hai (slug -> data). Isliye "all 0 index slugs" likh kar OK deta hai. Alag se
+  jaancha: 17574 slug me 1 ka page nahi hai (`crcs-4156-9267`).
+
 ## 6. Kya poora nahi padha
 
 **Poori padhi:** `middleware.js`, `vercel-ignore.js`, `api/cron/trigger.js`,
