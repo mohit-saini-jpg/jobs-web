@@ -128,13 +128,23 @@
   function init() {
     var mount = document.getElementById('tsj-job-form-widget');
     if (!mount) return;
-    fetch('/api/jfw-status', { cache: 'no-store' })
-      .then(function (res) { return res.json(); })
-      .then(function (status) {
-        if (status && status.enabled === false) return;
-        render(mount);
-      })
-      .catch(function () { render(mount); });
+    function load() {
+      fetch('/api/jfw-status')
+        .then(function (res) { return res.json(); })
+        .then(function (status) {
+          if (status && status.enabled === false) return;
+          render(mount);
+        })
+        .catch(function () { render(mount); });
+    }
+    // Ask only when the visitor gets near the form, not on every page view.
+    if (!('IntersectionObserver' in window)) return load();
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      seen.disconnect();
+      load();
+    }, { rootMargin: '800px 0px', scrollMargin: '800px 0px' }); // scrollMargin: the page scrolls inside <body>
+    seen.observe(mount);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

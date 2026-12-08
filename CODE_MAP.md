@@ -26,7 +26,7 @@ Aapka andaza sahi hai, par do baatein jodni hain:
 
 - `generate_all.py` aakhri likhne wala nahi hai. Uske baad kai script wahi HTML badalti hain.
 - Vercel par koi build nahi hota. Repo ki files jaisi hain waisi serve hoti hain.
-  `middleware.js` 301 aur 410 deta hai. `api/` ke functions alag chalte hain.
+  Vercel pehle file dhoondta hai. File na ho to `api/old-url.js` chalta hai: `middleware.js` ke rule se 301/410, warna 404. `api/` ke functions alag chalte hain.
 
 ## 2. Pipeline order
 
@@ -114,7 +114,7 @@ SEO Guardian ke zariye chalta hai.
 
 | File | Kaam | Input -> Output | Kaun chalata | Toot sakta hai |
 |---|---|---|---|---|
-| `scripts/clean_pages.py` | filler hatana, tables, `page-design.css`, vle noindex | pages -> pages | auto-update, regen, guardian, `extract_facts` | saare pages ka layout |
+| `scripts/clean_pages.py` | filler hatana, tables, `page-design.css`, vle noindex, share image ka seedha link | pages -> pages, `.vercelignore` | auto-update, regen, guardian, `extract_facts` | saare pages ka layout |
 | `scripts/fix_tables.py` | scraped tables | HTML -> HTML | `clean_pages` import | job tables |
 | `scripts/seo_pages.py` | schema sirf wahi jo page par dikhe; PDF facts box | page, `data/job-facts.json` -> page | `clean_pages`, `checks/seo_policy`, `dedupe_canonical` | JobPosting, FAQ schema, salary |
 | `scripts/extract_facts.py` | har khuli job me kya miss hai (`seo_pages.missing_details`), wo official PDF se: umar, fees, yogyata, selection, salary, address (Groq) | PDF -> `data/job-facts.json`, job pages | ai-nightly, ai-patch-html | galat salary/address |
@@ -161,9 +161,10 @@ Guardian inhe khud dhoondhta hai, isliye `checks/` me nayi file turant chalne la
 |---|---|---|
 | `vercel.json` | 133 redirects, headers, vle rewrite, `ignoreCommand` | URL, cache, deploy |
 | `vercel-ignore.js` | kuch bot commit par deploy chhodna (commit subject se) | commit message badla to deploy ruk ya badh sakta hai |
-| `middleware.js` | 301, 410, purane `/{state}/` URL | **har page request** |
+| `middleware.js` | 301, 410, purane `/{state}/` URL ke rule; khud sirf `.html` aur `/education/{state}/` par chalta hai | **sab purane URL** |
+| `api/old-url.js` | bina file wale URL: `middleware.js` ke rule, warna `404.html` (`vercel.json` ka aakhri rewrite) | **sab purane URL, 404** |
 | `redirect-map.js`, `redirect-map-query.js`, `gone-map.js` | bani hui files, haath se mat badlein | middleware |
-| `.vercelignore` | `.py`, `.md`, `scripts/`, `scraper/` deploy se bahar | site me chahiye file gayab |
+| `.vercelignore` | `.py`, `.md`, `scripts/`, `scraper/` deploy se bahar; neeche ki list (redirect hone wale pages) `clean_pages.py` likhta hai | site me chahiye file gayab |
 | `api/chat.js` | chat proxy (Groq, Tavily) | chat widget |
 | `api/submit-lead.js`, `api/submit-custom-request.js` | form lead: Supabase + Telegram | leads kho sakti hain |
 | `api/jfw-status.js` | form widget on/off | widget |
@@ -326,4 +327,4 @@ root HTML pages, JSON data ka content, `.min.js`, `.claude/settings.json`, `down
 
 - `reports/` aur `exports/` git me nahi jaate: repo public hai.
 - `view.html`, `education-detail.html`, `job.html` ke rule `vercel.json` me mat daalo, warna `middleware.js` ke rule chhup jaate hain.
-- Switch (abhi band): `NOINDEX_EMPTY_LISTS`, `QUALIFICATION_CANONICAL` (`clean_pages.py`), `MAX_AGE_DAYS` (`build_sitemaps.py`).
+- Switch: `NOINDEX_EMPTY_LISTS` ON, `QUALIFICATION_CANONICAL` OFF (`clean_pages.py`), `MAX_AGE_DAYS` 90 (`build_sitemaps.py`).

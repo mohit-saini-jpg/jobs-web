@@ -32,13 +32,18 @@ const STATES = new Set([
   'dadra-and-nagar-haveli', 'daman-and-diu', 'lakshadweep',
 ]);
 
-// Run on clean-URL page paths only; skip static assets and platform internals.
-// NOTE: .html is deliberately NOT in the excluded-extensions list below — this
-// site never serves real .html files under /jobs/, so any request for one is
-// a legacy broken relative link (see JOBS_SLUG_HTML_LEAK below) that needs to
-// reach the middleware to be redirected, not fall through as a 404.
+// Since 8 Dec 2026 this does NOT run on every page (it was ~32,000 runs a day without a
+// redirect, close to the Hobby limit). It runs only where a file exists that would
+// otherwise be served instead of the redirect: old .html addresses and
+// /education/{state}/?slug=. Every address without a file reaches the same rules
+// through api/old-url.js (last rewrite in vercel.json). Pages that exist although
+// their address redirects are kept out of the deployment: hide_redirected_pages() in
+// scripts/clean_pages.py writes them to .vercelignore.
 export const config = {
-  matcher: ['/((?!_next/|_vercel/|assets/|images/|fonts/|api/|.*\\.(?:css|js|mjs|json|xml|txt|pdf|png|jpe?g|gif|svg|ico|webp|woff2?|ttf)$).*)'],
+  matcher: [
+    '/((?!header\\.html$|footer\\.html$|404\\.html$|tools/).*\\.html)',
+    '/education/:state/',
+  ],
 };
 
 // PERMANENT FIX (2026-07-13): a since-disabled JS widget (script.js

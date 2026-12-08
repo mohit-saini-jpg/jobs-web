@@ -17,9 +17,9 @@ module.exports = async function handler(req, res) {
     if (!r.ok) { res.status(200).json({ enabled: true }); return; } // fail open
     const rows = await r.json();
     const enabled = !rows.length || rows[0].value_bool !== false;
-    // CDN serves this for 5 minutes, so the function does not run on every
-    // page view. An admin toggle therefore takes up to ~5 minutes to apply.
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
+    // CDN and browser each keep this for 5 minutes, so the function does not run on
+    // every page view. An admin toggle therefore takes up to ~10 minutes to apply.
+    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300');
     res.status(200).json({ enabled });
   } catch (e) {
     res.status(200).json({ enabled: true }); // fail open on any error

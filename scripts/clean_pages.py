@@ -19,6 +19,7 @@ Run from repo root:  python3 scripts/clean_pages.py            (whole site)
 import glob
 import hashlib
 import html
+import json
 import os
 import re
 import sys
@@ -78,6 +79,45 @@ def stable_scripts(page):
             _versions[name] = file_version(name)
         return '%s?v=%s"' % (m.group(1), _versions[name])
     return SCRIPT_RE.sub(tag, page)
+
+
+# Share image: /api/og only redirects to one of these files, and every page had its own
+# /api/og address, so crawlers asked for thousands of them. Same choice as in vercel.json.
+OG_RE = re.compile(r'(https://www\.topsarkarijobs\.com)/api/og(?:\?[^"\s<>]*)?')
+OG_TYPE_RE = re.compile(r"[?&;]type=(results|admit|scheme|study)(?![a-z])")
+
+
+def share_image(m):
+    kind = OG_TYPE_RE.search(m.group(0))
+    return "%s/og-%s.png" % (m.group(1), kind.group(1) if kind else "jobs")
+
+
+# Let the browser keep the header and footer for the hour that vercel.json allows.
+NO_STORE_RE = re.compile(r"""(fetch\((['"])/(?:header|footer)\.html\2),\s*\{cache:(['"])no-store\3\}\)""")
+
+
+def fewer_requests(page):
+    return NO_STORE_RE.sub(r"\1)", OG_RE.sub(share_image, page))
+
+
+HIDE_MARK = "# Pages whose address redirects (written by scripts/clean_pages.py, do not edit below)\n"
+
+
+def hide_redirected_pages():
+    """Vercel serves a file before it asks api/old-url.js, so a page whose address is in
+    redirect-map.js must not be deployed. The file itself stays in the repository."""
+    with open("redirect-map.js", encoding="utf-8") as f:
+        rules = json.loads(f.read().split("export default ", 1)[1].rstrip().rstrip(";"))
+    hidden = set()
+    for source, target in rules.items():
+        address = source.rstrip("/") + "/"
+        if re.fullmatch(r"/[\w/-]+/", address) and target != address and os.path.isfile(address[1:] + "index.html"):
+            hidden.add(address + "index.html\n")
+    with open(".vercelignore", encoding="utf-8") as f:
+        own = f.read().split(HIDE_MARK)[0].rstrip("\n") + "\n"
+    with open(".vercelignore", "w", encoding="utf-8", newline="\n") as f:
+        f.write(own + HIDE_MARK + "".join(sorted(hidden)))
+    print("%d redirected pages kept out of the deployment" % len(hidden))
 
 
 def add_design(page, link):
@@ -205,7 +245,7 @@ def clean(page, folder, link):
         page = CANONICAL_RE.sub(twin, page)
     if folder == "vle":  # near-empty notice boards: keep them out of Google for now
         page = ROBOTS_RE.sub(r"\1noindex,follow\2", page)
-    page = stable_scripts(add_design(page, link))
+    page = fewer_requests(stable_scripts(add_design(page, link)))
     page = NOTICE_RE.sub(drop_notice, page)
     page = page.replace(HOME_CRUMB * 2, HOME_CRUMB, 1)
     page = shorten_headings(page)
@@ -249,6 +289,8 @@ def main():
             with open(path, "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
                 f.write(new)
     print("Cleaned %d of %d pages" % (changed, len(paths)))
+    if not sys.argv[1:]:
+        hide_redirected_pages()
 
 
 if __name__ == "__main__":

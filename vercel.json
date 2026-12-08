@@ -5,8 +5,15 @@
     {
       "source": "/vle/:state/:district/:slot(\\d+)/",
       "destination": "/vle/:state/:district/index.html"
+    },
+    {
+      "source": "/((?!_next/|_vercel/|assets/|images/|fonts/|api/|.*\\.(?:css|js|mjs|json|xml|txt|pdf|png|jpe?g|gif|svg|ico|webp|woff2?|ttf)$).*)",
+      "destination": "/api/old-url"
     }
   ],
+  "functions": {
+    "api/old-url.js": { "includeFiles": "404.html" }
+  },
   "headers": [
     {
       "source": "/tools/(.*)",
