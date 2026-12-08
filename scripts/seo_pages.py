@@ -540,6 +540,36 @@ def load_facts():
 FACTS = load_facts()
 
 
+# Details a job page should give: (row title, question, how the page or the notification says it).
+# [^#] keeps a match inside one section of own_text().
+DETAILS = {
+    "age": ("Age Limit", "What is the age limit?",
+            re.compile(r"\bage\b[^#]{0,120}?(?:\d\d|(?:twenty|thirty|forty|fifty|sixty)\b)|\d\d\s*(?:years?|yrs)[^#]{0,40}\bage\b|no (?:upper )?age|\bage limit\W{0,4}(?:is )?(?:not applicable|as per)|आयु[^#]{0,80}\d\d", re.I)),
+    "fee": ("Application Fee", "What is the application fee?",
+            re.compile(r"\bfees?\b(?! online, if)[^#]{0,120}?(?:\d{2,}|\bnil\b|\bno\b|exempt|\bfree\b)|\bno (?:application |exam\w* )?fee|शुल्क[^#]{0,80}\d", re.I)),
+    "qualification": ("Qualification", "What qualification is required?",
+                      re.compile(r"qualification|\bdegree\b|diploma|\bpass(?:ed)?\b|graduat|matric|\bM\.?\s?Sc|\bB\.?\s?Tech|"
+                                 r"\bMBBS|\bMD\b|\bPh\.?\s?D|\bITI\b|योग्यता|उत्तीर्ण", re.I)),
+    "selection": ("Selection Process", "How will candidates be selected?",
+                  re.compile(r"interview|written (?:test|exam)|\bmerit\b|shortlist|skill test|selected (?:through|on|based|via)|"
+                             r"computer based test|scrutiny|screening|physical (?:test|efficiency|standard)|medical (?:fitness )?exam|साक्षात्कार|मेरिट|लिखित परीक्षा", re.I)),
+}
+NOT_GIVEN = re.compile(r"(?:does|do) not (?:specify|mention|give|print|state)[^.#]*", re.I)
+
+
+def own_text(page):
+    """What the page says itself: no AI sections, no FAQ, no box from the PDF. Sections are split by #."""
+    body = FACTS_RE.sub(" ", AI_SPAN_RE.sub(" ", HIDDEN_RE.sub(" ", page[page.find("</head>") + 1:])))
+    return " # ".join(plain(c).replace("#", " ") for c in CARD_HTML.findall(body) if not FAQ_HEAD.search(c))
+
+
+def missing_details(page):
+    """Details this page does not give. "The notification does not specify the fee" counts as given."""
+    text = own_text(page)
+    silent = " ".join(NOT_GIVEN.findall(text)).lower()
+    return [k for k, (_, _, says) in DETAILS.items() if k not in silent and not says.search(text)]
+
+
 def rupees(amount):
     """25500 -> Rs. 25,500 (Indian grouping)."""
     digits = str(amount)
@@ -552,7 +582,7 @@ def show_facts(page):
     """Put salary and address read from the official PDF on the page, so the schema matches it."""
     job = JOB_URL_RE.search(page)
     facts = FACTS.get(job.group(1)) if job else None
-    if not facts or not (facts.get("salary") or facts.get("address")):
+    if not facts or not any(facts.get(k) for k in ("salary", "address", "lines")):
         return page
     bare = FACTS_RE.sub("", page)
     rows = []
@@ -565,12 +595,17 @@ def show_facts(page):
     if address:
         parts = [address["street"], address.get("city"), address.get("state")]
         rows.append(("Office Address", ", ".join(x for x in parts if x) + " - " + address["pin"]))
-    if not rows:
-        return page
     questions = {"Pay Scale": "What is the monthly pay for this recruitment?",
                  "Office Address": "What is the address of the recruiting office?"}
+    lines = facts.get("lines") or {}
+    for key in missing_details(bare) if lines else ():
+        if lines.get(key):
+            rows.append((DETAILS[key][0], lines[key]))
+            questions[DETAILS[key][0]] = DETAILS[key][1]
+    if not rows:
+        return page
     faqs = "".join('<p style="padding:8px 14px 0;margin:0"><strong>%s</strong><br>%s, as written in the official '
-                   "notification.</p>" % (questions[k], html.escape(v, quote=False)) for k, v in rows)
+                   "notification.</p>" % (questions[k], html.escape(v.rstrip(" .;"), quote=False)) for k, v in rows)
     box = ('<!--TSJ_FACTS--><section class="sec-card"><div class="sec-head"><h2>From the Official Notification</h2></div>'
            '<div class="sec-body"><table class="kv-table">%s</table>%s<p style="padding:8px 14px;margin:0">'
            '<a href="%s" target="_blank" rel="noopener noreferrer">Official notification (PDF)</a></p></div></section>'

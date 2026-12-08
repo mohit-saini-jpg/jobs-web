@@ -12,9 +12,8 @@ PC se SR upload --> Merge SR -----------+
 07:00  Auto Update Jobs  --> saare pages, sitemap, version banata hai ("Auto v..." = deploy)
                                         |
                                         +--> Check Broken Links --> _redirects
-09:30  AI Content Enrichment  --> job pages me AI section likhta hai
-         (Expert Analysis, Who Should Apply, Preparation Tips, Salary Insights,
-          Job Profile, Selection Strategy, FAQ)
+09:30  AI Content Enrichment  --> har khuli job ka page dekhta hai, jo miss hai
+         (umar, fees, yogyata, selection, salary, address) wo official PDF se bharta hai
                                         |
 13:00  AI HTML Patcher (Enrichment ke baad)
          1. purana step: patch_ai_html.py
@@ -44,8 +43,8 @@ dekhta hai ki koi rozana wala kaam chhoot to nahi gaya.
 
 ## AI HTML Patcher ke baare me
 
-Live site par dikhne wale AI section `AI Content Enrichment` (`ai_html_enricher.py`)
-likhta hai, Patcher nahi. Patcher ka purana step (`patch_ai_html.py`) AI data
+Purane AI section `ai_html_enricher.py` ne likhe the. 8 December 2026 se wo nahi chalta:
+bina PDF dekhe galat yogyata likh deta tha. Patcher ka purana step (`patch_ai_html.py`) AI data
 `Complete_Jobs_Full_Data.json` me dhoondhta hai, jahan wo nahi hota, isliye dekhe
 gaye run me 0 page badle.
 
@@ -54,8 +53,7 @@ gaye run me 0 page badle.
 - Scraper: 5 December ke baad safal nahi (60 minute limit). Fix: 150 minute.
 - Auto Update `qualification/` ke naye pages commit nahi karta tha (sitemap me 404). Theek.
 - Auto Update ki time limit 25 se 60 minute.
-- Enrichment pehle ki tarah dono AI model use karta hai. `GROQ_API_KEY_FACTS` na ho to Patcher ke
-  PDF step ko kam limit milti hai.
+- Enrichment aur Patcher dono official PDF padhte hain, alag AI model se, isliye limit alag hai.
 - Patcher ka commit alag deploy nahi karta; uske pages agle Auto Update ke saath live hote hain.
 - Scraper ke dauran SR upload aaye to ab dono ka data bachta hai.
 - Notification: har 10 minute set hai, din me lagbhag 2 baar chalta hai.

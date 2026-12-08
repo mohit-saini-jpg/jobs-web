@@ -47,6 +47,7 @@ Nothing changes on the live site until this branch is merged into `main`, pushed
 - Not yet run against real PDFs or the real AI.
 
 ## 8 December 2026
+- AI Content Enrichment no longer writes articles. It checks each open job page and fills what is missing from the official PDF, in the PDF's own words.
 - Closed jobs are no longer rewritten as articles by `ai_html_enricher.py`. Indexing API: only open `JobPosting` pages.
 - `view.html?section=` and `education-detail.html?section=` lead to their own page again (rules removed from `vercel.json`).
 - AI text: sentences with an age, fee, date or vacancy figure that the notification does not give are dropped; one visible AI label.
