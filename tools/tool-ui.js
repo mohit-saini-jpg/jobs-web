@@ -286,7 +286,7 @@
   var start = 0;
   groups.forEach(function (group, i) {
     if (/filter/i.test(group.name)) start = i;
-    button(group.name.replace(/\s*(Karein|Adjustments?)\s*$/i, '').trim(), function () {
+    button(group.name.replace(/\s*(\(Advanced\)|Karein|Adjust(ments?)?)\s*$/i, '').trim(), function () {
       show(i);
       /* bring the chosen options up to just under the preview */
       var gap = column.getBoundingClientRect().top - preview.getBoundingClientRect().bottom;
