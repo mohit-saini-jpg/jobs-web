@@ -363,6 +363,11 @@ def _sync_unified_fja(old_data, new_data):
         print("    [unified] fresh run empty — keeping existing unified data")
         return (old_data or {}), stats
 
+    # A run that lost most of the jobs was cut off or blocked; it must not delete them.
+    if len(old_jobs) > 200 and len(new_jobs) < len(old_jobs) / 2:
+        print(f"::warning::FJA run found only {len(new_jobs)} jobs (had {len(old_jobs)}) — keeping existing data")
+        return old_data, stats
+
     # Apply title dedup to the incoming fresh payload (safety — scraper should
     # have already done this, but belt-and-suspenders costs nothing here).
     new_jobs, url_remap = _title_dedup(new_jobs)
@@ -431,6 +436,12 @@ def _sync_unified_fja(old_data, new_data):
 
 
 def _sync_sections(old_data, new_data, label):
+    # A failed or cut off scrape must not empty the stored data.
+    had, got = (_count_sections(d) if isinstance(d, dict) else 0 for d in (old_data, new_data))
+    if had > 50 and got < had / 2:
+        print(f"::warning::{label} run found only {got} items (had {had}) — keeping existing data")
+        return old_data, {"added": 0, "removed": 0, "unchanged": had}
+
     if not isinstance(new_data, dict) or "sections" not in new_data:
         return new_data, {"added": 0, "removed": 0, "unchanged": 0}
 

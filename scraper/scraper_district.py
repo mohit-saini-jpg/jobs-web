@@ -1669,9 +1669,12 @@ def _detect_no_jobs_page(soup, category: str) -> bool:
         "enable javascript", "enable cookies", "are you human",
         "robot", "bot detected",
     ]
+    # A page that shows the job list is not a block page. A job named "Robotics ..."
+    # used to cause a 30 second wait on every district that listed it.
+    has_list = soup.select_one('a[href*="/articles/"]') is not None
     for signal in block_signals:
-        if signal in page_text:
-            print(f"  [WARN] Block/Captcha page detected — waiting...")
+        if not has_list and signal in page_text:
+            print(f"  [WARN] Block/Captcha page detected ({signal}) — waiting...")
             smart_delay("crawl", extra=25)
             return False  # Skip nahi karo — retry karega
 

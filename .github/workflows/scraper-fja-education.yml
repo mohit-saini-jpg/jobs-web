@@ -53,7 +53,7 @@ jobs:
     needs: guard
     if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
-    # The district listings alone take about 45 minutes; 60 cut every run short.
+    # A normal run takes about 40 minutes; the rest is room for a slow source site.
     timeout-minutes: 150
     permissions:
       contents: write
@@ -88,6 +88,7 @@ jobs:
 
       # ── STEP: Unified FJA (qualification + state + district in one pass) ──
       - name: 🕷️ Run Unified FJA scraper
+        timeout-minutes: 110
         working-directory: scraper
         run: python -u scraper_unified_fja.py
 
@@ -117,12 +118,16 @@ jobs:
           fi
 
       # ── STEP: Education jobs ────────────────────────────────────────────
+      # Runs even when the FJA scraper failed: the two sources are independent.
       - name: 🕷️ Run Education scraper
+        id: edu
+        if: ${{ !cancelled() }}
         working-directory: scraper
         run: python -u scraper_education.py
 
       - name: 💾 Commit + push (Education)
         id: commit_edu
+        if: ${{ !cancelled() && steps.edu.outcome == 'success' }}
         run: |
           # An SR upload may have landed while the scraper ran (it can take 2 hours).
           git fetch -q --depth=1 origin main
@@ -154,7 +159,7 @@ jobs:
       # kept seeing yesterday's order/content until the next unrelated push
       # or the 7 AM cron. Explicitly dispatching here closes that gap.
       - name: 🚀 Trigger site regeneration (auto-update-jobs.yml)
-        if: steps.commit_fja.outputs.pushed == 'true' || steps.commit_edu.outputs.pushed == 'true'
+        if: ${{ !cancelled() && (steps.commit_fja.outputs.pushed == 'true' || steps.commit_edu.outputs.pushed == 'true') }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run auto-update-jobs.yml
