@@ -183,10 +183,10 @@ def apply_to_pages(facts):
 def main():
     preview = "--preview" in sys.argv
     key = os.environ.get("GROQ_API_KEY", "").strip()
+    if not key and (preview or sys.stdin.isatty()):  # a person is at the keyboard
+        key = getpass.getpass("Groq API key (typing stays hidden), then Enter: ").strip()
     if not key and not preview:
         apply_to_pages(S.load_facts())
-    if not key and preview:
-        key = getpass.getpass("Groq API key (typing stays hidden), then Enter: ").strip()
     if not key:
         print("GROQ_API_KEY not set; nothing to do")
         return
@@ -197,6 +197,7 @@ def main():
         if read >= limit:
             break
         read += 1
+        print("%d/%d %s" % (read, limit, slug[:60]), flush=True)
         entry = {"pdf": url, "checked": S.TODAY}
         try:
             extract = relevant_lines(pdf_text(url))

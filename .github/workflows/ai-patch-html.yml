@@ -1,6 +1,7 @@
 # ══════════════════════════════════════════════════════════════════
 # FILE: .github/workflows/ai-patch-html.yml
-# PURPOSE: salary, office address (with PIN) and their FAQs, read from each\n#          open job's official notification PDF, added to the job page
+# PURPOSE: AI data existing HTML pages mein inject karo, aur
+#          salary, office address (with PIN) and their FAQs, read from each\n#          open job's official notification PDF, added to the job page
 # TRIGGER: ai-nightly.yml complete hone ke baad automatically
 #          Ya manually run karo
 # ══════════════════════════════════════════════════════════════════
@@ -25,6 +26,10 @@ on:
   # Manual trigger bhi
   workflow_dispatch:
     inputs:
+      slug:
+        description: 'Single slug test (blank = all AI jobs)'
+        required: false
+        default: ''
       limit:
         description: 'How many notification PDFs to read'
         required: false
@@ -81,6 +86,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      - name: 🔧 Patch AI content into HTML files
+        env:
+          SLUG: ${{ github.event.inputs.slug || '' }}
+        run: |
+          if [ -n "$SLUG" ]; then
+            python3 patch_ai_html.py --slug "$SLUG"
+          else
+            python3 patch_ai_html.py
+          fi
 
       # GROQ_API_KEY_FACTS is a second key, so the nightly enrichment does not
       # use up the tokens this step needs. Without it the main key is used.
