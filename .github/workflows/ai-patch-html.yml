@@ -37,9 +37,10 @@ on:
 
 concurrency:
   group: ai-patch-html
-  # Same reasoning as ai-nightly.yml — false lets one stuck/orphaned run
-  # permanently block every future trigger with no visible error.
-  cancel-in-progress: true
+  # false: reading the PDFs takes up to 75 minutes, and a second trigger (cron,
+  # dispatcher, workflow_run) must wait for it, not throw its work away. The job
+  # time limit stops a stuck run from blocking later ones.
+  cancel-in-progress: false
 
 jobs:
   # Prevents a late-firing native `schedule` event from redoing today's
