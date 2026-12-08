@@ -1,7 +1,8 @@
 # ══════════════════════════════════════════════════════════════════
 # FILE: .github/workflows/ai-patch-html.yml
 # PURPOSE: AI data existing HTML pages mein inject karo, aur
-#          salary, office address (with PIN) and their FAQs, read from each\n#          open job's official notification PDF, added to the job page
+#          salary, office address (with PIN) and their FAQs, read from each
+#          open job's official notification PDF, added to the job page
 # TRIGGER: ai-nightly.yml complete hone ke baad automatically
 #          Ya manually run karo
 # ══════════════════════════════════════════════════════════════════
@@ -101,6 +102,8 @@ jobs:
       # GROQ_API_KEY_FACTS is a second key, so the nightly enrichment does not
       # use up the tokens this step needs. Without it the main key is used.
       - name: 🔎 Read salary and address from official PDFs, update pages
+        # A problem here must not stop the commit of the step above.
+        continue-on-error: true
         timeout-minutes: 75
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY_FACTS || secrets.GROQ_API_KEY }}
@@ -110,11 +113,14 @@ jobs:
           python3 scripts/extract_facts.py --limit "$LIMIT"
 
       - name: 💾 Commit patched HTML
+        env:
+          SLUG: ${{ github.event.inputs.slug || '' }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add jobs/ data/job-facts.json
+          git add jobs/
+          git add data/job-facts.json 2>/dev/null || true
 
           if git diff --staged --quiet; then
             echo "No HTML changes (all pages already up-to-date)"
@@ -126,16 +132,22 @@ jobs:
           git commit -m "🤖 AI patched: ${PATCHED} HTML pages updated | ${DATE_IST} IST [skip ci]"
 
           # Robust push: rebase onto latest origin/main and retry if another
-          # workflow pushed meanwhile; on same-file conflict our patched version
-          # wins while remote's other work is still merged in.
+          # workflow pushed meanwhile.
           push_ok=0
           for i in 1 2 3 4 5; do
             if git push origin main; then push_ok=1; break; fi
             echo "push rejected (attempt $i/5) — syncing with origin/main…"
             git fetch origin main || true
             if ! git rebase origin/main; then
+              # Pages were rebuilt meanwhile: take them and put our content on again.
               git rebase --abort 2>/dev/null || true
-              git merge -X ours --no-edit origin/main || true
+              cp data/job-facts.json /tmp/job-facts.json
+              git reset -q --hard origin/main
+              cp /tmp/job-facts.json data/job-facts.json
+              python3 patch_ai_html.py ${SLUG:+--slug "$SLUG"}
+              python3 scripts/extract_facts.py --apply-only
+              git add jobs/ data/job-facts.json
+              git commit -m "🤖 AI patched: ${PATCHED} HTML pages updated | ${DATE_IST} IST [skip ci]" || true
             fi
             sleep 4
           done

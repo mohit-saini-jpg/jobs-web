@@ -154,7 +154,7 @@ jobs:
           TPD_LIMIT:             '200000'
           TPD_SAFETY:            '0.88'
           RPD_RESERVE:           '40'
-          ALLOW_MODEL_SPILLOVER: ${{ secrets.GROQ_API_KEY_FACTS != '' && 'true' || 'false' }}
+          ALLOW_MODEL_SPILLOVER: 'true'
           FORCE_REGEN:   ${{ github.event.inputs.force || 'false' }}
           JOBS_DIR:      'jobs'
         run: |

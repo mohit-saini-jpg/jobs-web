@@ -29,6 +29,7 @@ FACTS_FILE = S.FACTS_FILE
 MODEL = os.environ.get("FACTS_MODEL", "openai/gpt-oss-20b")
 OFFICIAL = (".gov.in", ".nic.in", ".ac.in", ".edu.in", ".res.in")
 MAX_PDF = 8 * 1024 * 1024
+MAX_MINUTES = 60  # below the workflow's 75, so what was read always reaches the pages
 KEYWORDS = re.compile(r"pay\s*scale|pay\s*level|pay\s*matrix|salary|remuneration|stipend|emolument|honorarium|"
                       r"consolidated|वेतन|मानदेय|pin\s*code|address|\b[1-8]\d{2}\s?\d{3}\b", re.I)
 PROMPT = """From this extract of an Indian government job notification, copy facts. Never guess or calculate.
@@ -106,7 +107,9 @@ def candidates(done):
     found = []
     for path in glob.glob("jobs/*/index.html"):
         slug = path.replace("\\", "/").split("/")[1]
-        if slug in done:
+        old = done.get(slug)
+        # A site that was down is tried again on later days, three times at most.
+        if old and not (old.get("error") and old.get("tries", 1) < 3 and old.get("checked") != S.TODAY):
             continue
         with open(path, encoding="utf-8", errors="ignore") as f:
             page = f.read()
@@ -156,8 +159,9 @@ def ask(extract, key, retry=3):
 
 def save(facts):
     os.makedirs(os.path.dirname(FACTS_FILE), exist_ok=True)
-    with open(FACTS_FILE, "w", encoding="utf-8", newline="\n") as f:
+    with open(FACTS_FILE + ".tmp", "w", encoding="utf-8", newline="\n") as f:
         json.dump(facts, f, ensure_ascii=False, indent=0, sort_keys=True)
+    os.replace(FACTS_FILE + ".tmp", FACTS_FILE)  # a killed run never leaves half a file
 
 
 def apply_to_pages(facts):
@@ -181,7 +185,11 @@ def apply_to_pages(facts):
 
 
 def main():
+    if "--apply-only" in sys.argv:
+        return apply_to_pages(S.load_facts())
+    import pypdf, requests  # noqa: F401,E401  missing packages must stop here, not fail every job
     preview = "--preview" in sys.argv
+    stop_at = time.time() + MAX_MINUTES * 60
     key = os.environ.get("GROQ_API_KEY", "").strip()
     if not key and (preview or sys.stdin.isatty()):  # a person is at the keyboard
         key = getpass.getpass("Groq API key (typing stays hidden), then Enter: ").strip()
@@ -194,7 +202,7 @@ def main():
     facts = S.load_facts()
     read = salary = address = 0
     for slug, url in candidates(facts):
-        if read >= limit:
+        if read >= limit or (time.time() > stop_at and not preview):
             break
         read += 1
         print("%d/%d %s" % (read, limit, slug[:60]), flush=True)
@@ -221,6 +229,7 @@ def main():
                 time.sleep(8)  # free tier: stay under the per-minute token limit
         except Exception as error:  # one bad PDF must not stop the run
             entry["error"] = str(error)[:120]
+            entry["tries"] = (facts.get(slug) or {}).get("tries", 0) + 1
         if preview and (entry.get("error") or len(entry) == 2):
             print("\n%s\n  %s" % (slug, entry.get("error") or "nothing accepted (or the PDF has no readable text)"))
         facts[slug] = entry

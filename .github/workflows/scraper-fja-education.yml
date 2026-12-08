@@ -94,7 +94,10 @@ jobs:
       - name: 💾 Commit + push (Unified FJA)
         id: commit_fja
         run: |
-          cp scraper/Complete_Jobs_Full_Data.json Complete_Jobs_Full_Data.json
+          # An SR upload may have landed while the scraper ran (it can take 2 hours).
+          git fetch -q --depth=1 origin main
+          git reset -q --hard origin/main
+          python scraper/keep_latest_sr.py
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add Complete_Jobs_Full_Data.json
@@ -103,12 +106,14 @@ jobs:
             echo "pushed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "🕷️ FJA scraper update ($(TZ='Asia/Kolkata' date '+%Y-%m-%d %H:%M') IST)"
+            pushed=false
             for i in 1 2 3; do
-              git push origin main && break
+              if git push origin main; then pushed=true; break; fi
               echo "push retry $i…"
-              git pull --rebase origin main || break
+              git pull --rebase origin main || { git rebase --abort; break; }
             done
-            echo "pushed=true" >> "$GITHUB_OUTPUT"
+            echo "pushed=$pushed" >> "$GITHUB_OUTPUT"
+            [ "$pushed" = "true" ] || echo "::error::Scraped data could not be pushed"
           fi
 
       # ── STEP: Education jobs ────────────────────────────────────────────
@@ -119,7 +124,10 @@ jobs:
       - name: 💾 Commit + push (Education)
         id: commit_edu
         run: |
-          cp scraper/Complete_Jobs_Full_Data.json Complete_Jobs_Full_Data.json
+          # An SR upload may have landed while the scraper ran (it can take 2 hours).
+          git fetch -q --depth=1 origin main
+          git reset -q --hard origin/main
+          python scraper/keep_latest_sr.py
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add Complete_Jobs_Full_Data.json
@@ -128,12 +136,14 @@ jobs:
             echo "pushed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "🕷️ Education scraper update ($(TZ='Asia/Kolkata' date '+%Y-%m-%d %H:%M') IST)"
+            pushed=false
             for i in 1 2 3; do
-              git push origin main && break
+              if git push origin main; then pushed=true; break; fi
               echo "push retry $i…"
-              git pull --rebase origin main || break
+              git pull --rebase origin main || { git rebase --abort; break; }
             done
-            echo "pushed=true" >> "$GITHUB_OUTPUT"
+            echo "pushed=$pushed" >> "$GITHUB_OUTPUT"
+            [ "$pushed" = "true" ] || echo "::error::Scraped data could not be pushed"
           fi
 
       # PERMANENT NOTE (2026-07-13): pushes made with the default GITHUB_TOKEN

@@ -69,6 +69,7 @@ jobs:
         run: python3 seo_guardian.py --full-scan
 
       - name: Clean pages and correct structured data
+        continue-on-error: true
         run: python3 scripts/clean_pages.py
 
       - name: 📤 Commit & push heals (if any)

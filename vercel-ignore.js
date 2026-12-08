@@ -16,6 +16,7 @@ const SKIP = [
   /Merge SR upload \(/,
   /AI HTML: \d+ pages enriched/,
   /AI enriched: \d+ HTML pages/,
+  /AI patched: \d+ HTML pages/,
 ];
 
 const subject = (process.env.VERCEL_GIT_COMMIT_MESSAGE || '').split('\n')[0];

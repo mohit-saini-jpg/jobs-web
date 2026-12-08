@@ -22,8 +22,17 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 _OPENER = urllib.request.build_opener(_NoRedirect)
 
 
-def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "tsj-seo-health/1.0"})
+def get(url, tries=3):
+    """(status, headers, body). One lost connection is not a problem of the site."""
+    for _ in range(tries):
+        answer = get_once(url)
+        if answer[0] and answer[0] < 500:
+            break
+    return answer
+
+
+def get_once(url):
+    req =urllib.request.Request(url, headers={"User-Agent": "tsj-seo-health/1.0"})
     try:
         with _OPENER.open(req, timeout=30) as r:
             return r.status, r.headers, r.read().decode("utf-8", "replace")

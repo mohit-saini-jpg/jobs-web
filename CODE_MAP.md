@@ -88,6 +88,7 @@ SEO Guardian ke zariye chalta hai.
 | `scraper/fja_parse_helpers.py` | common parsing | HTML -> fields | upar ke scrapers, `scraper_sarkari.py` | sabhi FJA field galat |
 | `scraper/scraper_merge.py` | sab data ek file me | temp files -> `Complete_Jobs_Full_Data.json` | har scraper, merge-sr | **poora data** mit ya dohra sakta hai |
 | `scraper/merge_sr_upload.py` | PC upload merge | `merged_sarkari_data.json` -> main data | merge-sr | SR jobs gayab |
+| `scraper/keep_latest_sr.py` | scraper ke dauran aaya SR upload bachata hai | scraper ki copy + repo ki copy -> main data | scraper workflow | SR jobs purane ho sakte hain |
 | `scraper_sarkari.py` | 3 sarkari sites ka scraper, **aapke PC par** | websites -> `merged_sarkari_data.json`, `sr_cache.json` | aap khud; repo ke kisi workflow se nahi | SR data |
 
 ### 3.2 Pages banana
