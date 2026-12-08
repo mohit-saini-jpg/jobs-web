@@ -79,5 +79,5 @@
 </div>
 </div></main>
 <div id="site-footer"></div>
-<script>(function(){var h=fetch("/header.html",{cache:"no-store"}).then(function(r){return r.ok?r.text():null;}).catch(function(){return null;});document.addEventListener("DOMContentLoaded",function(){h.then(function(html){if(html){var el=document.getElementById("site-header");if(el)el.innerHTML=html;if(typeof window.__TSJ_INIT_HEADER==="function")window.__TSJ_INIT_HEADER();}}); fetch("/footer.html").then(function(r){return r.ok?r.text():null;}).then(function(fh){if(fh){var fe=document.getElementById("site-footer");if(fe)fe.innerHTML=fh;}});});})();</script>
+<script>(function(){var h=fetch("/header.html").then(function(r){return r.ok?r.text():null;}).catch(function(){return null;});document.addEventListener("DOMContentLoaded",function(){h.then(function(html){if(html){var el=document.getElementById("site-header");if(el)el.innerHTML=html;if(typeof window.__TSJ_INIT_HEADER==="function")window.__TSJ_INIT_HEADER();}}); fetch("/footer.html").then(function(r){return r.ok?r.text():null;}).then(function(fh){if(fh){var fe=document.getElementById("site-footer");if(fe)fe.innerHTML=fh;}});});})();</script>
 </body></html>

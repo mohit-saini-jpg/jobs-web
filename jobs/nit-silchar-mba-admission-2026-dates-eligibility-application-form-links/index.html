@@ -507,7 +507,7 @@ input, textarea, select { font-size: 1rem !important; }
   <script>
   (function(){
     // Start fetching header.html right now (before body even parses)
-    var _hp = fetch('/header.html', {cache:'no-store'})
+    var _hp = fetch('/header.html')
       .then(function(r){ return r.ok ? r.text() : null; })
       .catch(function(){ return null; });
     window.__headerPromise = _hp;
