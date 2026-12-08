@@ -5,7 +5,8 @@ build_unindexed_feed.py — the homepage card "Fresh & New : Just Added".
 
 The newest job pages that are still open, newest first, each with its last date.
 Pages Google has already indexed (data/gsc_index_state.json) give their place to
-pages that still need the link from the homepage.
+pages that still need the link from the homepage. On days with few new jobs older
+ones that are still open fill the card, so the homepage always has content for Google.
 
 Until 8 Dec 2026 the list was "not indexed, longest unchecked first", which filled
 the card with jobs that had closed months ago.
@@ -26,7 +27,6 @@ sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import seo_pages as S  # noqa: E402
 
 OUT_PATH = os.path.join(ROOT, 'data', 'unindexed_feed.json')
-FRESH_WINDOW_DAYS = 21
 MAX_ITEMS = 70
 MIN_DAYS_LEFT = 2
 
@@ -59,9 +59,8 @@ def open_job(slug, canonical_re=re.compile(r'<link\s+rel="canonical"\s+href="([^
 def main():
     first_seen = load('data/job-first-seen.json')
     indexed = {u for u, r in load('data/gsc_index_state.json').items() if isinstance(r, dict) and r.get('indexed') is True}
-    oldest = (date.fromisoformat(S.TODAY) - timedelta(days=FRESH_WINDOW_DAYS)).isoformat()
     slugs = sorted(((str(seen)[:10], slug) for slug, seen in first_seen.items()
-                    if oldest <= str(seen)[:10] <= S.TODAY and '/jobs/%s/' % slug not in indexed), reverse=True)
+                    if str(seen)[:10] <= S.TODAY and '/jobs/%s/' % slug not in indexed), reverse=True)
     items, titles = [], set()
     for seen, slug in slugs:
         job = open_job(slug)
@@ -77,8 +76,7 @@ def main():
         print('[fresh-feed] no open job found; keeping the old list')
         return 0
     with open(OUT_PATH, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump({'generated_at': datetime.now().isoformat(timespec='seconds'), 'window_days': FRESH_WINDOW_DAYS,
-                   'count': len(items), 'items': items}, f, ensure_ascii=False, separators=(',', ':'))
+        json.dump({'generated_at': datetime.now().isoformat(timespec='seconds'), 'count': len(items), 'items': items}, f, ensure_ascii=False, separators=(',', ':'))
     print('[fresh-feed] %d open jobs written, newest added %s' % (len(items), items[0]['added'] if items else '-'))
     return 0
 
