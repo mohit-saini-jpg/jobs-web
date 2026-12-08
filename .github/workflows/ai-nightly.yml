@@ -1,12 +1,9 @@
 # ══════════════════════════════════════════════════════════════════
 # FILE: .github/workflows/ai-nightly.yml
-# PURPOSE: HTML pages seedha read → Groq API → HTML mein AI write
-# JSON touch nahi karta
+# PURPOSE: har khuli job ka page dekho, jo jaankari miss hai wo official PDF se bharo
+#          (scripts/extract_facts.py). PDF me na ho to kuch nahi likhta.
 #
-# DEPLOY-STORAGE FIX: ai_html_enricher.py ka default tha "har 10 pages pe
-# git push" (PUSH_EVERY_CHECKPOINT=true) = ek run me 15-30 Vercel deployments
-# (har ek ~1.2 GB). Ab PUSH_EVERY_CHECKPOINT='false': poore run me SIRF EK
-# commit + EK push, end me => ek hi Vercel deployment.
+# Poore run me sirf ek commit aur ek push, end me.
 # ══════════════════════════════════════════════════════════════════
 name: 🌙 AI Content Enrichment (Nightly)
 
@@ -31,17 +28,9 @@ on:
   workflow_dispatch:
     inputs:
       run_limit:
-        description: 'Pages per run (default: 800; Groq daily token quota usually stops it earlier)'
-        default: '800'
+        description: 'How many notification PDFs to read (the Groq daily quota may stop it earlier)'
+        default: '150'
         required: false
-      force:
-        description: 'Force re-enrich already done pages'
-        type: boolean
-        default: false
-      slug:
-        description: 'Single slug test (blank = all)'
-        required: false
-        default: ''
 
 concurrency:
   group: ai-nightly
@@ -80,7 +69,7 @@ jobs:
   enrich:
     needs: guard
     runs-on: ubuntu-latest
-    timeout-minutes: 230       # 800 pages @ 4 RPM (~200 min) worst case + final commit/push headroom
+    timeout-minutes: 90
     permissions:
       contents: write
     if: needs.guard.outputs.skip != 'true'
@@ -122,7 +111,7 @@ jobs:
             echo "❌ Model not found/unavailable (HTTP 404) — the key itself may be fine, the"
             echo "   test model above was likely deprecated by Groq. Check"
             echo "   https://console.groq.com/docs/deprecations and update the model here"
-            echo "   AND in ai_html_enricher.py's MODEL_FALLBACK_CHAIN."
+            echo "   AND in FACTS_MODEL below."
             exit 1
           fi
           if [ "$HTTP_CODE" != "200" ]; then
@@ -131,73 +120,53 @@ jobs:
           fi
           echo "✅ Groq API key valid"
 
-      - name: 🤖 Run AI HTML Enricher
-        # Step cap < job cap, so the 'Final commit' step below (if: always())
-        # still gets time to push whatever was enriched even on a timeout.
-        timeout-minutes: 200
+      - name: 🔎 Check every open job page, fill what is missing from its official PDF
+        # Which page lacks what is decided per page (seo_pages.missing_details). Nothing is
+        # written that is not in the PDF. The old article writer (ai_html_enricher.py) is not
+        # run any more: it wrote eligibility from habit.
+        timeout-minutes: 75
         env:
-          GROQ_API_KEY:  ${{ secrets.GROQ_API_KEY }}
-          GROQ_MODEL:    'openai/gpt-oss-120b'
-          # Groq free plan (openai/gpt-oss-120b): 30 RPM, 1,000 req/day, 8K tokens/min,
-          # 200K tokens/day. 4 RPM (15s) stays inside the 8K tokens/min limit; the script
-          # also reads Retry-After on any 429 and waits exactly (page never skipped), and
-          # stops cleanly when the daily token quota is exhausted (retry-after > 150s).
-          GROQ_SAFE_RPM: '4'
-          RUN_LIMIT:     ${{ github.event.inputs.run_limit || '800' }}
-          DAILY_LIMIT:   '800'          # < 1,000 req/day Groq cap, margin for retries
-          # *** THE FIX *** one commit + one push at the very end (=1 Vercel deploy)
-          PUSH_EVERY_CHECKPOINT: 'false'
-          # Quota guard (ai_html_enricher.py): counts tokens from each response and
-          # stops/spills over to gpt-oss-20b (its own separate daily quota) at 88% of
-          # 200K tokens/day per model - i.e. BEFORE Groq ever returns a 429 - then
-          # commits + deploys once.
-          TPD_LIMIT:             '200000'
-          TPD_SAFETY:            '0.88'
-          RPD_RESERVE:           '40'
-          ALLOW_MODEL_SPILLOVER: 'true'
-          FORCE_REGEN:   ${{ github.event.inputs.force || 'false' }}
-          JOBS_DIR:      'jobs'
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          FACTS_MODEL: 'openai/gpt-oss-120b'   # its own daily quota; the Patcher uses gpt-oss-20b
+          LIMIT: ${{ github.event.inputs.run_limit || '150' }}
         run: |
-          SLUG="${{ github.event.inputs.slug }}"
-          if [ -n "$SLUG" ]; then
-            python3 ai_html_enricher.py --slug "$SLUG"
-          else
-            python3 ai_html_enricher.py
-          fi
+          pip install --quiet requests pypdf
+          python3 scripts/extract_facts.py --limit "$LIMIT"
 
       - name: 💾 Final commit
-        # always(): even if the enricher step timed out or failed midway, commit and
-        # push the pages already enriched (one single push = one single deployment).
+        # always(): pages filled before a timeout or error are still committed.
         if: ${{ always() }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add jobs/ .ai_progress_html.json 2>/dev/null || true
+          git add jobs/
+          git add data/job-facts.json 2>/dev/null || true
 
           if git diff --staged --quiet; then
             echo "No changes to commit"
             exit 0
           fi
 
-          PATCHED=$(git diff --staged --name-only | grep "index.html" | wc -l || echo "0")
-          DATE_IST=$(TZ='Asia/Kolkata' date '+%Y-%m-%d %H:%M')
-          git commit -m "🤖 AI enriched: ${PATCHED} HTML pages | ${DATE_IST} IST"
+          PATCHED=$(git diff --staged --name-only | grep -c "index.html" || true)
+          # vercel-ignore.js knows this message: no deployment of its own.
+          MSG="🤖 AI enriched: ${PATCHED} HTML pages | $(TZ='Asia/Kolkata' date '+%Y-%m-%d %H:%M') IST"
+          git commit -m "$MSG"
 
-          # Robust push: another workflow (regen / sitemap / version bump) may have
-          # pushed to main while we ran, causing a non-fast-forward rejection.
-          # Rebase our commit onto the latest origin and retry; on a same-file
-          # conflict fall back to a merge where our enriched version wins — remote's
-          # other work is still merged in, nothing is lost.
           push_ok=0
           for i in 1 2 3 4 5; do
             if git push origin main; then push_ok=1; break; fi
             echo "push rejected (attempt $i/5) — syncing with origin/main…"
             git fetch origin main || true
             if ! git rebase origin/main; then
-              echo "rebase conflict — falling back to merge (enriched version wins)"
+              # Pages were rebuilt meanwhile: take them and put the facts on again.
               git rebase --abort 2>/dev/null || true
-              git merge -X ours --no-edit origin/main || true
+              cp data/job-facts.json /tmp/job-facts.json
+              git reset -q --hard origin/main
+              cp /tmp/job-facts.json data/job-facts.json
+              python3 scripts/extract_facts.py --apply-only
+              git add jobs/ data/job-facts.json
+              git commit -m "$MSG" || true
             fi
             sleep 4
           done

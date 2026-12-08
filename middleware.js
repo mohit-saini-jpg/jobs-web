@@ -7,7 +7,9 @@
 // by build_redirect_map.py — so it never drifts out of sync.
 //
 // vercel.json redirects run BEFORE middleware, so the ~96 structural redirects
-// there take precedence; this handles everything else.
+// there take precedence; this handles everything else. Never put a path with
+// query-string rules (view.html, education-detail.html, job.html) in vercel.json:
+// it would hide those rules.
 //
 // It also answers known-permanently-removed paths (old expired job postings
 // with no successor page) with a real HTTP 410 Gone instead of letting them
@@ -86,6 +88,27 @@ function jobHtmlSlugTarget(searchParams) {
   return cleaned ? `/jobs/${encodeURIComponent(cleaned)}/` : null;
 }
 
+// view.html?section=X brought most of the Google clicks after the home page. The small
+// differences in how old links wrote the section ("12th Pass", "Top_20_Jobs") are ignored here.
+const VIEW_SECTIONS = {};
+const sectionKey = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+for (const key in QUERY_REDIRECTS) {
+  const m = key.match(/^\/view\.html\?section=([^;]+)$/);
+  if (m) VIEW_SECTIONS[sectionKey(m[1])] = QUERY_REDIRECTS[key];
+}
+Object.assign(VIEW_SECTIONS, {
+  importantcsclink: '/section/important-csc-link/',
+  top10jobs: '/section/top-20-jobs/',
+  '12thpass': '/section/12th-pass-jobs/',
+  itidiplomajobs: '/section/iti-jobs/',
+});
+
+function viewHtmlTarget(url) {
+  const section = VIEW_SECTIONS[sectionKey(url.searchParams.get('section') || '')];
+  if (section) return section;
+  return /resume/i.test(url.search) ? '/resume-maker/' : '/';
+}
+
 function gone() {
   return new Response('410 Gone — this page has been permanently removed.', {
     status: 410,
@@ -120,6 +143,7 @@ export default function middleware(request) {
       const jobDest = jobHtmlSlugTarget(url.searchParams);
       if (jobDest) return redirect(url.origin, jobDest, '');
     }
+    if (p === '/view.html') return redirect(url.origin, viewHtmlTarget(url), '');
   }
 
   // 1) exact map lookup — try as-is, then toggle the trailing slash

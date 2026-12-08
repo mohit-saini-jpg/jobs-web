@@ -196,7 +196,11 @@ async function main() {
         try {
           const r = JSON.parse(res.body)?.inspectionResult?.indexStatusResult || {};
           const isIndexed = r.verdict === 'PASS';
-          state[urlPath] = { indexed: isIndexed, verdict: r.verdict || null, lastChecked: new Date().toISOString() };
+          // coverage = Google's own reason ("Crawled - currently not indexed", ...); crawled = last Googlebot visit
+          state[urlPath] = {
+            indexed: isIndexed, verdict: r.verdict || null, lastChecked: new Date().toISOString(),
+            coverage: r.coverageState || null, crawled: (r.lastCrawlTime || '').slice(0, 10) || null,
+          };
           isIndexed ? indexed++ : unindexed++;
         } catch (e) {
           errors++;

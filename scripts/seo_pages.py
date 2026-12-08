@@ -16,6 +16,7 @@ import html
 import json
 import os
 import re
+from urllib.parse import quote
 
 BASE = "https://www.topsarkarijobs.com"
 BRAND = " | Top Sarkari Jobs"
@@ -61,11 +62,12 @@ def month_number(word):
     return next((i + 1 for i, m in enumerate(MONTHS) if word in (m, m[:3], m[:4])), 0)
 
 
-def last_date_shown(page):
-    """The latest date in the page's own "Last Date" box, or None."""
-    stat = STAT_RE.search(page)
+def dates_in(text):
+    """Every date written in the text, as 2026-12-31."""
+    text = re.sub(r"\b(20\d\d)-(\d\d)-(\d\d)\b", r"\3-\2-\1", text)
+    text = re.sub(r"\b(\d{1,2})([-/.])(\d{1,2}|[A-Za-z]{3})\2(2\d)\b(?![-/.]?\d)", r"\1\2\3\g<2>20\4", text)  # 24/10/26, 10-Dec-26
     found = []
-    for m in DATE_RE.finditer(html.unescape(stat.group(1)) if stat else ""):
+    for m in DATE_RE.finditer(text):
         g = m.groups()
         if g[0]:
             d, mo, y = int(g[0]), int(g[1]), int(g[2])
@@ -77,7 +79,53 @@ def last_date_shown(page):
             found.append(datetime.date(y, mo, d).isoformat())
         except ValueError:
             pass
-    return max(found) if found else None
+    return found
+
+
+def last_date_shown(page):
+    """The latest date in the page's own "Last Date" box, or None."""
+    stat = STAT_RE.search(page)
+    return max(dates_in(html.unescape(stat.group(1))) if stat else [], default=None)
+
+
+# How a page without a date in that box says until when one can apply or walk in.
+ENDS = re.compile(r"last date|clos(?:es?|ing)\b|deadline|apply by|walk[\s-]*in|interview|applications? ends?", re.I)
+NOT_END = re.compile(r"notif|notice|advert|start|open|commenc|\bage\b|update|tenure|result|admit|reference|no\.", re.I)
+ONGOING = re.compile(r"\bevery\b|\beach\b|\bdaily\b|weekly|monthly|till\b.*\bfilled|until\b.*\bfilled|any working day|rolling|(?<![ap]m )(?<![ap]\.m\. )onwards|"
+                     r"days (?:from|of|after)", re.I)
+PAIR_RE = re.compile(r"<tr[^>]*>\s*<t[dh][^>]*>(.*?)</t[dh]>\s*<t[dh][^>]*>(.*?)</t[dh]>", re.S)
+SAID_RE = re.compile(r"(?:last date|closing date|deadline|walk[\s-]*in(?:[\s-]*interview)?|interview date)s?\b[^#.]{0,60}?(?=\d|"
+                     r"(?:%s))" % "|".join(m.title() for m in MONTHS), re.I)
+
+
+def closing_date(page):
+    """Until when one can apply: the "Last Date" box, else the latest last, walk-in or interview date on the page."""
+    boxed = last_date_shown(page)
+    if boxed:
+        return boxed
+    stat = STAT_RE.search(page)
+    if stat and ONGOING.search(stat.group(1)):
+        return None
+    body = FACTS_RE.sub(" ", AI_SPAN_RE.sub(" ", HIDDEN_RE.sub(" ", page[page.find("</head>") + 1:])))
+    found = []
+    for key, value in PAIR_RE.findall(body):
+        key, value = plain(key), plain(value)
+        if ENDS.search(key) and not NOT_END.search(key) and len(key) < 90:
+            if ONGOING.search(key + " " + value):
+                return None
+            found += dates_in(value)
+    text, rows = own_text(page), bool(found)
+    for m in SAID_RE.finditer(text):
+        # With dates in the tables, only a later "last date" (late fee, extension) still counts.
+        if re.search(r"soon|announce|exam", m.group(0), re.I) or (rows and not m.group(0).lower().startswith("last date")):
+            continue
+        said = text[m.start():m.end() + 45]
+        if ONGOING.search(said):
+            if rows:
+                continue
+            return None
+        found += dates_in(said)
+    return max(found, default=None)
 
 
 def digits_of(text):
@@ -127,6 +175,9 @@ def pay_from_tables(body):
     return (min(amounts), max(amounts)) if amounts else None
 
 
+UNDATED_DAYS = 30  # a job without any closing date counts as open this long
+
+
 def fix_job(job, visible, heading, pay, shown):
     """Return (new JobPosting or None, closed date or None)."""
     valid = str(job.get("validThrough") or "")[:10]
@@ -134,11 +185,11 @@ def fix_job(job, visible, heading, pay, shown):
         valid = shown
         job["validThrough"] = shown + "T23:59:00+05:30"
         job.pop("applicationDeadline", None)
+    posted = str(job.get("datePosted") or "")[:10]
     if re.fullmatch(r"\d{4}-\d{2}-\d{2}", valid):
         if valid < TODAY:
             return None, valid
-        if not date_shown(valid, visible):
-            posted = str(job.get("datePosted") or "")[:10]
+        if not shown and not date_shown(valid, visible):
             try:
                 backfilled = datetime.date.fromisoformat(posted) + datetime.timedelta(days=60)
             except ValueError:
@@ -146,6 +197,9 @@ def fix_job(job, visible, heading, pay, shown):
             if valid.endswith("-12-31") or valid == str(backfilled):
                 job.pop("validThrough", None)
                 job.pop("applicationDeadline", None)
+    oldest = datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=UNDATED_DAYS)
+    if not job.get("validThrough") and posted < oldest.isoformat():
+        return None, None  # nothing on the page says it is still open
 
     digits = digits_of(visible)
     # Salary comes only from the pay rows of the notification tables on this page.
@@ -214,7 +268,7 @@ def fix_schema(page):
     visible = plain(HIDDEN_RE.sub(" ", body))
     seen = squash(visible)
     pay = pay_from_tables(body)
-    shown = last_date_shown(page)
+    shown = closing_date(page) if "JobPosting" in page else None
     h1 = H1_RE.search(page)
     heading = plain(h1.group(1)) if h1 else ""  # not the title: it is rewritten later
 
@@ -234,13 +288,13 @@ def fix_schema(page):
             node, closed = fix_job(node, visible, heading, pay, shown)
             if closed:
                 return '<!--TSJ_CLOSED "validThrough":"%s"-->\n' % closed
+            if not node:
+                return ""
         elif kind == "FAQPage":
             asked = [q for q in node.get("mainEntity") or []
                      if isinstance(q, dict) and squash(plain(str(q.get("name", "")))) in seen]
             figures = notification_figures(page)
             asked = [q for q in asked if not unproven(json.dumps(q, ensure_ascii=False), figures)]
-            if not asked:
-                return ""
             if not asked:
                 return ""
             node["mainEntity"] = asked
@@ -291,9 +345,25 @@ def notification_figures(page):
     return digits_of(plain(" ".join(cards + TABLE_RE.findall(body) + heads)))
 
 
+# Vacancies, fee, age and dates: the AI text wrote "21-30 saal" or "fee Rs. 500" from habit.
+FACT_WORD = re.compile(r"vacanc|\bposts?\b|\bfees?\b|\bage\b|years old|\bsaal\b|last date|deadline|apply by|\bdate\b|"
+                       r"₹|\bRs\b|रिक्ति|शुल्क|आयु|तिथि|पद", re.I)
+FACT_NUMBER = re.compile(r"(?<![\w.,/])\d[\d,]*(?![\w/%+]|\s*(?:%|percent|marks|minutes|questions|wpm))")
+
+
+def made_up_fact(sentence, figures):
+    """Does this sentence give a vacancy count, fee, age or date figure the notification does not?"""
+    if not FACT_WORD.search(sentence):
+        return False
+    numbers = [int(n.replace(",", "")) for n in FACT_NUMBER.findall(sentence)]
+    return any(n >= 10 and not 2015 <= n <= 2035 and not has_number(n, figures) for n in numbers)
+
+
 def unproven(text, figures, any_amount=False):
     """Does this text give a pay figure that the notification does not?"""
     if any(not has_number(n, figures) for pair in filled_in(text) for n in pair):
+        return True
+    if any_amount and any(made_up_fact(s, figures) for s in SENTENCE_RE.split(text)):
         return True
     if any_amount and SALARY_WORD.search(text):
         for amount in AMOUNT.findall(text):
@@ -331,7 +401,13 @@ def drop_made_up_salary(page):
         return new if plain(re.sub(r"<h2.*?</h2>", " ", new, flags=re.S)) else ""
 
     page = SALARY_SECTION_RE.sub(lambda m: "" if unproven(plain(m.group(0)), figures, True) else m.group(0), page)
-    page = AI_SPAN_RE.sub(lambda m: m.group(1) + CARD_HTML.sub(card, m.group(2)) + m.group(3), page)
+    def ai_text(m):
+        # A question goes together with its answer; after that single sentences are checked.
+        text = FAQ_ITEM_RE.sub(lambda q: closing_tags(q.group(0)) if unproven(plain(q.group(0)), figures, True)
+                               else q.group(0), m.group(2))
+        return m.group(1) + CARD_HTML.sub(card, text) + m.group(3)
+
+    page = AI_SPAN_RE.sub(ai_text, page)
     page = FAQ_ITEM_RE.sub(lambda m: closing_tags(m.group(0)) if unproven(plain(m.group(0)), figures) else m.group(0), page)
 
     # Intro lines above the first section, and the description tags.
@@ -519,6 +595,36 @@ def load_facts():
 FACTS = load_facts()
 
 
+# Details a job page should give: (row title, question, how the page or the notification says it).
+# [^#] keeps a match inside one section of own_text().
+DETAILS = {
+    "age": ("Age Limit", "What is the age limit?",
+            re.compile(r"\bage\b[^#]{0,120}?(?:\d\d|(?:twenty|thirty|forty|fifty|sixty)\b)|\d\d\s*(?:years?|yrs)[^#]{0,40}\bage\b|no (?:upper )?age|\bage limit\W{0,4}(?:is )?(?:not applicable|as per)|आयु[^#]{0,80}\d\d", re.I)),
+    "fee": ("Application Fee", "What is the application fee?",
+            re.compile(r"\bfees?\b(?! online, if)[^#]{0,120}?(?:\d{2,}|\bnil\b|\bno\b|exempt|\bfree\b)|\bno (?:application |exam\w* )?fee|शुल्क[^#]{0,80}\d", re.I)),
+    "qualification": ("Qualification", "What qualification is required?",
+                      re.compile(r"qualification|\bdegree\b|diploma|\bpass(?:ed)?\b|graduat|matric|\bM\.?\s?Sc|\bB\.?\s?Tech|"
+                                 r"\bMBBS|\bMD\b|\bPh\.?\s?D|\bITI\b|योग्यता|उत्तीर्ण", re.I)),
+    "selection": ("Selection Process", "How will candidates be selected?",
+                  re.compile(r"interview|written (?:test|exam)|\bmerit\b|shortlist|skill test|selected (?:through|on|based|via)|"
+                             r"computer based test|scrutiny|screening|physical (?:test|efficiency|standard)|medical (?:fitness )?exam|साक्षात्कार|मेरिट|लिखित परीक्षा", re.I)),
+}
+NOT_GIVEN = re.compile(r"(?:does|do) not (?:specify|mention|give|print|state)[^.#]*", re.I)
+
+
+def own_text(page):
+    """What the page says itself: no AI sections, no FAQ, no box from the PDF. Sections are split by #."""
+    body = FACTS_RE.sub(" ", AI_SPAN_RE.sub(" ", HIDDEN_RE.sub(" ", page[page.find("</head>") + 1:])))
+    return " # ".join(plain(c).replace("#", " ") for c in CARD_HTML.findall(body) if not FAQ_HEAD.search(c))
+
+
+def missing_details(page):
+    """Details this page does not give. "The notification does not specify the fee" counts as given."""
+    text = own_text(page)
+    silent = " ".join(NOT_GIVEN.findall(text)).lower()
+    return [k for k, (_, _, says) in DETAILS.items() if k not in silent and not says.search(text)]
+
+
 def rupees(amount):
     """25500 -> Rs. 25,500 (Indian grouping)."""
     digits = str(amount)
@@ -531,7 +637,7 @@ def show_facts(page):
     """Put salary and address read from the official PDF on the page, so the schema matches it."""
     job = JOB_URL_RE.search(page)
     facts = FACTS.get(job.group(1)) if job else None
-    if not facts or not (facts.get("salary") or facts.get("address")):
+    if not facts or not any(facts.get(k) for k in ("salary", "address", "lines")):
         return page
     bare = FACTS_RE.sub("", page)
     rows = []
@@ -544,12 +650,17 @@ def show_facts(page):
     if address:
         parts = [address["street"], address.get("city"), address.get("state")]
         rows.append(("Office Address", ", ".join(x for x in parts if x) + " - " + address["pin"]))
-    if not rows:
-        return page
     questions = {"Pay Scale": "What is the monthly pay for this recruitment?",
                  "Office Address": "What is the address of the recruiting office?"}
+    lines = facts.get("lines") or {}
+    for key in missing_details(bare) if lines else ():
+        if lines.get(key):
+            rows.append((DETAILS[key][0], lines[key]))
+            questions[DETAILS[key][0]] = DETAILS[key][1]
+    if not rows:
+        return page
     faqs = "".join('<p style="padding:8px 14px 0;margin:0"><strong>%s</strong><br>%s, as written in the official '
-                   "notification.</p>" % (questions[k], html.escape(v, quote=False)) for k, v in rows)
+                   "notification.</p>" % (questions[k], html.escape(v.rstrip(" .;"), quote=False)) for k, v in rows)
     box = ('<!--TSJ_FACTS--><section class="sec-card"><div class="sec-head"><h2>From the Official Notification</h2></div>'
            '<div class="sec-body"><table class="kv-table">%s</table>%s<p style="padding:8px 14px;margin:0">'
            '<a href="%s" target="_blank" rel="noopener noreferrer">Official notification (PDF)</a></p></div></section>'
@@ -585,13 +696,62 @@ def add_address(page):
             target["addressLocality"] = address["city"]
         if address.get("state"):
             target["addressRegion"] = address["state"]
-        text = json.dumps(node, ensure_ascii=False).replace("</", "<\\/")
+        place["address"] = dict(sorted(target.items()))  # same order on every run
+        text =json.dumps(node, ensure_ascii=False).replace("</", "<\\/")
         return '<script type="application/ld+json">%s</script>\n' % text
 
     return LD_RE.sub(block, page)
 
 
+AI_MARKER = "<!-- tsj-ai-enriched -->"
+AI_NOTE = ('<p class="ai-note" style="margin:10px 14px 4px;font-size:.82rem;color:#475569">Neeche ki jaankari AI ki '
+           "madad se likhi gayi hai. Apply karne se pehle official notification zaroor dekhein.</p>\n")
+
+
+def label_ai_text(page):
+    """One visible line above the first AI-written section."""
+    bare = page.replace(AI_NOTE, "")
+    at = bare.find(AI_MARKER)
+    span = AI_SPAN_RE.search(bare)
+    if at < 0 or not span or not plain(span.group(2)):
+        return bare
+    return bare[:at] + AI_NOTE + bare[at:]
+
+
+MODE_RE = re.compile(r'(<div class="stat-val"[^>]*>)\s*Online\s*(</div>\s*<div class="stat-lbl">Apply Mode</div>)')
+
+
+def fix_apply_mode(page):
+    """"Online" was the default in the Apply Mode box, also on pages headed "Apply Offline"."""
+    h1 = H1_RE.search(page)
+    heading = plain(h1.group(1)) if h1 else ""
+    if re.search(r"\bonline\b", heading, re.I):
+        return page
+    mode = "Offline" if re.search(r"\bapply offline\b", heading, re.I) else \
+        "Walk-in" if re.search(r"\bwalk[\s-]?in\b", heading, re.I) else ""
+    return MODE_RE.sub(r"\g<1>%s\2" % mode, page) if mode else page
+
+
+# Claims nobody can check ("No.1", "100% verified", "bumper") in headings, schema and share texts.
+CLAIMS = [(old, new) for a, b in (
+    ("💡 100% Daily Verified Updates & Bumper Recruitment Notices", "💡 Roz naye updates"),
+    ("Various Posts (Bumper Bharti)", "Various Posts"),
+    ("Vacancies: Bumper Openings (Various Posts)", "Vacancies: Various Posts"),
+    ("Vacancies: Bumper Openings", "Vacancies: Various Posts"),
+    ("India's No.1 Sarkari Jobs Portal", "Sarkari Jobs Information Portal"),
+    ("compiling verified government-job updates", "compiling government-job updates"),
+) for old, new in ((a, b), (html.escape(a, quote=False), b), (html.escape(a), b), (quote(a, safe=""), quote(b, safe="")))]
+
+
+def drop_claims(page):
+    for old, new in CLAIMS:
+        if old in page:
+            page = page.replace(old, new)
+    return page
+
+
 def fix(page):
-    page = fix_links(fix_schema(drop_made_up_salary(show_facts(page))))
+    page = label_ai_text(drop_made_up_salary(show_facts(fix_apply_mode(drop_claims(page)))))
+    page = fix_links(fix_schema(page))
     page = add_address(page)
     return fix_description(fix_title(fix_head(page)))

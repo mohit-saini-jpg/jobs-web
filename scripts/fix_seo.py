@@ -53,7 +53,7 @@ def fix_hreflang(content, url):
 static_fixes = {
     'about.html': {
         'url': f'{BASE}/about/',
-        'title': 'About Us – Top Sarkari Jobs | India No.1 Govt Jobs Portal',
+        'title': 'About Us – Top Sarkari Jobs | Govt Jobs Information Portal',
         'desc': 'Top Sarkari Jobs is India\'s trusted platform for latest government job notifications, results, admit cards and online forms. Updated daily.'
     },
     'privacy.html': {

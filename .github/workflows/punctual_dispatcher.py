@@ -54,7 +54,12 @@ def main():
         if last is not None and last >= target:
             continue  # something already ran for today's slot (on time or via this dispatcher)
         print(f"DUE: {workflow} (target {target.isoformat()}Z, last run {last})")
-        run(["gh", "workflow", "run", workflow, "--repo", REPO, "--ref", "main"])
+        try:
+            run(["gh", "workflow", "run", workflow, "--repo", REPO, "--ref", "main"])
+        except subprocess.CalledProcessError as e:
+            # A workflow the owner disabled cannot be started; the ones after it still must be.
+            print(f"::warning::{workflow} not started: {(e.stderr or '').strip()}")
+            continue
         fired.append(workflow)
     print(("Dispatched: " + ", ".join(fired)) if fired else "Nothing due right now.")
 

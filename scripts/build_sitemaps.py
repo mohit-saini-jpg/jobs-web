@@ -60,6 +60,9 @@ def _lastmod_for(url):
 # put FIRST in sitemap-index.xml, so the newest pages are discovered and
 # crawled ahead of everything else (the standard news/jobs-site technique).
 FRESH_DAYS = 14
+# The owner agreed on 8 Dec 2026; None switches it off. 90 = job pages first seen more than
+# 90 days ago leave the sitemap unless their JobPosting is still open. The pages stay live.
+MAX_AGE_DAYS = 90
 
 def _fresh_job_urls(job_urls):
     cutoff = (date.today() - timedelta(days=FRESH_DAYS)).isoformat()
@@ -70,6 +73,18 @@ def _fresh_job_urls(job_urls):
         if d and d >= cutoff:
             out.append(u)
     return out
+
+def _recent_job_urls(job_urls):
+    if MAX_AGE_DAYS is None:
+        return job_urls
+    cutoff = (date.today() - timedelta(days=MAX_AGE_DAYS)).isoformat()
+    def keep(u):
+        slug = u.rstrip("/").rsplit("/", 1)[-1]
+        if str(_JOB_LASTMOD.get(slug) or "")[:10] >= cutoff:
+            return True
+        with open(os.path.join(ROOT, "jobs", slug, "index.html"), encoding="utf-8", errors="ignore") as f:
+            return '"JobPosting"' in f.read()
+    return [u for u in job_urls if keep(u)]
 
 # INDEXING FIX (2026-09-05): expired jobs stay live on the site (they keep
 # their organic traffic + show an "Applications Closed" banner) but are no
@@ -194,7 +209,33 @@ def servable(url):
         m = _CANON_RE.search(f.read())
     return not m or m.group(1).rstrip("/") == url.rstrip("/")
 
-def write_urlset(path, urls, changefreq="weekly", priority="0.7"):
+def tool_urls():
+    """The tool pages are real .html addresses (tools/pdf/merge-pdf.html). Only pages that
+    are their own canonical and not noindex are listed."""
+    out = []
+    for dp, _, names in os.walk(os.path.join(ROOT, "tools")):
+        for name in sorted(names):
+            path = os.path.join(dp, name)
+            rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+            if not name.endswith(".html") or "/" + rel + "/" in _MOVED or _is_noindex(path):
+                continue
+            url = f"{BASE}/{rel}".replace("/index.html", "/")
+            with open(path, encoding="utf-8", errors="ignore") as f:
+                m = _CANON_RE.search(f.read())
+            if m and m.group(1) == url and url != f"{BASE}/tools/":
+                out.append(url)
+    return sorted(out)
+
+# A list page without a single job is left out until it has one again (403 of 698
+# district pages were empty in December 2026; Google crawled and refused them).
+def without_empty_lists(urls):
+    def empty(u):
+        with open(os.path.join(ROOT, u[len(BASE):].strip("/"), "index.html"), encoding="utf-8", errors="ignore") as f:
+            page = f.read()
+        return 'class="cat-h1"' in page and ">0 records<" in page
+    return [u for u in urls if not empty(u)]
+
+def write_urlset(path, urls, changefreq="weekly", priority="0.7", as_is=()):
     # FIX #11: normalize trailing slash before dedup so /jobs/x and /jobs/x/
     # don't both appear; use per-job lastmod from first-seen data.
     # SEO FIX: NEVER emit a legacy ".html" path into any sitemap — only clean,
@@ -207,6 +248,7 @@ def write_urlset(path, urls, changefreq="weekly", priority="0.7"):
         nu = u.rstrip("/") + "/"
         if nu not in seen and servable(nu):
             seen.add(nu); uniq.append(nu)
+    uniq += as_is  # addresses already checked by the caller
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in uniq:
@@ -233,12 +275,14 @@ def main():
 
     # Jobs — live (non-expired) only; see _is_expired_job / _fresh_job_urls.
     listed, skipped = quality_job_urls(urls_from_dir("jobs", exclude_expired=True))
-    job_urls = sorted(u for u, _ in listed)
+    job_urls = _recent_job_urls(sorted(u for u, _ in listed))
     print(f"Quality gate left out: {skipped['thin']} thin, {skipped['duplicate']} duplicate-title job pages")
+    # Every job is in exactly one of the two files.
+    fresh = _fresh_job_urls(job_urls)
     counts["sitemap-jobs.xml"] = write_urlset(
-        "sitemap-jobs.xml", job_urls, "weekly", "0.8")
+        "sitemap-jobs.xml", sorted(set(job_urls) - set(fresh)), "weekly", "0.8")
     counts["sitemap-jobs-new.xml"] = write_urlset(
-        "sitemap-jobs-new.xml", _fresh_job_urls(job_urls), "daily", "0.9")
+        "sitemap-jobs-new.xml", fresh, "daily", "0.9")
 
     # States: state-jobs/<slug>/ is the only real hub URL (state/<slug>/ hub
     # duplicates were removed 2026-08-28 -- vercel.json 301s that path to
@@ -254,18 +298,18 @@ def main():
 
     # Categories (recursive)
     counts["sitemap-categories.xml"] = write_urlset(
-        "sitemap-categories.xml", urls_from_dir("category", recursive=True), "weekly", "0.6")
+        "sitemap-categories.xml", without_empty_lists(urls_from_dir("category", recursive=True)), "weekly", "0.6")
 
     # Sections
     counts["sitemap-sections.xml"] = write_urlset(
-        "sitemap-sections.xml", urls_from_dir("section"), "daily", "0.7")
+        "sitemap-sections.xml", without_empty_lists(urls_from_dir("section")), "daily", "0.7")
 
     # Districts (recursive: state -> district). urls_from_dir(recursive=True) skips
     # the hub root, so add /district/ itself explicitly (mirrors how /education/ is
     # added via core). Without this the whole /district/ tree was absent from the
     # sitemap (698 indexable pages) and a regen dropped the /district/ hub too.
     district_dir = os.path.join(ROOT, "district")
-    district_urls = urls_from_dir("district", recursive=True)
+    district_urls = without_empty_lists(urls_from_dir("district", recursive=True))
     if os.path.isdir(district_dir) and has_index(district_dir):
         district_urls = [f"{BASE}/district/"] + district_urls
     counts["sitemap-districts.xml"] = write_urlset(
@@ -297,7 +341,7 @@ def main():
 
     # sitemap-pages.xml — ALWAYS regenerate from clean core URLs so it can never
     # go stale and reintroduce legacy .html paths.
-    counts["sitemap-pages.xml"] = write_urlset("sitemap-pages.xml", core, "monthly", "0.5")
+    counts["sitemap-pages.xml"] = write_urlset("sitemap-pages.xml", core, "monthly", "0.5", tool_urls())
 
     # THE ONLY INDEX — references child urlsets ONLY (never another index).
     # sitemap-jobs-new.xml deliberately FIRST: the freshest pages get seen first.

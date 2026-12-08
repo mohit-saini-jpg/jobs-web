@@ -1,0 +1,36 @@
+# NOT ACTIVE. To switch on: copy to .github/workflows/google-data-export.yml and push.
+#
+# This repository is public, so anyone signed in to GitHub can download the artifact
+# with the Search Console and Analytics numbers. Use it only if that is acceptable,
+# or in a private repository.
+name: Google data export (weekly, read-only)
+
+on:
+  schedule:
+    - cron: '45 9 * * 1'   # Monday 15:15 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - name: Export
+        env:
+          GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+        run: |
+          node scripts/export_google_data.js
+          python3 scripts/analyze_gsc_export.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: google-data
+          path: exports/
+          retention-days: 14
+          if-no-files-found: ignore

@@ -39,7 +39,7 @@ Samay UTC me. IST = UTC + 5:30. GitHub schedule aksar der se chalta hai.
 | 01:30, push, dispatch | auto-update-jobs | neeche ki list | saare pages, sitemap, index, `version.json`, `sw.js` |
 | auto-update ke baad, 03:30 | check-broken-links | `.github/workflows/check_broken_links.py` | `_redirects` |
 | 03:30 | seo-health | `scripts/seo_health_check.py` (live site) | kuch nahi |
-| 04:00 | ai-nightly | `ai_html_enricher.py` | `jobs/`, `.ai_progress_html.json` |
+| 04:00 | ai-nightly | `scripts/extract_facts.py` | `jobs/`, `data/job-facts.json` |
 | nightly ke baad, 07:30 | ai-patch-html | `patch_ai_html.py`, `scripts/extract_facts.py` | `jobs/`, `data/job-facts.json` |
 | 08:00 | seo-guardian-fullscan | `seo_guardian.py --full-scan`, `scripts/clean_pages.py` | `git add -A` |
 | 08:30 | google-index-daily | `google-index-submit.js`, `save-google-index-state.js` | `data/google_index_state.json` |
@@ -117,8 +117,8 @@ SEO Guardian ke zariye chalta hai.
 | `scripts/clean_pages.py` | filler hatana, tables, `page-design.css`, vle noindex | pages -> pages | auto-update, regen, guardian, `extract_facts` | saare pages ka layout |
 | `scripts/fix_tables.py` | scraped tables | HTML -> HTML | `clean_pages` import | job tables |
 | `scripts/seo_pages.py` | schema sirf wahi jo page par dikhe; PDF facts box | page, `data/job-facts.json` -> page | `clean_pages`, `checks/seo_policy`, `dedupe_canonical` | JobPosting, FAQ schema, salary |
-| `scripts/extract_facts.py` | official PDF se salary, address, PIN (Groq) | PDF -> `data/job-facts.json`, job pages | ai-patch-html | galat salary/address |
-| `ai_html_enricher.py` | live dikhne wale AI section aur FAQ | job page + Groq -> job page | ai-nightly | AI text, token limit, galat tathya |
+| `scripts/extract_facts.py` | har khuli job me kya miss hai (`seo_pages.missing_details`), wo official PDF se: umar, fees, yogyata, selection, salary, address (Groq) | PDF -> `data/job-facts.json`, job pages | ai-nightly, ai-patch-html | galat salary/address |
+| `ai_html_enricher.py` | live dikhne wale AI section aur FAQ | job page + Groq -> job page | koi nahi (8 Dec 2026 se band) | AI text, token limit, galat tathya |
 | `patch_ai_html.py` | data file se AI block lagana | main data -> job page | ai-patch-html | abhi 0 page badalta hai (data me AI field nahi) |
 | `scripts/fix_ai_duplication.py` | dohra AI block hatana | job pages | auto-update, regen | AI section |
 | `scripts/inject_dynamic_headings.py` | headings | job pages | auto-update, regen | headings |
@@ -314,3 +314,16 @@ root HTML pages, JSON data ka content, `.min.js`, `.claude/settings.json`, `down
 - `api/cron/trigger.js` ko bahar ki cron service abhi bula rahi hai ya nahi.
 - `netlify.toml`, `_headers` kisi hosting par lagte hain ya nahi (Vercel `vercel.json` leta hai).
 - `app/`, `apply-request/` folders ka istemaal.
+
+## 8 December 2026 ke naye hisse
+
+| File | Kaam |
+|---|---|
+| `scripts/hub_summary.py` | list pages ka summary, `clean_pages.py` se chalta hai |
+| `checks/job_facts.py` | job page ke facts ki jaanch, sirf report |
+| `scripts/scan_site.py`, `scripts/build_dashboard.py` | site ki ginti -> `data/site-scan.json`, `reports/seo_dashboard.html` |
+| `scripts/export_google_data.js`, `scripts/analyze_gsc_export.py` | GSC/GA4 data -> `exports/` (haath se) |
+
+- `reports/` aur `exports/` git me nahi jaate: repo public hai.
+- `view.html`, `education-detail.html`, `job.html` ke rule `vercel.json` me mat daalo, warna `middleware.js` ke rule chhup jaate hain.
+- Switch (abhi band): `NOINDEX_EMPTY_LISTS`, `QUALIFICATION_CANONICAL` (`clean_pages.py`), `MAX_AGE_DAYS` (`build_sitemaps.py`).

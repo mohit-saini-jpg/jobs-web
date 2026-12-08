@@ -58,3 +58,9 @@ indexing-key*.json
 #
 # Do NOT ignore: ai_daily_usage_history.json — kept intentionally so
 # quota usage can be tracked/reviewed over time (small file, append-only).
+
+# Search Console and Analytics numbers stay private (this repository is public)
+exports/
+reports/
+APPROVAL_NEEDED.md
+MISSING_ACCESS.md
