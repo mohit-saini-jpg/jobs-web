@@ -335,14 +335,21 @@ try {
 // budget on "aaagh-delhi-..." expired postings while genuinely live, never-
 // submitted jobs waited. The page's own JobPosting validThrough is the truth.
 const VT_RE = /"validThrough"\s*:\s*"(\d{4}-\d{2}-\d{2})/;
-function jobIsExpired(slug) {
+const JOB_RE = /"@type"\s*:\s*"JobPosting"/;
+const CANONICAL_RE = /rel="canonical"\s+href="([^"]*)"/;
+// Google allows the Indexing API only for pages that carry JobPosting markup. Results,
+// admit cards, closed jobs and copies that name another page as canonical are left out.
+function isOpenJobPosting(slug) {
   try {
     const fd = fs.openSync(path.join(JOBS_DIR, slug, 'index.html'), 'r');
     const buf = Buffer.alloc(40000);
     const n = fs.readSync(fd, buf, 0, 40000, 0);
     fs.closeSync(fd);
-    const m = buf.toString('utf8', 0, n).match(VT_RE);
-    return !!(m && m[1] < todayIST());
+    const head = buf.toString('utf8', 0, n);
+    const last = head.match(VT_RE);
+    const canonical = head.match(CANONICAL_RE);
+    return JOB_RE.test(head) && !(last && last[1] < todayIST())
+      && (!canonical || canonical[1] === `${SITE}/jobs/${slug}/`);
   } catch (e) {
     return false;
   }
@@ -368,13 +375,13 @@ function collectCandidates(state) {
   const doneSlugs      = new Set(state.done_slugs);
   const out = [];
   const seen = new Set();
-  let skippedBroken = 0, skippedExpired = 0;
+  let skippedBroken = 0, skippedNotOpenJob = 0;
   // slug is set only for /jobs/ URLs (backlog tracking); hub pages have none.
   // kind: 'hub' | 'new' | 'backlog' — for accurate log counts only.
   const add = (url, slug, kind) => {
     if (!url || seen.has(url) || submittedToday.has(url)) return;
     if (!urlIsRealPage(url)) { skippedBroken++; return; }
-    if (slug && jobIsExpired(slug)) { skippedExpired++; return; }
+    if (kind !== 'hub' && !(slug && isOpenJobPosting(slug))) { skippedNotOpenJob++; return; }
     seen.add(url);
     out.push({ url, slug: slug || null, kind });
   };
@@ -392,6 +399,7 @@ function collectCandidates(state) {
   }
 
   out.skippedBroken = skippedBroken;
+  out.skippedNotOpenJob = skippedNotOpenJob;
   return out;
 }
 
@@ -492,6 +500,7 @@ const timeLeftMs = () => TIME_BUDGET_MS - (Date.now() - SCRIPT_START);
   if (candidates.skippedBroken) {
     console.warn(`🛡️  Skipped ${candidates.skippedBroken} candidate URL(s) that don't resolve to a real page (redirect origin or missing index.html) — never submitted to Google.`);
   }
+  console.log(`Skipped ${candidates.skippedNotOpenJob} page(s) without open JobPosting markup.`);
   console.log(`📡 Google Indexing — day ${state.date} | used ${state.count_today}/${DAILY_CAP} | budget ${budget} | candidates ${candidates.length} | backlog left ${backlogLeft}`);
 
   const doneSet = new Set(state.done_slugs);

@@ -172,6 +172,9 @@ def detect_intent(html: str) -> str:
     job-profile content on non-job pages (e.g. a Farmer ID Govt Scheme page
     whose template didn't emit any schema block). The safe default for a
     page we can't positively identify as a real job posting is 'article'."""
+    # A job past its last date loses its JobPosting markup and carries this marker instead.
+    if "<!--TSJ_CLOSED " in html:
+        return "job"
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.DOTALL):
         try:
             jd = json.loads(block)
@@ -201,6 +204,12 @@ def detect_intent(html: str) -> str:
             keywords = str(jd.get("keywords") or "")
             if "answer key" in about_name.lower() or "answer key" in keywords.lower():
                 return "answerkey"
+            # Result and syllabus pages are published as Article (seo_pages.as_article).
+            name = str(jd.get("headline") or jd.get("name") or "").lower()
+            if re.search(r"\b(results?|merit list|cut ?off|score ?card|seat allotment)\b", name):
+                return "result"
+            if re.search(r"\b(syllabus|exam pattern)\b", name):
+                return "syllabus"
             return "article"
         break   # first primary schema found but an unrecognized @type — stop looking
 
@@ -983,7 +992,7 @@ def main():
         html_files = [JOBS_DIR / SINGLE_SLUG / "index.html"]
     else:
         all_files = list(JOBS_DIR.rglob("index.html"))
-        reheal_paths, fresh_paths = [], []
+        reheal_paths, fresh_paths, closed = [], [], set()
         for p in all_files:
             try:
                 txt = p.read_text(encoding="utf-8", errors="ignore")
@@ -995,8 +1004,11 @@ def main():
                     reheal_paths.append(p)
             else:
                 fresh_paths.append(p)
+                if "<!--TSJ_CLOSED " in txt:
+                    closed.add(p)
         reheal_paths.sort(key=lambda p: p.stat().st_mtime, reverse=True)
-        fresh_paths.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+        # Closed jobs come last: the daily AI quota belongs to pages people can still act on.
+        fresh_paths.sort(key=lambda p: (p not in closed, p.stat().st_mtime), reverse=True)
         html_files = reheal_paths + fresh_paths
         if reheal_paths:
             print(f"🔧 {len(reheal_paths)} previously mis-templated non-job page(s) found — fixing these first\n")
