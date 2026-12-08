@@ -186,8 +186,8 @@ def compact_long_list(page):
     return "".join(out)
 
 
-# Both are OFF until the owner agrees (APPROVAL_NEEDED.md).
-NOINDEX_EMPTY_LISTS = False     # list pages that show "0 records"
+# The owner agreed to the first on 8 Dec 2026; the second stays OFF for now.
+NOINDEX_EMPTY_LISTS = True      # list pages that show "0 records"
 QUALIFICATION_CANONICAL = False  # /qualification/x/ names its twin /category/study/x/ as the original
 CANONICAL_RE = re.compile(r'(<link\s+rel="canonical"\s+href="https://www\.topsarkarijobs\.com)/qualification/([^/"]+)/"')
 

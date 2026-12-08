@@ -62,11 +62,12 @@ def month_number(word):
     return next((i + 1 for i, m in enumerate(MONTHS) if word in (m, m[:3], m[:4])), 0)
 
 
-def last_date_shown(page):
-    """The latest date in the page's own "Last Date" box, or None."""
-    stat = STAT_RE.search(page)
+def dates_in(text):
+    """Every date written in the text, as 2026-12-31."""
+    text = re.sub(r"\b(20\d\d)-(\d\d)-(\d\d)\b", r"\3-\2-\1", text)
+    text = re.sub(r"\b(\d{1,2})([-/.])(\d{1,2}|[A-Za-z]{3})\2(2\d)\b(?![-/.]?\d)", r"\1\2\3\g<2>20\4", text)  # 24/10/26, 10-Dec-26
     found = []
-    for m in DATE_RE.finditer(html.unescape(stat.group(1)) if stat else ""):
+    for m in DATE_RE.finditer(text):
         g = m.groups()
         if g[0]:
             d, mo, y = int(g[0]), int(g[1]), int(g[2])
@@ -78,7 +79,53 @@ def last_date_shown(page):
             found.append(datetime.date(y, mo, d).isoformat())
         except ValueError:
             pass
-    return max(found) if found else None
+    return found
+
+
+def last_date_shown(page):
+    """The latest date in the page's own "Last Date" box, or None."""
+    stat = STAT_RE.search(page)
+    return max(dates_in(html.unescape(stat.group(1))) if stat else [], default=None)
+
+
+# How a page without a date in that box says until when one can apply or walk in.
+ENDS = re.compile(r"last date|clos(?:es?|ing)\b|deadline|apply by|walk[\s-]*in|interview|applications? ends?", re.I)
+NOT_END = re.compile(r"notif|notice|advert|start|open|commenc|\bage\b|update|tenure|result|admit|reference|no\.", re.I)
+ONGOING = re.compile(r"\bevery\b|\beach\b|\bdaily\b|weekly|monthly|till\b.*\bfilled|until\b.*\bfilled|any working day|rolling|(?<![ap]m )(?<![ap]\.m\. )onwards|"
+                     r"days (?:from|of|after)", re.I)
+PAIR_RE = re.compile(r"<tr[^>]*>\s*<t[dh][^>]*>(.*?)</t[dh]>\s*<t[dh][^>]*>(.*?)</t[dh]>", re.S)
+SAID_RE = re.compile(r"(?:last date|closing date|deadline|walk[\s-]*in(?:[\s-]*interview)?|interview date)s?\b[^#.]{0,60}?(?=\d|"
+                     r"(?:%s))" % "|".join(m.title() for m in MONTHS), re.I)
+
+
+def closing_date(page):
+    """Until when one can apply: the "Last Date" box, else the latest last, walk-in or interview date on the page."""
+    boxed = last_date_shown(page)
+    if boxed:
+        return boxed
+    stat = STAT_RE.search(page)
+    if stat and ONGOING.search(stat.group(1)):
+        return None
+    body = FACTS_RE.sub(" ", AI_SPAN_RE.sub(" ", HIDDEN_RE.sub(" ", page[page.find("</head>") + 1:])))
+    found = []
+    for key, value in PAIR_RE.findall(body):
+        key, value = plain(key), plain(value)
+        if ENDS.search(key) and not NOT_END.search(key) and len(key) < 90:
+            if ONGOING.search(key + " " + value):
+                return None
+            found += dates_in(value)
+    text, rows = own_text(page), bool(found)
+    for m in SAID_RE.finditer(text):
+        # With dates in the tables, only a later "last date" (late fee, extension) still counts.
+        if re.search(r"soon|announce|exam", m.group(0), re.I) or (rows and not m.group(0).lower().startswith("last date")):
+            continue
+        said = text[m.start():m.end() + 45]
+        if ONGOING.search(said):
+            if rows:
+                continue
+            return None
+        found += dates_in(said)
+    return max(found, default=None)
 
 
 def digits_of(text):
@@ -128,6 +175,9 @@ def pay_from_tables(body):
     return (min(amounts), max(amounts)) if amounts else None
 
 
+UNDATED_DAYS = 30  # a job without any closing date counts as open this long
+
+
 def fix_job(job, visible, heading, pay, shown):
     """Return (new JobPosting or None, closed date or None)."""
     valid = str(job.get("validThrough") or "")[:10]
@@ -135,11 +185,11 @@ def fix_job(job, visible, heading, pay, shown):
         valid = shown
         job["validThrough"] = shown + "T23:59:00+05:30"
         job.pop("applicationDeadline", None)
+    posted = str(job.get("datePosted") or "")[:10]
     if re.fullmatch(r"\d{4}-\d{2}-\d{2}", valid):
         if valid < TODAY:
             return None, valid
-        if not date_shown(valid, visible):
-            posted = str(job.get("datePosted") or "")[:10]
+        if not shown and not date_shown(valid, visible):
             try:
                 backfilled = datetime.date.fromisoformat(posted) + datetime.timedelta(days=60)
             except ValueError:
@@ -147,6 +197,9 @@ def fix_job(job, visible, heading, pay, shown):
             if valid.endswith("-12-31") or valid == str(backfilled):
                 job.pop("validThrough", None)
                 job.pop("applicationDeadline", None)
+    oldest = datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=UNDATED_DAYS)
+    if not job.get("validThrough") and posted < oldest.isoformat():
+        return None, None  # nothing on the page says it is still open
 
     digits = digits_of(visible)
     # Salary comes only from the pay rows of the notification tables on this page.
@@ -215,7 +268,7 @@ def fix_schema(page):
     visible = plain(HIDDEN_RE.sub(" ", body))
     seen = squash(visible)
     pay = pay_from_tables(body)
-    shown = last_date_shown(page)
+    shown = closing_date(page) if "JobPosting" in page else None
     h1 = H1_RE.search(page)
     heading = plain(h1.group(1)) if h1 else ""  # not the title: it is rewritten later
 
@@ -235,6 +288,8 @@ def fix_schema(page):
             node, closed = fix_job(node, visible, heading, pay, shown)
             if closed:
                 return '<!--TSJ_CLOSED "validThrough":"%s"-->\n' % closed
+            if not node:
+                return ""
         elif kind == "FAQPage":
             asked = [q for q in node.get("mainEntity") or []
                      if isinstance(q, dict) and squash(plain(str(q.get("name", "")))) in seen]

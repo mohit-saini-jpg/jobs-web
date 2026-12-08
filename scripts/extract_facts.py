@@ -206,7 +206,7 @@ def candidates(done):
             continue
         with open(path, encoding="utf-8", errors="ignore") as f:
             page = f.read()
-        last = S.last_date_shown(page)
+        last = S.closing_date(page)
         if '"JobPosting"' not in page or not last or last < S.TODAY:
             continue
         url = official_pdf(page)

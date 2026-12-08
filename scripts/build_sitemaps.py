@@ -60,9 +60,9 @@ def _lastmod_for(url):
 # put FIRST in sitemap-index.xml, so the newest pages are discovered and
 # crawled ahead of everything else (the standard news/jobs-site technique).
 FRESH_DAYS = 14
-# OFF (None) until the owner agrees (APPROVAL_NEEDED.md). 90 = job pages first seen more than
+# The owner agreed on 8 Dec 2026; None switches it off. 90 = job pages first seen more than
 # 90 days ago leave the sitemap unless their JobPosting is still open. The pages stay live.
-MAX_AGE_DAYS = None
+MAX_AGE_DAYS = 90
 
 def _fresh_job_urls(job_urls):
     cutoff = (date.today() - timedelta(days=FRESH_DAYS)).isoformat()
@@ -302,7 +302,7 @@ def main():
 
     # Sections
     counts["sitemap-sections.xml"] = write_urlset(
-        "sitemap-sections.xml", urls_from_dir("section"), "daily", "0.7")
+        "sitemap-sections.xml", without_empty_lists(urls_from_dir("section")), "daily", "0.7")
 
     # Districts (recursive: state -> district). urls_from_dir(recursive=True) skips
     # the hub root, so add /district/ itself explicitly (mirrors how /education/ is

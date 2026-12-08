@@ -47,6 +47,8 @@ Nothing changes on the live site until this branch is merged into `main`, pushed
 - Not yet run against real PDFs or the real AI.
 
 ## 8 December 2026
+- JobPosting only on jobs that are really open: without a date in the "Last Date" box the latest last, walk-in or interview date on the page counts (`closing_date`); no date at all = open for 30 days. Pages and URLs stay live.
+- ON since 8 Dec 2026: noindex for list pages with "0 records"; job pages older than 90 days leave the sitemap unless still open.
 - AI Content Enrichment no longer writes articles. It checks each open job page and fills what is missing from the official PDF, in the PDF's own words.
 - Closed jobs are no longer rewritten as articles by `ai_html_enricher.py`. Indexing API: only open `JobPosting` pages.
 - `view.html?section=` and `education-detail.html?section=` lead to their own page again (rules removed from `vercel.json`).
