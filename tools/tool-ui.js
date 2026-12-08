@@ -241,3 +241,60 @@
     if (e.dataTransfer) check(e.dataTransfer.files);
   }, true);
 })();
+
+/* Photo editors on phones: one row of tabs shows one group of options at a time. */
+(function () {
+  if (document.querySelector('.adjust-layout, #controlsCol')) document.body.classList.add('tsj-editor');
+  function setTop() {
+    var height = 0, bars = document.querySelectorAll('.navbar, .step-tabs');
+    for (var i = 0; i < bars.length; i++) {
+      if (/sticky|fixed/.test(getComputedStyle(bars[i]).position)) height += bars[i].offsetHeight;
+    }
+    document.documentElement.style.setProperty('--tsj-top', height + 'px');
+  }
+  setTop();
+  window.addEventListener('resize', setTop);
+  window.addEventListener('load', setTop);
+
+  var column = document.querySelector('.adjust-controls-col');
+  var preview = document.querySelector('.adjust-preview-col');
+  if (!column || !preview) return;
+  /* every direct .card-title starts a group; the first group (Auto Enhance) always stays */
+  var groups = [];
+  Array.prototype.forEach.call(column.children, function (el) {
+    if (el.classList.contains('card-title')) groups.push({ name: el.textContent, items: [] });
+    if (groups.length) groups[groups.length - 1].items.push(el);
+  });
+  if (groups.length < 4) return;
+  groups.shift();
+
+  var tabs = document.createElement('div');
+  tabs.className = 'tsj-tabs';
+  function show(chosen) {
+    groups.forEach(function (group, i) {
+      group.items.forEach(function (el) { el.classList.toggle('tsj-off', i !== chosen); });
+      tabs.children[i].setAttribute('aria-pressed', i === chosen ? 'true' : 'false');
+    });
+  }
+  function button(label, action) {
+    var el = document.createElement('button');
+    el.type = 'button';
+    el.textContent = label;
+    el.addEventListener('click', action);
+    tabs.appendChild(el);
+  }
+  var start = 0;
+  groups.forEach(function (group, i) {
+    if (/filter/i.test(group.name)) start = i;
+    button(group.name.replace(/\s*(Karein|Adjustments?)\s*$/i, '').trim(), function () {
+      show(i);
+      /* bring the chosen options up to just under the preview */
+      var gap = column.getBoundingClientRect().top - preview.getBoundingClientRect().bottom;
+      if (gap < 0) window.scrollBy(0, gap);
+    });
+  });
+  var reset = preview.querySelector(':scope > [onclick^="resetAdj"]');
+  if (reset) button('↺ Reset', function () { reset.click(); });
+  preview.appendChild(tabs);
+  show(start);
+})();

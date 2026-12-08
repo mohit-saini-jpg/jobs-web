@@ -70,3 +70,50 @@ body.tsj-ui #result-card { border: 2px solid #9fdcb9; background: #f4fcf7; }
   body.tsj-page-video-studio { height: auto !important; overflow: auto !important; }
   body.tsj-page-audio-studio .hero [class*="badge"], body.tsj-page-audio-studio .hero [class*="chip"], body.tsj-page-audio-studio .hero [class*="pill"] { display: none; }
 }
+
+/* Photo editors on phones: a small preview stays on top, the options scroll underneath it
+   and are picked from a row of tabs. Before, the tall sticky preview covered the options. */
+body.tsj-editor { --ui-brand: #2554d8; --ui-line: #e3e8f2; }
+.tsj-tabs { display: none; }
+
+@media (max-width: 700px) {
+  body.tsj-editor .step-tabs .stab { flex-direction: row; justify-content: center; gap: 5px; padding: 8px 4px; min-width: 0; font-size: .7rem; }
+
+  body.tsj-editor .adjust-layout { gap: 10px; }
+  body.tsj-editor .adjust-preview-col,
+  body.tsj-page-photo-enhancer .workspace > :first-child { position: sticky; top: var(--tsj-top, 58px); z-index: 90; background: #f5f7fc; padding: 6px 0; border-bottom: 1px solid var(--ui-line); box-shadow: 0 6px 8px -6px rgba(16, 24, 40, .25); }
+  body.tsj-editor .adjust-preview-col { flex: 1 1 100%; min-width: 0; }
+  body.tsj-editor .adjust-controls-col { flex: 1 1 100%; min-width: 0; }
+
+  body.tsj-editor .preview-toolbar { flex-wrap: nowrap; justify-content: center; gap: 5px; margin-bottom: 5px; }
+  body.tsj-editor .preview-toolbar .toolbar-btn { font-size: 0; gap: 0; width: 38px; height: 36px; padding: 0; justify-content: center; }
+  body.tsj-editor .preview-toolbar .toolbar-btn i { font-size: .95rem; }
+  body.tsj-editor .preview-toolbar .zoom-controls { gap: 5px; }
+  body.tsj-editor .live-preview-wrap { padding: 6px; max-height: calc(32vh + 14px); text-align: center; }
+  body.tsj-editor .live-preview-wrap canvas { max-height: 32vh; margin: 0 auto; }
+  body.tsj-editor .live-preview-wrap p,
+  body.tsj-editor .adjust-preview-col > .btn-icon { display: none; }
+
+  body.tsj-editor #preview-card { padding: 6px !important; }
+  body.tsj-editor #preview-card > h3, body.tsj-editor #preview-card > p { display: none; }
+  body.tsj-editor #preview-card > div { padding: 4px !important; }
+  body.tsj-editor #preview-card canvas { max-height: 30vh; width: auto !important; }
+
+  /* while cropping the picture is large, so it scrolls with the page */
+  body.tsj-page-photo-enhancer .workspace > :first-child:has(.cropper-container):not(:has(#cropImgWrap[style*="display: none"])) { position: static; }
+  body.tsj-page-photo-enhancer #controlsCol { position: static; max-height: none; overflow: visible; padding-right: 0; }
+  body.tsj-page-photo-enhancer .workspace > :first-child .toolbar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-bottom: 6px; scrollbar-width: none; }
+  body.tsj-page-photo-enhancer .workspace > :first-child .toolbar > * { flex: 0 0 auto; }
+  body.tsj-page-photo-enhancer #canvasWrap:has(#cropImgWrap[style*="display: none"]) { min-height: 0; max-height: 36vh; overflow: auto; }
+  body.tsj-page-photo-enhancer #mainCanvas { max-height: 34vh; }
+
+  .tsj-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 7px 0 1px; scrollbar-width: none; }
+  .tsj-tabs::-webkit-scrollbar { display: none; }
+  .tsj-tabs button { flex: 0 0 auto; min-height: 38px; padding: 0 14px; border: 1.5px solid #d3daea; border-radius: 999px; background: #fff; color: #344054; font: 700 .8rem/1 inherit; font-family: inherit; white-space: nowrap; cursor: pointer; }
+  .tsj-tabs button[aria-pressed="true"] { background: var(--ui-brand); border-color: var(--ui-brand); color: #fff; }
+  .tsj-off { display: none !important; }
+  body.tsj-editor .adjust-controls-col > .card-title:not(:first-child) { border-top: 0 !important; margin-top: 0 !important; padding-top: 0 !important; }
+
+  /* the assistant bubble sat on top of the editor's buttons */
+  body.tsj-editor:has(.adjust-layout, #controlsCol) [aria-label^="Open TSJ AI"] { transform: scale(.65); transform-origin: bottom left; }
+}
