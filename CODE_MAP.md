@@ -314,3 +314,16 @@ root HTML pages, JSON data ka content, `.min.js`, `.claude/settings.json`, `down
 - `api/cron/trigger.js` ko bahar ki cron service abhi bula rahi hai ya nahi.
 - `netlify.toml`, `_headers` kisi hosting par lagte hain ya nahi (Vercel `vercel.json` leta hai).
 - `app/`, `apply-request/` folders ka istemaal.
+
+## 8 December 2026 ke naye hisse
+
+| File | Kaam |
+|---|---|
+| `scripts/hub_summary.py` | list pages ka summary, `clean_pages.py` se chalta hai |
+| `checks/job_facts.py` | job page ke facts ki jaanch, sirf report |
+| `scripts/scan_site.py`, `scripts/build_dashboard.py` | site ki ginti -> `data/site-scan.json`, `reports/seo_dashboard.html` |
+| `scripts/export_google_data.js`, `scripts/analyze_gsc_export.py` | GSC/GA4 data -> `exports/` (haath se) |
+
+- `reports/` aur `exports/` git me nahi jaate: repo public hai.
+- `view.html`, `education-detail.html`, `job.html` ke rule `vercel.json` me mat daalo, warna `middleware.js` ke rule chhup jaate hain.
+- Switch (abhi band): `NOINDEX_EMPTY_LISTS`, `QUALIFICATION_CANONICAL` (`clean_pages.py`), `MAX_AGE_DAYS` (`build_sitemaps.py`).

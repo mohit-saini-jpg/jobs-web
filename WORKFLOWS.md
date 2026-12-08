@@ -63,3 +63,7 @@ gaye run me 0 page badle.
   default salary (21700-69100) thi, jise AI ne sach maana.
 - Groq: Enrichment din ki free limit lagbhag poori leta hai. Patcher ke liye
   `GROQ_API_KEY_FACTS` secret alag rakhein.
+
+## Band workflow
+
+`docs/google-data-export.yml.txt`: har hafte GSC/GA4 data nikalna. Chalu nahi hai. Repo public hai, isliye data bhi public ho jayega.

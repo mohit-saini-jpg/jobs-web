@@ -60,6 +60,9 @@ def _lastmod_for(url):
 # put FIRST in sitemap-index.xml, so the newest pages are discovered and
 # crawled ahead of everything else (the standard news/jobs-site technique).
 FRESH_DAYS = 14
+# OFF (None) until the owner agrees (APPROVAL_NEEDED.md). 90 = job pages first seen more than
+# 90 days ago leave the sitemap unless their JobPosting is still open. The pages stay live.
+MAX_AGE_DAYS = None
 
 def _fresh_job_urls(job_urls):
     cutoff = (date.today() - timedelta(days=FRESH_DAYS)).isoformat()
@@ -70,6 +73,18 @@ def _fresh_job_urls(job_urls):
         if d and d >= cutoff:
             out.append(u)
     return out
+
+def _recent_job_urls(job_urls):
+    if MAX_AGE_DAYS is None:
+        return job_urls
+    cutoff = (date.today() - timedelta(days=MAX_AGE_DAYS)).isoformat()
+    def keep(u):
+        slug = u.rstrip("/").rsplit("/", 1)[-1]
+        if str(_JOB_LASTMOD.get(slug) or "")[:10] >= cutoff:
+            return True
+        with open(os.path.join(ROOT, "jobs", slug, "index.html"), encoding="utf-8", errors="ignore") as f:
+            return '"JobPosting"' in f.read()
+    return [u for u in job_urls if keep(u)]
 
 # INDEXING FIX (2026-09-05): expired jobs stay live on the site (they keep
 # their organic traffic + show an "Applications Closed" banner) but are no
@@ -260,7 +275,7 @@ def main():
 
     # Jobs — live (non-expired) only; see _is_expired_job / _fresh_job_urls.
     listed, skipped = quality_job_urls(urls_from_dir("jobs", exclude_expired=True))
-    job_urls = sorted(u for u, _ in listed)
+    job_urls = _recent_job_urls(sorted(u for u, _ in listed))
     print(f"Quality gate left out: {skipped['thin']} thin, {skipped['duplicate']} duplicate-title job pages")
     # Every job is in exactly one of the two files.
     fresh = _fresh_job_urls(job_urls)

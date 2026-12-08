@@ -627,6 +627,20 @@ def label_ai_text(page):
     return bare[:at] + AI_NOTE + bare[at:]
 
 
+MODE_RE = re.compile(r'(<div class="stat-val"[^>]*>)\s*Online\s*(</div>\s*<div class="stat-lbl">Apply Mode</div>)')
+
+
+def fix_apply_mode(page):
+    """"Online" was the default in the Apply Mode box, also on pages headed "Apply Offline"."""
+    h1 = H1_RE.search(page)
+    heading = plain(h1.group(1)) if h1 else ""
+    if re.search(r"\bonline\b", heading, re.I):
+        return page
+    mode = "Offline" if re.search(r"\bapply offline\b", heading, re.I) else \
+        "Walk-in" if re.search(r"\bwalk[\s-]?in\b", heading, re.I) else ""
+    return MODE_RE.sub(r"\g<1>%s\2" % mode, page) if mode else page
+
+
 # Claims nobody can check ("No.1", "100% verified", "bumper") in headings, schema and share texts.
 CLAIMS = [(old, new) for a, b in (
     ("💡 100% Daily Verified Updates & Bumper Recruitment Notices", "💡 Roz naye updates"),
@@ -646,7 +660,7 @@ def drop_claims(page):
 
 
 def fix(page):
-    page = label_ai_text(drop_made_up_salary(show_facts(drop_claims(page))))
+    page = label_ai_text(drop_made_up_salary(show_facts(fix_apply_mode(drop_claims(page)))))
     page = fix_links(fix_schema(page))
     page = add_address(page)
     return fix_description(fix_title(fix_head(page)))

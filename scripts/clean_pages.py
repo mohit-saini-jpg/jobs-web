@@ -186,7 +186,23 @@ def compact_long_list(page):
     return "".join(out)
 
 
+# Both are OFF until the owner agrees (APPROVAL_NEEDED.md).
+NOINDEX_EMPTY_LISTS = False     # list pages that show "0 records"
+QUALIFICATION_CANONICAL = False  # /qualification/x/ names its twin /category/study/x/ as the original
+CANONICAL_RE = re.compile(r'(<link\s+rel="canonical"\s+href="https://www\.topsarkarijobs\.com)/qualification/([^/"]+)/"')
+
+
+def twin(m):
+    if not os.path.isfile("category/study/%s/index.html" % m.group(2)):
+        return m.group(0)
+    return '%s/category/study/%s/"' % (m.group(1), m.group(2))
+
+
 def clean(page, folder, link):
+    if NOINDEX_EMPTY_LISTS and 'class="cat-h1"' in page and ">0 records<" in page:
+        page = ROBOTS_RE.sub(r"\1noindex,follow\2", page)
+    if QUALIFICATION_CANONICAL and folder == "qualification":
+        page = CANONICAL_RE.sub(twin, page)
     if folder == "vle":  # near-empty notice boards: keep them out of Google for now
         page = ROBOTS_RE.sub(r"\1noindex,follow\2", page)
     page = stable_scripts(add_design(page, link))

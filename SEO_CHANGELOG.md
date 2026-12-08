@@ -45,3 +45,13 @@ Nothing changes on the live site until this branch is merged into `main`, pushed
 - `scripts/extract_facts.py`: reads the official PDF of open jobs with Groq; a value is kept only if the quoted line is in the PDF and holds the same figures. 40 per pipeline run, stored in `data/job-facts.json`.
 - Accepted values are shown on the page ("From the Official Notification") and used in `JobPosting`.
 - Not yet run against real PDFs or the real AI.
+
+## 8 December 2026
+- Closed jobs are no longer rewritten as articles by `ai_html_enricher.py`. Indexing API: only open `JobPosting` pages.
+- `view.html?section=` and `education-detail.html?section=` lead to their own page again (rules removed from `vercel.json`).
+- AI text: sentences with an age, fee, date or vacancy figure that the notification does not give are dropped; one visible AI label.
+- "No.1", "100% Daily Verified" and "Bumper" removed. Apply Mode box follows the heading.
+- List pages get a summary counted from their cards (`scripts/hub_summary.py`).
+- Sitemap: tool pages added, no job in two files, empty lists left out.
+- `tsj-*.js` and `faq-init.js` get a version from their content, not from the time of the run.
+- New: `checks/job_facts.py`, `scripts/scan_site.py`, `build_dashboard.py`, `analyze_gsc_export.py`, `export_google_data.js`.
