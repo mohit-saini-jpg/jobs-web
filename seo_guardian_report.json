@@ -2385,6 +2385,12 @@
       "reason": "page on disk not in any sitemap: /jobs/csmcri-functional-area-expert-recruitment-2026-apply-online/"
     },
     {
+      "file": "jobs/ahv-recruitment-2026-apply-offline-for-2-veterinary-officer-deo-posts/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ahv-recruitment-2026-apply-offline-for-2-veterinary-officer-deo-posts/"
+    },
+    {
       "file": "jobs/aiahl-medical-officer-recruitment-2026-apply-offline/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
