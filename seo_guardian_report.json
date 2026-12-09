@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-12-08T14:38:29.100698+00:00",
+  "timestamp": "2026-12-09T09:04:23.571593+00:00",
   "mode": "changed-only",
   "dry_run": false,
   "files_scanned": 19079,
   "issues_found_by_check": {
-    "job_facts": 8480,
-    "seo_policy": 17421,
+    "job_facts": 8523,
+    "seo_policy": 17437,
     "jobposting_schema": 205,
     "ai_marker_integrity": 13,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 25830,
+  "issues_auto_fixed": 25889,
   "unfixable": [
     {
       "file": "jobs/1-2026-5/index.html",
@@ -2731,6 +2731,12 @@
       "reason": "page on disk not in any sitemap: /jobs/agriculture-department-haveri-recruitment-2026-apply-offline-for-btm-atm-posts/"
     },
     {
+      "file": "jobs/ahv-recruitment-2026-apply-offline-for-2-veterinary-officer-deo-posts/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ahv-recruitment-2026-apply-offline-for-2-veterinary-officer-deo-posts/"
+    },
+    {
       "file": "jobs/aiahl-medical-officer-recruitment-2026-apply-offline/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -2939,12 +2945,6 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/aiims-bathinda-project-technical-support-iii-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/aiims-bathinda-project-technical-support-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bathinda-project-technical-support-recruitment-2026-apply-online/"
     }
   ],
   "critical_unfixable": 0,
@@ -2953,5 +2953,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               204 urls [ok]"
   ],
-  "duration_sec": 705.4
+  "duration_sec": 729.1
 }
