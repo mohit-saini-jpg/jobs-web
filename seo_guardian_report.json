@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-12-09T09:38:34.013387+00:00",
+  "timestamp": "2026-12-09T12:40:06.132571+00:00",
   "mode": "changed-only",
   "dry_run": false,
-  "files_scanned": 19203,
+  "files_scanned": 19211,
   "issues_found_by_check": {
-    "job_facts": 8519,
-    "seo_policy": 17540,
+    "job_facts": 8512,
+    "seo_policy": 17553,
     "jobposting_schema": 209,
     "ai_marker_integrity": 13,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 25992,
+  "issues_auto_fixed": 25998,
   "unfixable": [
     {
       "file": "jobs/1-2026-5/index.html",
@@ -2953,5 +2953,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               205 urls [ok]"
   ],
-  "duration_sec": 477.6
+  "duration_sec": 480.4
 }
