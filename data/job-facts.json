@@ -220,7 +220,7 @@
 },
 "atma-khunti-recruitment-2026-apply-offline-for-13-accountant-cum-clerk-block-tec": {
 "checked": "2026-12-09",
-"error": "HTTPSConnectionPool(host='cdn.s3waas.gov.in', port=443): Read timed out. (read timeout=30)",
+"error": "PDF too large",
 "pdf": "https://cdn.s3waas.gov.in/s301f78be6f7cad02658508fe4616098a9/uploads/2026/11/17957678039489.pdf",
 "tries": 2,
 "v": 2
@@ -234,20 +234,14 @@
 },
 "bbmb-recruitment-2026-apply-online-for-15-lineman-trade-apprentice-electrician-t": {
 "address": {
-"city": "Panlpat",
 "pin": "132108",
-"street": "108 88MB, Sewah"
+"street": "Operation & Maintenance Divison, G2G"
 },
 "checked": "2026-12-09",
 "pdf": "https://bbmb.gov.in/writereaddata/Portal/JobOpening/131_1_Apprenticeship_O_M_Div._2026-27.pdf",
 "v": 2
 },
 "bbmb-trade-apprentice-recruitment-2026-apply-online-for-15-lineman-electrician-p": {
-"address": {
-"city": "Panlpat",
-"pin": "132108",
-"street": "108 88MB, Sewah"
-},
 "checked": "2026-12-09",
 "pdf": "https://bbmb.gov.in/writereaddata/Portal/JobOpening/131_1_Apprenticeship_O_M_Div._2026-27.pdf",
 "v": 2
@@ -322,9 +316,9 @@
 },
 "bsi-staff-car-driver-recruitment-2027-apply-offline": {
 "address": {
-"city": "KOLKATA",
+"city": "Kolkata",
 "pin": "700064",
-"street": "CGO COMPLEX, 3RD MSO BUILDING BLOCK-F, 5TH& 6TH FLOOR, DF BLOCK, SECTOR 1, SALT LAKE CITY"
+"street": "CGO COMPLEX, 3RD MSO BUILDING BLOCK-F, 5TH& 6TH FLOOR, DF BLOCK, SECTOR 1"
 },
 "checked": "2026-12-09",
 "pdf": "https://bsi.gov.in/uploads/documents/advertisments/vacancies/english/Scan_0001_20-11-2026_1544.pdf",
@@ -356,14 +350,10 @@
 "city": "New Delhi",
 "pin": "110058",
 "state": "Delhi",
-"street": "61-65, institutional Area, Opp. 0 Block"
+"street": "61-65, institutional Area, Opp. 0 Block, Janakpuri"
 },
 "checked": "2026-12-09",
 "pdf": "https://ayush.gov.in/assets/pdf/careers/ccrum_Vacancy_Circular.pdf",
-"salary": [
-56100,
-177500
-],
 "v": 2
 },
 "ccuhm-greater-chennai-corporation-recruitment-2026-apply-offline-for-153-deo-lab": {
@@ -442,7 +432,9 @@
 },
 "civil-court-katihar-recruitment-2026-apply-offline-for-3-stenographer-clerk-peon": {
 "checked": "2026-12-09",
+"error": "HTTPSConnectionPool(host='cdnbbsr.s3waas.gov.in', port=443): Read timed out.",
 "pdf": "https://cdnbbsr.s3waas.gov.in/s3ec04703957b6dd9e3a7980e040bee50d/uploads/2026/11/2026112361.pdf",
+"tries": 1,
 "v": 2
 },
 "civil-court-siwan-recruitment-2026-apply-offline-for-3-stenographer-clerk-peon-o": {
@@ -617,12 +609,17 @@
 },
 "delhi-dsssb-delhi-junior-engineer-je-electrical-multi-tasking-staff-mts-recruitm": {
 "address": {
-"city": "Delhi",
+"city": "DELHI",
 "pin": "110092",
+"state": "DELHI",
 "street": "FC-18, INSTITUTIONAL AREA, KARKARDOOMA"
 },
 "checked": "2026-12-09",
 "pdf": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/final_advt_06_2026_j_e_electrical_mts.pdf",
+"salary": [
+35400,
+112400
+],
 "v": 2
 },
 "delhi-labour-department-recruitment-2026-apply-for-08-joint-labour-commissioner": {
@@ -960,11 +957,6 @@
 "pdf": "https://www.gmc.edu.in/_files/ugd/9090ab_a5e5ab82dc884b13b5482d9399ae026a.pdf"
 },
 "gmch-chandigarh-child-psychologist-recruitment-2026-apply-offline": {
-"address": {
-"city": "Chandigarh",
-"pin": "160030",
-"street": "Level-ll, Sectcr-32"
-},
 "checked": "2026-12-09",
 "pdf": "https://gmch.gov.in/sites/default/files/jobs/Appointment%20notice%20for%20the%20post%20of%20Child%20Psychologist%20on%20deputation%20Department%20of%20Neonatology.pdf",
 "v": 2
@@ -992,10 +984,8 @@
 },
 "hjpm-assistant-professor-recruitment-2026-apply-online": {
 "address": {
-"city": "Himayatnagar",
 "pin": "431802",
-"state": "Nanded",
-"street": "Hutatma Jaywantrao Patil Mahavidyalaya"
+"street": "Marathwada Gramin Shikshan Sanstha’s, Hutatma Jaywantrao Patil Mahavidyalaya, Himayatnagar"
 },
 "checked": "2026-12-09",
 "pdf": "https://srtmun.ac.in/wp-content/uploads/2026/11/Advt.-for-the-Post-of-Teaching-Hutatma-Jaywantrao-Patil-College-Himayatnagar-Tq.Himayatnagar-Dist.-Nanded-25112026.pdf",
@@ -1144,10 +1134,10 @@
 },
 "iiit-sonepat-recruitment-2026-apply-online-for-7-associate-professor-and-assista": {
 "address": {
-"city": "Rai",
+"city": "Sonipat",
 "pin": "131029",
 "state": "Haryana",
-"street": "I-Tech Technopark Plot No 4 Rajiv Gandhi Education City"
+"street": "I-Tech Technopark Plot No 4 Rajiv Gandhi Education City, Rai"
 },
 "checked": "2026-12-09",
 "lines": {
@@ -1190,7 +1180,7 @@
 "city": "New Delhi",
 "pin": "110016",
 "state": "Delhi",
-"street": "MS-207/C-18, 2nd Floor, Main Building, Indian Institute of Technology Delhi, Hauz Khas"
+"street": "MS-207/C-18, 2nd Floor, Main Building"
 },
 "checked": "2026-12-09",
 "pdf": "https://home.iitd.ac.in/jobs-iitd/uploads/Rollling%20Advt.%20IITD%202026-%20AP-2_w.e.f.%2016.11.2026.pdf",
@@ -1323,13 +1313,17 @@
 "city": "Noida",
 "pin": "201301",
 "state": "U.P.",
-"street": "A-13, Sector -1, Noida"
+"street": "A-13, Sector -1"
 },
 "checked": "2026-12-09",
 "lines": {
 "age": "Age Limit: Not exceeding 56 years on the closing date of application."
 },
 "pdf": "https://iwai.gov.in/sites/default/files/2026-10/emp._notice_of_pps_2026.pdf",
+"salary": [
+9300,
+34800
+],
 "v": 2
 },
 "iwrd-gauge-reader-recruitment-2027-apply-offline": {
@@ -1358,9 +1352,7 @@
 },
 "jk-anganwadi-boniyar-sahayikas-recruitment-2026-apply-offline": {
 "checked": "2026-12-09",
-"error": "HTTPSConnectionPool(host='cdn.s3waas.gov.in', port=443): Read timed out. (read timeout=30)",
 "pdf": "https://cdn.s3waas.gov.in/s3884d247c6f65a96a7da4d1105d584ddd/uploads/2026/12/17966287703495.pdf",
-"tries": 2,
 "v": 2
 },
 "jmi-recruitment-2026-apply-online-for-junior-research-fellow-project-associate-i": {
@@ -1380,7 +1372,9 @@
 },
 "kaimur-civil-court-recruitment-2026-apply-offline-for-3-stenographer-clerk-peon": {
 "checked": "2026-12-09",
+"error": "HTTPSConnectionPool(host='cdnbbsr.s3waas.gov.in', port=443): Read timed out.",
 "pdf": "https://cdnbbsr.s3waas.gov.in/s3ec044fa91c19016cb1f807ea47b5a959/uploads/2026/11/2026112197.pdf",
+"tries": 1,
 "v": 2
 },
 "kaimur-civil-court-recruitment-2026-apply-offline-for-3-stenographer-clerk-peono": {
@@ -1443,9 +1437,7 @@
 },
 "ldcl-trainee-recruitment-2026-apply-offline": {
 "checked": "2026-12-09",
-"error": "HTTPSConnectionPool(host='cdn.s3waas.gov.in', port=443): Read timed out. (read timeout=30)",
 "pdf": "https://cdn.s3waas.gov.in/s358238e9ae2dd305d79c2ebc8c1883422/uploads/2026/11/17957554707187.pdf",
-"tries": 1,
 "v": 2
 },
 "lnh-recruitment-2026-walkin-for-52-senior-resident-posts": {
@@ -1521,7 +1513,7 @@
 "address": {
 "city": "Kottayam",
 "pin": "686560",
-"street": "Priyadarsini Hills P.O"
+"street": "office of the Deputy Registrar-II (Admn.), Mahatma Gandhi University, Priyadarsini Hills P.O"
 },
 "checked": "2026-12-09",
 "lines": {
@@ -1614,13 +1606,17 @@
 },
 "moefcc-recruitment-2026-apply-offline-for-5-assistant-udc-and-more-posts": {
 "address": {
-"city": "BHOPAL",
+"city": "Bhopal",
 "pin": "462016",
 "state": "M.P.",
 "street": "Kendriya Paryavaran Bhavan, Link Road No.3, E-5, Ravi Shankar Nagar"
 },
 "checked": "2026-12-09",
 "pdf": "https://moef.gov.in/storage/tender/1794311520.pdf",
+"salary": [
+67700,
+208700
+],
 "v": 2
 },
 "moefcc-recruitment-2026-apply-online-for-81-adgf-ddgf-and-more-posts": {
@@ -1713,12 +1709,14 @@
 ]
 },
 "ncm-principal-private-secretary-recruitment-2026-apply-offline": {
+"address": {
+"city": "New Delhi",
+"pin": "110003",
+"state": "Delhi",
+"street": "Block-14, lst Floor, CGO Complex, Lodhi Road"
+},
 "checked": "2026-12-09",
 "pdf": "https://seepz.gov.in/uploads/17931993556ae20cfb7497d_Circular%20Filling%20up%20of%20one%20(1)%20Post%20of%20Principal%20Private%20Secretary%20(PPS)%20in%20National%20Commission%20for%20Minitories%20on%20deputation%20basis%20-%20reg.pdf",
-"salary": [
-67700,
-208700
-],
 "v": 2
 },
 "ncmei-recruitment-2027-apply-offline-for-5-young-professional-consultant-posts": {
@@ -1755,7 +1753,7 @@
 "address": {
 "city": "Shillong",
 "pin": "793003",
-"street": "NONGRIM HILLS"
+"street": "NEC Secretariat, Nongrim Hills"
 },
 "checked": "2026-12-09",
 "pdf": "https://necouncil.gov.in/sites/default/files/document-678.pdf",
@@ -1769,7 +1767,7 @@
 "address": {
 "city": "Shillong",
 "pin": "793003",
-"street": "NONGRIM HILLS, SHILLONG"
+"street": "NONGRIM HILLS"
 },
 "checked": "2026-12-09",
 "pdf": "https://necouncil.gov.in/sites/default/files/document-688.pdf",
@@ -1865,12 +1863,6 @@
 "pdf": "https://gbpihed.gov.in/PDF/Recruitment/Rec_Doc1796384252Advt_NIHE_NERC_03_26_27.pdf"
 },
 "nihfw-recruitment-2026-apply-offline-for-4-professor-reader-and-more-posts": {
-"address": {
-"city": "New Delhi",
-"pin": "110067",
-"state": "Delhi",
-"street": "Munirka"
-},
 "checked": "2026-12-09",
 "pdf": "https://nihfw.ac.in/upload/recruitment/6b0e68bf07e11final%20Short%20Notice%20of%20EN%20Publication%20of%20Group%20A%202026%20for%20website.pdf",
 "v": 2
@@ -1987,11 +1979,6 @@
 "pdf": "https://nitw.ac.in/api/static/files/Contract_Notification_Architech_2026_2026-12-1-17-17-57.pdf"
 },
 "nlsiu-faculty-recruitment-2026-apply-online-for-22-assistant-professor-departmen": {
-"address": {
-"city": "BANGALORE",
-"pin": "560242",
-"street": "NAGARBHAVI"
-},
 "checked": "2026-12-09",
 "pdf": "https://www.nls.ac.in/wp-content/uploads/2026/10/Notification-No.-20-Assistant-Professor-Law.pdf",
 "v": 2
@@ -2037,6 +2024,9 @@
 },
 "nta-common-management-admission-test-admissions-cmat-2027-apply-online-form": {
 "checked": "2026-12-09",
+"lines": {
+"age": "3.2 Age Criteria 14"
+},
 "pdf": "https://cdnbbsr.s3waas.gov.in/s3a381c2c35c9157f6b67fd07d5a200ae1/uploads/2026/11/202611231540740915.pdf",
 "v": 2
 },
@@ -2066,12 +2056,6 @@
 "v": 2
 },
 "pbti-recruitment-2026-apply-offline-for-7-scientific-assistant-assistant-scienti": {
-"address": {
-"city": "Mohali",
-"pin": "140306",
-"state": "Punjab",
-"street": "GoP Knowledge City, Sector- 81, SAS Nagar (Mohali)"
-},
 "checked": "2026-12-09",
 "pdf": "https://pbtilabs.punjab.gov.in/pdf/Recruitment-----Notice.pdf",
 "v": 2
@@ -2113,7 +2097,9 @@
 },
 "principal-district-sessions-judge-west-champaran-recruitment-2026-apply-offline": {
 "checked": "2026-12-09",
+"error": "HTTPSConnectionPool(host='cdnbbsr.s3waas.gov.in', port=443): Read timed out.",
 "pdf": "https://cdnbbsr.s3waas.gov.in/s3ec02b22b257ad0519d4500539da3c8bc/uploads/2026/11/2026111940.pdf",
+"tries": 1,
 "v": 2
 },
 "pu-student-work-assignment-recruitment-2026-apply-offline": {
@@ -2183,11 +2169,6 @@
 "pdf": "https://cdnbbsr.s3waas.gov.in/s35065a82a3b4e103b6f33c206062dd768/uploads/2026/12/20261202997095802.pdf"
 },
 "s-vyasa-recruitment-2026-apply-online-for-2-section-officer-senior-assistant-pos": {
-"address": {
-"city": "Bengaluru",
-"pin": "560105",
-"street": "Swami Vivekananda Yoga Anusandhana Samsthana, Deemed to be University, Jigani"
-},
 "checked": "2026-12-09",
 "pdf": "https://www.svyasa.edu.in/admin/photo/career/84.pdf",
 "v": 2
@@ -2201,7 +2182,7 @@
 "address": {
 "city": "SRI MUKTSAR SAHIB",
 "pin": "152026",
-"street": "Ferozepur Road, Near Power Grid, SRI MUKTSAR SAHIB"
+"street": "Ferozepur Road, Near Power Grid"
 },
 "checked": "2026-12-09",
 "pdf": "https://facultyjobs.puchd.ac.in/uploads/advt/A489-advertisement-add_of_Prospective_in_Education_nov_2026_(1).pdf",
@@ -2209,7 +2190,9 @@
 },
 "samastipur-civil-court-recruitment-2026-apply-offline-for-3-stenographer-clerk-a": {
 "checked": "2026-12-09",
+"error": "HTTPSConnectionPool(host='cdnbbsr.s3waas.gov.in', port=443): Read timed out.",
 "pdf": "https://cdnbbsr.s3waas.gov.in/s3ec01a9986cb066812f440bc2bb6e3c13/uploads/2026/11/2026112148.pdf",
+"tries": 1,
 "v": 2
 },
 "samastipur-district-court-recruitment-2026-apply-offline-for-3-clerk-stenographe": {
@@ -2247,6 +2230,12 @@
 "v": 2
 },
 "sfio-recruitment-2027-apply-offline-for-42-joint-director-deputy-director-and-mo": {
+"address": {
+"city": "New Delhi",
+"pin": "110003",
+"state": "Delhi",
+"street": "Pt. Deendayal Antyodaya Bhawan, CGO Complex, Lodhi Road"
+},
 "checked": "2026-12-09",
 "pdf": "https://cdnbbsr.s3waas.gov.in/s3d51b416788b6ee70eb0c381c06efc9f1/uploads/2026/11/202611181705251613.pdf",
 "v": 2
@@ -2368,6 +2357,12 @@
 "v": 2
 },
 "svnit-professor-recruitment-2026-apply-online": {
+"address": {
+"city": "Surat",
+"pin": "395007",
+"state": "Gujarat",
+"street": "Ichchhanath, Dumas Road"
+},
 "checked": "2026-12-09",
 "pdf": "https://www.svnit.ac.in/Data/jobs/2026/October/1.%20Notification%20Professor%20Oct%202026.pdf",
 "salary": [
@@ -2378,10 +2373,10 @@
 },
 "svsu-skill-assistant-professor-recruitment-2026-apply-offline-for-10-posts": {
 "address": {
-"city": "Dudhola",
+"city": "Palwal",
 "pin": "121102",
 "state": "Haryana",
-"street": "Takshashila Bhawan (Admin Block)"
+"street": "Takshashila Bhawan (Admin Block), Shri Vishwakarma Skill University, Dudhola"
 },
 "checked": "2026-12-09",
 "pdf": "https://svsu.ac.in/wp-content/uploads/2026/11/Advertisement_merged.pdf",
@@ -2650,7 +2645,7 @@
 "address": {
 "city": "Mumbai",
 "pin": "400037",
-"street": "Vidyalankar College Marg"
+"street": "HR, Vidyalankar Institute of Technology, Vidyalankar College Marg, Wadala East"
 },
 "checked": "2026-12-09",
 "lines": {
