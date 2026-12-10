@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-12-09T12:40:06.132571+00:00",
+  "timestamp": "2026-12-10T12:34:19.590672+00:00",
   "mode": "changed-only",
   "dry_run": false,
   "files_scanned": 19211,
   "issues_found_by_check": {
-    "job_facts": 8512,
-    "seo_policy": 17553,
-    "jobposting_schema": 209,
+    "job_facts": 8564,
+    "seo_policy": 17565,
+    "jobposting_schema": 208,
     "ai_marker_integrity": 13,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 25998,
+  "issues_auto_fixed": 26061,
   "unfixable": [
     {
       "file": "jobs/1-2026-5/index.html",
@@ -2701,6 +2701,18 @@
       "reason": "page on disk not in any sitemap: /jobs/afms-ssc-medical-officer-recruitment-2026-short-notice-out-apply-online-for-120/"
     },
     {
+      "file": "jobs/aft-consultant-recruitment-2026-apply-offline/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aft-consultant-recruitment-2026-apply-offline/"
+    },
+    {
+      "file": "jobs/aft-kolkata-recruitment-2026-apply-offline-for-20-udc-ldc-and-more-posts/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aft-kolkata-recruitment-2026-apply-offline-for-20-udc-ldc-and-more-posts/"
+    },
+    {
       "file": "jobs/agniveer-open-rally-fatehgarh-2026-agniveer-gd-clerk-tradesman-open-sportsman/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -2933,18 +2945,6 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/aiims-bathinda-project-technical-support-iii-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/aiims-bathinda-project-technical-support-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bathinda-project-technical-support-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/aiims-bathinda-recruitment-2026-apply-online-for-counsellor-and-data-manager-p/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bathinda-recruitment-2026-apply-online-for-counsellor-and-data-manager-p/"
     }
   ],
   "critical_unfixable": 0,
@@ -2953,5 +2953,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               205 urls [ok]"
   ],
-  "duration_sec": 480.4
+  "duration_sec": 736.2
 }
