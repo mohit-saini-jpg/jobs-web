@@ -540,7 +540,7 @@
 "address": {
 "city": "Jhansi",
 "pin": "284128",
-"street": "Bundelkhand University"
+"street": "Institute of Pharmacy, Bundelkhand University"
 },
 "checked": "2026-12-10",
 "pdf": "https://bujhansi.ac.in/media/w3sjfneg/bu-jhansi-advertisement-and-application-form_up-cst-funded-project-2026.pdf",
@@ -568,10 +568,10 @@
 },
 "calicut-university-programme-co-ordinator-recruitment-2026-apply-online": {
 "address": {
-"city": "Malappuram",
+"city": "Calicut",
 "pin": "673635",
 "state": "Kerala",
-"street": "Registrar, University of Calicut, Calicut University P. O."
+"street": "Registrar, University of Calicut, Calicut University P. O., Malappuram Dist."
 },
 "checked": "2026-12-10",
 "pdf": "https://docs.uoc.ac.in/website/vacancies/2026-12-05%2015:11:23_vac2168.pdf",
@@ -605,7 +605,9 @@
 },
 "cblu-non-teaching-recruitment-2026-apply-offline-for-15-clerk-lab-attendant-and": {
 "checked": "2026-12-10",
+"error": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
 "pdf": "https://cblu.ac.in/wp-content/uploads/2026/12/CBLU-ENT-07-2026-Deputation-non-teaching.pdf",
+"tries": 2,
 "v": 2
 },
 "cci-recruitment-2026-apply-offline-for-29-office-manager-additional-director-gen": {
@@ -1193,7 +1195,7 @@
 },
 "district-transport-office-kamareddy-district-road-safety-coordinator-recruitment": {
 "address": {
-"city": "Kamareddy",
+"city": "Kamareddy District",
 "pin": "503111",
 "state": "Telangana",
 "street": "Near NH-44 Bypass, Narsannapally (V)"
