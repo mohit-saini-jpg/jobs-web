@@ -86,10 +86,10 @@
 },
 "aiims-bathinda-junior-cath-lab-technician-recruitment-2026-apply-online": {
 "address": {
-"city": "JODHPUR",
+"city": "Bathinda",
 "pin": "151001",
-"state": "PUNJAB",
-"street": "ROMANA, MANDI DABWALI ROAD, BATHINDA"
+"state": "Punjab",
+"street": "JODHPUR ROMANA, MANDI DABWALI ROAD"
 },
 "checked": "2026-12-11",
 "pdf": "https://aiimsbathinda.edu.in/images/Reqruitment/20261130041712.pdf",
@@ -220,14 +220,10 @@
 "address": {
 "city": "Jammu",
 "pin": "181134",
-"street": "Academics Block, AIIMS, Jammu"
+"street": "Registrar, Academics Block, AIIMS"
 },
 "checked": "2026-12-11",
 "pdf": "https://www.aiimsjammu.edu.in/wp-content/uploads/2026/11/Advt-for-SE-ACE.pdf",
-"salary": [
-6600,
-6600
-],
 "v": 2
 },
 "aiims-jodhpur-project-coordinator-community-medicine-family-medicine-recruitment": {
@@ -304,10 +300,6 @@
 },
 "checked": "2026-12-11",
 "pdf": "https://aiimsrishikesh.edu.in/images/upload_documents/MTS_DEO_New%20(1).pdf",
-"salary": [
-18000,
-20000
-],
 "v": 2
 },
 "aiims-senior-research-fellow-recruitment-2026-apply-online": {
@@ -773,10 +765,6 @@
 },
 "checked": "2026-12-11",
 "pdf": "https://cmd.kerala.gov.in/wp-content/uploads/2026/12/Notification-for-the-post-of-AEs-AM-and-SS-1-4.pdf",
-"salary": [
-32000,
-32000
-],
 "v": 2
 },
 "bhadradri-kothagudem-district-court-recruitment-2026-apply-offline-for-5-process": {
@@ -938,7 +926,7 @@
 "address": {
 "city": "Faridabad",
 "pin": "121001",
-"street": "NCR Biotech Science Cluster, 3rd Milestone, Faridabad-Gurugram Expressway"
+"street": "THSTI, NCR Biotech Science Cluster, 3rd Milestone, Faridabad-Gurugram Expressway"
 },
 "checked": "2026-12-11",
 "pdf": "https://thsti.res.in/public/upload/news/1796294488img.pdf",
@@ -1698,10 +1686,15 @@
 "address": {
 "city": "Delhi",
 "pin": "110002",
-"street": "9TH FLOOR, ‘A’ WING, DELHI SECRETARIAT"
+"state": "Delhi",
+"street": "9th FLOOR, ‘A’ WING, DELHI SECRETARIAT"
 },
 "checked": "2026-12-11",
 "pdf": "https://health.delhi.gov.in/sites/default/files/Health/circulars-orders/recruitment_advertisement.pdf",
+"salary": [
+182200,
+224100
+],
 "v": 2
 },
 "dhfws-mysuru-audiologist-recruitment-2026-apply-offline": {
@@ -1731,7 +1724,7 @@
 "address": {
 "city": "New Delhi",
 "pin": "110001",
-"street": "1, Red Cross Road"
+"street": "1st Floor, IRCS Building, 1, Red Cross Road"
 },
 "checked": "2026-12-11",
 "pdf": "https://schemes.dhr.gov.in/uploads/advertisement/extension_of_the_call_24-12-2026.pdf",
@@ -2224,10 +2217,10 @@
 },
 "drsc-nizamabad-district-road-safety-coordinator-recruitment-2026-apply-offline": {
 "address": {
-"city": "Nagaram",
+"city": "Nizamabad",
 "pin": "503003",
 "state": "Telangana",
-"street": "Varni Road"
+"street": "Varni Road, Nagaram"
 },
 "checked": "2026-12-11",
 "pdf": "https://cdn.s3waas.gov.in/s38d5e957f297893487bd98fa830fa6413/uploads/2026/12/17961268569608.pdf",
@@ -2412,14 +2405,10 @@
 "v": 2
 },
 "gbu-junior-research-fellow-microbial-bioengineering-and-biomaterials-laboratory": {
-"address": {
-"city": "Gandhinagar",
-"pin": "382355",
-"state": "Gujarat",
-"street": "Gujarat International Finance Tec-City (GIFT city),"
-},
 "checked": "2026-12-11",
+"error": "HTTPSConnectionPool(host='gbu.edu.in', port=443): Max retries exceeded with url: /wp-content/uploads/2026/11/JRF-polyP2n",
 "pdf": "https://gbu.edu.in/wp-content/uploads/2026/11/JRF-polyP2nd-advertisement-post-1-30112026.pdf",
+"tries": 1,
 "v": 2
 },
 "gbu-research-associateii-recruitment-2026-apply-online": {
@@ -2510,9 +2499,9 @@
 },
 "greater-chennai-corporation-recruitment-2026-notification-out-apply-offline-for": {
 "address": {
-"city": "Chennai",
+"city": "CHENNAI",
 "pin": "600003",
-"street": "Ripon Buildings"
+"street": "CHENNAI CITY URBAN HEALTH MISSION GREATER CHENNAI CORPORATION"
 },
 "checked": "2026-12-11",
 "pdf": "https://chennaicorporation.gov.in/gcc/pdf/uhwc.pdf",
@@ -2723,7 +2712,7 @@
 "city": "Hyderabad",
 "pin": "500092",
 "state": "Telangana",
-"street": "Chengicherla, P.B. No.19, Boduppal PO"
+"street": "Chengicherla, P.B. No. 19, Boduppal PO"
 },
 "checked": "2026-12-11",
 "pdf": "https://nmri.res.in/uploads/1796126461.pdf",
@@ -3018,7 +3007,7 @@
 "city": "Lucknow",
 "pin": "226002",
 "state": "U.P",
-"street": "Chak Ganjaria (C.G.) City"
+"street": "Indian Institute of Information Technology, Lucknow, Chak Ganjaria (C.G.) City"
 },
 "checked": "2026-12-11",
 "pdf": "https://iiitl.ac.in/wp-content/uploads/2026/11/Non-Teaching-Advt.pdf",
@@ -3088,7 +3077,7 @@
 "city": "Prayagraj",
 "pin": "211015",
 "state": "U.P.",
-"street": "Deoghat, Jhalwa, Prayagraj"
+"street": "Deoghat, Jhalwa"
 },
 "checked": "2026-12-11",
 "pdf": "https://iiita.ac.in/sites/default/files/CSTUP_JRA_Adv_with_App.%20Form.pdf",
@@ -3264,10 +3253,6 @@
 },
 "checked": "2026-12-11",
 "pdf": "https://home.iitd.ac.in/jobs-iitd/uploads/Advt.%20No.%20Rectt.36.2026(W).pdf",
-"salary": [
-35000,
-50000
-],
 "v": 2
 },
 "iit-delhi-language-intern-recruitment-2026-apply-online": {
@@ -3387,14 +3372,10 @@
 "city": "Sangareddy",
 "pin": "502284",
 "state": "Telangana",
-"street": "Room no. 407, Department of Mechanical and Aerospace Engineering Block, IIT Hyderabad, Kandi, Sangareddy, Telangana"
+"street": "Room no. 407, Department of Mechanical and Aerospace Engineering Block, IIT Hyderabad"
 },
 "checked": "2026-12-11",
 "pdf": "https://iith.ac.in/assets/files/careers/staff/Principal_Project_Associate_MAE-Dec2026.pdf",
-"salary": [
-67000,
-67000
-],
 "v": 2
 },
 "iit-indore-field-worker-recruitment-2026-apply-online": {
@@ -3963,7 +3944,9 @@
 },
 "kerala-psc-recruitment-2026-apply-online-for-62-electrician-peonwatchman-and-m": {
 "checked": "2026-12-11",
+"error": "HTTPSConnectionPool(host='keralapsc.gov.in', port=443): Max retries exceeded with url: /sites/default/files/2026-11/noti",
 "pdf": "https://keralapsc.gov.in/sites/default/files/2026-11/noti-195-2026.pdf",
+"tries": 1,
 "v": 2
 },
 "kerala-state-lotteries-panel-artist-recruitment-2026-apply-offline": {
@@ -3978,14 +3961,10 @@
 "city": "Thiruvananthapuram",
 "pin": "695034",
 "state": "Kerala",
-"street": "Senate House Campus"
+"street": "Registrar, University of Kerala, Senate House Campus"
 },
 "checked": "2026-12-11",
 "pdf": "https://keralauniversity.ac.in/pdfs/jobNoti/NotetoPRO1796032207.pdf",
-"salary": [
-60000,
-60000
-],
 "v": 2
 },
 "kerala-university-technical-assistant-recruitment-2026-apply-online": {
@@ -4325,7 +4304,7 @@
 "city": "Kottayam",
 "pin": "686560",
 "state": "Kerala",
-"street": "Priyadarsini Hills P.O."
+"street": "Mahatma Gandhi University Priyadarsini Hills P.O."
 },
 "checked": "2026-12-11",
 "pdf": "https://www.mgu.ac.in/uploads/2026/11/Notification-temporary-vacancies-of-Assistant-Professor-on-Contract.pdf?x12304=",
@@ -5779,6 +5758,12 @@
 "v": 2
 },
 "svnirtar-recruitment-2026-apply-online-for-75-deo-occupational-therapist-and-mor": {
+"address": {
+"city": "Cuttack",
+"pin": "754010",
+"state": "Odisha",
+"street": "THE DIRECTOR, SWAMI VIVEKANAND NATIONAL INSTITUTE OF REHABILITATION TRAINING AND RESEARCH, Olatpur, Post: Bairoi"
+},
 "checked": "2026-12-11",
 "pdf": "https://cdnbbsr.s3waas.gov.in/s3ee8fe9093fbbb687bef15a38facc44d2/uploads/2026/11/202611301356947385.pdf",
 "v": 2
@@ -5854,7 +5839,7 @@
 "city": "New Delhi",
 "pin": "110021",
 "state": "Delhi",
-"street": "3rd Floor, Room No. 372, Hotel Samrat, Kautilya Marg"
+"street": "3rd Floor, Room No. 372, Hotel Samrat, Kautilya Marg, Chanakyapuri"
 },
 "checked": "2026-12-11",
 "pdf": "https://tdsat.gov.in/admin/news/uploads/vacancy%20circular30112026.pdf",
@@ -6152,7 +6137,7 @@
 },
 "ubkv-field-assistant-recruitment-2026-walkin": {
 "address": {
-"city": "Cooch Behar",
+"city": "Coochbehar",
 "pin": "736165",
 "state": "West Bengal",
 "street": "P.O. Pundibari, Dist. Coochbehar"
