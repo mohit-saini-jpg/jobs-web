@@ -115,7 +115,7 @@
 "city": "BATHINDA",
 "pin": "151001",
 "state": "PUNJAB",
-"street": "MANDI DABWALI ROAD"
+"street": "JODHPUR ROMANA, MANDI DABWALI ROAD, BATHINDA"
 },
 "checked": "2026-12-12",
 "pdf": "https://aiimsbathinda.edu.in/images/Reqruitment/20261120052723.pdf",
@@ -183,8 +183,8 @@
 "checked": "2026-12-12",
 "pdf": "https://aiimsbhubaneswar.nic.in/wp-content/uploads/2026/11/27303.pdf",
 "salary": [
-168900,
-168900
+101500,
+101500
 ],
 "v": 2
 },
@@ -225,7 +225,7 @@
 "city": "Bilaspur",
 "pin": "174037",
 "state": "Himachal Pradesh",
-"street": "Administrative Block, 3rdFloor All India Institute of Medical Sciences Kothipura"
+"street": "Administrative Block, 3rdFloor"
 },
 "checked": "2026-12-12",
 "pdf": "https://aiimsbilaspur.edu.in/sites/default/files/2026-11/Advertisement%20Nov%202026.pdf",
@@ -306,7 +306,7 @@
 "address": {
 "city": "Jammu",
 "pin": "181134",
-"street": "Academic Block, 6th Floor, All India Institute of Medical Sciences, Vijaypur"
+"street": "Academic Block, 6th Floor"
 },
 "checked": "2026-12-12",
 "pdf": "https://www.aiimsjammu.edu.in/wp-content/uploads/2026/11/Advt-for-NF-GA-DR-Recruitment-2026.pdf",
@@ -348,13 +348,17 @@
 },
 "aiims-mangalagiri-faculty-recruitment-2026-apply-online-for-26-professor-associa": {
 "address": {
-"city": "Guntur",
+"city": "Mangalagiri",
 "pin": "522503",
 "state": "Andhra Pradesh",
-"street": "Room No. 205, 2nd Floor, Library & Admin Building, AIIMS, Mangalagiri, Guntur District, Andhra Pradesh"
+"street": "Room No. 205, 2nd Floor, Library & Admin Building"
 },
 "checked": "2026-12-12",
 "pdf": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/11/ADVERTISEMENT-FOR-DIRECT-RECRUITMENT-OF-FACULTY-POSTS-GROUP-%E2%80%98A-IN-VARIOUS-DEPARTMENTS-OF-AIIMS-MANGALAGIRI.pdf",
+"salary": [
+168900,
+168900
+],
 "v": 2
 },
 "aiims-mangalagiri-recruitment-2026-apply-online-for-3-senior-resident-senior-dem": {
@@ -490,7 +494,7 @@
 "city": "Prayagraj",
 "pin": "211002",
 "state": "Uttar Pradesh",
-"street": "Faculty of Science, University of Allahabad, Colonel Ganj"
+"street": "Colonel Ganj"
 },
 "checked": "2026-12-12",
 "pdf": "https://www.allduniv.ac.in/upload/file_collection/JRA%20ADVT%20%20UOA%20project%20ID%207711%20UPCST.pdf",
@@ -605,10 +609,6 @@
 "andaman-nicobar-administration-mazdoor-recruitment-2026-apply-online-for-64-post": {
 "checked": "2026-12-12",
 "pdf": "https://andamannicobar.gov.in/admin-pannel/vacancy/1-890-Final%20vacancy%20Notice%20mazdoor%20Nicobar%202026.pdf",
-"salary": [
-18000,
-56900
-],
 "v": 2
 },
 "andhra-university-incubation-council-recruitment-2026-apply-online-for-4-ceo-inn": {
@@ -1100,28 +1100,16 @@
 "bhu-non-teaching-recruitment-2026-notification-out-apply-online-for-601-group-a": {
 "checked": "2026-12-12",
 "pdf": "https://www.bhu.ac.in/Images/files/Advt%20No_%2006-2026-27%20hospital%20group%20A%20B%20%26%20C%202026.pdf",
-"salary": [
-78800,
-209200
-],
 "v": 2
 },
 "bhu-non-teaching-recruitment-2026-notification-out-apply-online-for-633-group-a": {
 "checked": "2026-12-12",
 "pdf": "https://www.bhu.ac.in/Images/files/Advt%20No_%2006-2026-27%20hospital%20group%20A%20B%20%26%20C%202026.pdf",
-"salary": [
-78800,
-209200
-],
 "v": 2
 },
 "bhu-programmer-recruitment-2026-apply-online": {
 "checked": "2026-12-12",
 "pdf": "https://bhu.ac.in/Images/files/Advt_%20Contractual%2005-2026-27%20(Programmer-Namaste%20BHU).pdf",
-"salary": [
-45000,
-65000
-],
 "v": 2
 },
 "biada-executive-director-recruitment-2026-apply-online": {
@@ -1309,12 +1297,16 @@
 },
 "bsi-publication-assistant-recruitment-2027-apply-offline": {
 "address": {
-"city": "KOLKATA",
+"city": "Kolkata",
 "pin": "700064",
 "street": "CGO COMPLEX. 3RD MSO BUILDUqG BLOCK-F, 5TH& 6TH FLOOR, DF BLOCK, SECTOR I, SALT LAKE CITY"
 },
 "checked": "2026-12-12",
 "pdf": "https://bsi.gov.in/uploads/documents/whatsnew/english/Scan_0001_20-11-2026_1542.pdf",
+"salary": [
+35400,
+112400
+],
 "v": 2
 },
 "bsi-staff-car-driver-recruitment-2027-apply-offline": {
@@ -1914,13 +1906,14 @@
 "address": {
 "city": "NEW DELHI",
 "pin": "110001",
+"state": "Delhi",
 "street": "ANUSANDHAN BHAWAN, 2, RAFI MARG"
 },
 "checked": "2026-12-12",
 "pdf": "https://www.csir.res.in/sites/default/files/2026-11/combined_advt.pdf",
 "salary": [
-35400,
-112400
+44900,
+142400
 ],
 "v": 2
 },
@@ -1967,13 +1960,14 @@
 "address": {
 "city": "NEW DELHI",
 "pin": "110001",
+"state": "Delhi",
 "street": "ANUSANDHAN BHAWAN, 2, RAFI MARG"
 },
 "checked": "2026-12-12",
 "pdf": "https://www.csir.res.in/sites/default/files/2026-11/combined_advt.pdf",
 "salary": [
-35400,
-112400
+44900,
+142400
 ],
 "v": 2
 },
@@ -2036,7 +2030,7 @@
 "address": {
 "city": "Dharamshala",
 "pin": "176215",
-"street": "Camp Office, Near HPCA Cricket Stadium"
+"street": "Camp Office, Near HPCA Cricket Stadium, Dharamshala, District Kangra"
 },
 "checked": "2026-12-12",
 "pdf": "https://www.cuhimachal.ac.in/admin/assets/uploads/job/20261119114744168d1bdb4c.pdf",
@@ -2279,10 +2273,6 @@
 },
 "checked": "2026-12-12",
 "pdf": "https://dor.gov.in/files/vacancy_documents/cacell_I.pdf",
-"salary": [
-15600,
-39100
-],
 "v": 2
 },
 "deputy-commissioner-office-east-singhbhum-accountant-cum-computer-operator-recru": {
@@ -3818,7 +3808,7 @@
 "address": {
 "city": "Bengaluru",
 "pin": "560034",
-"street": "IIA Campus, 2nd Block, Koramangala, Sarjapur Road, Bengaluru"
+"street": "IIA Campus, 2nd Block, Koramangala, Sarjapur Road"
 },
 "checked": "2026-12-12",
 "pdf": "https://www.iiap.res.in/iia_jobs/sites/default/files/EngineerTraineeElectronics-1.pdf",
@@ -3923,7 +3913,7 @@
 "address": {
 "city": "NAVI MUMBAI",
 "pin": "410218",
-"street": "Üलाट नं.5, सेक्टर-18, कलंबोली हाइवे/ PLOT NO.5, SECTOR-18, KALAMBOLI HIGHWAY, Ûयू पनवेल, नवी मुंबई / NEW PANVEL, NAVI MUMBAI"
+"street": "PLOT NO.5, SECTOR-18, KALAMBOLI HIGHWAY"
 },
 "checked": "2026-12-12",
 "pdf": "https://iigm.res.in/sites/default/files/ANRF_ADVT-2_0.pdf",
@@ -4374,10 +4364,14 @@
 "city": "New Delhi",
 "pin": "110016",
 "state": "Delhi",
-"street": "MS-207/C-18, 2nd Floor, Main Building, Indian Institute of Technology Delhi, Hauz Khas"
+"street": "MS-207/C-18, 2nd Floor, Main Building, Indian Institute of Technology Delhi"
 },
 "checked": "2026-12-12",
 "pdf": "https://home.iitd.ac.in/jobs-iitd/uploads/Rolling-Advt.IITD-2026-PROF-2_w.e.f.%2016.11.2026.pdf",
+"salary": [
+139600,
+211300
+],
 "v": 2
 },
 "iit-delhi-language-intern-recruitment-2026-apply-online": {
@@ -4532,6 +4526,12 @@
 "v": 2
 },
 "iit-hyderabad-project-accountant-recruitment-2026-apply-online": {
+"address": {
+"city": "Sangareddy",
+"pin": "502284",
+"state": "Telangana",
+"street": "Indian Institute of Technology Hyderabad"
+},
 "checked": "2026-12-12",
 "pdf": "https://iith.ac.in/assets/files/careers/staff/Adv_CS_63_Project%20Accountant_Dt_17-11-2026.pdf",
 "salary": [
@@ -4726,13 +4726,23 @@
 "address": {
 "city": "Varanasi",
 "pin": "221005",
-"street": "Department of Mining Engineering, Indian Institute of Technology (BHU)"
+"street": "Dr. B N V Siva Prasad (Principal Investigator), Department of Mining Engineering, Indian Institute of Technology (BHU)"
 },
 "checked": "2026-12-12",
 "pdf": "https://iitbhu.ac.in/contents/institute/2026/project/project_min_jrf_drum.pdf",
+"salary": [
+44400,
+44400
+],
 "v": 2
 },
 "iith-junior-engineer-recruitment-2026-apply-online": {
+"address": {
+"city": "Kandi",
+"pin": "502284",
+"state": "Telangana",
+"street": "Indian Institute of Technology Hyderabad"
+},
 "checked": "2026-12-12",
 "pdf": "https://iith.ac.in/assets/files/careers/staff/Adv_CS_64_Junior%20Engineer(Electrical)_Dt_17-11-2026.pdf",
 "salary": [
@@ -4974,10 +4984,6 @@
 },
 "checked": "2026-12-12",
 "pdf": "https://www.sac.gov.in/file/career/Detailed%20Advertisement%20Apprentices%20FY%202026-27.pdf",
-"salary": [
-10560,
-12300
-],
 "v": 2
 },
 "itat-recruitment-2026-apply-online-for-21-judicial-member-accountant-member-and": {
@@ -5907,6 +5913,11 @@
 "v": 2
 },
 "mgu-assistant-professor-recruitment-2026-apply-online-for-18-posts": {
+"address": {
+"city": "Kottayam",
+"pin": "686560",
+"street": "Priyadarsini Hills P.O"
+},
 "checked": "2026-12-12",
 "pdf": "https://www.mgu.ac.in/uploads/2026/11/Notification-Nov-2026-Assistant.pdf?x24444=",
 "v": 2
@@ -6201,8 +6212,8 @@
 "mumbai-port-authority-computer-operator-and-programming-assistant-recruitment-20": {
 "address": {
 "city": "Mumbai",
-"pin": "400001",
-"street": "Mumbai Main Branch, Horniman Circle, Mumbai Samachar Marg"
+"pin": "400010",
+"street": "Bhandar Bhavan, N. V. Nakhwa Marg, Mazgaon (East)"
 },
 "checked": "2026-12-12",
 "pdf": "https://mumbaiport.gov.in/WriteReadData/RTF1984/1795013740.pdf",
@@ -6211,8 +6222,8 @@
 "mumbai-port-authority-graduate-apprentice-recruitment-2026-apply-offline-for-48": {
 "address": {
 "city": "Mumbai",
-"pin": "400010",
-"street": "Bhandar Bhavan, 3rd floor, N. V. Nakhwa Marg, Mazgaon (East)"
+"pin": "400001",
+"street": "Mumbai Main Branch, Horniman Circle, Mumbai Samachar Marg"
 },
 "checked": "2026-12-12",
 "pdf": "https://mumbaiport.gov.in/WriteReadData/RTF1984/1795013754.pdf",
@@ -6302,12 +6313,6 @@
 "v": 2
 },
 "nbrc-project-associate-i-project-recruitment-2026-apply-offline": {
-"address": {
-"city": "Gurugram",
-"pin": "122052",
-"state": "Haryana",
-"street": "NH-8, Manesar"
-},
 "checked": "2026-12-12",
 "pdf": "https://www.nbrc.ac.in/storage/CareerDocument/Career_17956746156b07d1f77ad0e.pdf",
 "v": 2
@@ -6362,14 +6367,11 @@
 "address": {
 "city": "Delhi",
 "pin": "110054",
-"street": "Sham Nath Marg"
+"state": "Delhi",
+"street": "National Centre for Disease Control, 22- Sham Nath Marg"
 },
 "checked": "2026-12-12",
 "pdf": "https://ncdc.mohfw.gov.in/uploads/vacancies/1794981012_ilovepdf_merged%20(1).pdf",
-"salary": [
-44900,
-142400
-],
 "v": 2
 },
 "ncert-dtp-operator-recruitment-2026-walkin": {
@@ -6692,17 +6694,13 @@
 },
 "niftem-young-professional-recruitment-2026-apply-online": {
 "address": {
-"city": "Kundli",
+"city": "Sonipat",
 "pin": "131028",
 "state": "Haryana",
 "street": "Plot No. 97, Sector 56, HSIIDC Industrial Estate, Kundli"
 },
 "checked": "2026-12-12",
 "pdf": "https://niftem.ac.in/storage/careers/openings/I4i6Qwxdl7kTZ4UbEk04NEe5MNk9zZUcFKm8S7Zw.pdf",
-"salary": [
-42000,
-42000
-],
 "v": 2
 },
 "nih-assistant-professor-recruitment-2026-walkin-for-11-posts": {
@@ -7078,10 +7076,6 @@
 "nit-rourkela-professor-recruitment-2026-apply-online": {
 "checked": "2026-12-12",
 "pdf": "https://www.nitrkl.ac.in/docs/Career/Faculty/2026/17112026105639623.pdf",
-"salary": [
-25000,
-25000
-],
 "v": 2
 },
 "nit-uttarakhand-junior-research-fellow-recruitment-2026-apply-online": {
@@ -7104,7 +7098,7 @@
 "city": "Mangaluru",
 "pin": "575025",
 "state": "Karnataka",
-"street": "Srinivasnagar Post"
+"street": "Deputy Registrar (Administration) National Institute of Technology Karnataka (NITK), Surathkal Srinivasnagar Post"
 },
 "checked": "2026-12-12",
 "pdf": "https://www.nitk.ac.in/document/attachments/10384/General_Instructions.pdf",
@@ -7381,7 +7375,7 @@
 "address": {
 "pin": "744112",
 "state": "Andaman & Nicobar Islands",
-"street": "Sri Vijaya Puram Campus -744 112"
+"street": "Sri Vijaya Puram Campus"
 },
 "checked": "2026-12-12",
 "pdf": "https://www.pondiuni.edu.in/wp-content/uploads/2026/11/RAAdvtCSIR-DepartmentofCoastalDisasterManagement23112026.pdf",
@@ -7618,7 +7612,7 @@
 "address": {
 "city": "Bankura",
 "pin": "722132",
-"street": "पी.ओ.– गौरीपुर, निला– ब़ााँकु ड़ा, पनिम बंगाल"
+"street": "Gouripur"
 },
 "checked": "2026-12-12",
 "pdf": "https://aiihph.gov.in/storage/uploads/media/4bff81d1-bf6f-496a-841b-2085d6ce9130.pdf",
@@ -7696,11 +7690,6 @@
 ]
 },
 "rri-senior-project-associate-recruitment-2026-apply-online": {
-"address": {
-"city": "BENGALURU",
-"pin": "560080",
-"street": "RAMAN RESEARCH INSTITUTE"
-},
 "checked": "2026-12-12",
 "pdf": "https://www.rri.res.in/sites/default/files/other-openings/Advt_26_2026.pdf",
 "salary": [
@@ -7929,11 +7918,14 @@
 "address": {
 "city": "Shimla",
 "pin": "171006",
-"state": "H.P.",
 "street": "Shakti Sadan, SJVN Limited Corporate Head Quarter, Shanan"
 },
 "checked": "2026-12-12",
 "pdf": "https://sjvn.nic.in/sites/default/files/2026-11/Detailed%20english%20advertisement-Apprenticeship.pdf",
+"salary": [
+12500,
+15000
+],
 "v": 2
 },
 "sknau-coa-lalsot-guest-faculty-recruitment-2026-walkin": {
@@ -8240,7 +8232,7 @@
 "address": {
 "city": "Faridabad",
 "pin": "121001",
-"street": "3rd Milestone, Faridabad-Gurugram Expressway"
+"street": "THSTI, NCR Biotech Science Cluster, 3rd Milestone, Faridabad-Gurugram Expressway"
 },
 "checked": "2026-12-12",
 "pdf": "https://thsti.res.in/public/upload/news/1795244307img.pdf",
