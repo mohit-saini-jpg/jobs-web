@@ -1249,7 +1249,7 @@ def sanitize_short_info(text):
     cleaned = _DONT_MISS_RE.sub('', str(text)).strip()
     # "The official notification does not specify the application fee." is a gap note,
     # not a summary of the job: shown as the overview intro it says nothing (563 jobs, Dec 2026).
-    if len(cleaned) < 160 and re.match(r'the official notification does not (?:specify|mention)', cleaned, re.I):
+    if len(cleaned) < 160 and re.match(r'the official notification does not (?:yet )?(?:specify|mention|give|state|list)', cleaned, re.I):
         return ''
     return cleaned
 
@@ -9853,6 +9853,8 @@ print(f"  VLE district pages: {vle_count}")
 # ─────────────────────────────────────────────────────────────────
 # UPDATE JSON INDEXES
 # ─────────────────────────────────────────────────────────────────
+# A slug the junk-slug guard refused has no page: keep it out of the index (search would link a 404).
+jobs_index = {k: v for k, v in jobs_index.items() if (ROOT/'jobs'/k/'index.html').exists()}
 write(str(ROOT/'jobs-index.json'),   json.dumps(jobs_index, ensure_ascii=False, separators=(',',':')))
 
 # Generate lightweight sarkari-mini.json for homepage (42KB vs 53MB)

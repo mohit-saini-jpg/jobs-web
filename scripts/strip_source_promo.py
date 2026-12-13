@@ -10,6 +10,8 @@ Safe to run again and again. Called from clean_pages.py; can also run alone:
 
   python3 scripts/strip_source_promo.py FILE...     (prints how many pages changed)
 """
+import html
+import json
 import re
 import sys
 
@@ -87,14 +89,49 @@ def _text(m):
     return ">" + clean_text(m.group(1)) + "<"
 
 
+META_DESC_RE = re.compile(
+    r'(<meta\s+(?:name|property)="(?:description|og:description|twitter:description)"\s+content=")([^"]*)(")')
+
+
+def _meta(m):
+    text = clean_text(html.unescape(m.group(2))).strip(" .?!-")
+    text = re.sub(r"^[\s.?!]+", "", text)
+    return m.group(1) + html.escape(text, quote=True) + m.group(3)
+
+
+LD_SCRIPT_RE = re.compile(r"(<script[^>]*>)(.*)(</script>)", re.S)
+
+
+def _clean_json_script(tag):
+    m = LD_SCRIPT_RE.match(tag)
+    if not m:
+        return tag
+    try:
+        data = json.loads(m.group(2))
+    except ValueError:
+        return tag
+    new = clean_data(data)
+    if new == data:
+        return tag
+    return m.group(1) + json.dumps(new, ensure_ascii=False).replace("</", "<\\/") + m.group(3)
+
+
 def clean_html(page):
     if not (BRANDS_RE.search(page) or CUT_RE.search(page) or "official document is important" in page
             or "also includes important dates" in page or "complete details about vacancy" in page):
         return page
     page = LINK_ROW_RE.sub(_drop_row, page)
+    page = META_DESC_RE.sub(_meta, page)
+    desc = re.search(r'<meta\s+name="description"\s+content="([^"]+)"', page)
+    if desc:  # a share description emptied above takes the page description
+        page = re.sub(r'(<meta\s+(?:name|property)="(?:og|twitter):description"\s+content=")(")',
+                      lambda m: m.group(1) + desc.group(1) + m.group(2), page)
     pieces = SCRIPT_RE.split(page)
     for i in range(0, len(pieces), 2):  # even pieces are outside <script>/<style>
         pieces[i] = TEXT_RE.sub(_text, pieces[i])
+    for i in range(1, len(pieces), 2):  # structured data repeats the page text (FAQ answers)
+        if "ld+json" in pieces[i][:80] and BRANDS_RE.search(pieces[i]):
+            pieces[i] = _clean_json_script(pieces[i])
     page = "".join(pieces)
     return EMPTY_RE.sub("", page)
 

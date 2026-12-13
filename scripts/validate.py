@@ -177,8 +177,9 @@ for fpath in all_pages:
         content = open(fpath, encoding='utf-8', errors='ignore').read()
     except Exception:
         continue
+    visible = re.sub(r'<script\b.*?</script>', ' ', content, flags=re.S)  # code comments are not shown
     for key, (rx, _) in _rules.items():
-        if rx is not None and rx.search(content):
+        if rx is not None and rx.search(visible if key == 'source_brand' else content):
             _found[key].append(fpath)
     if 'How to Apply Online Step-by-Step' in content and re.search(
             r'<th>Application Mode</th><td>[^<]*[Ww]alk', content):

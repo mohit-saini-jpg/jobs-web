@@ -341,3 +341,6 @@ root HTML pages, JSON data ka content, `.min.js`, `.claude/settings.json`, `down
 - `generate_all.py`: khali gap-note `short_information` nahi dikhata; list page title me "Apply Online"
   sirf job list par; meta description me saal do baar nahi.
 - `scraper/scraper_education.py`: title se "Quick Overview" hatata hai.
+- Baad me (13 Dec): `strip_source_promo.py` JSON-LD aur meta/og description se bhi source naam hatata hai;
+  `generate_all.py` bina page wale slug `jobs-index.json` me nahi likhta; guard ka source-naam niyam
+  `<script>` ke andar ka code nahi ginta.

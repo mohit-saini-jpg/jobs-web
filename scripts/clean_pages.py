@@ -247,8 +247,18 @@ INDEX_ROBOTS = "index,follow,max-snippet:-1,max-image-preview:large"
 
 QUICK_OVERVIEW_RE = re.compile(r"\s+[-–—]\s+Quick Overview\b")  # the source page's box name, not the title
 DOUBLE_YEAR_RE = re.compile(r"\b(20\d\d)(?:\s+\1)+\b")
-EMPTY_INTRO_RE = re.compile(r'<div class="short-info"><i class="fa-solid fa-circle-info"></i>\s*'
-                            r'The official notification does not (?:specify|mention)[^<]{0,140}</div>')
+EMPTY_INTRO_RE = re.compile(r'(<div class="short-info"><i class="fa-solid fa-circle-info"></i>)\s*'
+                            r'(The official notification does not (?:yet )?(?:specify|mention|give|state|list)[^<]*)</div>')
+
+
+def trim_gap_intro(m):
+    """The intro opens with what the notification leaves out; keep only what it does say."""
+    rest = re.split(r"[;.]\s+|\.$", m.group(2), 1)
+    rest = rest[1].strip() if len(rest) > 1 else ""
+    rest = re.sub(r"^(?:but|and|however|while)\b[,\s]*", "", rest, flags=re.I)
+    if len(rest) < 25:
+        return ""
+    return "%s %s%s</div>" % (m.group(1), rest[0].upper(), rest[1:])
 QUICK_AFTER_NAME_RE = re.compile(
     r"(\b(?:20\d\d(?:-\d\d)?|Results?|Card|Table|List|Key|Exam|Admission|Syllabus|Schedule|Notice|"
     r"Vacancy|Recruitment|Nursing|Form|Counselling|Registration))\s*[:–—-]?\s+Quick Overview\b")
@@ -266,7 +276,7 @@ def fix_page_wording(page):
     head_end = page.find("</head>")
     if head_end > 0:  # "Jobs 2026 2026" in title and descriptions
         page = DOUBLE_YEAR_RE.sub(r"\1", page[:head_end]) + page[head_end:]
-    page = EMPTY_INTRO_RE.sub("", page)
+    page = EMPTY_INTRO_RE.sub(trim_gap_intro, page)
     if APPLY_HEADING not in page:
         return page
     mode = APPLY_MODE_RE.search(page)
@@ -278,6 +288,18 @@ def fix_page_wording(page):
     if mode.startswith("offline") or (not mode and "apply offline" in heading):
         return page.replace(APPLY_HEADING, "How to Apply Offline Step-by-Step")
     return page
+
+
+EMPTY_SHARE_DESC_RE = re.compile(r'(<meta\s+(?:name|property)="(?:og|twitter):description"\s+content=")(")')
+PAGE_DESC_RE = re.compile(r'<meta\s+name="description"\s+content="([^"]+)"')
+
+
+def fill_share_description(page):
+    """A share description left empty (its text was source-site promo) takes the page description."""
+    desc = PAGE_DESC_RE.search(page)
+    if not desc or not EMPTY_SHARE_DESC_RE.search(page):
+        return page
+    return EMPTY_SHARE_DESC_RE.sub(lambda m: m.group(1) + desc.group(1) + m.group(2), page)
 
 
 def old_closed_noindex(page):
@@ -330,6 +352,7 @@ def clean(page, folder, link):
     page = fix_seo(page)
     if folder == "jobs":
         page = old_closed_noindex(page)
+    page = fill_share_description(page)
     return add_summary(page) if 'class="cat-h1"' in page and folder != "vle" else page
 
 

@@ -181,7 +181,7 @@ UNDATED_DAYS = 30  # a job without any closing date counts as open this long
 KV_TABLE_RE = re.compile(r'<table class="kv-table">(.*?)</table>', re.S)
 KV_ROW_RE = re.compile(r"<tr><th>([^<]{2,40})</th><td>(.*?)</td></tr>", re.S)
 KEY_POINTS_RE = re.compile(r"<h2>Key Points</h2></div><div class=\"sec-body\"><div[^>]*>(.*?)</div>", re.S)
-EMPTY_DESC_RE = re.compile(r"^the official notification does not (?:specify|mention)", re.I)
+EMPTY_DESC_RE = re.compile(r"^the official notification does not (?:yet )?(?:specify|mention|give|state|list)", re.I)
 DEFAULT_ORG = "Government of India"
 NO_PLACE = {"india", "all india", "across india", "various", "multiple", "pan india", "na", "n/a", "-"}
 TITLE_TAIL_RE = re.compile(r"\s*(?:recruitment|bharti|vacancy|notification)\b.*$|\s*[-–—:|]\s*(?:apply|walk[\s-]?in|online form|last date).*$", re.I)
@@ -215,19 +215,27 @@ consultant consultants fellow fellows research project scientist scientists tech
 guard operator operators supervisor supervisors special judicial magistrate lecturer lecturers principal
 coordinator accountant junior senior various multiple post posts mts gds and messenger worker workers helper
 helpers young chief deputy associate data entry jr sr electrical mechanical technical medical
-safety programme program field lab laboratory office officer-in-charge director""".split())
+safety programme program field lab laboratory officer-in-charge director asst secretary gr grade
+fellowship jco soldier soldiers tradesmen rally sepoy agniveer judge judges additional ad-hoc one year""".split())
 
 
 ACRONYM_RE = re.compile(r"^[A-Z][A-Z0-9&.-]{1,11}$")
 CAMPUS_NAMES = {"IIT", "NIT", "IIM", "IIIT", "AIIMS", "IISER", "NIPER", "ESIC", "NIFT", "KVS", "JNV", "ICAR", "CSIR"}
 
 
-def job_organisation(heading, facts):
+QUICK_ANSWER_ORG_RE = re.compile(r"Quick answer:\s*(.+?)\s+(?:has|have)\s+(?:announced|released|invited|notified|published)\b")
+INTRO_RE = re.compile(r'<div class="short-info">(.*?)</div>', re.S)
+
+
+def job_organisation(heading, facts, intro=""):
     """Employer name as the page shows it: the overview row, else the heading before the post name."""
     for key in ("organization name", "organisation name", "organization", "board"):
         name = facts.get(key, "")
         if 2 <= len(name) <= 120 and name.lower() not in NO_PLACE and name != DEFAULT_ORG:
             return name
+    said = QUICK_ANSWER_ORG_RE.search(intro or "")
+    if said and 2 <= len(said.group(1)) <= 120:
+        return said.group(1).strip()
     post = facts.get("post name") or facts.get("post") or ""
     if post and post.lower() in heading.lower():
         lead = heading[:heading.lower().find(post.lower())].strip(" -–:,(")
@@ -249,8 +257,12 @@ def job_organisation(heading, facts):
             break
         words.append(word)
     name = " ".join(words).strip(" -–:,(")
-    if 2 <= len(name) <= 60 and len(words) <= 6:
+    if 2 <= len(name) <= 70 and len(words) <= 8:
         return name
+    if "," in lead:  # "Deputy Commissioner Office, Bellary Technical Programmer"
+        first = lead.split(",", 1)[0].strip()
+        if 2 <= len(first) <= 60 and len(first.split()) <= 6:
+            return first
     return ""
 
 
@@ -337,7 +349,8 @@ def fix_job(job, visible, heading, pay, shown, facts=None, page=""):
     # Employer, title, description and place: only what the page shows.
     org = job.get("hiringOrganization") if isinstance(job.get("hiringOrganization"), dict) else {}
     if heading and (not org.get("name") or org.get("name") == DEFAULT_ORG):
-        name = job_organisation(heading, facts)
+        intro = INTRO_RE.search(page)
+        name = job_organisation(heading, facts, plain(intro.group(1)) if intro else "")
         if name:
             org = dict(org, **{"@type": "Organization", "name": name})
             job["hiringOrganization"] = org
