@@ -1,16 +1,17 @@
 {
-  "timestamp": "2026-12-12T13:56:35.205156+00:00",
+  "timestamp": "2026-12-13T04:52:50.675787+00:00",
   "mode": "changed-only",
   "dry_run": false,
   "files_scanned": 19704,
   "issues_found_by_check": {
-    "job_facts": 8706,
-    "seo_policy": 18022,
-    "jobposting_schema": 221,
+    "job_facts": 8752,
+    "seo_policy": 18302,
+    "jobposting_schema": 220,
     "ai_marker_integrity": 13,
+    "slug_validate": 9,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 26672,
+  "issues_auto_fixed": 26994,
   "unfixable": [
     {
       "file": "jobs/1-2026-5/index.html",
@@ -397,6 +398,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/collectorate-khagaria-pds-dealer-recruitment-2026-apply-offline-for-83-posts/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Khagaria district/ -> Bihar/800001 [L_DISTRICT]) — manual review"
+    },
+    {
       "file": "jobs/comedk-uget-2026-admit-card-released/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -437,6 +444,18 @@
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
+    },
+    {
+      "file": "jobs/dgfscdhg-laboratory-technician-grade-i-recruitment-2026-apply-offline/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Nagpur/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/dgfscdhg-laboratory-technician-grade-i-recruitment-2027-apply-offline/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Nagpur/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/dharma-samaj-college-aligarh-waiting-list-2026-check-course-wise-merit-list-date/index.html",
@@ -1753,6 +1772,60 @@
       "reason": "no official link"
     },
     {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [WARN]  jobs-index slug has no built page: /jobs/crcs-4156-9267/"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [WARN]  2080 page(s): source box name \"Quick Overview\" in a heading, e.g. jobs/ppu-ug-4th-semester-result-2026-quick-overview/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [WARN]  589 page(s): walk-in job says \"How to Apply Online\", e.g. jobs/iiitdm-kancheepuram-junior-research-fellow-jrf-recruitment-2026-walk-in/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [WARN]  1779 page(s): overview starts with a gap note, e.g. jobs/aiims-deoghar-senior-resident-recruitment-2026-apply-offline-for-159-posts/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [WARN]  17 page(s): JobPosting employer is the default \"Government of India\", e.g. jobs/deputy-commissioner-office-bellary-technical-programmer-recruitment-2026-apply-o/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [WARN]  6 page(s): year twice in title, e.g. jobs/bihar-bed-6th-merit-list-2026-quick-overview/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [WARN]  2602 page(s): source site name left on page, e.g. jobs/maharashtra-bpharmacy-2026-merit-list-overview/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [WARN]  4904 page(s): job closed more than 90 days ago is still indexable, e.g. jobs/ignca-recruitment-2026-walk-in-for-15-project-manager-project-coordinator-assist/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [WARN]  789 page(s): /state/<state>/<job>/ copy page is indexable, e.g. state/delhi/icar-iari-field-workers-04-posts/index.html"
+    },
+    {
       "file": "category/popular/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -2135,6 +2208,12 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/aau-recruitment-2026-notification-out-apply-online-for-310-atm-btm-computer-prog/"
+    },
+    {
+      "file": "jobs/aau-recruitment-2026-walkin-for-12-young-professional-senior-research-fellow-and/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aau-recruitment-2026-walkin-for-12-young-professional-senior-research-fellow-and/"
     },
     {
       "file": "jobs/aau-recruitment-2026-walkin-for-junior-research-fellow-project-assistant-and-m/index.html",
@@ -2945,12 +3024,6 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/aiims-attendantmulti-tasking-staff-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/aiims-b-sc-nursing-result-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-b-sc-nursing-result-2026/"
     }
   ],
   "critical_unfixable": 0,
@@ -2959,5 +3032,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               206 urls [ok]"
   ],
-  "duration_sec": 495.0
+  "duration_sec": 696.3
 }
