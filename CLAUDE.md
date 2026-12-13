@@ -3,7 +3,14 @@
 Static job site. Python generator, GitHub Actions, Vercel Hobby. Owner developer nahi hai:
 simple Hinglish me jawab do.
 
-**Pehle `CODE_MAP.md` padho, phir related files ka asli code.** Workflow chart: `WORKFLOWS.md`.
+File kahan hai: `CODE_MAP.md` me grep karo (poora mat padho). Workflow chart: `WORKFLOWS.md`.
+
+## Token bachao
+
+- Poori file ke bajaye pehle Grep karo, phir sirf zaroori line range padho.
+- `generate_all.py` (11k lines) kabhi poora mat padho: `grep -n "def "` se function dhoondo.
+- Generated HTML (`jobs/`, `education/`, `state/`, `district/`, `vle/`, `category/`, `qualification/`) aur badi data files (`*.json` index, `Complete_Jobs_Full_Data.json`, `jobs/data/`) mat padho. Zaroorat ho to grep ya `python -c` se ek field nikalo.
+- Run: `python generate_all.py` (poori site). Check: `python scripts/validate.py`. Syntax: `python -m py_compile <file>`, `node --check <file>`.
 
 ## Kaam karne ka tareeka
 

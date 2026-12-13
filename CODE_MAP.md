@@ -115,6 +115,7 @@ SEO Guardian ke zariye chalta hai.
 | File | Kaam | Input -> Output | Kaun chalata | Toot sakta hai |
 |---|---|---|---|---|
 | `scripts/clean_pages.py` | filler hatana, tables, `page-design.css`, vle noindex, share image ka seedha link | pages -> pages, `.vercelignore` | auto-update, regen, guardian, `extract_facts` | saare pages ka layout |
+| `scripts/strip_source_promo.py` | source site ka promo hatana: quiz box, "save this job" widget, "more jobs" list, source ka naam wala vaakya, `@freejobalertupdates` link, 3 AI filler vaakya | pages -> pages; `clean_text` scraper data ke liye | `clean_pages` import, `scraper_unified_fja.save_output` | job text ka hissa kat jaye |
 | `scripts/fix_tables.py` | scraped tables | HTML -> HTML | `clean_pages` import | job tables |
 | `scripts/seo_pages.py` | schema sirf wahi jo page par dikhe; PDF facts box | page, `data/job-facts.json` -> page | `clean_pages`, `checks/seo_policy`, `dedupe_canonical` | JobPosting, FAQ schema, salary |
 | `scripts/extract_facts.py` | har khuli job me kya miss hai (`seo_pages.missing_details`), wo official PDF se: umar, fees, yogyata, selection, salary, address (Groq) | PDF -> `data/job-facts.json`, job pages | ai-nightly, ai-patch-html | galat salary/address |

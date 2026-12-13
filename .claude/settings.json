@@ -13,6 +13,16 @@
       "Bash(npx tsc --noEmit -p tsconfig.json)",
       "Bash(node --check *)",
       "Bash(tasklist *)"
+    ],
+    "deny": [
+      "Read(./Complete_Jobs_Full_Data.json)",
+      "Read(./merged_sarkari_data.json)",
+      "Read(./jobs-index.json)",
+      "Read(./search-index.json)",
+      "Read(./sections-index.json)",
+      "Read(./chat-search-index.json)",
+      "Read(./redirect-map.js)",
+      "Read(./jobs/data/**)"
     ]
   }
 }

@@ -8,6 +8,7 @@ Remove repeated filler text from the built pages. Safe to run again and again.
   * generic second and third paragraphs of the "About ..." box on list pages
   * merged and nested scraped tables (see fix_tables.py)
   * empty rows inside job cards
+  * source-site promotions copied by the scrapers (see strip_source_promo.py)
 
 List pages get one summary paragraph counted from their own cards (see hub_summary.py).
 
@@ -27,6 +28,7 @@ import sys
 from fix_tables import fix_tables
 from hub_summary import add_summary
 from seo_pages import fix as fix_seo, fix_links
+from strip_source_promo import clean_html as strip_source_promo
 
 FOLDERS = ("jobs", "education", "state", "section", "category", "district",
            "qualification", "state-jobs", "vle")
@@ -247,6 +249,7 @@ def clean(page, folder, link):
         page = ROBOTS_RE.sub(r"\1noindex,follow\2", page)
     page = fewer_requests(stable_scripts(add_design(page, link)))
     page = NOTICE_RE.sub(drop_notice, page)
+    page = strip_source_promo(page)  # source-site quiz, widgets, profile links
     page = page.replace(HOME_CRUMB * 2, HOME_CRUMB, 1)
     page = shorten_headings(page)
     page = fix_tables(page)

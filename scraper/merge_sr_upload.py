@@ -19,6 +19,10 @@ import json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scraper_merge import merge_into_json
 
+# Source sites ka promo (naam wale vaakya, quiz, profile link) merge se pehle hatao.
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
+from strip_source_promo import clean_data
+
 SR_FILE = "merged_sarkari_data.json"
 
 
@@ -28,7 +32,7 @@ def main():
         sys.exit(1)
 
     with open(SR_FILE, encoding="utf-8") as f:
-        fresh_data = json.load(f)
+        fresh_data = clean_data(json.load(f))
 
     merge_into_json(source="sarkari_data", fresh_data=fresh_data, scraper_error="")
     print("[OK] sarkari_data merged into Complete_Jobs_Full_Data.json")

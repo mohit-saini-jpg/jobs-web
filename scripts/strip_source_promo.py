@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""
+Remove text that the scrapers copy from the source sites but that is not job information:
+their own promotions, quiz boxes, "save this job" widgets, "more jobs for you" lists,
+disclaimers that name the source site, and links to the source site's profile pages.
+Also drops a few generic AI filler sentences that repeat on hundreds of pages.
+
+The job facts themselves (dates, posts, fees, links to official sites) are not touched.
+Safe to run again and again. Called from clean_pages.py; can also run alone:
+
+  python3 scripts/strip_source_promo.py FILE...     (prints how many pages changed)
+"""
+import re
+import sys
+
+# Names of the source sites. A sentence that names one of them is not about the job.
+BRANDS_RE = re.compile(r"free\s*job\s*alert|sarkari\s*result\s*shine|sarkari\s*network|sarkariresult\.com", re.I)
+
+# Everything from one of these to the end of the same text is a copied site widget.
+CUT_RE = re.compile(
+    r"Save this job and get a last-date reminder"
+    r"|FREEJOBALERT\s*DAILY\s*QUIZ"
+    r"|Never Miss an Update from FreeJobAlert"
+    r"|Have a question about this job\? Ask about"
+    r"|Preparing for this exam\? Practise free on FreeJobAlert", re.I)
+
+# Generic AI sentences seen on hundreds of pages; they say nothing about the job.
+FILLER_RE = re.compile(
+    r"^(?:reading the official document is important to ensure"
+    r"|the notification also includes important dates and selection process details"
+    r"|the notification contains complete details about vacancy distribution)", re.I)
+
+SENT_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+TEXT_RE = re.compile(r">([^<>]+)<")
+SCRIPT_RE = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>)", re.S | re.I)
+LINK_ROW_RE = re.compile(
+    r'<div class="lk-row"><span class="lk-label">([^<]*)</span><a href="([^"]*)"[^>]*>.*?</a></div>\n?', re.S)
+EMPTY_RE = re.compile(
+    r'<div class="inst-box"><i[^>]*></i><span>\s*</span></div>'
+    r'|<div style="margin:10px 14px;[^"]*">\s*</div>'
+    r'|<p>\s*</p>|<li>\s*</li>')
+TAIL_JUNK_RE = re.compile(r"[^\w.,;:)!?\"'%]+$")  # arrows, emoji and spaces left before a cut
+
+
+def clean_text(text):
+    """Clean one piece of plain text (no tags). Returns it unchanged when nothing matches."""
+    m = CUT_RE.search(text)
+    if m:
+        text = TAIL_JUNK_RE.sub("", text[:m.start()])
+    if BRANDS_RE.search(text) or _has_filler(text):
+        parts = SENT_SPLIT_RE.split(text)
+        kept = [p for p in parts if not BRANDS_RE.search(p) and not FILLER_RE.search(p.strip())]
+        if len(kept) != len(parts):
+            lead = text[:len(text) - len(text.lstrip())]
+            text = lead + " ".join(kept) if kept else ""
+    return text
+
+
+def clean_data(obj):
+    """Same cleaning for scraped JSON data. Keys starting with '_' (like _scraped_from) are
+    metadata and stay as they are. Links stay too (the generator already blocks source-site
+    links), except the source site's Google profile link. List items left empty are dropped."""
+    if isinstance(obj, dict):
+        return {k: (v if str(k).startswith("_") else clean_data(v)) for k, v in obj.items()}
+    if isinstance(obj, list):
+        out = [clean_data(v) for v in obj]
+        return [v for v, old in zip(out, obj) if not (isinstance(old, str) and old.strip() and not v.strip())]
+    if isinstance(obj, str):
+        if obj.lstrip().lower().startswith(("http://", "https://", "www.")):
+            return "" if "profile.google.com/@" in obj.lower() and BRANDS_RE.search(obj) else obj
+        return clean_text(obj)
+    return obj
+
+
+def _has_filler(text):
+    return any(FILLER_RE.search(p.strip()) for p in SENT_SPLIT_RE.split(text))
+
+
+def _drop_row(m):
+    label, href = m.group(1), m.group(2)
+    if BRANDS_RE.search(label) or "freejobalert" in href.lower():
+        return ""
+    return m.group(0)
+
+
+def _text(m):
+    return ">" + clean_text(m.group(1)) + "<"
+
+
+def clean_html(page):
+    if not (BRANDS_RE.search(page) or CUT_RE.search(page) or "official document is important" in page
+            or "also includes important dates" in page or "complete details about vacancy" in page):
+        return page
+    page = LINK_ROW_RE.sub(_drop_row, page)
+    pieces = SCRIPT_RE.split(page)
+    for i in range(0, len(pieces), 2):  # even pieces are outside <script>/<style>
+        pieces[i] = TEXT_RE.sub(_text, pieces[i])
+    page = "".join(pieces)
+    return EMPTY_RE.sub("", page)
+
+
+def main():
+    changed = 0
+    for path in sys.argv[1:]:
+        with open(path, encoding="utf-8", errors="surrogateescape", newline="") as f:
+            page = f.read()
+        new = clean_html(page)
+        if new != page:
+            with open(path, "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
+                f.write(new)
+            changed += 1
+    print("Removed source-site promo from %d of %d pages" % (changed, len(sys.argv[1:])))
+
+
+if __name__ == "__main__":
+    main()

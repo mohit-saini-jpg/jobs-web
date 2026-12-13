@@ -59,6 +59,11 @@ import scraper_district as DBASE
 # site generator uses, applied here so junk never even enters the JSON.
 from fja_parse_helpers import is_junk_job as _is_junk_job
 
+# Source-site promotions (quiz box, "save this job", WhatsApp/profile links) ko
+# data me aane se pehle hatao. Same rules HTML ke liye clean_pages.py chalata hai.
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
+from strip_source_promo import clean_data as _strip_source_promo
+
 # Reuse battle-tested shared functions (district == fja logic, verified)
 collect_all_job_links = DBASE.collect_all_job_links
 extract_job_page      = DBASE.extract_job_page
@@ -772,7 +777,7 @@ def _drop_junk_jobs(jobs: list) -> list:
 
 def save_output(jobs, meta, by_fja, by_state, by_dist, fja_per_tag_order=None,
                  state_url_order=None, district_per_tag_order=None):
-    clean_jobs = _strip_internal_fields(_strip_aws_keys(_drop_junk_jobs(jobs)))
+    clean_jobs = _strip_source_promo(_strip_internal_fields(_strip_aws_keys(_drop_junk_jobs(jobs))))
     out = {
         "deduped_jobs": clean_jobs,
         "meta": meta,
