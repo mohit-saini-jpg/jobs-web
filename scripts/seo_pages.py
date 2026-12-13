@@ -178,8 +178,97 @@ def pay_from_tables(body):
 UNDATED_DAYS = 30  # a job without any closing date counts as open this long
 
 
-def fix_job(job, visible, heading, pay, shown):
+KV_TABLE_RE = re.compile(r'<table class="kv-table">(.*?)</table>', re.S)
+KV_ROW_RE = re.compile(r"<tr><th>([^<]{2,40})</th><td>(.*?)</td></tr>", re.S)
+KEY_POINTS_RE = re.compile(r"<h2>Key Points</h2></div><div class=\"sec-body\"><div[^>]*>(.*?)</div>", re.S)
+EMPTY_DESC_RE = re.compile(r"^the official notification does not (?:specify|mention)", re.I)
+DEFAULT_ORG = "Government of India"
+NO_PLACE = {"india", "all india", "across india", "various", "multiple", "pan india", "na", "n/a", "-"}
+TITLE_TAIL_RE = re.compile(r"\s*(?:recruitment|bharti|vacancy|notification)\b.*$|\s*[-–—:|]\s*(?:apply|walk[\s-]?in|online form|last date).*$", re.I)
+
+
+def overview_facts(page):
+    """Label -> text of the "Job Overview" table that the reader sees."""
+    m = KV_TABLE_RE.search(page)
+    if not m:
+        return {}
+    return {plain(k).lower(): plain(v) for k, v in KV_ROW_RE.findall(m.group(1)) if plain(v)}
+
+
+def job_description(heading, facts, page):
+    """Description for Google Jobs made only of what the page shows."""
+    parts = ["<p>%s.</p>" % html.escape(heading.rstrip(" .")) if heading else ""]
+    rows = [(k, v) for k, v in facts.items() if k not in ("last updated", "official website", "details")]
+    if rows:
+        parts.append("<ul>%s</ul>" % "".join(
+            "<li>%s: %s</li>" % (html.escape(k.title()), html.escape(v)) for k, v in rows))
+    points = KEY_POINTS_RE.search(page)
+    if points and plain(points.group(1)):
+        parts.append("<p>%s</p>" % html.escape(plain(points.group(1))))
+    return "".join(parts)
+
+
+JOB_WORDS = set("""faculty teacher teachers teaching non-teaching staff engineer engineers officer officers
+assistant assistants professor professors driver drivers clerk clerks stenographer steno constable peon manager
+managers executive executives trainee trainees apprentice apprentices nurse nursing doctor doctors specialist
+consultant consultants fellow fellows research project scientist scientists technician technicians attendant
+guard operator operators supervisor supervisors special judicial magistrate lecturer lecturers principal
+coordinator accountant junior senior various multiple post posts mts gds and messenger worker workers helper
+helpers young chief deputy associate data entry jr sr electrical mechanical technical medical
+safety programme program field lab laboratory office officer-in-charge director""".split())
+
+
+ACRONYM_RE = re.compile(r"^[A-Z][A-Z0-9&.-]{1,11}$")
+CAMPUS_NAMES = {"IIT", "NIT", "IIM", "IIIT", "AIIMS", "IISER", "NIPER", "ESIC", "NIFT", "KVS", "JNV", "ICAR", "CSIR"}
+
+
+def job_organisation(heading, facts):
+    """Employer name as the page shows it: the overview row, else the heading before the post name."""
+    for key in ("organization name", "organisation name", "organization", "board"):
+        name = facts.get(key, "")
+        if 2 <= len(name) <= 120 and name.lower() not in NO_PLACE and name != DEFAULT_ORG:
+            return name
+    post = facts.get("post name") or facts.get("post") or ""
+    if post and post.lower() in heading.lower():
+        lead = heading[:heading.lower().find(post.lower())].strip(" -–:,(")
+        if 2 <= len(lead) <= 60 and len(lead.split()) <= 6:
+            return lead
+    lead = re.split(r"\s+(?:recruitment|bharti|vacancy|notification|online form|walk[\s-]?in|20\d\d)\b",
+                    heading, 1, flags=re.I)[0].strip(" -–:")
+    if lead == heading:
+        return ""
+    words = []
+    tokens = lead.split()
+    if ACRONYM_RE.match(tokens[0]) and tokens[0].upper() not in CAMPUS_NAMES:
+        keep = 1  # "BHEL Rajbhasha Anuvadak" -> "BHEL", "MD SGM" stays
+        while keep < len(tokens) and ACRONYM_RE.match(tokens[keep]):
+            keep += 1
+        tokens = tokens[:keep]
+    for word in tokens:
+        if word.lower().strip("(),.") in JOB_WORDS:
+            break
+        words.append(word)
+    name = " ".join(words).strip(" -–:,(")
+    if 2 <= len(name) <= 60 and len(words) <= 6:
+        return name
+    return ""
+
+
+def job_title(heading, facts):
+    """Google wants the job title, not "Recruitment 2026 - Apply Online"."""
+    post = facts.get("post name") or facts.get("post") or ""
+    if 3 <= len(post) <= 110 and post.lower() not in NO_PLACE:
+        return post
+    for_posts = re.search(r"\bfor\s+(?:\d[\d,]*\s+)?(.+?)(?:\s+(?:posts?|vacanc(?:y|ies)))?(?:\s*[-–(|].*)?$", heading, re.I)
+    if for_posts and len(for_posts.group(1)) >= 3 and for_posts.group(1).lower() not in ("posts", "post", "various posts", "vacancies"):
+        return for_posts.group(1).strip(" ,")
+    short = TITLE_TAIL_RE.sub("", heading).strip(" -–:,")
+    return short if len(short.split()) >= 2 else heading
+
+
+def fix_job(job, visible, heading, pay, shown, facts=None, page=""):
     """Return (new JobPosting or None, closed date or None)."""
+    facts = facts or {}
     valid = str(job.get("validThrough") or "")[:10]
     if shown and shown != valid:
         valid = shown
@@ -239,10 +328,38 @@ def fix_job(job, visible, heading, pay, shown):
         if pin and pin not in digits:
             del address["postalCode"]
         # "Delhi" was the default when no place was known.
-        if address.get("addressRegion") == "Delhi" and "delhi" not in heading.lower():
+        if (address.get("addressRegion") == "Delhi" and "delhi" not in heading.lower()
+                and "delhi" not in facts.get("job location", "").lower()):
             del address["addressRegion"]
             if address.get("addressLocality") == "Delhi":
                 del address["addressLocality"]
+
+    # Employer, title, description and place: only what the page shows.
+    org = job.get("hiringOrganization") if isinstance(job.get("hiringOrganization"), dict) else {}
+    if heading and (not org.get("name") or org.get("name") == DEFAULT_ORG):
+        name = job_organisation(heading, facts)
+        if name:
+            org = dict(org, **{"@type": "Organization", "name": name})
+            job["hiringOrganization"] = org
+            if isinstance(job.get("identifier"), dict):
+                job["identifier"]["name"] = name
+    if heading:
+        job["title"] = job_title(heading, facts)
+    desc = plain(str(job.get("description") or ""))
+    if heading and (len(desc) < 150 or EMPTY_DESC_RE.match(desc)):
+        job["description"] = job_description(heading, facts, page)
+    place = facts.get("job location", "")
+    loc = job.get("jobLocation")
+    if place and place.lower() not in NO_PLACE and isinstance(loc, dict) and isinstance(loc.get("address"), dict):
+        address = loc["address"]
+        if not address.get("addressRegion") and not address.get("addressLocality"):
+            bits = [b.strip() for b in place.split(",") if b.strip()]
+            if len(bits) <= 3 and all(len(b) <= 40 for b in bits):
+                address["addressRegion"] = bits[-1]
+                if len(bits) > 1:
+                    address["addressLocality"] = bits[0]
+        if address.get("addressLocality") and address.get("addressLocality") == address.get("addressRegion"):
+            del address["addressLocality"]
 
     job.pop("applicantLocationRequirements", None)  # only meant for work-from-home jobs
     job.pop("speakable", None)                      # not a JobPosting property
@@ -285,7 +402,7 @@ def fix_schema(page):
             if isinstance(node.get(key), str) and filled_in(node[key]):
                 node[key] = keep_proven(node[key], notification_figures(page)).strip() or heading
         if kind == "JobPosting":
-            node, closed = fix_job(node, visible, heading, pay, shown)
+            node, closed = fix_job(node, visible, heading, pay, shown, overview_facts(page), page)
             if closed:
                 return '<!--TSJ_CLOSED "validThrough":"%s"-->\n' % closed
             if not node:
@@ -503,6 +620,37 @@ def words_of(text):
     return {w for w in re.split(r"\W+", text.lower()) if len(w) > 2}
 
 
+PAGE_TYPES = ("admit card", "time table", "result", "answer key", "syllabus", "merit list", "cut off", "admission")
+DANGLING_RE = re.compile(r"(?:\s+(?:for|and|of|the|to|in|apply|online|offline|&)|\s*[-–—:,(])\s*$", re.I)
+APPLY_FOR_RE = re.compile(r"\s*[-–—:]\s*apply\s+(?:online|offline|now)?\s*for\s+", re.I)
+APPLY_TAIL_RE = re.compile(r"\s*[-–—:]\s*(?:apply\s+(?:online|offline|now)|online form|walk[\s-]?in)\s*$", re.I)
+
+
+def page_types(text):
+    low = text.lower().replace("timetable", "time table").replace("cut-off", "cut off")
+    return {t for t in PAGE_TYPES if t in low}
+
+
+def weak_title(bare, heading):
+    """A title cut short, ending mid-phrase, or naming another kind of page than the heading."""
+    bare = " ".join(bare.split()).rstrip(" |")
+    if not bare or not heading:
+        return False
+    if DANGLING_RE.search(bare):
+        return True
+    if page_types(heading) and page_types(bare) - page_types(heading):
+        return True
+    return heading.lower().startswith(bare.lower()) and len(heading) - len(bare) > 15 and len(bare) < 50
+
+
+def title_from_heading(heading):
+    """"X Recruitment 2026 – Apply Online for 10 Y Posts" -> "X Recruitment 2026: 10 Y Posts"."""
+    text = APPLY_FOR_RE.sub(": ", heading, 1)
+    text = APPLY_TAIL_RE.sub("", text)
+    text = re.sub(r"\s+and\s+more\s+posts\b", " Posts", text, flags=re.I)
+    return shorten(text, 75)
+
+
 def fix_title(page):
     title = TITLE_RE.search(page)
     if not title:
@@ -519,6 +667,14 @@ def fix_title(page):
         generic = re.match(r"Government of India\b.*Recruitment", old)
         if wanted and (generic or len(wanted & words_of(old)) < len(wanted) / 2):
             new = shorten(heading, 70)
+            if len(new) + len(BRAND) <= 65:
+                new += BRAND
+    # Cut-off ("... 2026 – Apply") or wrong-type ("Admit Card" over a "Time Table" page) titles
+    # take the heading instead; cut-off titles were also the main source of duplicate titles.
+    if h1 and 'class="detail-h1"' in page and new == old:
+        heading = plain(h1.group(1))
+        if weak_title(old.replace(BRAND, ""), heading):
+            new = title_from_heading(heading)
             if len(new) + len(BRAND) <= 65:
                 new += BRAND
     # Long titles: the site name is the part Google can do without.

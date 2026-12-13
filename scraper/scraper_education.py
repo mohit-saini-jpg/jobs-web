@@ -370,7 +370,8 @@ def scrape_detail(page_url):
                 current_section = {"heading": txt, "content": []}
                 # Fill title: prefer h1, fallback to first h2
                 if not detail["title"] and tag in ["h1","h2"]:
-                    detail["title"] = txt
+                    # "X Result 2026 - Quick Overview" is the source's box name, not the title.
+                    detail["title"] = re.sub(r"\s*[:–—-]?\s+Quick Overview\s*$|^Quick Overview\s*[:–—-]\s*", "", txt, flags=re.I)
 
             # ── Paragraph ─────────────────────────
             elif tag == "p":

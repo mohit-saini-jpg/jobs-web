@@ -18,6 +18,7 @@ on:
       - 'scripts/clean_pages.py'
       - 'scripts/fix_tables.py'
       - 'scripts/seo_pages.py'
+      - 'scripts/strip_source_promo.py'
       - 'scripts/dedupe_canonical.py'
       - 'page-design.css'
 
@@ -406,6 +407,13 @@ jobs:
       - name: Verify structured data (warns if an old SEO problem returns)
         continue-on-error: true
         run: python3 scripts/verify_seo.py | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
+
+      # Page quality guard: counts pages that break the Dec 2026 audit rules
+      # (wrong headings, default employer, old closed jobs still indexable ...).
+      # Report only; clean_pages.py above already fixes them on every run.
+      - name: Page quality guard (report only)
+        continue-on-error: true
+        run: python3 scripts/validate.py
 
       # ── STEP 9: ONE commit for everything ────────────────────────
       - name: 📤 Commit ALL changes (one atomic commit)

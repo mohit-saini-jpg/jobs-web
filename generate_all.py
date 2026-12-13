@@ -1247,6 +1247,10 @@ def sanitize_short_info(text):
     if not text:
         return ''
     cleaned = _DONT_MISS_RE.sub('', str(text)).strip()
+    # "The official notification does not specify the application fee." is a gap note,
+    # not a summary of the job: shown as the overview intro it says nothing (563 jobs, Dec 2026).
+    if len(cleaned) < 160 and re.match(r'the official notification does not (?:specify|mention)', cleaned, re.I):
+        return ''
     return cleaned
 
 def _norm_slug(s):
@@ -5555,7 +5559,9 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
                 _base_md = _slice[:_slice.rfind(' ')] if ' ' in _slice else _slice
         _base_md = _strip_dangling(_base_md)
     else:
-        _base_md = f'{(_clean_title or title)[:60].rstrip()} {YEAR}'
+        _base_md = (_clean_title or title)[:60].rstrip()
+        if str(YEAR) not in _base_md:
+            _base_md = f'{_base_md} {YEAR}'
     _parts = [_base_md]
     if _vd: _parts.append(f'{_vd} Posts')
     if _ld_s: _parts.append(f'Last Date: {_ld_s}')
@@ -6439,14 +6445,16 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
     if _url_key_for_title in ('latest-jobs', 'latest-jobs-new', 'latest-notifications', 'latest-govt-jobs'):
         title_tag = f"Latest Sarkari Naukri {YEAR} : New Govt Job Alerts | Top Sarkari Jobs"
     else:
-        title_tag = f"{_t} : Apply Online | Top Sarkari Jobs"
+        # "Apply Online" only where the list is of jobs; results, admit cards, admissions are not applied for.
+        _apply = ' : Apply Online' if re.search(r'\b(jobs?|recruitment|vacanc\w*|naukri|bharti)\b', _t, re.I) else ''
+        title_tag = f"{_t}{_apply} | Top Sarkari Jobs"
 
     # FIX #12: section-specific meta description > passed desc > generic fallback
     _url_key = canon_url.rstrip('/').split('/')[-1]
     meta_desc = (
         SECTION_META_DESC.get(_url_key) or
         (desc[:155] if desc else None) or
-        f"{title} {YEAR}: Latest government job notifications : check eligibility, important dates and apply online."
+        f"{_t}: Latest government job notifications : check eligibility, important dates and apply online."
     )
     meta_desc = meta_desc[:160]
 

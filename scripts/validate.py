@@ -17,6 +17,10 @@ ROOT    = Path(__file__).resolve().parent.parent
 FAIL    = '--fail' in sys.argv
 
 os.chdir(ROOT)
+try:  # Windows consoles are not UTF-8
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 
 errors   = []
 warnings = []
@@ -44,7 +48,10 @@ else:
     missing_pages = []
     slugs_seen = set()
     dup_slugs = []
-    for job in (idx if isinstance(idx, list) else []):
+    # jobs-index.json is a dict (slug -> job); older builds wrote a list of jobs.
+    entries = ([dict(v, slug=k) if isinstance(v, dict) else {'slug': k} for k, v in idx.items()]
+               if isinstance(idx, dict) else idx if isinstance(idx, list) else [])
+    for job in entries:
         slug = (job.get('slug') or job.get('_canonical_slug') or '').strip()
         if not slug:
             continue
@@ -147,6 +154,54 @@ if dup_ai:
         err(f'Duplicate AI sentinel in: {f}')
 else:
     print(f'  OK — no duplicate AI sentinels in {len(all_pages)} job pages')
+
+# ── Page quality guard ────────────────────────────────────────────────────────
+# Mistakes found in the Dec 2026 audit. scripts/clean_pages.py and scripts/seo_pages.py
+# fix them on every run; a count above zero here means a new page slipped past them.
+print('Checking page quality (Dec 2026 audit rules)...')
+CLOSED_DAYS = 90
+_cutoff = (__import__('datetime').date.today() - __import__('datetime').timedelta(days=CLOSED_DAYS)).isoformat()
+_rules = {
+    'quick_overview': (re.compile(r'\s[-\u2013]\s+Quick Overview\b'), 'source box name "Quick Overview" in a heading'),
+    'walkin_apply_online': (None, 'walk-in job says "How to Apply Online"'),
+    'empty_intro': (re.compile(r'class="short-info"><i[^>]*></i>\s*The official notification does not'), 'overview starts with a gap note'),
+    'default_org': (re.compile(r'"hiringOrganization":\s*\{[^}]*"name":\s*"Government of India"'), 'JobPosting employer is the default "Government of India"'),
+    'double_year': (re.compile(r'<title>[^<]*\b(20\d\d)\s+\1\b'), 'year twice in title'),
+    'source_brand': (re.compile(r'freejobalert', re.I), 'source site name left on page'),
+    'old_closed_indexable': (None, f'job closed more than {CLOSED_DAYS} days ago is still indexable'),
+}
+_found = {k: [] for k in _rules}
+_vt = re.compile(r'"validThrough"\s*:\s*"(\d{4}-\d{2}-\d{2})')
+for fpath in all_pages:
+    try:
+        content = open(fpath, encoding='utf-8', errors='ignore').read()
+    except Exception:
+        continue
+    for key, (rx, _) in _rules.items():
+        if rx is not None and rx.search(content):
+            _found[key].append(fpath)
+    if 'How to Apply Online Step-by-Step' in content and re.search(
+            r'<th>Application Mode</th><td>[^<]*[Ww]alk', content):
+        _found['walkin_apply_online'].append(fpath)
+    m = _vt.search(content[:60000])
+    if m and m.group(1) < _cutoff and 'noindex' not in content[:content.find('</head>')]:
+        _found['old_closed_indexable'].append(fpath)
+for fpath in glob.glob('state/*/*/index.html'):
+    content = open(fpath, encoding='utf-8', errors='ignore').read(20000)
+    if 'noindex' not in content:
+        _found.setdefault('state_copy_indexable', []).append(fpath)
+_rules['state_copy_indexable'] = (None, '/state/<state>/<job>/ copy page is indexable')
+_summary = []
+for key, files in _found.items():
+    label = _rules[key][1]
+    if files:
+        warn(f'{len(files)} page(s): {label}, e.g. {files[0]}')
+    _summary.append(f'| {label} | {len(files)} |')
+if not any(_found.values()):
+    print('  OK — no page breaks the audit rules')
+if os.environ.get('GITHUB_STEP_SUMMARY'):
+    with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as fh:
+        fh.write('### Page quality guard\n\n| Rule | Pages |\n|---|---|\n' + '\n'.join(_summary) + '\n')
 
 # ── Summary ────────────────────────────────────────────────────────────────────
 print()

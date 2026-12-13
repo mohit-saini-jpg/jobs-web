@@ -17,6 +17,7 @@ It also links /page-design.css (the reading layout) into the same pages.
 Run from repo root:  python3 scripts/clean_pages.py            (whole site)
                      python3 scripts/clean_pages.py FILE...    (selected pages)
 """
+import datetime
 import glob
 import hashlib
 import html
@@ -27,7 +28,7 @@ import sys
 
 from fix_tables import fix_tables
 from hub_summary import add_summary
-from seo_pages import fix as fix_seo, fix_links
+from seo_pages import TODAY as SEO_TODAY, fix as fix_seo, fix_links
 from strip_source_promo import clean_html as strip_source_promo
 
 FOLDERS = ("jobs", "education", "state", "section", "category", "district",
@@ -234,6 +235,68 @@ QUALIFICATION_CANONICAL = False  # /qualification/x/ names its twin /category/st
 CANONICAL_RE = re.compile(r'(<link\s+rel="canonical"\s+href="https://www\.topsarkarijobs\.com)/qualification/([^/"]+)/"')
 
 
+# Owner agreed on 13 Dec 2026. Pages stay live (no URL breaks), only Google is told to skip them.
+STATE_COPY_NOINDEX = True    # /state/<state>/<job>/: old copies of /jobs/<slug>/ pages
+OLD_CLOSED_NOINDEX_DAYS = 90  # job whose last date passed this many days ago; None = off
+STATE_COPY_RE = re.compile(r'<link\s+rel="canonical"\s+href="https://www\.topsarkarijobs\.com/state/[^/"]+/[^/"]+/"')
+VALID_THROUGH_RE = re.compile(r'"validThrough"\s*:\s*"(\d{4}-\d{2}-\d{2})')
+OLD_CLOSED_MARK = "<!--TSJ_OLD_CLOSED_NOINDEX-->"
+HEAD_OPEN_RE = re.compile(r"<head\b[^>]*>")
+INDEX_ROBOTS = "index,follow,max-snippet:-1,max-image-preview:large"
+
+
+QUICK_OVERVIEW_RE = re.compile(r"\s+[-–—]\s+Quick Overview\b")  # the source page's box name, not the title
+DOUBLE_YEAR_RE = re.compile(r"\b(20\d\d)(?:\s+\1)+\b")
+EMPTY_INTRO_RE = re.compile(r'<div class="short-info"><i class="fa-solid fa-circle-info"></i>\s*'
+                            r'The official notification does not (?:specify|mention)[^<]{0,140}</div>')
+QUICK_AFTER_NAME_RE = re.compile(
+    r"(\b(?:20\d\d(?:-\d\d)?|Results?|Card|Table|List|Key|Exam|Admission|Syllabus|Schedule|Notice|"
+    r"Vacancy|Recruitment|Nursing|Form|Counselling|Registration))\s*[:–—-]?\s+Quick Overview\b")
+QUICK_BEFORE_NAME_RE = re.compile(r"([>\"]\s*)Quick Overview\s*[:–—-]\s+(?=[A-Z0-9])")
+APPLY_HEADING = "How to Apply Online Step-by-Step"
+APPLY_MODE_RE = re.compile(r"<th>Application Mode</th><td>([^<]*)</td>")
+
+
+def fix_page_wording(page):
+    """Headings that do not fit the page: the source's "Quick Overview" box name, and
+    "Apply Online" on walk-in or offline jobs."""
+    page = QUICK_OVERVIEW_RE.sub("", page)
+    page = QUICK_AFTER_NAME_RE.sub(r"\1", page)
+    page = QUICK_BEFORE_NAME_RE.sub(r"\1", page)
+    head_end = page.find("</head>")
+    if head_end > 0:  # "Jobs 2026 2026" in title and descriptions
+        page = DOUBLE_YEAR_RE.sub(r"\1", page[:head_end]) + page[head_end:]
+    page = EMPTY_INTRO_RE.sub("", page)
+    if APPLY_HEADING not in page:
+        return page
+    mode = APPLY_MODE_RE.search(page)
+    mode = html.unescape(mode.group(1)).lower() if mode else ""
+    h1 = H1_RE.search(page)
+    heading = html.unescape(h1.group(1)).lower() if h1 else ""
+    if "walk" in mode or (not mode and re.search(r"walk[\s-]?in", heading)):
+        return page.replace(APPLY_HEADING, "How to Attend the Walk-in Interview")
+    if mode.startswith("offline") or (not mode and "apply offline" in heading):
+        return page.replace(APPLY_HEADING, "How to Apply Offline Step-by-Step")
+    return page
+
+
+def old_closed_noindex(page):
+    """Noindex a job page whose last date is long past; undo it if the date moves forward."""
+    if OLD_CLOSED_NOINDEX_DAYS is None:
+        return page
+    cutoff = (datetime.date.fromisoformat(SEO_TODAY) - datetime.timedelta(days=OLD_CLOSED_NOINDEX_DAYS)).isoformat()
+    m = VALID_THROUGH_RE.search(page[:60000])
+    old = bool(m and m.group(1) < cutoff)
+    marked = OLD_CLOSED_MARK in page
+    if old and not marked:
+        page = ROBOTS_RE.sub(r"\1noindex,follow\2", page, 1)
+        return HEAD_OPEN_RE.sub(lambda m: m.group(0) + OLD_CLOSED_MARK, page, 1)
+    if marked and not old:
+        page = ROBOTS_RE.sub(r"\g<1>%s\2" % INDEX_ROBOTS, page, 1)
+        return page.replace(OLD_CLOSED_MARK, "", 1)
+    return page
+
+
 def twin(m):
     if not os.path.isfile("category/study/%s/index.html" % m.group(2)):
         return m.group(0)
@@ -245,9 +308,12 @@ def clean(page, folder, link):
         page = ROBOTS_RE.sub(r"\1noindex,follow\2", page)
     if QUALIFICATION_CANONICAL and folder == "qualification":
         page = CANONICAL_RE.sub(twin, page)
+    if STATE_COPY_NOINDEX and folder == "state" and STATE_COPY_RE.search(page):
+        page = ROBOTS_RE.sub(r"\1noindex,follow\2", page)
     if folder == "vle":  # near-empty notice boards: keep them out of Google for now
         page = ROBOTS_RE.sub(r"\1noindex,follow\2", page)
     page = fewer_requests(stable_scripts(add_design(page, link)))
+    page = fix_page_wording(page)
     page = NOTICE_RE.sub(drop_notice, page)
     page = strip_source_promo(page)  # source-site quiz, widgets, profile links
     page = page.replace(HOME_CRUMB * 2, HOME_CRUMB, 1)
@@ -262,6 +328,8 @@ def clean(page, folder, link):
     if folder in LIST_FOLDERS:
         page = SEO_RE.sub(r"\1\2", page)
     page = fix_seo(page)
+    if folder == "jobs":
+        page = old_closed_noindex(page)
     return add_summary(page) if 'class="cat-h1"' in page and folder != "vle" else page
 
 

@@ -70,8 +70,8 @@ rebuild-section-data, fix-duplicates-onetime, google-index-manual, google-index-
 13. `seo_guardian.py --changed-only`, `scripts/clean_pages.py`, `scripts/verify_seo.py`
 14. commit, push, sitemap ping, `indexnow-ping.js`
 
-Dhyaan: `scripts/validate.py` roz ki pipeline me **nahi** chalta. Wo sirf manual full regen aur
-SEO Guardian ke zariye chalta hai.
+Dhyaan: `scripts/validate.py` 13 Dec 2026 se roz ki pipeline me `verify_seo.py` ke baad chalta hai
+(sirf report, pipeline nahi rokta). Manual full regen aur SEO Guardian bhi ise chalate hain.
 
 ## 3. Har file
 
@@ -132,7 +132,7 @@ SEO Guardian ke zariye chalta hai.
 | `fix_duplicate_overview_faq.py` | ek baar wali safai | job pages | manual workflow | AI section |
 | `seo_guardian.py` + `checks/` | jaanch aur auto-fix | pages -> pages, `seo_guardian_report.json` | auto-update, fullscan | bade paimane par page badlaav |
 | `scripts/verify_seo.py` | aakhri niyam jaanch | job pages -> report | auto-update (soft) | sirf report |
-| `scripts/validate.py` | link, slug, blocked domain, dohra AI block | pages -> report | full regen, guardian | sirf report |
+| `scripts/validate.py` | link, slug, blocked domain, dohra AI block, **page quality guard** (Dec 2026 audit ke niyam: Quick Overview, walk-in heading, default employer, 90 din purani band job index me, `/state/` copy index me) | pages -> report, `GITHUB_STEP_SUMMARY` | auto-update, full regen, guardian | sirf report |
 
 `checks/` plugins: `_base.py` (niyam), `adapter_*` (upar ki scripts ko lapetne wale: broken links,
 sitemaps, expired, jobposting, schema dates, slug validate), `ai_marker_integrity`, `heading_h1`,
@@ -329,3 +329,15 @@ root HTML pages, JSON data ka content, `.min.js`, `.claude/settings.json`, `down
 - `reports/` aur `exports/` git me nahi jaate: repo public hai.
 - `view.html`, `education-detail.html`, `job.html` ke rule `vercel.json` me mat daalo, warna `middleware.js` ke rule chhup jaate hain.
 - Switch: `NOINDEX_EMPTY_LISTS` ON, `QUALIFICATION_CANONICAL` OFF (`clean_pages.py`), `MAX_AGE_DAYS` 90 (`build_sitemaps.py`).
+
+## 13 December 2026: indexing audit ke fix
+
+- `clean_pages.py`: `STATE_COPY_NOINDEX` ON (`/state/<state>/<job>/` purani copy pages noindex,follow),
+  `OLD_CLOSED_NOINDEX_DAYS` 90 (last date 90 din pehle nikli to noindex,follow; date aage badhe to
+  `<!--TSJ_OLD_CLOSED_NOINDEX-->` marker dekh kar index wapas). `fix_page_wording`: "Quick Overview",
+  walk-in/offline par "How to Apply Online", khali "notification does not specify" intro, title me "2026 2026".
+- `seo_pages.py`: JobPosting ka employer, title, description aur jagah page ke "Job Overview" table aur
+  H1 se (pehle "Government of India" default); kata hua ya galat type wala `<title>` H1 se.
+- `generate_all.py`: khali gap-note `short_information` nahi dikhata; list page title me "Apply Online"
+  sirf job list par; meta description me saal do baar nahi.
+- `scraper/scraper_education.py`: title se "Quick Overview" hatata hai.
