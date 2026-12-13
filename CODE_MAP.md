@@ -344,3 +344,9 @@ root HTML pages, JSON data ka content, `.min.js`, `.claude/settings.json`, `down
 - Baad me (13 Dec): `strip_source_promo.py` JSON-LD aur meta/og description se bhi source naam hatata hai;
   `generate_all.py` bina page wale slug `jobs-index.json` me nahi likhta; guard ka source-naam niyam
   `<script>` ke andar ka code nahi ginta.
+
+## Vercel storage (13 Dec 2026)
+
+- `scripts/vercel_cleanup.py` + `.github/workflows/vercel-cleanup.yml` (har 4 ghante): purane
+  Vercel deployment mitata hai, naye 3 aur live wala rakhta hai. Har deploy ~1.2 GB ka hai aur
+  Hobby limit 10 GB hai. Secret `VERCEL_TOKEN` owner daalta hai; bina secret ke step chupchap skip.

@@ -1,0 +1,29 @@
+name: Vercel storage cleanup
+
+# Keeps Vercel Hobby Deployment/Functions Storage under 10 GB by deleting old
+# deployments (keeps the newest 3 and the live one). Needs secret VERCEL_TOKEN.
+on:
+  schedule:
+    - cron: "30 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/vercel_cleanup.py
+          sparse-checkout-cone-mode: false
+      - name: Delete old Vercel deployments
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: python3 scripts/vercel_cleanup.py
