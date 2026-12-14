@@ -410,3 +410,5 @@
 - `crcs-4156-9267`  (skipped 2026-12-13)
 - `crcs-4156-9267`  (skipped 2026-12-13)
 - `rimcee-2026`  (skipped 2026-12-13)
+- `crcs-4156-9267`  (skipped 2026-12-14)
+- `rimcee-2026`  (skipped 2026-12-14)

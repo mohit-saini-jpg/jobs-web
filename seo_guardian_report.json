@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-12-13T11:52:58.190788+00:00",
+  "timestamp": "2026-12-14T06:29:04.757499+00:00",
   "mode": "changed-only",
   "dry_run": false,
-  "files_scanned": 20275,
+  "files_scanned": 20283,
   "issues_found_by_check": {
-    "job_facts": 8748,
-    "seo_policy": 18873,
+    "job_facts": 8769,
+    "seo_policy": 18877,
     "jobposting_schema": 221,
     "ai_marker_integrity": 13,
-    "slug_validate": 6,
+    "slug_validate": 3,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 27564,
+  "issues_auto_fixed": 27589,
   "unfixable": [
     {
       "file": "jobs/1-2026-5/index.html",
@@ -1763,19 +1763,7 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [WARN]  569 page(s): source box name \"Quick Overview\" in a heading, e.g. jobs/ranchi-university-m-sc-result-2026/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [WARN]  104 page(s): walk-in job says \"How to Apply Online\", e.g. jobs/cmo-hamirpur-recruitment-2026-walkin-for-10-medical-officer-emo-and-more-posts/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [WARN]  4 page(s): overview starts with a gap note, e.g. jobs/gmc-senior-resident-recruitment-2026-apply-online-for-49-posts/index.html"
+      "reason": "validate [WARN]  2 page(s): walk-in job says \"How to Apply Online\", e.g. jobs/pm-shri-jnv-chandigarh-tgt-recruitment-2026-apply-now/index.html"
     },
     {
       "file": "",
@@ -1787,13 +1775,7 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [WARN]  481 page(s): source site name left on page, e.g. jobs/ranchi-university-m-sc-result-2026/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [WARN]  1 page(s): job closed more than 90 days ago is still indexable, e.g. jobs/district-panchayat-kabirdham-accounts-cum-mis-assistant-recruitment-2026-apply/index.html"
+      "reason": "validate [WARN]  76 page(s): job closed more than 90 days ago is still indexable, e.g. jobs/aiims-delhi-pts-iii-recruitment-2026-apply-online/index.html"
     },
     {
       "file": "category/popular/index.html",
@@ -2360,6 +2342,12 @@
       "reason": "page on disk not in any sitemap: /jobs/ada-consultant-recruitment-2026-apply-online/"
     },
     {
+      "file": "jobs/adarsh-mahila-mahavidyalaya-bhiwani-recruitment-2026-rejected-candidates-list-ou/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/adarsh-mahila-mahavidyalaya-bhiwani-recruitment-2026-rejected-candidates-list-ou/"
+    },
+    {
       "file": "jobs/adarsha-vidyalaya-recruitment-2026-apply-offline-for-10-guest-educator-posts/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -2372,12 +2360,6 @@
       "reason": "page on disk not in any sitemap: /jobs/addet-2026-overview/"
     },
     {
-      "file": "jobs/adichunchanagiri-university-b-sc-time-table-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/adichunchanagiri-university-b-sc-time-table-2026/"
-    },
-    {
       "file": "jobs/adikavi-nannaya-university-results-2026-key-highlights/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -2388,12 +2370,6 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/aditi-mahavidyalaya-recruitment-2026-walkin-for-3-vocalist-assistant-professor-p/"
-    },
-    {
-      "file": "jobs/aec-end-semester-time-table-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aec-end-semester-time-table-2026/"
     },
     {
       "file": "jobs/aecs-hyderabad-ldc-recruitment-2026-walkin/index.html",
@@ -2834,6 +2810,12 @@
       "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-technical-coordinator-recruitment-2026-walkin/"
     },
     {
+      "file": "jobs/aiims-bhubaneswar-faculty-recruitment-2026-apply-online-for-82-professor-associa/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-faculty-recruitment-2026-apply-online-for-82-professor-associa/"
+    },
+    {
       "file": "jobs/aiims-bhubaneswar-laboratory-technician-iii-recruitment-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -3000,7 +2982,7 @@
   "seo_clean": true,
   "notes": [
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
-    "build_sitemaps:   sitemap-pages.xml               206 urls [ok]"
+    "build_sitemaps:   sitemap-pages.xml               205 urls [ok]"
   ],
-  "duration_sec": 649.5
+  "duration_sec": 738.5
 }
