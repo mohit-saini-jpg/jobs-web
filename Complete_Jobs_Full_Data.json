@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14 14:31:08",
+  "generated_at": "2026-12-14 14:32:26",
   "sources": {
     "freejobalert_categories": 0,
     "sarkari_data": 298,
@@ -1173300,10 +1173300,10 @@
   "scraper_errors": {},
   "sync_stats": {
     "run_type": "incremental",
-    "last_updated": "freejobalert_unified",
-    "added": 24,
+    "last_updated": "education_jobs",
+    "added": 0,
     "removed": 0,
-    "unchanged": 1922,
-    "synced_at": "2026-12-14 14:31:08"
+    "unchanged": 1324,
+    "synced_at": "2026-12-14 14:32:26"
   }
 }
