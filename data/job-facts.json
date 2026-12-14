@@ -3280,6 +3280,13 @@
 "tries": 3,
 "v": 2
 },
+"drdo-drde-junior-research-fellow-recruitment-2026-walkin": {
+"checked": "2026-12-14",
+"error": "HTTPSConnectionPool(host='www.drdo.gov.in', port=443): Max retries exceeded with url: /drdo/sites/default/files/vacancy/",
+"pdf": "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/advtDRDE25112026.pdf",
+"tries": 1,
+"v": 2
+},
 "drdo-inmas-recruitment-2026-apply-online-for-8-under-graduate-internship-post-gr": {
 "checked": "2026-12-10",
 "error": "HTTPSConnectionPool(host='www.drdo.gov.in', port=443): Max retries exceeded with url: /drdo/sites/default/files/vacancy/",
@@ -5189,6 +5196,16 @@
 },
 "checked": "2026-12-08",
 "pdf": "https://www.iiti.ac.in/uploads/career/2026/Dec/d4a12163f70dab4bfece04a3ed9739fa.pdf",
+"v": 2
+},
+"iit-indore-junior-research-fellow-recruitment-2026-apply-online": {
+"address": {
+"city": "Indore",
+"pin": "453552",
+"street": "Khandwa Road, Simrol"
+},
+"checked": "2026-12-14",
+"pdf": "https://www.iiti.ac.in/uploads/career/2026/Nov/5927b50462cc482de7a1891399d1e1e4.pdf",
 "v": 2
 },
 "iit-indore-research-associate-daase-recruitment-2026-apply-online": {
@@ -7914,6 +7931,17 @@
 "pdf": "https://nitrkl.ac.in/docs/Career/ProjectFelow/2026/05122026172828026.pdf",
 "v": 2
 },
+"nit-rourkela-junior-research-fellow-recruitment-2026-apply-online": {
+"address": {
+"city": "Rourkela",
+"pin": "769008",
+"state": "Odisha",
+"street": "Sector 1"
+},
+"checked": "2026-12-14",
+"pdf": "https://nitrkl.ac.in/docs/Career/ProjectFelow/2026/02122026164207189.pdf",
+"v": 2
+},
 "nit-rourkela-professor-recruitment-2026-apply-online": {
 "checked": "2026-12-12",
 "pdf": "https://www.nitrkl.ac.in/docs/Career/Faculty/2026/17112026105639623.pdf",
@@ -8547,6 +8575,20 @@
 "salary": [
 100000,
 150000
+],
+"v": 2
+},
+"rri-research-assistant-recruitment-2026-apply-online": {
+"address": {
+"city": "BANGALORE",
+"pin": "560080",
+"street": "RAMAN RESEARCH INSTITUTE"
+},
+"checked": "2026-12-14",
+"pdf": "https://www.rri.res.in/sites/default/files/other-openings/Advt_24_2026.pdf",
+"salary": [
+31000,
+31000
 ],
 "v": 2
 },
