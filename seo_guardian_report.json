@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-12-14T12:36:37.550369+00:00",
+  "timestamp": "2026-12-14T14:45:24.123582+00:00",
   "mode": "changed-only",
   "dry_run": false,
-  "files_scanned": 20380,
+  "files_scanned": 20402,
   "issues_found_by_check": {
-    "job_facts": 8770,
-    "seo_policy": 18975,
-    "jobposting_schema": 222,
+    "job_facts": 8767,
+    "seo_policy": 18997,
+    "jobposting_schema": 224,
     "ai_marker_integrity": 13,
-    "slug_validate": 3,
+    "slug_validate": 2,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 27689,
+  "issues_auto_fixed": 27710,
   "unfixable": [
     {
       "file": "jobs/1-2026-5/index.html",
@@ -1763,19 +1763,13 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [WARN]  12 page(s): walk-in job says \"How to Apply Online\", e.g. jobs/csjmu-junior-research-assistant-recruitment-2026-walkin/index.html"
+      "reason": "validate [WARN]  3 page(s): walk-in job says \"How to Apply Online\", e.g. jobs/cci-temporary-multi-tasking-staff-recruitment-2026-walkin/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
       "reason": "validate [WARN]  2 page(s): JobPosting employer is the default \"Government of India\", e.g. jobs/uttar-pradesh-atal-awasiya-vidyalaya-samiti-prayagraj-admission-offline-form-202/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [WARN]  4 page(s): source site name left on page, e.g. jobs/bbose-10th-exam-dates-2026-overview/index.html"
     },
     {
       "file": "category/popular/index.html",
@@ -2984,5 +2978,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               206 urls [ok]"
   ],
-  "duration_sec": 477.6
+  "duration_sec": 526.0
 }
