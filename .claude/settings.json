@@ -24,5 +24,18 @@
       "Read(./redirect-map.js)",
       "Read(./jobs/data/**)"
     ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/validate_docs.py --hook",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
   }
 }

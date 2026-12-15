@@ -10,7 +10,7 @@ Status: `todo` / `doing` / `done`. Har module ke baad ye file update karo.
 | 0 | Inspect, module list | done |
 | 1 | Top files, DOCUMENTATION folder, scripts | done |
 | 2 | Module docs, ek-ek karke | done (neeche dekho) |
-| 3 | CLAUDE.md sync section, check script, Stop hook | done (Stop hook: owner ki haan ka intezaar) |
+| 3 | CLAUDE.md sync section, check script, Stop hook | done (Stop hook 15 Dec 2026 ko laga) |
 | 4 | validate_docs.py, coverage report | done |
 
 ## Modules
@@ -50,4 +50,5 @@ Status: `todo` / `doing` / `done`. Har module ke baad ye file update karo.
 
 ## Log
 
-- 2026-12-15: system bana. Saare 14 module docs, scripts, report. Stop hook owner ki haan par.
+- 2026-12-15: system bana. Saare 14 module docs, scripts, report.
+- 2026-12-15: owner ki haan ke baad Stop hook `.claude/settings.json` me laga.

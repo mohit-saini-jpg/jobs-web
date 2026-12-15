@@ -76,14 +76,15 @@ python -m py_compile <file> ; node --check <file>
 ## 7. Latest update
 
 - 2026-12-15: AI handover + docs auto-sync system bana (`DOCUMENTATION/`, 3 scripts, CLAUDE.md
-  sync section). Site code nahi badla. Stop hook owner ki haan ka intezaar kar raha hai.
+  sync section). Site code nahi badla. Stop hook laga: har jawab se pehle
+  `python scripts/validate_docs.py --hook` chalta hai; docs me galti ho to AI ko rokta hai.
 - 2026-12-13: indexing audit fixes (noindex niyam, schema page se), Vercel cleanup workflow.
 - 2026-12-08: `CODE_MAP.md`; `ai_html_enricher.py` band; PDF-based `scripts/extract_facts.py`.
 
 ## 8. Pending (top)
 
 Poori list: `DOCUMENTATION/PENDING_TASKS.md`.
-- Stop hook `.claude/settings.json` me (owner ki haan).
+- Docs ka commit + push (owner GitHub Desktop se; pehle Pull, folder 32 commit peeche tha).
 - `scripts/validate.py` ka slug check theek karna.
 - `generate_all.py` ka hand-written walk-through (docs).
 

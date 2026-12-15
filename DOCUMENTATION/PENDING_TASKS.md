@@ -4,7 +4,7 @@ Kaam ho jaye to "[x]" karo aur tareekh likho. Line mat mitao.
 
 ## Docs system
 
-- [ ] Stop hook (`scripts/validate_docs.py --hook`) `.claude/settings.json` me lagana: **owner ki haan ka intezaar**.
+- [x] Stop hook (`scripts/validate_docs.py --hook`) `.claude/settings.json` me lagaya: 2026-12-15, owner ki haan ke baad.
 - [ ] Pre-commit warning hook lagana (`python scripts/check_docs_sync.py --install`): owner chahe to.
 - [ ] `generate_all.py` ke bade functions ka hand-written walk-through (PROGRESS #1).
 - [ ] `scraper_sarkari.py` ke 3 site parsers ka alag doc (PROGRESS #2).

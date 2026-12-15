@@ -7,7 +7,7 @@ Teeno scripts sirf text padhti hain. Site ka code import ya run nahi karti. Site
 | File | Kaam | Kaun chalata | Safe to modify |
 |---|---|---|---|
 | `scripts/gen_function_index.py` | har function ki list -> `DOCUMENTATION/FUNCTION_INDEX.md` | AI, har code badlaav ke baad | yes |
-| `scripts/validate_docs.py` | docs vs code jaanch | AI; Stop hook (owner ki haan ke baad) | yes |
+| `scripts/validate_docs.py` | docs vs code jaanch | AI; Stop hook (`.claude/settings.json`, har jawab se pehle) | yes |
 | `scripts/check_docs_sync.py` | pre-commit: code badla, docs nahi? warning | haath se ya git hook (`--install`) | yes |
 
 ## Key functions

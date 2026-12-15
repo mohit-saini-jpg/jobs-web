@@ -32,4 +32,5 @@ Vercel: `GROQ_API_KEY`, `TAVILY_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_
 
 ## Claude settings
 
-`.claude/settings.json` badi data files padhne se rokta hai (token aur galti dono bachao).
+`.claude/settings.json` badi data files padhne se rokta hai (token aur galti dono bachao), aur
+Stop hook se `scripts/validate_docs.py --hook` chalata hai. Hook hatana ho to `"hooks"` block hata do.

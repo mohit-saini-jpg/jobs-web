@@ -20,3 +20,5 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
   `PROJECT_DOCUMENTATION_RULES.md`, `DOCUMENTATION_COVERAGE_REPORT.md`, `DOCUMENTATION/` (14 module docs).
 - Nayi scripts: `scripts/gen_function_index.py`, `scripts/validate_docs.py`, `scripts/check_docs_sync.py`.
 - `CLAUDE.md` me "DOCUMENTATION SYNC (MANDATORY)" section. Site code nahi badla.
+
+- Stop hook `.claude/settings.json` me joda (`python scripts/validate_docs.py --hook`), owner ki haan ke baad.

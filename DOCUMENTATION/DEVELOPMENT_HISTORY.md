@@ -26,3 +26,7 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
 - Kyun: owner developer nahi; doosre account / naye AI ko kam token me poora context mile.
 - Bacha: Stop hook (owner ki haan), pre-commit hook install (optional), `generate_all.py` walk-through.
 - Site code nahi chhua. Koi file delete nahi.
+
+## 2026-12-15: Stop hook
+
+- Owner ki haan ke baad `.claude/settings.json` me Stop hook laga. Docs me galti ho to AI ko ek baar rokta hai.
