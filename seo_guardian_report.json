@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-15T11:16:27.866331+00:00",
+  "timestamp": "2026-12-15T12:20:49.089637+00:00",
   "mode": "changed-only",
   "dry_run": false,
   "files_scanned": 20408,
@@ -8,7 +8,7 @@
     "seo_policy": 19003,
     "jobposting_schema": 223,
     "ai_marker_integrity": 13,
-    "slug_validate": 23,
+    "slug_validate": 21,
     "sitemap_sync": 200
   },
   "issues_auto_fixed": 27784,
@@ -1763,139 +1763,127 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-kanyadan-yojana-online-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/ranchi-university-m-sc-result-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-mahila-samman-yojana-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/gurucharan-university-fyimp-admit-card-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/youth-hostel-yojana-online-application-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/ipmat-exam-date-2027-overview/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkariresultshine.com', 'sarkariresultshine']: jobs/update-birth-certificate-haryana/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/uttarakhand-board-improvement-result-2026-quick-overview/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-death-fund-yojana-online-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/gurucharan-university-admit-card-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/indira-gandhi-national-disability-pension-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/knruhs-ug-results-2026-quick-overview/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-ph-children-pension-yojana-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/hngu-result-2026-quick-overview/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-self-marriage-yojana-online-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/bharathiar-university-cdoe-odl-time-table-2026-quick-overview/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-divyang-help-fund-yojana-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/bseb-ofss-class-11-admission-2026-overview/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-samajik-surksha-yojana-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/ranchi-university-time-table-2026-quick-overview/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-divyang-pension-yojana-online-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/midnapore-medical-college-neet-cutoff-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-copy-apply-online-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/jiwaji-university-mpharm-result-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/pm-rashtriya-bal-puraskar-yojana-online-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/lnmu-semester-4-result-2024-28/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-matrushakti-udyamita-yojana-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/vciwu-ug-time-table-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/ex-sainik-children-widow-education-yojana-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/ralvv-b-ed-result-2026-quick-overview/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-unregistered-death-fund-yojana/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/kslu-result-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-cycle-fund-yojana-online-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/tn-neet-ss-counselling-2026-registration-overview/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-accidental-treatment-yojana-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/ralvv-pg-result-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-antyodaya-parivar-utthan-yojana-form/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/vciwu-results-2026-quick-overview/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-widow-pension-yojana-online-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [WARN]  1 page(s): walk-in job says \"How to Apply Online\", e.g. jobs/pm-shri-jnv-chandigarh-tgt-recruitment-2026-apply-now/index.html"
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/kashmir-university-b-tech-result-2026-quick-overview/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
       "reason": "validate [WARN]  2 page(s): JobPosting employer is the default \"Government of India\", e.g. jobs/uttar-pradesh-atal-awasiya-vidyalaya-samiti-prayagraj-admission-offline-form-202/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [WARN]  25 page(s): job closed more than 90 days ago is still indexable, e.g. jobs/haryana-police-sweeper-bharti-2026-apply-offline/index.html"
     },
     {
       "file": "category/popular/index.html",
@@ -3104,5 +3092,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               205 urls [ok]"
   ],
-  "duration_sec": 824.4
+  "duration_sec": 805.6
 }
