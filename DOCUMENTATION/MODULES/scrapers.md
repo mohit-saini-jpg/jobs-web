@@ -22,6 +22,7 @@ Dono ke baad `scraper/scraper_merge.py` sab ek file me jodta hai, phir `auto-upd
 | `scraper/scraper_district.py` | district scraper, ab library | unified import karta hai | unified | careful |
 | `scraper/scraper_education.py` | education notices | website -> `scraper/Education_Jobs.json`, merge | scraper-fja-education | careful |
 | `scraper/fja_parse_helpers.py` | common parsing (dates, tables, junk) | HTML -> fields | upar ke scrapers, `scraper_sarkari.py` | careful: sab scrapers par asar |
+| `scripts/scraper_coverage_check.py` | PC scraper ko saved HTML samples par offline chala ke coverage % (data miss) batata hai | samples -> report | owner/AI, jab source layout badle | safe (sirf padhta hai) |
 | `scraper/scraper_merge.py` | sab temp data ek file me | temp files -> `Complete_Jobs_Full_Data.json` (backup ke saath) | har scraper, merge-sr | **CRITICAL: poora data** |
 | `scraper/merge_sr_upload.py` | PC upload ko main data me jodna | `merged_sarkari_data.json` -> main data | merge-sr | CRITICAL |
 | `scraper/keep_latest_sr.py` | scrape ke dauran aaya SR upload bachana | scraper copy + repo copy -> main data | scraper-fja-education | careful |
