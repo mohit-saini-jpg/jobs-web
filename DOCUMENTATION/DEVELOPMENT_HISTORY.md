@@ -1,0 +1,28 @@
+# DEVELOPMENT_HISTORY
+
+Append-only: har AI session ke baad neeche ek entry jodo. Purani entry kabhi mat badlo.
+Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
+
+## Pehle (git history se, saar)
+
+- Site static generator ke roop me bani; kai purane generators (`generate_website.py`,
+  `generate_jobs.py`, ...) ab nahi chalte, `generate_all.py` ne jagah li.
+- Scraper ek kiya: `scraper/scraper_unified_fja.py` (FJA category + district).
+- SEO Guardian aur `checks/` plugins jode.
+- Detail: `git log`. Purana naksha: `CODE_MAP.md`.
+
+## 2026-12-08: CODE_MAP
+
+- Poore repo ka file-by-file naksha `CODE_MAP.md`, workflow chart `WORKFLOWS.md`.
+- AI enricher band (galat tathya), PDF-based `scripts/extract_facts.py` chalu.
+
+## 2026-12-13: indexing audit + Vercel storage
+
+- Noindex niyam, schema page se, source promo safai, Vercel cleanup. (CHANGELOG dekho.)
+
+## 2026-12-15: AI handover + docs auto-sync
+
+- Kya: `DOCUMENTATION/` system, function index generator, docs validator, sync check, CLAUDE.md sync niyam.
+- Kyun: owner developer nahi; doosre account / naye AI ko kam token me poora context mile.
+- Bacha: Stop hook (owner ki haan), pre-commit hook install (optional), `generate_all.py` walk-through.
+- Site code nahi chhua. Koi file delete nahi.

@@ -1,0 +1,22 @@
+# CHANGELOG
+
+Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
+(`scripts/validate_docs.py` jaanchta hai). Format: `## YYYY-MM-DD` phir bullets: kya badla, files.
+
+## 2026-12-08
+
+- `CODE_MAP.md` aur `WORKFLOWS.md` bane. `ai_html_enricher.py` band.
+
+## 2026-12-13
+
+- Indexing audit fixes: `scripts/clean_pages.py` (STATE_COPY_NOINDEX, OLD_CLOSED_NOINDEX_DAYS),
+  `scripts/seo_pages.py` (employer/title from page), `generate_all.py`, `scraper/scraper_education.py`.
+- `scripts/strip_source_promo.py` JSON-LD aur meta se bhi source naam hatata hai.
+- `scripts/vercel_cleanup.py` + `.github/workflows/vercel-cleanup.yml` jode.
+
+## 2026-12-15
+
+- Docs system bana: `AI_HANDOVER.md`, `MASTER_PROJECT_DOCUMENTATION.md`,
+  `PROJECT_DOCUMENTATION_RULES.md`, `DOCUMENTATION_COVERAGE_REPORT.md`, `DOCUMENTATION/` (14 module docs).
+- Nayi scripts: `scripts/gen_function_index.py`, `scripts/validate_docs.py`, `scripts/check_docs_sync.py`.
+- `CLAUDE.md` me "DOCUMENTATION SYNC (MANDATORY)" section. Site code nahi badla.

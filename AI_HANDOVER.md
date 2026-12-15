@@ -1,0 +1,102 @@
+# AI_HANDOVER: topsarkarijobs.com
+
+Naye AI ke liye pehli file (Level 1). 5 minute me poora context. Zyada chahiye to
+`MASTER_PROJECT_DOCUMENTATION.md` (L2) -> `DOCUMENTATION/MODULES/<x>.md` (L3) -> source (L4).
+Niyam: `CLAUDE.md`. Docs niyam: `PROJECT_DOCUMENTATION_RULES.md`.
+
+## 1. Project ek line me
+
+Sarkari naukri ki static website (topsarkarijobs.com). Python scripts job sites se data laati hain,
+HTML pages banati hain, GitHub Actions roz chalata hai, Vercel (Hobby) serve karta hai.
+Owner developer nahi hai: jawab simple Hinglish me, short, pehle answer.
+
+## 2. Flow (yaad rakho)
+
+```
+Scrape (GitHub: scraper/scraper_unified_fja.py, scraper/scraper_education.py)
+  + PC upload (scraper_sarkari.py -> merged_sarkari_data.json -> merge-sr)
+      -> scraper/scraper_merge.py -> Complete_Jobs_Full_Data.json
+      -> auto-update-jobs.yml: generate_all.py + ~20 page-fixer scripts + sitemap
+      -> commit "Auto v..." on main -> Vercel deploy (vercel-ignore.js decide karta hai)
+      -> baad me: scripts/extract_facts.py (PDF facts), seo_guardian.py, Google indexing
+```
+
+Detail: `DOCUMENTATION/ARCHITECTURE.md`, pipeline order `CODE_MAP.md` section 2.
+
+## 3. Modules (L3 docs)
+
+| Module | Doc | Ek line |
+|---|---|---|
+| scrapers | `DOCUMENTATION/MODULES/scrapers.md` | data lana; FJA GitHub par, sarkari PC par |
+| generator | `DOCUMENTATION/MODULES/generator.md` | `generate_all.py` saare pages; maps, index |
+| page-fixers | `DOCUMENTATION/MODULES/page-fixers.md` | bane HTML ki safai, schema, noindex |
+| ai-facts | `DOCUMENTATION/MODULES/ai-facts.md` | official PDF se tathya (Groq) |
+| seo-guardian-checks | `DOCUMENTATION/MODULES/seo-guardian-checks.md` | jaanch + auto-fix plugins |
+| sitemaps-indexing | `DOCUMENTATION/MODULES/sitemaps-indexing.md` | sitemap, Google/IndexNow |
+| workflows | `DOCUMENTATION/MODULES/workflows.md` | 22 GitHub Actions, samay |
+| vercel-server | `DOCUMENTATION/MODULES/vercel-server.md` | 301/410 middleware, `api/` |
+| frontend-js | `DOCUMENTATION/MODULES/frontend-js.md` | browser JS, cache, chat, search |
+| tools | `DOCUMENTATION/MODULES/tools.md` | free tools pages |
+| vle-supabase | `DOCUMENTATION/MODULES/vle-supabase.md` | VLE notice board, Supabase |
+| social-notifications | `DOCUMENTATION/MODULES/social-notifications.md` | Telegram, push |
+| legacy-unused | `DOCUMENTATION/MODULES/legacy-unused.md` | purana code, koi nahi chalata |
+| docs-tooling | `DOCUMENTATION/MODULES/docs-tooling.md` | ye docs system |
+
+Function dhoondhna: `DOCUMENTATION/FUNCTION_INDEX.md` me grep (auto-generated, ~2000 functions).
+
+## 4. Sabse zaroori niyam (CLAUDE.md se)
+
+1. `generate_all.py` / `generate_website.py` **import mat karo**; `generate_all.py` poora mat padho.
+2. Generated HTML (`jobs/` etc.) aur badi JSON mat padho.
+3. Secrets kabhi mat likho; sirf naam (`GROQ_API_KEY` jaise).
+4. Purane URL mat todo; slug registry (`data/slug-registry.json`) kabhi mat chhedo.
+5. Nakli data nahi; salary/address sirf official PDF se.
+6. Delete, push, deploy, secrets, bada rewrite: pehle owner se poochho. Push sirf "push karo" par (GitHub Desktop).
+7. Bana HTML haath se mat badlo; jo script use banati hai usme fix karo.
+8. Kaam ke baad docs sync (CLAUDE.md ka "DOCUMENTATION SYNC" section).
+
+## 5. Commands
+
+```
+python scripts/validate.py              # site pages jaanch (report)
+python scripts/gen_function_index.py    # function index dobara
+python scripts/validate_docs.py         # docs jaanch (0 errors chahiye)
+python scripts/check_docs_sync.py --all # code badla, docs nahi? warning
+python -m py_compile <file> ; node --check <file>
+```
+
+## 6. Kahan kya hai (jaldi)
+
+- Live repo: is folder ka `origin`. Purana `Documents\GitHub\jobs-web` folder mat use karo.
+- Data: `Complete_Jobs_Full_Data.json` (~40 MB). Tables: `DOCUMENTATION/DATABASE_DOCUMENTATION.md`.
+- Bahar ki services aur secret naam: `DOCUMENTATION/API_INTEGRATIONS.md`.
+- Deploy aur cache: `DOCUMENTATION/DEPLOYMENT.md`. Security: `DOCUMENTATION/SECURITY.md`.
+- Testing: `DOCUMENTATION/TESTING.md` (unit tests nahi hain).
+
+## 7. Latest update
+
+- 2026-12-15: AI handover + docs auto-sync system bana (`DOCUMENTATION/`, 3 scripts, CLAUDE.md
+  sync section). Site code nahi badla. Stop hook owner ki haan ka intezaar kar raha hai.
+- 2026-12-13: indexing audit fixes (noindex niyam, schema page se), Vercel cleanup workflow.
+- 2026-12-08: `CODE_MAP.md`; `ai_html_enricher.py` band; PDF-based `scripts/extract_facts.py`.
+
+## 8. Pending (top)
+
+Poori list: `DOCUMENTATION/PENDING_TASKS.md`.
+- Stop hook `.claude/settings.json` me (owner ki haan).
+- `scripts/validate.py` ka slug check theek karna.
+- `generate_all.py` ka hand-written walk-through (docs).
+
+## 9. Known bugs (top)
+
+Poori list: `DOCUMENTATION/KNOWN_ISSUES.md`.
+- `scripts/validate.py` ka pehla slug check khali chalta hai.
+- `scripts/fix_seo.py` toota (SyntaxError): mat chalao.
+- Kai file copies alag-alag (`.github/workflows/` vs root): sahi copy badlo.
+- Scraper lamba chalta hai (150 min limit).
+
+## 10. Naya session kaise shuru karein
+
+1. Ye file padho. 2. `DOCUMENTATION/PROGRESS.md` dekho (docs ka adhoora kaam).
+3. Jis module me kaam hai uska L3 doc padho. 4. Source sirf grep + line range.
+5. Kaam ke baad docs sync, `python scripts/validate_docs.py`, last line `Docs updated: <files>`.
