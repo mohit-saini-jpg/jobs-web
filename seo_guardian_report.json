@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-12-15T13:01:02.924992+00:00",
+  "timestamp": "2026-12-15T14:57:35.266610+00:00",
   "mode": "changed-only",
   "dry_run": false,
   "files_scanned": 20408,
   "issues_found_by_check": {
     "job_facts": 8836,
-    "seo_policy": 19003,
+    "seo_policy": 19002,
     "jobposting_schema": 223,
     "ai_marker_integrity": 13,
-    "slug_validate": 21,
+    "slug_validate": 26,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 27784,
+  "issues_auto_fixed": 27783,
   "unfixable": [
     {
       "file": "jobs/1-2026-5/index.html",
@@ -1763,6 +1763,30 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/ranchi-university-m-sc-result-2026/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/gurucharan-university-fyimp-admit-card-2026/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/ipmat-exam-date-2027-overview/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/gurucharan-university-admit-card-2026/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
       "reason": "validate [ERROR] source trace ['id fa-briefcase\"></i> SR Admit']: jobs/bihar-bpsc-integrated-72nd-combined-preliminary-competitive-exam-2026-pre-exam-d/index.html"
     },
     {
@@ -1787,7 +1811,37 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/bseb-ofss-class-11-admission-2026-overview/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['freejobalert', 'Freejobalert']: jobs/midnapore-medical-college-neet-cutoff-2026/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/jiwaji-university-mpharm-result-2026/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/lnmu-semester-4-result-2024-28/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
       "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/delhi-cantonment-board-dcb-recruitment-2026-apply-online-for-ae-je-09-post/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/vciwu-ug-time-table-2026/index.html"
     },
     {
       "file": "",
@@ -1817,73 +1871,49 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/nta-allahabad-high-court-ro-aro-computer-assistant-online-form-2026/index.html"
+      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/kslu-result-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/uprtou-master-of-arts-ma-yoga-admissions-2026-form/index.html"
+      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/kolhan-university-b-ed-3rd-semester-result-2026-overview/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/join-indian-navy-102-btech-entry-january-2027-batch-apply-online-for-60-post/index.html"
+      "reason": "validate [WARN]  571 page(s): source box name \"Quick Overview\" in a heading, e.g. jobs/ranchi-university-m-sc-result-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Answer']: jobs/ssc-stenographer-grade-c-and-d-recruitment-2026-exam-date-for-731-post/index.html"
+      "reason": "validate [WARN]  115 page(s): walk-in job says \"How to Apply Online\", e.g. jobs/cmo-hamirpur-recruitment-2026-walkin-for-10-medical-officer-emo-and-more-posts/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/uksssc-group-c-various-post-recruitment-2026-apply-online-for-553-post/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Answer']: jobs/supreme-court-of-india-sci-senior-personal-assistant-spa-recruitment-2026-exam-f/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-kanyadan-yojana-online-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['id fa-briefcase\"></i> SR Admit']: jobs/up-polytechnic-jeecup-admissions-admit-card-2026/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Answer']: jobs/rajasthan-staff-selection-board-rssb-ldc-junior-assistant-recruitment-2026-prima/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Answer']: jobs/mpesb-mp-group-2-sub-group-1-krashi-vistar-adhikari-agriculture-extension-office/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['id fa-briefcase\"></i> SR Admit']: jobs/sashastra-seema-bal-ssb-constable-hc-asi-si-recruitment-2026-pet-pst-exam-date/index.html"
+      "reason": "validate [WARN]  4 page(s): overview starts with a gap note, e.g. jobs/gmc-senior-resident-recruitment-2026-apply-online-for-49-posts/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
       "reason": "validate [WARN]  2 page(s): JobPosting employer is the default \"Government of India\", e.g. jobs/uttar-pradesh-atal-awasiya-vidyalaya-samiti-prayagraj-admission-offline-form-202/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [WARN]  841 page(s): source site name left on page, e.g. jobs/ranchi-university-m-sc-result-2026/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [WARN]  48 page(s): job closed more than 90 days ago is still indexable, e.g. jobs/haryana-police-sweeper-bharti-2026-apply-offline/index.html"
     },
     {
       "file": "category/popular/index.html",
@@ -2466,6 +2496,12 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/ada-consultant-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/adarsh-mahila-mahavidyalaya-bhiwani-recruitment-2026-rejected-candidates-list-ou/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/adarsh-mahila-mahavidyalaya-bhiwani-recruitment-2026-rejected-candidates-list-ou/"
     },
     {
       "file": "jobs/adarsha-vidyalaya-recruitment-2026-apply-offline-for-10-guest-educator-posts/index.html",
@@ -3078,19 +3114,13 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/aiims-bibinagar-senior-project-assistant-project-technical-support-ii-recruitmen/"
-    },
-    {
-      "file": "jobs/aiims-bibinagar-senior-resident-recruitment-2026-apply-online-for-32-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bibinagar-senior-resident-recruitment-2026-apply-online-for-32-posts/"
     }
   ],
   "critical_unfixable": 0,
   "seo_clean": true,
   "notes": [
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
-    "build_sitemaps:   sitemap-pages.xml               205 urls [ok]"
+    "build_sitemaps:   sitemap-pages.xml               206 urls [ok]"
   ],
-  "duration_sec": 684.7
+  "duration_sec": 873.1
 }
