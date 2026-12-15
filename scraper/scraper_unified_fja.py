@@ -367,6 +367,11 @@ def merge_url_maps(fja_map, state_map, district_map):
     def _resolve_canonical(url: str) -> str:
         """Return canonical URL for this url. For /articles/ URLs with same
         title-slug, redirect to the first-seen canonical."""
+        # 2026-12 FIX: same title-slug != same job. Sample check: 12 of 14 such
+        # pairs were DIFFERENT vacancies (alag advt no / dept / city / date).
+        # Har URL scrape karo; asli duplicate title_dedup_merge() facts dekh ke
+        # merge karta hai (_facts_conflict).
+        return url
         tslug = _title_slug(url)
         if not tslug:
             return url   # non-/articles/ — URL is its own canonical
@@ -480,6 +485,52 @@ def scrape_unique_urls(master_url_map, already_scraped):
     return results
 
 
+_FACT_FIELDS = (("basic_details", "notification_number"), ("basic_details", "total_vacancies"),
+                ("basic_details", "post_name"), ("basic_details", "job_location"),
+                ("important_dates", "last_date_to_apply"))
+
+
+def _facts_conflict(a: dict, b: dict) -> bool:
+    """True = same title par ALAG job: koi key fact dono me hai aur alag hai."""
+    norm = lambda v: _re_global.sub(r"[^a-z0-9]", "", str(v or "").lower())
+    diff = set()
+    for sec, key in _FACT_FIELDS:
+        va = norm((a.get(sec) or {}).get(key))
+        vb = norm((b.get(sec) or {}).get(key))
+        if va and vb and va != vb and va not in vb and vb not in va:
+            diff.add(key)
+    # advt no / post / city alag = alag job. Sirf last date (ya sirf vacancy)
+    # badle to woh usi job ka update (date extended) ho sakta hai.
+    strong = {"notification_number", "post_name", "job_location"}
+    return bool(diff & strong) or {"total_vacancies", "last_date_to_apply"} <= diff
+
+
+def _article_num(j: dict) -> int:
+    m = _re_global.search(r'-(\d+)$', (j.get("_scraped_from") or "").rstrip("/"))
+    return int(m.group(1)) if m else 0
+
+
+def _disambiguate_title(job: dict) -> None:
+    """Same title wali alag job ko apna title/slug do (warna site par ek page
+    doosre ko overwrite karta). Pehle wali (purani) job ka title nahi badalta."""
+    bd = job.setdefault("basic_details", {})
+    title = (bd.get("job_title") or "").strip()
+    tag = ""
+    for v in (bd.get("job_location"), bd.get("post_name"), bd.get("notification_number")):
+        v = _re_global.sub(r"\s+", " ", str(v or "")).strip(" ,.-")
+        if v and v.lower() not in title.lower():
+            tag = v.split(",")[0][:40].strip()
+            break
+    if not tag:
+        tag = f"Advt {_article_num(job)}" if _article_num(job) else ""
+    if not tag:
+        return
+    bd["job_title"] = f"{title} ({tag})"
+    slug = _re_global.sub(r'[\s_]+', '-', _re_global.sub(r'[^a-z0-9\s-]', '', bd["job_title"].lower())).strip('-')[:80]
+    if slug:
+        job["slug"] = slug
+
+
 def title_dedup_merge(jobs: list) -> list:
     """Phase 3b — title-level post-scrape dedup.
 
@@ -536,9 +587,17 @@ def title_dedup_merge(jobs: list) -> list:
                 (kept_loc and dup_loc and not (kept_loc & dup_loc)) or
                 (kept_dist and dup_dist and not (kept_dist & dup_dist))
             )
-            if disjoint_location:
-                # Different real postings sharing a templated title — keep separate.
+            if disjoint_location or _facts_conflict(kept, job):
+                # Different real postings sharing a title — keep separate, and give
+                # the newer one its own title/slug so its page is not overwritten.
+                if _article_num(job) >= _article_num(kept):
+                    _disambiguate_title(job)
+                else:
+                    _disambiguate_title(kept)
+                    seen_title[_job_title_key(kept)] = seen_title.pop(tkey)
+                    seen_title[tkey] = len(result)
                 result.append(job)
+                seen_title.setdefault(_job_title_key(job), len(result) - 1)
                 continue
 
             # Merge this duplicate's tags into the kept copy

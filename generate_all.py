@@ -5617,7 +5617,9 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
                        f'<i class="fa-solid fa-paper-plane"></i> {e(_cta_lbl)} ↗</a>')
 
     # Header (with share buttons)
-    cat_badge = safe(job_obj.get('category','') or badge_label).replace('_',' ')
+    # internal source prefix (SR_/SN_/SHINE_) live par nahi dikhna chahiye: 'SR_Result' -> 'Result'
+    cat_badge = re.sub(r'^(?:SR|SN|SHINE|FJA)[_ ]+', '', safe(job_obj.get('category','') or badge_label),
+                       flags=re.I).replace('_',' ')
     # human-readable "Updated" date for the editorial byline (E-E-A-T signal)
     # FIX: this used to always show TODAY (the build date) regardless of
     # whether the job's data actually changed, disagreeing with the real

@@ -31,3 +31,4 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 - Naya `scripts/scraper_coverage_check.py`. PC `scraper_sarkari.py` me `sr_coverage_complete()` (repo ke bahar).
 - `scraper/scraper_unified_fja.py`: `_promote_glance()`, naya `_is_empty_job()`, `[skip-empty]` log (FJA ~14% jobs drop fix).
 - FJA `_fja_coverage_complete()`, `_AD_TEXT_RE` false-positive fix; SR `sr_lossless_kv()` + dummyAdmitCardDate; `strip_source_promo` promo rows cleaner.
+- FJA same-title alag jobs ab alag (`_facts_conflict`, `_disambiguate_title`); badge se SR_ prefix hataya; `DOCUMENTATION/NEXT_CHAT_PROMPTS.md` (layout + human text analysis/prompts).

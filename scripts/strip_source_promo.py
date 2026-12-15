@@ -197,11 +197,16 @@ def clean_html(page):
     return EMPTY_RE.sub("", page)
 
 
+# internal category code shown as a label ("SR Result" badge) = source hint
+SRC_CODE_RE = re.compile(r">\s*(?:<i[^>]*></i>\s*)?(?:SR|SN|SHINE|FJA)[ _](?:Latest|Result|Admit|Answer|Upcoming|Admission)", re.I)
+
+
 def source_traces(page):
     """Source-site link/naam jo page par abhi bhi dikhta hai (guard/report ke liye)."""
     low = page.lower()
     promo = ([m.group(0)[:40] for m in PROMO_HTML_RE.finditer(page)]
              if any(k in low for k in _PROMO_KEYS) else [])
+    promo += [m.group(0)[-30:] for m in SRC_CODE_RE.finditer(page)]
     if not any(k in low for k in _SRC_KEYS):
         return promo
     body = SCRIPT_RE.sub(" ", page)

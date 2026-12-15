@@ -61,3 +61,5 @@ Columns: naam | file | purpose | params -> return | logic | calls / called-by | 
 - FJA detail completer: `scraper_district.py` ka `_fja_coverage_complete()` jo article text kisi field me nahi aaya use h2 section me jodta hai;
   `fja_parse_helpers._AD_TEXT_RE` ab sirf akela "Advertisement"/"Sponsored" label ko ad maanta hai.
 - SR lossless guard: `scraper_sarkari.py` ka `sr_lossless_kv()` Dates/Age/Fee ki har "Label : value" line output me rakhta hai (2026-12-15).
+- FJA dedup: `merge_url_maps` ab title-slug se merge nahi karta; `title_dedup_merge` me `_facts_conflict()` alag job pehchaanta hai,
+  `_disambiguate_title()` nayi job ko apna title/slug deta hai (2026-12-15).

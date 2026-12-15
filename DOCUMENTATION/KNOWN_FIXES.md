@@ -94,3 +94,13 @@ Template:
 - Root cause: number cleaning + date-label map collision ("dummy admit card" -> admitCardDate).
 - Fix: `scraper_sarkari.py:sr_lossless_kv` (Dates/Age/Fee ki har line output me) + `sr_map_date_label` me dummyAdmitCardDate.
 - Verify: `python scripts/scraper_coverage_check.py sr` me age/date lines miss nahi.
+
+### FJA alag jobs same title-slug par merge ho jaati thi [2026-12-15]
+- Symptom: Dr. YSRHU Plant Pathology vs Entomology, NPC Bengaluru vs Gujarat jaisi alag vacancies site par ek hi job.
+- Root cause: `merge_url_maps` URL ka title-slug same dekh ke scrape se pehle hi merge karta tha (14 me se 12 pairs alag jobs thi).
+- Fix: `scraper/scraper_unified_fja.py`: har URL scrape; `title_dedup_merge` + `_facts_conflict` (advt no/post/city alag = alag job)
+  + `_disambiguate_title` (nayi job ke title me jagah/post, taaki page overwrite na ho; purani job ka URL same).
+- Verify: 28 pair pages -> 26 jobs (sirf date-update + identical page merge).
+
+### Badge me source code "SR Result / SR Latest Jobs" [2026-12-15]
+- Fix: `generate_all.py:build_detail_page` cat_badge se SR_/SN_/SHINE_/FJA_ prefix hatao; guard `strip_source_promo.SRC_CODE_RE` (source_traces).
