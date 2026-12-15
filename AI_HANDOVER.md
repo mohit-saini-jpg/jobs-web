@@ -51,7 +51,7 @@ Function dhoondhna: `DOCUMENTATION/FUNCTION_INDEX.md` me grep (auto-generated, ~
 3. Secrets kabhi mat likho; sirf naam (`GROQ_API_KEY` jaise).
 4. Purane URL mat todo; slug registry (`data/slug-registry.json`) kabhi mat chhedo.
 5. Nakli data nahi; salary/address sirf official PDF se.
-6. Delete, push, deploy, secrets, bada rewrite: pehle owner se poochho. Push sirf "push karo" par (GitHub Desktop).
+6. Delete (noindex/prune bhi), secrets, bada rewrite: pehle owner se poochho. Push: validate pass ke baad AI khud (owner ki ijazat, 15 Dec 2026).
 7. Bana HTML haath se mat badlo; jo script use banati hai usme fix karo.
 8. Kaam ke baad docs sync (CLAUDE.md ka "DOCUMENTATION SYNC" section).
 
@@ -75,6 +75,8 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-15: CLAUDE.md "SMART WORKING MODE", bug memory `DOCUMENTATION/KNOWN_FIXES.md` (bug par pehle grep),
+  deny list badhi, plugin `context-optimizer@cco` (`/cco audit`). Site code nahi badla.
 - 2026-12-15: AI handover + docs auto-sync system bana (`DOCUMENTATION/`, 3 scripts, CLAUDE.md
   sync section). Site code nahi badla. Stop hook laga: har jawab se pehle
   `python scripts/validate_docs.py --hook` chalta hai; docs me galti ho to AI ko rokta hai.
@@ -84,7 +86,7 @@ python -m py_compile <file> ; node --check <file>
 ## 8. Pending (top)
 
 Poori list: `DOCUMENTATION/PENDING_TASKS.md`.
-- Docs ka commit + push (owner GitHub Desktop se; pehle Pull, folder 32 commit peeche tha).
+- claude-mem plugin owner khud install kare (setup choices). 1-2 hafte baad `/cco audit` se token bachat naapo.
 - `scripts/validate.py` ka slug check theek karna.
 - `generate_all.py` ka hand-written walk-through (docs).
 

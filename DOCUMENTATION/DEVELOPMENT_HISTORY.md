@@ -30,3 +30,9 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
 ## 2026-12-15: Stop hook
 
 - Owner ki haan ke baad `.claude/settings.json` me Stop hook laga. Docs me galti ho to AI ko ek baar rokta hai.
+
+## 2026-12-15: Smart working mode + plugins
+
+- Kya: CLAUDE.md SMART WORKING MODE, KNOWN_FIXES.md, deny list, context-optimizer plugin. Site code nahi chhua.
+- Token baseline (CCO audit, 30 din): $118, 6 sessions, avg context 211K/request, fixed overhead 40%.
+- Bacha: claude-mem owner install kare; 1-2 hafte baad `/cco audit` se after-number.

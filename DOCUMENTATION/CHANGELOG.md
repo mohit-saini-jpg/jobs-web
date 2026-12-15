@@ -22,3 +22,6 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 - `CLAUDE.md` me "DOCUMENTATION SYNC (MANDATORY)" section. Site code nahi badla.
 
 - Stop hook `.claude/settings.json` me joda (`python scripts/validate_docs.py --hook`), owner ki haan ke baad.
+
+- `CLAUDE.md`: SMART WORKING MODE section (issue memory, tokens, plugins, push). `DOCUMENTATION/KNOWN_FIXES.md` bana (8 pakke fixes).
+- `.claude/settings.json`: Read deny list badhi (generated HTML dirs, badi JSON, logs, .env/secrets); plugin `context-optimizer@cco` 5.1.1 enabled.

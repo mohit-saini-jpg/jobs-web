@@ -17,3 +17,7 @@ Naya faisla neeche jodo: tareekh, faisla, kyun. Purana faisla badle to naya likh
 | 15 Dec 2026 | Line numbers sirf auto `FUNCTION_INDEX.md` me; module docs me sirf naam | haath wale line numbers jaldi purane ho jaate |
 | 15 Dec 2026 | "purpose" sirf code ke docstring se; nahi hai to `-` | andaza likhna nakli doc hota |
 | 15 Dec 2026 | `CODE_MAP.md` rakha, mitaya nahi | purana file-by-file naksha abhi bhi sahi aur kaam ka |
+| 15 Dec 2026 | Plugin `context-optimizer@cco` v5.1.1 (egorfedorov/claude-context-optimizer, MIT) project scope | token kharch naapna; hooks local, koi network call nahi |
+| 15 Dec 2026 | claude-mem (thedotmack, Apache-2.0) owner khud install kare | setup me provider/cloud choice owner ki; har tool call par observer model tokens khata hai |
+| 15 Dec 2026 | microsoft/TokenEconomizer abhi nahi | asli + maintained, par CCO jaisa hi kaam; ek saath do lagaye to bachat naap nahi sakte |
+| 15 Dec 2026 | `DOCUMENTATION/KNOWN_FIXES.md` + CLAUDE.md SMART WORKING MODE; AI khud push kare | owner ka nirdesh; bug dobara na aaye |

@@ -22,7 +22,41 @@
       "Read(./sections-index.json)",
       "Read(./chat-search-index.json)",
       "Read(./redirect-map.js)",
-      "Read(./jobs/data/**)"
+      "Read(./jobs/data/**)",
+      "Read(./Qualification_Wise_Jobs.json)",
+      "Read(./data/Complete_Jobs_Full_Data.json)",
+      "Read(./data/gsc_index_state.json)",
+      "Read(./data/slug-registry.json)",
+      "Read(./data/job-first-seen.json)",
+      "Read(./seo_guardian_report.json)",
+      "Read(./jobs/**)",
+      "Read(./education/**)",
+      "Read(./state/**)",
+      "Read(./state-jobs/**)",
+      "Read(./district/**)",
+      "Read(./vle/**)",
+      "Read(./category/**)",
+      "Read(./qualification/**)",
+      "Read(./section/**)",
+      "Read(./sitemap/**)",
+      "Read(./all-jobs/**)",
+      "Read(./sitemap*.xml)",
+      "Read(./node_modules/**)",
+      "Read(./scraper/backups/**)",
+      "Read(./scraper/_temp_*.json)",
+      "Read(./scraper/Complete_Jobs_Full_Data.json)",
+      "Read(./scraper/merged_sarkari_data.json)",
+      "Read(**/__pycache__/**)",
+      "Read(**/*.log)",
+      "Read(**/*.min.js)",
+      "Read(**/*.min.css)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*secret*.json)",
+      "Read(**/*credentials*.json)",
+      "Read(**/service-account*.json)"
     ]
   },
   "hooks": {
@@ -37,5 +71,8 @@
         ]
       }
     ]
+  },
+  "enabledPlugins": {
+    "context-optimizer@cco": true
   }
 }
