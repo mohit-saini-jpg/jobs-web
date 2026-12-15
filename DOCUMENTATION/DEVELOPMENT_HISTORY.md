@@ -52,3 +52,4 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
 - Detail page compact layout (NEXT_CHAT_PROMPTS Prompt 1): 10 page types, har type ke 4 facts + pehla button mobile ki
   pehli screen me (10 sample screenshot 375px). Badge/share ek line, notice header ke neeche, result/admit/answer key me
   links card upar, 2-col table label 34%. URL/slug/schema/title nahi chhede. Scheme/CSC (_du_page) is me shaamil nahi.
+- Title bug: result/admission/education pages ke `<title>` me org/course/state + "Posts" aata tha. Ab asli post count; JSON-LD 10 samples me same.

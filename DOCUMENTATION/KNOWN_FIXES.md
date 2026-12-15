@@ -104,3 +104,8 @@ Template:
 
 ### Badge me source code "SR Result / SR Latest Jobs" [2026-12-15]
 - Fix: `generate_all.py:build_detail_page` cat_badge se SR_/SN_/SHINE_/FJA_ prefix hatao; guard `strip_source_promo.SRC_CODE_RE` (source_traces).
+
+### Title me "(Course Name Posts)" / "(UPESSC Posts)" [2026-12-15]
+- Symptom: result/admission/education pages ke `<title>`, meta description, share text me org/course/state + "Posts".
+- Root cause: `build_detail_page` me khaali vacancies ko fact box ke liye org/course se badla jata tha; wahi variable title me gaya.
+- Fix: post count `_dp_posts` (swap se pehle) se title/meta/share. Guard: `scripts/render_detail_samples.py` old vs new title compare.

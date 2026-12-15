@@ -76,6 +76,7 @@ python -m py_compile <file> ; node --check <file>
 ## 7. Latest update
 
 - 2026-12-15: detail page compact layout (type-wise 4 facts + pehla button, links upar, chhote tables); TEMPLATE_VERSION bump. Test: `scripts/render_detail_samples.py`.
+- 2026-12-15: `<title>`/meta/share me "(Course Name Posts)" / "(Andhra Pradesh Posts)" bug fix (asli post count `_dp_posts`).
 - 2026-12-15: FJA same-title alag jobs ab alag; badge "SR Result" fix; layout analysis -> NEXT_CHAT_PROMPTS.md.
 - 2026-12-15: FJA detail completer (koi article text na chhoote), SR lossless dates/age, source promo rows (Join WhatsApp/Telegram) cleaner.
 - 2026-12-15: FJA ~14% jobs/run chupchap drop hoti thi (naya "at a Glance" template); `_promote_glance()` fix.
@@ -93,7 +94,6 @@ python -m py_compile <file> ; node --check <file>
 
 Poori list: `DOCUMENTATION/PENDING_TASKS.md`.
 - Detail page human text: `DOCUMENTATION/NEXT_CHAT_PROMPTS.md` Prompt 2 naye chat me (Prompt 1 layout ho gaya).
-- Govt Scheme / CSC / Today Updates pages (`_du_page()`) ko bhi compact header dena.
 - claude-mem plugin owner khud install kare (setup choices). 1-2 hafte baad `/cco audit` se token bachat naapo.
 - `scripts/validate.py` ka slug check theek karna.
 - `generate_all.py` ka hand-written walk-through (docs).
@@ -101,7 +101,6 @@ Poori list: `DOCUMENTATION/PENDING_TASKS.md`.
 ## 9. Known bugs (top)
 
 Poori list: `DOCUMENTATION/KNOWN_ISSUES.md`.
-- Result/admission pages ke `<title>` me kabhi org/course "Posts" ban jata hai ("(Course Name Posts)"): `build_detail_page()` vacancies swap; title nahi chheda.
 - `scripts/validate.py` ka pehla slug check khali chalta hai.
 - `scripts/fix_seo.py` toota (SyntaxError): mat chalao.
 - Kai file copies alag-alag (`.github/workflows/` vs root): sahi copy badlo.

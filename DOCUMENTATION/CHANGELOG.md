@@ -33,3 +33,4 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 - FJA `_fja_coverage_complete()`, `_AD_TEXT_RE` false-positive fix; SR `sr_lossless_kv()` + dummyAdmitCardDate; `strip_source_promo` promo rows cleaner.
 - FJA same-title alag jobs ab alag (`_facts_conflict`, `_disambiguate_title`); badge se SR_ prefix hataya; `DOCUMENTATION/NEXT_CHAT_PROMPTS.md` (layout + human text analysis/prompts).
 - Detail page compact layout: `generate_all.py` `_dp_*` helpers + `build_detail_page()` header (type-wise 4 facts, pehla button, last date chip, links upar, chhote tables); `TEMPLATE_VERSION` `20261215.1-compact`; naya `scripts/render_detail_samples.py`.
+- `build_detail_page()`: title/meta/share me asli post count (`_dp_posts`); "(Course Name Posts)" title bug fix.

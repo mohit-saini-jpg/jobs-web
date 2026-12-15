@@ -57,7 +57,10 @@ Other builders:
 - `build_detail_page()` header: H1 -> (type badge, asli location badge, chhote share icons) -> chhoti byline ->
   4 facts (`.stats-bar.dp-facts`) -> pehla button (+ doosra: Notification PDF / Raise Objection) -> notice.
 - Types: job, admit, result, answer_key, admission, offline, upcoming, education, scheme, update (`_dp_content_type()`).
-  Govt Scheme / CSC / Today Updates (dailyupdates.json) ke pages `_du_page()` se bante hain: ye header unpe nahi.
+  Govt Scheme / CSC / Today Updates (dailyupdates.json) ke pages `_du_page()` se bante hain: ye header unpe nahi
+  (unme pehle se badge + H1 + button pehli screen me; data me date/benefit nahi, isliye fact box nahi).
+- `<title>`, meta description, share text me post count `_dp_posts` se (swap se pehle wala); result/admission
+  me `vacancies` org/course se badal jata hai, wo title me "(UPESSC Posts)" bana deta tha.
 - `class="apply-cta"` sirf job/offline/admission/scheme par (expire_jobs.py closed job me ise hatata hai);
   baaki types `apply-cta-link`.
 - Test bina poora build: `python scripts/render_detail_samples.py <out_dir>` (repo me kuch nahi likhta).

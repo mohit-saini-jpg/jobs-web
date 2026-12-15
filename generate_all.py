@@ -5822,7 +5822,8 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
 
     # Build SEO title inline (50-60 chars)
     _BRAND = ' | Top Sarkari Jobs'
-    _vac_n = vacancies if vacancies and vacancies not in ('—','') else ''
+    # _dp_posts = asli post count; `vacancies` upar result/admission ke liye org/course se badal jata hai
+    _vac_n = _dp_posts if _dp_posts and _dp_posts not in ('—','') else ''
     _vac_s = f', {_vac_n} Posts' if _vac_n else ''
     # Shorten org name for title
     _ORG_MAP = {
@@ -5927,7 +5928,7 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
     # description purely from structured fields that are never polluted.
     if len(_si) < 30:
         _si = ''
-    _vd = vacancies if vacancies and vacancies not in ('—','') else ''
+    _vd = _dp_posts if _dp_posts and _dp_posts not in ('—','') else ''
     _ld_s = last_d.strip() if last_d and last_d not in ('—','') else ''
     # ❸ FIX: build description that ends on a clean word/sentence boundary
     # (never a dangling preposition like "for." / "by." / "on the.")
@@ -6036,7 +6037,7 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
     # number here (it differs by SC/ST/OBC/Gen category) and posts always
     # get a friendly fallback instead of a blank/dash when unknown.
     _share_intent = page_intent(job_obj)
-    _posts_txt = vacancies if (vacancies and vacancies not in ('—', '')) else 'Various Posts'
+    _posts_txt = _dp_posts if (_dp_posts and _dp_posts not in ('—', '')) else 'Various Posts'
     _fee_txt = 'Category Wise (Niche Diye Link Par Check Karein)'
     _last_date_txt = last_d if (last_d and last_d not in ('—', '')) else ''
     _hashtags = '#Topsarkarijobs #Topsarkarijob'
