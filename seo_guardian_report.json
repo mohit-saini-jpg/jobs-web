@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-12-15T05:10:32.246329+00:00",
+  "timestamp": "2026-12-15T06:40:36.702220+00:00",
   "mode": "changed-only",
   "dry_run": false,
   "files_scanned": 20408,
   "issues_found_by_check": {
     "job_facts": 8836,
     "seo_policy": 19003,
-    "jobposting_schema": 223,
+    "jobposting_schema": 224,
     "ai_marker_integrity": 13,
-    "slug_validate": 2,
+    "slug_validate": 1,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 27784,
+  "issues_auto_fixed": 27785,
   "unfixable": [
     {
       "file": "jobs/1-2026-5/index.html",
@@ -1766,12 +1766,6 @@
       "reason": "validate [WARN]  2 page(s): JobPosting employer is the default \"Government of India\", e.g. jobs/uttar-pradesh-atal-awasiya-vidyalaya-samiti-prayagraj-admission-offline-form-202/index.html"
     },
     {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [WARN]  1 page(s): job closed more than 90 days ago is still indexable, e.g. jobs/uttar-pradesh-education-service-selection-commission-upessc-up-super-tet-assista/index.html"
-    },
-    {
       "file": "category/popular/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -2978,5 +2972,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               205 urls [ok]"
   ],
-  "duration_sec": 755.0
+  "duration_sec": 531.4
 }
