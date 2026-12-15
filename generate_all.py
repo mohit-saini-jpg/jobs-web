@@ -1570,7 +1570,10 @@ _HASH_RE = re.compile(r'<!-- TSJ_HASH:([0-9a-f]{16}) -->')
 #              job/section data itself did not change, so without this bump
 #              the content hash stays identical and write() would keep
 #              serving the old static og:image forever.
-TEMPLATE_VERSION = '20260716.3-aishift.jfw2'
+# 20261215.1 — compact detail header (type-wise 4 facts + pehla button, links
+#              section upar result/admit/answer key me, chhote tables). BUMP taaki
+#              saare purane /jobs/ pages naye layout me dobara banein.
+TEMPLATE_VERSION = '20261215.1-compact'
 
 def _page_content_hash(job_obj):
     """16-char MD5 of body-feeding job fields (ai_* excluded — those are patched
@@ -5362,6 +5365,391 @@ REL_CATS_HTML = '''<details class="rel-section rel-collapsible">
 </div>
 </details>'''
 
+# ── Compact detail header (2026-12-15) ─────────────────────────────────────
+# Mobile (375px) pehli screen par us page-type ke 4 zaroori facts + pehla button.
+# Type-wise fact list: DOCUMENTATION/NEXT_CHAT_PROMPTS.md section A table.
+# Markup contract jo baaki scripts padhte hain (mat todo):
+#   - <div class="stat-val">X</div><div class="stat-lbl">Last Date</div>  -> scripts/seo_pages.py
+#   - <a ... class="apply-cta"> (sirf apply wale types)                  -> expire_jobs.py
+_DP_TYPE_LABEL = {
+    'job': 'Govt Job', 'admit': 'Admit Card', 'result': 'Result', 'answer_key': 'Answer Key',
+    'admission': 'Admission', 'offline': 'Offline Form', 'upcoming': 'Upcoming Job',
+    'education': 'Education', 'scheme': 'Govt Scheme', 'update': 'Update',
+}
+# Types jinke page par "link" hi asli cheez hai: link section sabse upar.
+_DP_LINKS_FIRST = ('result', 'admit', 'answer_key', 'education', 'update')
+# Types jinme form bharna hota hai: pehla button class="apply-cta" (expire_jobs.py ise band karta hai).
+_DP_APPLY_TYPES = ('job', 'offline', 'admission', 'scheme')
+_DP_MON = {m: i for i, m in enumerate(
+    ('jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'), 1)}
+_DP_JUNK = re.compile(
+    r'^(?:-+|—|–|na|n/?a|nil|none|null|date|event|soon|tba|tbd|'
+    r'not (?:specified|available|applicable|mentioned|given|notified)\b.*|'
+    r'to be (?:announced|notified|updated|declared)\b.*|(?:will be )?(?:notify|notified|update[d]?|available) (?:soon|later)\b.*|'
+    r'as per (?:schedule|notification)\b.*|check (?:notification|official)\b.*)$', re.I)
+
+
+def _dp_clean(v, n=30):
+    """Short, single-line fact text; '' for empty/placeholder values."""
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        v = str(v)
+    if not isinstance(v, str):
+        return ''
+    s = re.sub(r'\s+', ' ', safe(v)).strip(' .,;:-|')
+    if not s or _DP_JUNK.match(s):
+        return ''
+    if len(s) > n:
+        s = s[:n].rsplit(' ', 1)[0].rstrip(' .,;:-(/') + '…'
+    return s
+
+
+def _dp_date(raw):
+    """Any date text -> ('DD-MM-YYYY', date). Unparseable text is returned short, with None."""
+    s = _dp_clean(raw, 60)
+    if not s:
+        return '', None
+    y = mo = d = None
+    m = re.search(r'\b(20\d\d)-(\d{1,2})-(\d{1,2})\b', s)
+    if m:
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    else:
+        m = re.search(r'\b(\d{1,2})[-/.](\d{1,2})[-/.](20\d\d)\b', s)
+        if m:
+            d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        else:
+            m = re.search(r'\b(\d{1,2})(?:st|nd|rd|th)?[\s-]+([A-Za-z]{3,9})\.?,?[\s-]+(20\d\d)\b', s)
+            if m and m.group(2)[:3].lower() in _DP_MON:
+                d, mo, y = int(m.group(1)), _DP_MON[m.group(2)[:3].lower()], int(m.group(3))
+            else:
+                m = re.search(r'\b([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d)\b', s)
+                if m and m.group(1)[:3].lower() in _DP_MON:
+                    d, mo, y = int(m.group(2)), _DP_MON[m.group(1)[:3].lower()], int(m.group(3))
+    if y:
+        try:
+            dt = date(y, mo, d)
+            return dt.strftime('%d-%m-%Y'), dt
+        except ValueError:
+            pass
+    return _dp_clean(s, 24), None
+
+
+def _dp_find_date(dates, rx, skip=None):
+    """First non-empty date whose key matches rx (key '_' -> ' ', lower-case)."""
+    if not isinstance(dates, dict):
+        return '', None
+    for k, v in dates.items():
+        kl = str(k).lower().replace('_', ' ')
+        if re.search(rx, kl) and not (skip and re.search(skip, kl)):
+            t, dt = _dp_date(v)
+            if t:
+                return t, dt
+    return '', None
+
+
+def _dp_content_type(job_obj, title, breadcrumbs, badge_label):
+    """10 page types (category + title words): job, admit, result, answer_key,
+    admission, offline, upcoming, education, scheme, update."""
+    cat = str(job_obj.get('category') or '').strip()
+    cl = cat.lower()
+    tl = (title or '').lower()
+    bc = ' '.join(str(l) for l, _u in (breadcrumbs or [])).lower()
+    if cat == 'OFFLINE_FORM' or re.search(r'\bapply offline\b|\boffline form\b', tl):
+        return 'offline'
+    if cat == 'UPCOMING_JOBS' or 'upcoming' in cl:
+        return 'upcoming'
+    if re.search(r'csc|today update', cl + ' ' + bc):
+        return 'update'
+    if re.search(r'scheme|yojna|yojana', cl + ' ' + bc):
+        return 'scheme'
+    if bc.startswith('education') or cl.startswith('education'):
+        return 'education'
+    intent = page_intent(job_obj)
+    return {'result': 'result', 'admitcard': 'admit', 'answerkey': 'answer_key',
+            'admission': 'admission', 'scheme': 'scheme', 'education': 'education',
+            'syllabus': 'update', 'article': 'update'}.get(intent, 'job')
+
+
+_DP_QUAL_RX = re.compile(
+    r'\b(8th|10th|12th|ITI|Diploma|B\.?\s?Tech|B\.?E\b|B\.?Sc|B\.?Com|B\.?A\b|BCA|BBA|B\.?Ed|D\.?El\.?Ed|'
+    r'B\.?Pharm|D\.?Pharm|GNM|ANM|MBBS|BDS|LLB|M\.?\s?Tech|M\.?Sc|M\.?Com|M\.?A\b|MCA|MBA|M\.?Ed|Ph\.?D|'
+    r'(?-i:CA)|Post Graduat\w*|Graduat\w*|Any Degree|Master\'?s? Degree|Bachelor\'?s? Degree)\b', re.I)
+# Scraper kabhi table ka header hi post_name me daal deta hai ("Last Date", "Qulification"...).
+_DP_LABEL_JUNK = re.compile(
+    r'^(?:last date|application (?:start|mode|fee)|qu?a?l[iu]?fication|mode|job type|commission|course name|'
+    r'group|advertisement no\.?|post name|vacancy|age limit|salary|important dates?|details|[^a-z0-9]*)$', re.I)
+_DP_COURSE_RX = re.compile(
+    r'\b(B\.?\s?A|B\.?\s?Sc|B\.?\s?Com|M\.?\s?A|M\.?\s?Sc|M\.?\s?Com|B\.?\s?Ed|M\.?\s?Ed|BCA|MCA|BBA|MBA|'
+    r'B\.?\s?Tech|M\.?\s?Tech|LLB|LLM|Ph\.?\s?D|UG|PG|Diploma|Polytechnic|D\.?\s?El\.?\s?Ed|ITI|B\.?\s?Pharm|'
+    r'D\.?\s?Pharm|GNM|ANM|Nursing|Class\s*\d{1,2}(?:st|nd|rd|th)?(?:\s*-\s*\d{1,2}(?:st|nd|rd|th)?)?)\b', re.I)
+
+
+def _dp_short_qual(text, badge_label=''):
+    found = []
+    for m in _DP_QUAL_RX.finditer(text or ''):
+        t = m.group(1).strip()
+        t = 'Graduate' if t.lower().startswith('graduat') else ('Post Graduate' if t.lower().startswith('post graduat') else t)
+        if t.lower() not in (x.lower() for x in found):
+            found.append(t)
+        if len(found) == 3:
+            break
+    if found:
+        return _dp_clean(', '.join(found), 28)
+    if re.search(r'pass|graduat|diploma|iti|degree|b\.?tech|post', badge_label or '', re.I):
+        return _dp_clean(badge_label, 28)
+    return ''
+
+
+def _dp_short_age(age_obj, age_txt):
+    if isinstance(age_obj, dict):
+        lo = hi = ''
+        for k, v in age_obj.items():
+            kl = str(k).lower()
+            n = re.search(r'\d{2}', str(v or ''))
+            if not n:
+                continue
+            if 'min' in kl and not lo:
+                lo = n.group()
+            elif ('max' in kl or 'upper' in kl) and not hi:
+                hi = n.group()
+        if lo and hi:
+            return f'{lo}-{hi} Yrs'
+        if hi:
+            return f'Max {hi} Yrs'
+    t = age_txt or ''
+    m = re.search(r'\b(1[4-9]|[2-6]\d)\s*(?:-|–|to)\s*([2-6]\d)\s*(?:years?|yrs?|वर्ष|साल)', t, re.I)
+    if m:
+        return f'{m.group(1)}-{m.group(2)} Yrs'
+    m = re.search(r'(?:max(?:imum)?|upper|up ?to|not (?:more|exceed)\w*)[^0-9]{0,25}([2-6]\d)\s*(?:years?|yrs?)', t, re.I)
+    if m:
+        return f'Max {m.group(1)} Yrs'
+    m = re.search(r'(?:min(?:imum)?)[^0-9]{0,25}(1[4-9]|[2-6]\d)\s*(?:years?|yrs?)', t, re.I)
+    if m:
+        return f'Min {m.group(1)} Yrs'
+    return ''
+
+
+def _dp_fee_mode(job_obj):
+    blob = ' '.join(str(x) for x in (job_obj.get('application_fee'), job_obj.get('how_to_apply')) if x)
+    if not blob:
+        return ''
+    if re.search(r'\b(?:no fee|nil|free of cost|exempt)\b', blob, re.I) and not re.search(r'\d{2,}', blob):
+        return 'No Fee'
+    modes = []
+    for rx, lbl in ((r'demand draft|\bD\.?D\b', 'DD'), (r'postal order|\bIPO\b', 'IPO'),
+                    (r'challan', 'Challan'), (r'online|net ?banking|upi|debit card', 'Online')):
+        if re.search(rx, blob, re.I):
+            modes.append(lbl)
+    return ' / '.join(modes[:3])
+
+
+def _dp_pick_link(il, rx, avoid=None, not_url=()):
+    for k, v in (il or {}).items():
+        u = _il_url(v)
+        if not u or not u.startswith('http') or is_blocked(u) or u in not_url:
+            continue
+        blob = f"{k} {_il_label(v, '')}".lower().replace('_', ' ')
+        if re.search(rx, blob) and not (avoid and re.search(avoid, blob)):
+            return u
+    return ''
+
+
+def _dp_ld_chip(dt):
+    """'X din baaki' / 'Closed' chip. Build-time text; inline JS (data-ld) keeps it fresh daily."""
+    if not dt:
+        return ''
+    try:
+        left = (dt - date.fromisoformat(TODAY)).days
+    except Exception:
+        return ''
+    if left < 0:
+        txt, cls = 'Closed', 'closed'
+    elif left == 0:
+        txt, cls = 'Aaj last din', 'soon'
+    else:
+        txt, cls = f'{left} din baaki', ('soon' if left <= 7 else '')
+    return f'<span class="{("dp-chip " + cls).strip()}" data-ld="{dt.isoformat()}">{txt}</span>'
+
+
+def _dp_links_first(html):
+    """Important Links card ko sabse pehle card ki jagah le aao (result/admit/answer key...)."""
+    if not html or 'sec-card' not in html:
+        return html
+    # parts[0] = jo text pehle card se pehle hai (aksar ''); cards index 1 se.
+    parts = re.split(r'(?=<(?:div|section) class="sec-card")', html)
+    for i in range(2, len(parts)):
+        m = re.search(r'<h2>([^<]+)</h2>', parts[i])
+        # heading me aksar "<Title> : Important Links ..." hota hai; title ke shabd ("Direct Link") se match na ho
+        if m and re.search(r'^(?:important|useful|download) links?\b', m.group(1).split(' : ')[-1].strip(), re.I):
+            parts.insert(1, parts.pop(i))
+            break
+    return ''.join(parts)
+
+
+_DP_DOC_TYPES = (
+    (r'date ?sheet', 'Date Sheet'), (r'time ?table|timetable|routine', 'Time Table'),
+    (r'admit card|hall ticket|call letter', 'Admit Card'), (r'answer key', 'Answer Key'),
+    (r'result|marks|merit', 'Result'), (r'syllabus', 'Syllabus'), (r'admission|counsel', 'Admission'),
+    (r'exam form|examination form', 'Exam Form'), (r'\bpdf\b', 'PDF'), (r'\bform\b', 'Form'),
+    (r'notice|notification|circular', 'Notice'),
+)
+
+
+def _dp_doc_type(title):
+    tl = (title or '').lower()
+    return next((lbl for rx, lbl in _DP_DOC_TYPES if re.search(rx, tl)), '')
+
+
+def _dp_facts(dtype, job_obj, title, org, location, posts, last_raw, qual_txt, age_txt, fee_txt, badge_label):
+    """[(label, value, chip_html)] max 4. Khaali fact skip, agla fact lo (table A)."""
+    dates = job_obj.get('important_dates') or {}
+    bd = job_obj.get('basic_details') or {}
+    out = []
+
+    def add(lbl, val, chip=''):
+        if val and len(out) < 4 and lbl not in (o[0] for o in out):
+            out.append((lbl, val, chip))
+
+    def last_date():
+        if last_raw:
+            t, dt = _dp_date(last_raw)
+        else:
+            t, dt = _dp_find_date(dates, r'last date|closing|closes|end date|apply by|receipt|walk ?in',
+                                  r'fee|correction|objection|age|start|begin')
+        return t, _dp_ld_chip(dt)
+
+    _exam_rx, _exam_skip = r'exam|cbt|written|test date', r'city|fee|admit|result|answer|pattern|form'
+    posts_v = _dp_clean(posts, 14)
+    qual = _dp_short_qual(qual_txt, badge_label) or _dp_short_qual(title)
+    age = _dp_short_age(job_obj.get('age_limit'), age_txt)
+    org_v = _dp_clean(org, 28) if org and org != 'Government of India' else ''
+    loc_v = _dp_clean(location, 24) if location and location.strip().lower() not in ('india', 'all india') else ''
+    post_name = _dp_clean(bd.get('post_name') or job_obj.get('post_name') or job_obj.get('postName') or '', 28)
+    if _DP_LABEL_JUNK.match(post_name) or not re.search(r'[A-Za-z\u0900-\u097F]{2}', post_name):
+        post_name = ''
+    if loc_v and org_v and loc_v.lower() == org_v.lower():
+        loc_v = ''
+
+    if dtype in ('job', 'offline'):
+        add('Last Date', *last_date())
+        add('Total Post', posts_v)
+        if dtype == 'offline':
+            add('Fee Mode', _dp_fee_mode(job_obj))
+        add('Qualification', qual)
+        add('Age', age)
+        add('Exam Date', _dp_find_date(dates, _exam_rx, _exam_skip)[0])
+        add('Fee', _dp_clean(fee_txt, 22))
+    elif dtype == 'admit':
+        add('Exam Date', _dp_find_date(dates, _exam_rx, _exam_skip)[0])
+        add('Admit Card', _dp_find_date(dates, r'admit|hall ticket|call letter')[0])
+        add('Exam City Slip', _dp_find_date(dates, r'city')[0])
+        add('Post', post_name or (posts_v and f'{posts_v} Posts'))
+    elif dtype == 'result':
+        add('Result Date', _dp_find_date(dates, r'result|score ?card|merit|marks|selection list')[0])
+        add('Exam Date', _dp_find_date(dates, _exam_rx, _exam_skip)[0])
+        add('Total Post', posts_v)
+        _ns = r'interview|document|\bdv\b|verification|viva|counsel|physical|\bpet\b|\bpst\b|skill|medical'
+        for k, v in (dates.items() if isinstance(dates, dict) else []):
+            kl = str(k).lower().replace('_', ' ')
+            if re.search(_ns, kl):
+                t, _dt = _dp_date(v)
+                if t:
+                    add('Next Step', _dp_clean(f"{kl.split()[0].title()} {t}", 28))
+                    break
+    elif dtype == 'answer_key':
+        add('Answer Key', _dp_find_date(dates, r'answer key|response')[0])
+        add('Objection Last Date', _dp_find_date(dates, r'objection', r'fee')[0])
+        _of = job_obj.get('application_fee')
+        if isinstance(_of, dict):
+            add('Objection Fee', next((_dp_clean(v, 22) for k, v in _of.items() if 'objection' in str(k).lower()), ''))
+        add('Exam Date', _dp_find_date(dates, _exam_rx, _exam_skip)[0])
+    elif dtype == 'admission':
+        _cm = _DP_COURSE_RX.search(title or '')
+        add('Course', post_name or _dp_clean(job_obj.get('course_name') or bd.get('course') or '', 28)
+            or (_cm.group(1) if _cm else ''))
+        add('Last Date', *last_date())
+        add('Fee', _dp_clean(fee_txt, 22))
+        add('Entrance Exam', _dp_find_date(dates, _exam_rx, _exam_skip)[0])
+    elif dtype == 'upcoming':
+        add('Expected Notification', _dp_find_date(dates, r'notification|notice|advert|expected')[0])
+        add('Expected Post', posts_v)
+        add('Qualification', qual)
+        add('Age', age)
+        add('Form Start', _dp_find_date(dates, r'start|begin|open')[0])
+        add('Last Date', *last_date())
+    elif dtype == 'education':
+        _u = re.search(r"((?:[A-Z][\w.&'-]*\s+){0,5}?(?:University|Vishwavidyalaya|Vidyapeeth|Board|Council|"
+                       r"Institute|College|Commission)(?:\s+of\s+[A-Z][\w.]*(?:\s+[A-Z][\w.]*)?)?)", title or '')
+        add('University', _dp_clean(_u.group(1), 28) if _u else '')
+        _c = _DP_COURSE_RX.search(title or '')
+        _s = re.search(r'\b(\d(?:st|nd|rd|th)\s*(?:Sem(?:ester)?|Year)|Sem(?:ester)?[\s-]*[IVX\d]+|Part[\s-]*[IVX\d]+)\b',
+                       title or '', re.I)
+        add('Course / Sem', _dp_clean(' '.join(x.group(1) for x in (_c, _s) if x), 24))
+        add('Notice Date', _dp_find_date(dates, r'notif|notice|date|post')[0])
+        add('Type', _dp_doc_type(title))
+    elif dtype == 'scheme':
+        add('Last Date', *last_date())
+        add('Department', org_v)
+        add('State', loc_v)
+        _md = _dp_clean(bd.get('application_mode') or job_obj.get('apply_mode') or '', 16)
+        add('Mode', _md)
+    else:  # update
+        add('Kya hai', _dp_doc_type(title) or _dp_clean(badge_label, 20))
+        add('Date', _dp_find_date(dates, r'.')[0])
+    # Generic fallbacks (sirf asli data): organization, location
+    add('Organization', org_v)
+    add('Location', loc_v)
+    # "Updated" byline me pehle se hai; yahan sirf post ki asli tareekh
+    add('Post Date', _dp_date(job_obj.get('post_date') or job_obj.get('postDate') or '')[0])
+    return out
+
+
+_DP_CTA = {
+    # type: (primary rx, primary label, avoid rx, second rx, second label)
+    'job':        (r'apply|registration|register|online form|login', 'Apply Online', r'admit|result|answer|syllabus',
+                   r'notification|advert|notice|\bpdf\b', 'Notification PDF'),
+    'admission':  (r'apply|registration|register|online form|login', 'Apply Online', r'admit|result|answer|syllabus',
+                   r'notification|advert|notice|prospectus|brochure|\bpdf\b', 'Notification PDF'),
+    'offline':    (r'form|notification|advert|\bpdf\b|download', 'Form PDF Download', r'admit|result|answer|syllabus|login',
+                   r'official|website', 'Official Website'),
+    'admit':      (r'admit|hall ticket|call letter|city', 'Download Admit Card', None, None, None),
+    'result':     (r'result|merit|score|marks|selection list|cut ?off', 'Check Result', None, None, None),
+    'answer_key': (r'answer|response', 'Download Answer Key', r'objection', r'objection', 'Raise Objection'),
+    'upcoming':   (r'official|website', 'Official Website', None, r'notice|notification', 'Notice'),
+    'scheme':     (r'apply|registration|status|login|portal', 'Apply / Check Status', None, r'official|website', 'Official Website'),
+    'education':  (r'.', 'Direct Link', r'official website', None, None),
+    'update':     (r'.', 'Open Link', None, None, None),
+}
+
+
+def _dp_ctas_html(dtype, il, apply_url, official):
+    """Pehla button (+ zaroorat ho to doosra). Apply types par class exactly "apply-cta"."""
+    p_rx, p_lbl, avoid, s_rx, s_lbl = _DP_CTA.get(dtype, _DP_CTA['job'])
+    url = _dp_pick_link(il, p_rx, avoid)
+    if not url:
+        fb = apply_url if dtype in _DP_APPLY_TYPES else ''
+        url = fb or official
+        if url and url == official and dtype not in ('job', 'admission', 'scheme'):
+            p_lbl = 'Official Website'
+    if not url or is_blocked(url):
+        return ''
+    if dtype in ('education', 'update') and re.search(r'\.pdf(?:$|\?)|drive\.google', url, re.I):
+        p_lbl = 'Download PDF'
+    cls = 'apply-cta' if dtype in _DP_APPLY_TYPES else 'apply-cta-link'
+    html = (f'<a href="{e(url)}" target="_blank" rel="nofollow noopener noreferrer" class="{cls}">'
+            f'<i class="fa-solid fa-arrow-up-right-from-square"></i> {e(p_lbl)}</a>')
+    if s_rx:
+        u2 = _dp_pick_link(il, s_rx, None, not_url=(url,))
+        if u2:
+            html += (f'<a href="{e(u2)}" target="_blank" rel="nofollow noopener noreferrer" class="dp-cta2">'
+                     f'<i class="fa-solid fa-file-lines"></i> {e(s_lbl)}</a>')
+    return f'<div class="dp-ctas">{html}</div>'
+
+
+def _dp_strip_th_icons(html):
+    """2-col tables: label cell ke icons hatao (row chhoti)."""
+    return re.sub(r'(<th\b[^>]*>)\s*<i class="fa[^"]*"[^>]*>\s*</i>\s*', r'\1', html or '')
+
+
 def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt Job', noindex_dup=False):
     bd    = job_obj.get('basic_details', {}) or {}
     dates = job_obj.get('important_dates', {}) or {}
@@ -5378,6 +5766,7 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
     if not vacancies:
         _vm = re.search(r'([\d,]+)\s*(?:posts?|vacanc)', title, re.I)
         if _vm: vacancies = _vm.group(1)
+    _dp_posts = vacancies   # compact fact box: asli post count (neeche swap hone se pehle)
     # Result / Admit Card / Answer Key / Admission pages often have no vacancy
     # count at all (e.g. a university exam result) — showing a bare "—" in the
     # most prominent box on the page looks broken. Swap the stat for something
@@ -5394,6 +5783,7 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
                      or dates.get('last_date_to_apply','') or dates.get('last_date_apply_online','')
                      or dates.get('last_date','') or dates.get('last_date_pay_fee','')
                      or job_obj.get('last_date','') or job_obj.get('lastDate',''))
+    _dp_last_raw = last_d   # compact fact box: sirf asli last date (fallback dates nahi)
     # If no explicit last date, fall back to the most relevant date present
     # (exam/result/admit/interview) so the header never shows a bare "—".
     _dh_lbl = 'Last Date'
@@ -5605,16 +5995,19 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
 
     # Quick apply link
     apply_url = safe(_il_url(il.get('apply_online')) or _il_url(il.get('registration_link')) or bd.get('official_website',''))
-    _CTA_LABEL_BY_INTENT = {
-        'result': 'Check Result / Official Website', 'admitcard': 'Download Admit Card',
-        'answerkey': 'Download Answer Key', 'syllabus': 'Download Syllabus',
-        'scheme': 'Apply / Official Website',
-    }
-    apply_banner = ''
-    if apply_url and not is_blocked(apply_url):
-        _cta_lbl = _CTA_LABEL_BY_INTENT.get(page_intent(job_obj), 'Apply Online / Official Website')
-        apply_banner = (f'<a href="{e(apply_url)}" target="_blank" rel="nofollow noopener noreferrer" class="apply-cta">'
-                       f'<i class="fa-solid fa-paper-plane"></i> {e(_cta_lbl)} ↗</a>')
+    # Compact layout (2026-12-15): page type -> 4 facts + pehla button (table A,
+    # DOCUMENTATION/NEXT_CHAT_PROMPTS.md). Purana single apply banner isi me aa gaya.
+    _dtype = _dp_content_type(job_obj, title, breadcrumbs, badge_label)
+    try:
+        _dp_il = _prepare_il(job_obj)
+    except Exception:
+        _dp_il = {k: v for k, v in il.items() if k != '_labels'} if isinstance(il, dict) else {}
+    _dp_official = safe(bd.get('official_website', '')
+                        or (_il_url(il.get('official_website')) if isinstance(il, dict) else '')
+                        or _dp_pick_link(_dp_il, r'official|website'))
+    apply_banner = _dp_ctas_html(_dtype, _dp_il, apply_url, _dp_official)
+    _dp_fact_rows = _dp_facts(_dtype, job_obj, title, org, location, _dp_posts, _dp_last_raw,
+                              _qual, _age, _fee, badge_label)
 
     # Header (with share buttons)
     # internal source prefix (SR_/SN_/SHINE_) live par nahi dikhna chahiye: 'SR_Result' -> 'Result'
@@ -5716,44 +6109,49 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
     _enc_url = _uparse.quote(_raw_url, safe='')
     _enc_title = _uparse.quote(title, safe='')
     _share_u = e(canon_url)
-    share_row = f'''<div class="dh-share">
-    <span class="dh-share-lbl"><i class="fa-solid fa-share-nodes"></i> Share This Job</span>
-    <div class="dh-share-btns">
+    # Share: sirf chhote icons, H1 ke neeche badge ke saath ek line me.
+    share_row = f'''<div class="dh-share dp-share" aria-label="Share">
       <a href="https://api.whatsapp.com/send?text={_enc_msg}" target="_blank" rel="noopener" class="dh-sh wa" aria-label="Share on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
       <a href="https://t.me/share/url?url={_enc_url}&text={_enc_msg}" target="_blank" rel="noopener" class="dh-sh tg" aria-label="Share on Telegram"><i class="fa-brands fa-telegram"></i></a>
       <a href="https://www.facebook.com/sharer/sharer.php?u={_enc_url}" target="_blank" rel="noopener" class="dh-sh fb" aria-label="Share on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
       <a href="https://twitter.com/intent/tweet?text={_enc_msg}" target="_blank" rel="noopener" class="dh-sh tw" aria-label="Share on X"><i class="fa-brands fa-x-twitter"></i></a>
-      <a href="https://www.linkedin.com/sharing/share-offsite/?url={_enc_url}" target="_blank" rel="noopener" class="dh-sh li" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
       <button type="button" class="dh-sh cp" data-share-text="{e(_share_msg)}" data-share-url="{_share_u}" aria-label="Copy details"><i class="fa-solid fa-link"></i></button>
-    </div>
   </div>'''
-    header_html = f'''<div class="detail-header">
-  <div class="dh-top">
-    <div class="badges">
-      <span class="badge badge-cat"><i class="fa-solid fa-briefcase"></i> {e(cat_badge or badge_label)}</span>
-      <span class="badge badge-loc"><i class="fa-solid fa-map-pin"></i> {e(location[:25])}</span>
-      <span class="badge badge-mode"><i class="fa-solid fa-laptop"></i> {e(apply_m)}</span>
-    </div>
+    # Badges: sirf type + (asli) location. Mode/"India"/fact box wali cheez dobara nahi.
+    _dp_fact_vals = {str(v).lower() for _l, v, _c in _dp_fact_rows}
+    _dp_loc = location[:25].strip()
+    _dp_loc_badge = ''
+    if (_dp_loc and _dp_loc.lower() not in ('india', 'all india') and _dp_loc.lower() not in _dp_fact_vals
+            and _dp_loc.lower() != _DP_TYPE_LABEL.get(_dtype, '').lower()):
+        _dp_loc_badge = f'<span class="badge badge-loc">{e(_dp_loc)}</span>'
+    _dp_stats = ''.join(
+        f'<div class="stat"><div class="stat-val">{e(v)}</div><div class="stat-lbl">{e(l)}</div>{chip}</div>'
+        for l, v, chip in _dp_fact_rows)
+    _dp_cols = max(1, min(4, len(_dp_fact_rows)))
+    _dp_facts_html = (f'<div class="stats-bar dp-facts dp-n{len(_dp_fact_rows)}" style="--dp-cols:{_dp_cols}">{_dp_stats}</div>'
+                      if _dp_fact_rows else '')
+    header_html = f'''<div class="detail-header dp-head">
+  <h1 class="detail-h1">{e(title)}</h1>
+  <div class="dp-meta">
+    <span class="badge badge-cat">{e(_DP_TYPE_LABEL.get(_dtype, 'Govt Job'))}</span>{_dp_loc_badge}
     {share_row}
   </div>
-  <h1 class="detail-h1">{e(title)}</h1>
-  <div class="editorial-byline" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.74rem;color:#64748b;margin:2px 0 8px;">
+  <div class="editorial-byline">
     <i class="fa-solid fa-circle-check" style="color:#16a34a;"></i>
-    <span>Reviewed by the <a href="/about/" style="color:#1a56db;text-decoration:none;font-weight:600;">Top Sarkari Jobs Editorial Team</a></span>
+    <span>Reviewed by <a href="/about/">Top Sarkari Jobs Editorial Team</a></span>
     <span aria-hidden="true">·</span>
     <span>Updated {e(_byline_date)}</span>
     <span aria-hidden="true">·</span>
-    <span>Sourced from the official notification : <a href="/editorial-policy/" style="color:#1a56db;text-decoration:none;">how we verify</a></span>
+    <a href="/editorial-policy/">how we verify</a>
   </div>
-  <div class="stats-bar">
-    <div class="stat"><div class="stat-val">{e(vacancies or "—")}</div><div class="stat-lbl">{e(_stat1_lbl)}</div></div>
-    <div class="stat"><div class="stat-val" style="color:#dc2626">{e(last_d or "—")}</div><div class="stat-lbl">{e(_dh_lbl)}</div></div>
-    <div class="stat"><div class="stat-val">{e(apply_m or "Online")}</div><div class="stat-lbl">Apply Mode</div></div>
-    <div class="stat"><div class="stat-val">{e(location or "India")}</div><div class="stat-lbl">Location</div></div>
-  </div>
+  {_dp_facts_html}
+  {apply_banner}
 </div>'''
 
     sections_html = build_all_sections(job_obj)
+    if _dtype in _DP_LINKS_FIRST:
+        sections_html = _dp_links_first(sections_html)
+    sections_html = _dp_strip_th_icons(sections_html)
     if not sections_html.strip():
         sections_html = '<div class="sec-card"><div class="sec-body" style="padding:24px;text-align:center;color:#94a3b8"><i class="fa-solid fa-clock" style="font-size:1.5rem;display:block;margin-bottom:8px"></i>Detailed information will be updated soon. Please visit the official website.</div></div>'
 
@@ -5769,9 +6167,8 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
 
     body = f'''<div class="pg-wrap">
   {bc_html}
-  <div class="notice"><i class="fa-solid fa-triangle-exclamation"></i><span><strong>Important:</strong> Always verify details on official website. Dates &amp; eligibility may change.</span></div>
   {header_html}
-  {f'<div style="margin-bottom:12px">{apply_banner}</div>' if apply_banner else ''}
+  <div class="notice dp-notice"><i class="fa-solid fa-triangle-exclamation"></i><span><strong>Important:</strong> Always verify details on official website. Dates &amp; eligibility may change.</span></div>
   {sections_html}
   {rel_links}
 </div>'''
@@ -5845,8 +6242,34 @@ try {{ if (window.location.pathname !== '/jobs/{slug}/') {{ window.history.repla
 <link rel="stylesheet" href="/styles-detail.css" media="print" onload="this.media='all'"/>
 <noscript><link rel="stylesheet" href="/styles-detail.css"/></noscript>
 <style>
-.apply-cta{{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#059669,#047857);color:#fff;padding:12px 20px;border-radius:10px;font-size:.9rem;font-weight:800;text-decoration:none}}
-.apply-cta:hover{{background:linear-gradient(135deg,#047857,#065f46)}}
+.apply-cta,.apply-cta-link{{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#059669,#047857);color:#fff;padding:11px 14px;border-radius:10px;font-size:.88rem;font-weight:800;text-decoration:none}}
+.apply-cta:hover,.apply-cta-link:hover{{background:linear-gradient(135deg,#047857,#065f46)}}
+main .dp-head{{padding:12px 12px 12px;margin-bottom:10px}}
+main .dp-head .detail-h1{{font-size:1.08rem;line-height:1.35;margin:0 0 6px}}
+.dp-meta{{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 6px}}
+.dp-meta .badge{{font-size:.64rem;padding:2px 8px}}
+main .dp-share{{margin-left:auto;gap:4px;flex-wrap:nowrap}}
+main .dp-share .dh-sh{{width:26px;height:26px;font-size:.74rem}}
+main .dp-head .editorial-byline{{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:.68rem;color:#64748b;margin:0 0 8px;line-height:1.4}}
+.dp-head .editorial-byline a{{color:#1a56db;text-decoration:none;font-weight:600}}
+main .dp-facts{{display:grid;grid-template-columns:repeat(var(--dp-cols,4),1fr);margin-top:0;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}}
+main .dp-facts .stat{{padding:7px 6px;border-right:1px solid #e2e8f0;border-top:none;text-align:center}}
+main .dp-facts .stat:last-child{{border-right:none}}
+main .dp-facts .stat-val{{font-size:.86rem;font-weight:800;color:#0f172a;word-break:break-word;line-height:1.25}}
+main .dp-facts .stat-lbl{{font-size:.6rem;color:#64748b;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}}
+.dp-chip{{display:inline-block;margin-top:3px;font-size:.62rem;font-weight:800;padding:1px 7px;border-radius:10px;background:#dcfce7;color:#166534}}
+.dp-chip.soon{{background:#fef3c7;color:#92400e}}.dp-chip.closed{{background:#fee2e2;color:#991b1b}}
+.dp-ctas{{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}}.dp-ctas>a{{flex:1 1 140px}}
+.dp-cta2{{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#1d4ed8;border:1.5px solid #1d4ed8;padding:10px 14px;border-radius:10px;font-size:.86rem;font-weight:800;text-decoration:none}}
+main .dp-notice{{font-size:.72rem;padding:6px 10px;margin:0 0 10px}}
+main .kv-table th,main .jc-info th{{width:34%;padding:6px 8px;white-space:normal;line-height:1.4}}
+main .kv-table td,main .jc-info td{{padding:6px 8px;line-height:1.45}}
+main .kv-table th i,main .jc-info th i{{display:none}}
+main .data-table th,main .data-table td{{padding:6px 8px}}
+main .data-table tr>:first-child:nth-last-child(2){{width:34%;max-width:38%;min-width:0}}
+@media(max-width:600px){{main .dp-facts{{grid-template-columns:repeat(2,1fr)}}main .dp-facts.dp-n1{{grid-template-columns:1fr}}
+main .dp-facts .stat:nth-child(2n){{border-right:none}}main .dp-facts .stat:nth-child(n+3){{border-top:1px solid #e2e8f0}}
+main .dp-facts.dp-n3 .stat:nth-child(3){{grid-column:1/-1}}}}
 </style>
 </head>
 <body>
@@ -5867,6 +6290,13 @@ try {{ if (window.location.pathname !== '/jobs/{slug}/') {{ window.history.repla
     if(navigator.clipboard){{navigator.clipboard.writeText(txt).then(function(){{
       var i=b.querySelector('i');if(i){{var o=i.className;i.className='fa-solid fa-check';setTimeout(function(){{i.className=o;}},1400);}}
     }});}}
+  }});
+  // "X din baaki" chip: build ke din ka text, yahan aaj ki tareekh se dobara.
+  var t=new Date();t.setHours(0,0,0,0);
+  document.querySelectorAll('.dp-chip[data-ld]').forEach(function(c){{
+    var p=c.getAttribute('data-ld').split('-'),d=new Date(+p[0],+p[1]-1,+p[2]),n=Math.round((d-t)/864e5);
+    c.className='dp-chip'+(n<0?' closed':(n<=7?' soon':''));
+    c.textContent=n<0?'Closed':(n===0?'Aaj last din':n+' din baaki');
   }});
 }})();
 </script>

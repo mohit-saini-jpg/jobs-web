@@ -27,6 +27,8 @@ Isme `main()` nahi hai: code file ke top level par chalta hai.
 | `canonical_job_slug()` | title se pakka slug (URL) | title, job -> slug | registry me ho to wahi, warna naya register | `registered_slug()`, `_register_title_slug()` / page builders | registry badalti hai | - | **CRITICAL: URL badal jayenge** | `scripts/validate.py` |
 | `get_date_posted()` | pehli baar dekha date | slug, job -> date | `data/job-first-seen.json` se | / `build_schemas()` | first-seen me likhta hai | - | CRITICAL | - |
 | `build_detail_page()` | ek job ka poora HTML | job, slug, url, breadcrumbs -> html | `build_all_sections()` + `build_schemas()` + template string | / main code | - | - | CRITICAL | sample page dekho + validate |
+| `_dp_content_type()` / `_dp_facts()` / `_dp_ctas_html()` | compact header: page type (10), 4 facts, pehla button | job, title, ... -> type / [(label, value, chip)] / html | type-wise table (`NEXT_CHAT_PROMPTS.md` A); khaali fact skip; dates `_dp_date()` -> DD-MM-YYYY; `_dp_ld_chip()` "X din baaki"/"Closed" | / `build_detail_page()` | - | - | careful: `stat-lbl "Last Date"` (seo_pages.py) aur `class="apply-cta"` (expire_jobs.py) format mat badlo | `scripts/render_detail_samples.py` |
+| `_dp_links_first()` / `_dp_strip_th_icons()` | result/admit/answer key/education me Important Links card upar; table label icons hatao | html -> html | heading ka ' : ' ke baad wala hissa match | / `build_detail_page()` | - | - | careful | sample page |
 | `build_all_sections()` | job ke saare section cards | job -> html | `render_*` functions | `render_dates()`, `render_fee()`, `render_links()` / `build_detail_page()` | - | - | careful | sample page |
 | `build_schemas()` | JSON-LD (JobPosting, Breadcrumb, FAQ) | job, url, ... -> html | `parse_salary()` aadi | / `build_detail_page()` | - | - | CRITICAL (Google) | `checks/jsonld_valid.py` |
 | `build_listing_page()` | list pages (state, category, ...) | title, jobs, url -> html | cards + `_seo_listing_content()` | / main code | - | - | careful | sample page |
@@ -49,3 +51,13 @@ Other builders:
   `scripts/build_chat_index.py`, `smart-search.js`). Ek badlo to sab dekho.
 - Page template alag file me nahi; `generate_all.py` ke andar string hai.
 - Generator ke baad bhi page badalte hain (`page-fixers` module). Fix wahin karo jahan HTML banta hai.
+
+## Compact detail header (2026-12-15)
+
+- `build_detail_page()` header: H1 -> (type badge, asli location badge, chhote share icons) -> chhoti byline ->
+  4 facts (`.stats-bar.dp-facts`) -> pehla button (+ doosra: Notification PDF / Raise Objection) -> notice.
+- Types: job, admit, result, answer_key, admission, offline, upcoming, education, scheme, update (`_dp_content_type()`).
+  Govt Scheme / CSC / Today Updates (dailyupdates.json) ke pages `_du_page()` se bante hain: ye header unpe nahi.
+- `class="apply-cta"` sirf job/offline/admission/scheme par (expire_jobs.py closed job me ise hatata hai);
+  baaki types `apply-cta-link`.
+- Test bina poora build: `python scripts/render_detail_samples.py <out_dir>` (repo me kuch nahi likhta).

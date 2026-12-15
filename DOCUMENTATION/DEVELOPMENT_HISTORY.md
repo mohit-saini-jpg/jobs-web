@@ -49,3 +49,6 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
   SR age/dates lossless. Live ~24k pages par source promo rows mile; cleaner fix, pipeline clean_pages poori site saaf karega.
 - Live detail pages (11 content types) ka mobile analysis: pehli screen ~600px header/badges me; fact box type-wise nahi.
   Analysis + 2 next-chat prompts: `DOCUMENTATION/NEXT_CHAT_PROMPTS.md`.
+- Detail page compact layout (NEXT_CHAT_PROMPTS Prompt 1): 10 page types, har type ke 4 facts + pehla button mobile ki
+  pehli screen me (10 sample screenshot 375px). Badge/share ek line, notice header ke neeche, result/admit/answer key me
+  links card upar, 2-col table label 34%. URL/slug/schema/title nahi chhede. Scheme/CSC (_du_page) is me shaamil nahi.
