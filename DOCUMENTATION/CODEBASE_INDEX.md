@@ -6,7 +6,7 @@ Function ki line: [FUNCTION_INDEX.md](FUNCTION_INDEX.md). Purana file-by-file na
 
 | Jagah | Module doc |
 |---|---|
-| `scraper/`, `scraper_sarkari.py` | [scrapers](MODULES/scrapers.md) |
+| `scraper/`, `scraper_sarkari.py`, `scripts/scraper_coverage_check.py` | [scrapers](MODULES/scrapers.md) |
 | `generate_all.py`, `update_sections_index.py`, `build_*.py` (root), `scripts/build_job_index.py`, `scripts/build_chat_index.py` | [generator](MODULES/generator.md) |
 | `scripts/clean_pages.py`, `scripts/seo_pages.py`, `scripts/strip_source_promo.py`, `scripts/fix_tables.py`, root `fix_*.py`, `expire_jobs.py`, `heal_jobposting_schema.py` | [page-fixers](MODULES/page-fixers.md) |
 | `scripts/extract_facts.py`, `ai_html_enricher.py`, `patch_ai_html.py` | [ai-facts](MODULES/ai-facts.md) |

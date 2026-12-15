@@ -7982,6 +7982,135 @@ def sr_extract_location_wise_tables(soup):
     return tables_out
 
 
+# ═══════════════════════════════════════════════════════════════════════════
+# COVERAGE COMPLETER (2026-12-15) — permanent "kuch data miss na ho" guard.
+# Structured parsers pehle chalte hain; ye last step page ke har data table aur
+# har list/paragraph item ko output se milata hai. Jo fact output me NAHI pahuncha
+# (category-wise vacancy, physical standard, subject list, eligibility lines,
+# duplicate-label dates ...) use dataTables / textSections me jod deta hai —
+# brand/promo/social junk ko chhod kar. meta.coverage (%) bhi likhta hai taaki
+# naya layout aaye aur data chhoote to report me turant dikhe.
+# ═══════════════════════════════════════════════════════════════════════════
+_COV_NORM = lambda s: re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+_COV_JUNK = re.compile(
+    r"sarkari|telegram|whatsapp|android|apple|\bios\b|mobile app|click here|"
+    r"\bvideo\b|channel|\bjoin\b|server\s*i|version\s*i|short information|"
+    r"frequently asked|useful important links|^name of post\s*:?$|^post date|"
+    r"written by|read also|quick highlights|\btools?\b|instagram|youtube|"
+    r"facebook|twitter|\bapp\b|^\d{1,2}\s+\w+\s+\d{4}\s*\|\s*\d|"
+    r"interested candidates? can read|read the (full )?notification before|"
+    r"^\s*(download|apply online|official website|login|registration)\s*[|:]?\s*$|"
+    r"(english|hindi)\s*\|\s*(english|hindi)|resume cv maker|image resizer",
+    re.I)
+_COV_BOILER = re.compile(
+    r"^pay the exam(ination)? fees? |age relaxation (extra )?as per|"
+    r"short details of notification|candidates can (apply|download)|"
+    r"^\s*(click here|download|apply online)\s*$", re.I)
+_COV_UNIT = re.compile(r"\b(years?|yrs?|rs\.?|/-|only|posts?)\b", re.I)
+
+
+def _cov_tokens(obj):
+    """Output ke saare number tokens (leading zero ke bina) — exact match ke liye."""
+    return {n.lstrip("0") for n in re.findall(r"\d+", json.dumps(obj, ensure_ascii=False))}
+
+
+def _cov_value_present(text, blob):
+    """Item ka asli VALUE output me hai? 'Label : value' me value check karo."""
+    t = text.strip()
+    if ":" in t:
+        lab, val = t.split(":", 1)
+        if len(lab) < 70 and val.strip():
+            t = val
+    n = _COV_NORM(_COV_UNIT.sub(" ", t))
+    return (not n) or (n in blob)
+
+
+def _cov_nearest_heading(el):
+    for prev in el.find_all_previous(["h1", "h2", "h3", "h4", "h5", "strong", "b"], limit=15):
+        h = prev.get_text(" ", strip=True)
+        if not (3 < len(h) < 120) or _COV_JUNK.search(h) or re.match(r"^q\d", h, re.I):
+            continue
+        if prev.name in ("strong", "b") and (len(re.findall(r"\d", h)) > len(h) // 4
+                                             or len(h.split()) < 2):
+            continue   # "300/-", "62 Years" jaise value — heading nahi
+        return sr_scrub_text(h).rstrip(" :")
+    return "Other Details"
+
+
+def sr_coverage_complete(soup, out):
+    """Missing data ko out me jodo. Returns (out, coverage_pct)."""
+    scope = (soup.find("div", class_="entry-content") or soup.find("article")
+             or soup.body or soup)
+    blob = _COV_NORM(json.dumps(out, ensure_ascii=False))
+    total = present = 0
+    used = set()
+
+    # (a) simple data tables — chhote cells, andar list/heading nahi
+    for table in scope.find_all("table"):
+        if table.find("table"):
+            continue
+        rows = []
+        for tr in table.find_all("tr"):
+            raw = [c.get_text(" ", strip=True) for c in tr.find_all(["td", "th"])]
+            if any(_COV_JUNK.search(x) for x in raw) or tr.find("a"):
+                continue   # brand/app/link rows (links importantLinks me hain)
+            cells = [sr_scrub_text(x) for x in raw]
+            if any(cells):
+                rows.append(cells)
+        cells = [c for r in rows for c in r if c and not _COV_JUNK.search(c)]
+        if (len(rows) < 2 or len(cells) < 4
+                or sum(len(c) > 200 for c in cells) > 0.3 * len(cells)):
+            continue
+        toks = _cov_tokens(out)
+        def _cell_ok(c):
+            if re.fullmatch(r"[\d\s,./-]+", c):          # number: exact token
+                return all(n.lstrip("0") in toks or n.strip("0") == ""
+                           for n in re.findall(r"\d+", c))
+            return _COV_NORM(c) in blob
+        miss = [c for c in cells if not _cell_ok(c)]
+        total += len(cells); present += len(cells) - len(miss)
+        used.update(id(x) for x in table.find_all(True))
+        # row-level: ek bhi asli value (2+ digit number / text) gayab = row missing
+        _miss_set = set(miss)
+        _rows_missing = sum(1 for r in rows[1:]
+                            if any(c in _miss_set and (len(re.sub(r"\D", "", c)) >= 2
+                                                       or not c.isdigit()) for c in r))
+        if miss and _rows_missing / max(1, len(rows) - 1) >= 0.2:
+            rows = [r for r in rows if not any(_COV_JUNK.search(c or "") for c in r)]
+            if len(rows) >= 2:
+                out.setdefault("dataTables", []).append({
+                    "heading": _cov_nearest_heading(table),
+                    "headers": rows[0], "rows": rows[1:]})
+                blob += _COV_NORM(json.dumps(rows, ensure_ascii=False))
+
+    # (b) leaf text items — li, aur p/td jinke andar block element nahi
+    groups = {}
+    for el in scope.find_all(["li", "p", "td"]):
+        if id(el) in used or el.find(["li", "p", "td", "table", "ul", "ol"]):
+            continue
+        raw = el.get_text(" ", strip=True)
+        if (_COV_JUNK.search(raw) or _COV_BOILER.search(raw) or el.find("a")
+                or el.find_parent(class_=re.compile(r"faq|rank-math", re.I))):
+            continue
+        txt = sr_scrub_text(raw)
+        if not (4 <= len(txt) <= 400):
+            continue
+        total += 1
+        if _cov_value_present(txt, blob):
+            present += 1
+            continue
+        groups.setdefault(_cov_nearest_heading(el), []).append(txt)
+        blob += _COV_NORM(txt)
+    if groups:
+        ts = out.setdefault("textSections", [])
+        for head, items in groups.items():
+            ts.append({"section": head, "content": " | ".join(dict.fromkeys(items))})
+
+    pct = round(100.0 * present / total, 1) if total else 100.0
+    out.setdefault("meta", {})["coverage"] = pct
+    return out, pct
+
+
 def sr_scrape_detail(category, url):
     soup = sr_load_page(url)
     if not soup:
@@ -8681,6 +8810,14 @@ def sr_scrape_detail(category, url):
              _find_link("question paper") or
              _find_link("objection"))
         if u: out["answerKeyUrl"] = u
+
+    # COVERAGE COMPLETER: jo data structured parsers se chhoot gaya use jodo
+    try:
+        out, _cov = sr_coverage_complete(soup, out)
+        if _cov < 85:
+            print(f"  [COVERAGE] {_cov}% parsers ne pakda (missing data completer ne joda): {url}")
+    except Exception as _e:
+        print("  [COVERAGE] completer error:", _e)
 
     # FINAL SCRUB + prune empties + category-first guarantee
     out = sr_scrub_obj(out)

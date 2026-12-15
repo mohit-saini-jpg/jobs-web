@@ -49,3 +49,9 @@ Columns: naam | file | purpose | params -> return | logic | calls / called-by | 
 - Scraper text me source site ka promo aata hai; `scripts/strip_source_promo.py` ka `clean_text()` use hatata hai.
 - `scraper/` ke temp aur cache files git me nahi jaate (`.gitignore`).
 - Scraper run 150 minute limit tak jata hai. 60 minute par fail hota tha (WORKFLOWS.md).
+- `scraper_sarkari.py` ka last step `sr_coverage_complete()` (2026-12-15): page ka jo table/list data structured parsers se
+  chhoot gaya use `dataTables`/`textSections` me jodta hai; `meta.coverage` % likhta hai, <85% par `[COVERAGE]` log.
+- Coverage check (offline, samples par): `python scripts/scraper_coverage_check.py sr|sn|shine` (env `SCRAPER_PY`, `SAMPLES_DIR`).
+- Section -> source: Latest Jobs/Result/Admit Card/Answer Key = sarkariresult; Admission, Upcoming Jobs = sarkarinetwork;
+  Offline Form, Latest Jobs New = sarkariresultshine; FJA categories, Latest Notifications, Last Date Reminder,
+  `/state/`, `/education/` = freejobalert (GitHub); Govt Scheme, ImportantCSC PDF/link, Today Updates = self.

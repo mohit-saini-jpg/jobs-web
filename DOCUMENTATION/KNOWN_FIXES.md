@@ -60,3 +60,15 @@ Template:
 - Root cause: wo sites GitHub IP block karti hain.
 - Fix: `scraper_sarkari.py` owner ke PC par; upload -> `merge-sr`.
 - Verify: `Merge SR upload` commit aata hai | Prevent: SR scraper GitHub par shift mat karo.
+
+### Source site links/naam live page par (doc.sarkariresults.org.in, b-cdn, sarkarinetwork) [2026-12-15]
+- Symptom: ~400 job pages par source ke PDF mirror / CDN / page links; scrape ka pata chalta tha.
+- Root cause: `is_blocked()` aur `strip_source_promo` sirf 4 exact domain dekhte the; mirrors/CDN chhoot jaate; validate nofollow ko chhod deta tha.
+- Fix: host-pattern `generate_all.py:_BLOCKED_HOST_RE`, `scripts/strip_source_promo.py:SOURCE_HOST_RE` (row/button hatao, baaki link unwrap), `RESIDUE_RE`.
+- Verify: `python scripts/validate.py` (source trace check) | Prevent: naya source jodo to dono regex me brand naam jodo.
+
+### SR scraper data chhod raha tha (category-wise vacancy, physical, subject tables, eligibility) [2026-12-15]
+- Symptom: sarkariresult page ke tables/list ka ~40-50% data JSON me nahi.
+- Root cause: heuristics tables ko "already structured" maan ke skip karte the; chhote numbers substring se "present" lagte the.
+- Fix: PC `scraper_sarkari.py:sr_coverage_complete` (last step; missing tables -> dataTables, items -> textSections, `meta.coverage`).
+- Verify: offline harness (samples) numeric miss 0 | Prevent: `[COVERAGE] <85%` log line dekho.

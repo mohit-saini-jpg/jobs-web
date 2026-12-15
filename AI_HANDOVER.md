@@ -75,6 +75,8 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-15: source PDF mirror/CDN links (~400 pages) ka leak band (host-pattern guard + validate check).
+  PC scraper me `sr_coverage_complete()`; offline check `scripts/scraper_coverage_check.py`.
 - 2026-12-15: CLAUDE.md "SMART WORKING MODE", bug memory `DOCUMENTATION/KNOWN_FIXES.md` (bug par pehle grep),
   deny list badhi, plugin `context-optimizer@cco` (`/cco audit`). Site code nahi badla.
 - 2026-12-15: AI handover + docs auto-sync system bana (`DOCUMENTATION/`, 3 scripts, CLAUDE.md
@@ -86,6 +88,8 @@ python -m py_compile <file> ; node --check <file>
 ## 8. Pending (top)
 
 Poori list: `DOCUMENTATION/PENDING_TASKS.md`.
+- Job page compact layout (kam screen me zyada info) + generator text human tone: alag chat me.
+- FJA data vs FJA samples compare (data file AI deny-list me hai).
 - claude-mem plugin owner khud install kare (setup choices). 1-2 hafte baad `/cco audit` se token bachat naapo.
 - `scripts/validate.py` ka slug check theek karna.
 - `generate_all.py` ka hand-written walk-through (docs).

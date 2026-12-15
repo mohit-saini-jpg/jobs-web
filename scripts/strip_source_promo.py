@@ -16,7 +16,14 @@ import re
 import sys
 
 # Names of the source sites. A sentence that names one of them is not about the job.
-BRANDS_RE = re.compile(r"free\s*job\s*alert|sarkari\s*result\s*shine|sarkari\s*network|sarkariresult\.com", re.I)
+BRANDS_RE = re.compile(r"free\s*job\s*alert|sarkari\s*result\s*shine|sarkari\s*network|sarkariresults?\.|"
+                       r"sarkari\s*result\s*®|sarkari\.network|"
+                       r"sarkari\s*result\s+(?:telegram|whatsapp|channel|mobile|android|ios|app)\b", re.I)
+
+# What a scraper leaves after it cut a source name out of a sentence
+# ("always visit , the official website for in India ().") — the rest says nothing.
+RESIDUE_RE = re.compile(r"always\s+visit\s*,|official\s+website\s+(?:for|of)\s+(?:in\s+india|®|for\s+the)|"
+                        r"\(\s*since\s+20\d\d\s*\)|\(\s*\)\s*[.–-]*\s*$", re.I)
 
 # Everything from one of these to the end of the same text is a copied site widget.
 CUT_RE = re.compile(
@@ -35,6 +42,19 @@ FILLER_RE = re.compile(
 SENT_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 TEXT_RE = re.compile(r">([^<>]+)<")
 SCRIPT_RE = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>)", re.S | re.I)
+# Links that point at a source site or its PDF mirror / CDN. Host-based, so a new
+# mirror of the same brand (doc.sarkariresults.org.in, sarkariresultshine.b-cdn.net)
+# is caught too. Same pattern as generate_all.py _BLOCKED_HOST_RE.
+SOURCE_HOST = (r"https?://(?:[^/?#\"'\s]*[.@])?(?:[a-z0-9-]*(?:sarkariresult|freejobalert|sarkarinetwork)"
+               r"[a-z0-9-]*\.[a-z0-9.-]+|sarkari\.network)(?=[:/?#\"'\s]|$)")
+SOURCE_HOST_RE = re.compile(SOURCE_HOST, re.I)
+_SRC_KEYS = ("sarkari", "freejobalert", "free job alert")
+# a whole link button / row that points at a source host
+SOURCE_BTN_RE = re.compile(
+    r'<a\b[^>]*href="' + SOURCE_HOST + r'[^"]*"[^>]*class="[^"]*lnk-btn[^"]*"[^>]*>.*?</a>'
+    r'|<a\b[^>]*class="[^"]*lnk-btn[^"]*"[^>]*href="' + SOURCE_HOST + r'[^"]*"[^>]*>.*?</a>', re.S | re.I)
+# any other anchor to a source host: keep the visible text, drop the link
+SOURCE_A_RE = re.compile(r'<a\b[^>]*href="' + SOURCE_HOST + r'[^"]*"[^>]*>(.*?)</a>', re.S | re.I)
 LINK_ROW_RE = re.compile(
     r'<div class="lk-row"><span class="lk-label">([^<]*)</span><a href="([^"]*)"[^>]*>.*?</a></div>\n?', re.S)
 EMPTY_RE = re.compile(
@@ -49,9 +69,10 @@ def clean_text(text):
     m = CUT_RE.search(text)
     if m:
         text = TAIL_JUNK_RE.sub("", text[:m.start()])
-    if BRANDS_RE.search(text) or _has_filler(text):
+    if BRANDS_RE.search(text) or RESIDUE_RE.search(text) or _has_filler(text):
         parts = SENT_SPLIT_RE.split(text)
-        kept = [p for p in parts if not BRANDS_RE.search(p) and not FILLER_RE.search(p.strip())]
+        kept = [p for p in parts if not BRANDS_RE.search(p) and not RESIDUE_RE.search(p)
+                and not FILLER_RE.search(p.strip())]
         if len(kept) != len(parts):
             lead = text[:len(text) - len(text.lstrip())]
             text = lead + " ".join(kept) if kept else ""
@@ -80,7 +101,7 @@ def _has_filler(text):
 
 def _drop_row(m):
     label, href = m.group(1), m.group(2)
-    if BRANDS_RE.search(label) or "freejobalert" in href.lower():
+    if BRANDS_RE.search(label) or SOURCE_HOST_RE.match(href):
         return ""
     return m.group(0)
 
@@ -117,10 +138,19 @@ def _clean_json_script(tag):
 
 
 def clean_html(page):
-    if not (BRANDS_RE.search(page) or CUT_RE.search(page) or "official document is important" in page
+    low = page.lower()
+    has_src = any(k in low for k in _SRC_KEYS)   # cheap pre-check before the host regex
+    if not ((has_src and (BRANDS_RE.search(page) or SOURCE_HOST_RE.search(page)))
+            or RESIDUE_RE.search(page) or CUT_RE.search(page)
+            or "official document is important" in page
             or "also includes important dates" in page or "complete details about vacancy" in page):
         return page
     page = LINK_ROW_RE.sub(_drop_row, page)
+    pieces = SCRIPT_RE.split(page)
+    for i in range(0, len(pieces), 2):  # outside <script>/<style> only
+        pieces[i] = SOURCE_BTN_RE.sub("", pieces[i])
+        pieces[i] = SOURCE_A_RE.sub(lambda m: "" if BRANDS_RE.search(m.group(1)) else m.group(1), pieces[i])
+    page = "".join(pieces)
     page = META_DESC_RE.sub(_meta, page)
     desc = re.search(r'<meta\s+name="description"\s+content="([^"]+)"', page)
     if desc:  # a share description emptied above takes the page description
@@ -134,6 +164,15 @@ def clean_html(page):
             pieces[i] = _clean_json_script(pieces[i])
     page = "".join(pieces)
     return EMPTY_RE.sub("", page)
+
+
+def source_traces(page):
+    """Source-site link/naam jo page par abhi bhi dikhta hai (guard/report ke liye)."""
+    low = page.lower()
+    if not any(k in low for k in _SRC_KEYS):
+        return []
+    body = SCRIPT_RE.sub(" ", page)
+    return SOURCE_HOST_RE.findall(body) + [m.group(0) for m in BRANDS_RE.finditer(body)]
 
 
 def main():

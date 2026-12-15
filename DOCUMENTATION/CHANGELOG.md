@@ -25,3 +25,7 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 
 - `CLAUDE.md`: SMART WORKING MODE section (issue memory, tokens, plugins, push). `DOCUMENTATION/KNOWN_FIXES.md` bana (8 pakke fixes).
 - `.claude/settings.json`: Read deny list badhi (generated HTML dirs, badi JSON, logs, .env/secrets); plugin `context-optimizer@cco` 5.1.1 enabled.
+
+- Source link leak fix: `generate_all.py` `_BLOCKED_HOST_RE`/`is_blocked()`, `scripts/strip_source_promo.py` (`SOURCE_HOST_RE`,
+  `RESIDUE_RE`, `source_traces()`), `scripts/validate.py` source-trace check. Live pages bhi saaf kiye.
+- Naya `scripts/scraper_coverage_check.py`. PC `scraper_sarkari.py` me `sr_coverage_complete()` (repo ke bahar).

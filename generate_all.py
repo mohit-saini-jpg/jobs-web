@@ -1317,8 +1317,16 @@ def _log_junk_skip(slug):
     except Exception:
         pass
 
+# Source-site hosts incl. their PDF mirrors/CDNs (doc.sarkariresults.org.in,
+# sarkariresultshine.b-cdn.net, sarkari.network ...). Host-based, so a new
+# mirror sub-domain of the same brand is blocked too. KNOWN_FIXES: "source link leak".
+_BLOCKED_HOST_RE = re.compile(
+    r"^https?://(?:[^/?#]*[.@])?(?:[a-z0-9-]*(?:sarkariresult|freejobalert|sarkarinetwork)"
+    r"[a-z0-9-]*\.[a-z0-9.-]+|sarkari\.network)(?=[:/?#]|$)", re.I)
+
 def is_blocked(url):
-    return any(d in str(url).lower() for d in BLOCKED)
+    u = str(url).strip()
+    return bool(_BLOCKED_HOST_RE.match(u)) or any(d in u.lower() for d in BLOCKED)
 
 def _smart_truncate(text, limit):
     """H3 FIX: truncate on a word boundary with an ellipsis, never mid-word.

@@ -105,9 +105,12 @@ else:
 
 # ── 3. Blocked-domain leak check ──────────────────────────────────────────────
 print('Checking for blocked-domain leakage in job pages...')
-BLOCKED = {'sarkariresult.com', 'freejobalert.com', 'sarkarinetwork.com',
-           'sarkariresultshine.com'}
-ANCHOR_RE = re.compile(r'<a\b[^>]*>', re.I)
+# Same rule the cleaner uses (scripts/strip_source_promo.py): any source-site
+# host, its PDF mirror or CDN (doc.sarkariresults.org.in, *.b-cdn.net ...), or
+# a source brand name in visible text. nofollow is NOT an exemption: owner rule
+# is that no source link/name shows on the live site at all.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from strip_source_promo import source_traces
 all_pages = list(glob.glob('jobs/*/index.html'))
 domain_violations = []
 for fpath in all_pages:
@@ -115,20 +118,9 @@ for fpath in all_pages:
         html = open(fpath, encoding='utf-8', errors='ignore').read()
     except Exception:
         continue
-    # Only flag blocked domains inside href attributes (not in page text), and
-    # only if the link is NOT already rel="nofollow" — a nofollow link already
-    # tells search engines not to pass trust/equity to that domain, so it no
-    # longer counts as an SEO leak even though the href itself is still needed
-    # for the redirect UX.
-    for tag in ANCHOR_RE.findall(html):
-        tag_lower = tag.lower()
-        if 'href="http' not in tag_lower:
-            continue
-        if 'nofollow' in tag_lower:
-            continue
-        for domain in BLOCKED:
-            if f'href="https://{domain}' in tag_lower or f'href="http://{domain}' in tag_lower:
-                domain_violations.append(f"'{domain}' in href: {fpath}")
+    found = source_traces(html)
+    if found:
+        domain_violations.append(f"source trace {found[:2]}: {fpath}")
 
 if domain_violations:
     for v in domain_violations[:20]:

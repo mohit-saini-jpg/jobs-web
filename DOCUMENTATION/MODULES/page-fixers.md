@@ -45,3 +45,6 @@ paida hota hai.
 | `fix_tables()` | `scripts/fix_tables.py` | tables ko saaf table/list | html -> html | `convert()` | / `clean_pages.py` | - | - | careful | sample page |
 | `close_page()` | `expire_jobs.py` | page par closed banner | path -> bool | `is_expired_and_open()` | / `main()`, `checks/adapter_expired_job.py` | page likhta hai | - | careful | - |
 | `heal_page()` | `heal_jobposting_schema.py` | JobPosting address theek | path -> bool | `find_source()`, `build_street()` | / adapter | page likhta hai | - | careful | `audit_page()` |
+
+- `strip_source_promo.py` (2026-12-15): `SOURCE_HOST_RE` source host + mirror/CDN links hatata hai (lk-row, lnk-btn,
+  baaki `<a>` unwrap); `RESIDUE_RE` brand-cut ke bache tukde; `source_traces()` guard jo `scripts/validate.py` use karta hai.

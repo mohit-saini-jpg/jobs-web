@@ -36,3 +36,10 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
 - Kya: CLAUDE.md SMART WORKING MODE, KNOWN_FIXES.md, deny list, context-optimizer plugin. Site code nahi chhua.
 - Token baseline (CCO audit, 30 din): $118, 6 sessions, avg context 211K/request, fixed overhead 40%.
 - Bacha: claude-mem owner install kare; 1-2 hafte baad `/cco audit` se after-number.
+
+## 2026-12-15: Scraper coverage + source link leak
+
+- Samples (`html scrap site`) par offline test: sarkarinetwork ~97%, shine ~80% (baaki unka junk), sarkariresult 45-60%.
+- SR fix: `sr_coverage_complete()`; ab samples me numeric data miss 0 (category/subject/physical tables, eligibility).
+- Live par ~400 pages me source PDF mirror/CDN links mile; host-pattern guard + validate check lagaya.
+- Bacha: FJA data vs samples compare (data file deny-list me); job page compact layout; generator text human tone.
