@@ -29,3 +29,4 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 - Source link leak fix: `generate_all.py` `_BLOCKED_HOST_RE`/`is_blocked()`, `scripts/strip_source_promo.py` (`SOURCE_HOST_RE`,
   `RESIDUE_RE`, `source_traces()`), `scripts/validate.py` source-trace check. Live pages bhi saaf kiye.
 - Naya `scripts/scraper_coverage_check.py`. PC `scraper_sarkari.py` me `sr_coverage_complete()` (repo ke bahar).
+- `scraper/scraper_unified_fja.py`: `_promote_glance()`, naya `_is_empty_job()`, `[skip-empty]` log (FJA ~14% jobs drop fix).

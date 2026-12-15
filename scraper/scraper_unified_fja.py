@@ -68,8 +68,75 @@ from strip_source_promo import clean_data as _strip_source_promo
 collect_all_job_links = DBASE.collect_all_job_links
 extract_job_page      = DBASE.extract_job_page
 smart_delay           = DBASE.smart_delay
-_is_empty_job         = DBASE._is_empty_job
+_is_empty_job_base    = DBASE._is_empty_job
 _strip_aws_keys       = DBASE._strip_aws_keys
+
+
+# ── FJA "<Org> at a Glance" template (late 2026) ─────────────────────────────
+# Newer FJA articles keep the key facts only in a 2-column "at a Glance" table
+# (Organisation / Post / Vacancies / Pay / Age Limit / Last Date ...). The old
+# parser left basic_details/important_dates empty for these, _is_empty_job()
+# called them junk and ~14% of jobs per run were dropped silently.
+# KNOWN_FIXES: "FJA jobs chupchap drop".
+_GLANCE_MAP = [
+    # (label regex, (section, key))
+    (r"^organi[sz]ation|^department$|^recruiting (body|organi)", ("basic_details", "organization_name")),
+    (r"^post(s|\s*name)?(\(s\))?$|^name of (the )?post", ("basic_details", "post_name")),
+    (r"^(no\.? of )?vacanc|^total (posts?|vacanc)", ("basic_details", "total_vacancies")),
+    (r"^advt|^advertisement|^notification (no|number)", ("basic_details", "notification_number")),
+    (r"^job location|^place of (posting|work)|^location", ("basic_details", "job_location")),
+    (r"^(application|apply) (mode|by)|^how to apply|^mode of application", ("basic_details", "application_mode")),
+    (r"^last date", ("important_dates", "last_date_to_apply")),
+    (r"^(application|online) (start|begin|opening)|^start date", ("important_dates", "application_start_date")),
+    (r"^(walk.?in|interview) date|^date of (walk.?in|interview)", ("important_dates", "interview_date")),
+    (r"^age", ("age_limit", "details")),
+    (r"^pay|^salary|^remuneration|^stipend|^emoluments", ("salary_details", "pay_scale")),
+    (r"^(application )?fee", ("application_fee", "details")),
+    (r"^qualification|^education|^eligibility", ("qualification", "education_qualification")),
+]
+
+
+def _promote_glance(job: dict) -> None:
+    """Copy facts from the 'at a Glance' table into the structured fields,
+    only where that field is still empty (never overwrites parsed data)."""
+    for sec in job.get("content_sections") or []:
+        if "glance" not in (sec.get("heading") or "").lower():
+            continue
+        for tb in sec.get("tables") or []:
+            for row in tb.get("rows") or []:
+                if not isinstance(row, dict):
+                    continue
+                vals = list(row.values())
+                if len(vals) < 2:
+                    continue
+                label = str(vals[0]).strip().lower()
+                value = str(vals[1]).strip()
+                if not value or value in ("-", "–", "NA", "N/A"):
+                    continue
+                for pat, (section, key) in _GLANCE_MAP:
+                    if _re_global.search(pat, label):
+                        dest = job.get(section)
+                        if not isinstance(dest, dict):
+                            dest = {}
+                            job[section] = dest
+                        if not dest.get(key):
+                            dest[key] = value
+                        break
+
+
+def _is_empty_job(job: dict) -> bool:
+    """Empty = no real job content. A page with a title AND real body content
+    (qualification / salary / how-to-apply / text sections) is a job even when
+    it has fewer than 2 of the classic structured fields."""
+    _promote_glance(job)
+    if not _is_empty_job_base(job):
+        return False
+    title = ((job.get("basic_details") or {}).get("job_title") or "").strip()
+    body = sum(len(str(s.get("text") or "")) for s in (job.get("content_sections") or [])
+               if isinstance(s, dict))
+    has_body = bool(job.get("qualification") or job.get("salary_details")
+                    or job.get("how_to_apply") or body >= 300)
+    return not (title and has_body)
 _wait_for_internet    = DBASE._wait_for_internet
 HEADERS               = DBASE.HEADERS
 DISTRICT_META         = DBASE.DISTRICT_META
@@ -340,6 +407,8 @@ def _scrape_one(url, tags):
             session = make_session()
             smart_delay("slow", extra=attempt * 3)
     if not job or _is_empty_job(job):
+        # log every drop: silent drops hid ~14% lost jobs per run (2026-12)
+        print(f"    [skip-empty] {url[:90]}  parsed={'yes' if job else 'no'}")
         return None
 
     # Attach the full cross-source tag set
