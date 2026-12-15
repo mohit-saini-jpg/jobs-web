@@ -56,3 +56,5 @@ Columns: naam | file | purpose | params -> return | logic | calls / called-by | 
 - Section -> source: Latest Jobs/Result/Admit Card/Answer Key = sarkariresult; Admission, Upcoming Jobs = sarkarinetwork;
   Offline Form, Latest Jobs New = sarkariresultshine; FJA categories, Latest Notifications, Last Date Reminder,
   `/state/`, `/education/` = freejobalert (GitHub); Govt Scheme, ImportantCSC PDF/link, Today Updates = self.
+- FJA naya template ("at a Glance" table): `scraper_unified_fja.py` ka `_promote_glance()` facts ko structured fields me daalta hai;
+  `_is_empty_job()` title + body wali page ko job maanta hai; har drop `[skip-empty]` log hota hai (2026-12-15).

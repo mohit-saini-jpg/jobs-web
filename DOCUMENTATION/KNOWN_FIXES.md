@@ -72,3 +72,9 @@ Template:
 - Root cause: heuristics tables ko "already structured" maan ke skip karte the; chhote numbers substring se "present" lagte the.
 - Fix: PC `scraper_sarkari.py:sr_coverage_complete` (last step; missing tables -> dataTables, items -> textSections, `meta.coverage`).
 - Verify: offline harness (samples) numeric miss 0 | Prevent: `[COVERAGE] <85%` log line dekho.
+
+### FJA jobs chupchap drop (~14% har run, naya "at a Glance" template) [2026-12-15]
+- Symptom: FJA listing ki ~20% jobs data me nahi; log me 2290 scrape, ~1960 valid, koi error nahi.
+- Root cause: naye FJA pages me facts sirf "<Org> at a Glance" table me; `_is_empty_job()` ko <2 fields mile -> junk maana.
+- Fix: `scraper/scraper_unified_fja.py:_promote_glance` (glance -> basic_details/dates/age/pay) + naya `_is_empty_job` (title + body = job) + `[skip-empty]` log.
+- Verify: run log me `[skip-empty]` ginti kam; `valid` ~= scraped | Prevent: har drop ab log hota hai.

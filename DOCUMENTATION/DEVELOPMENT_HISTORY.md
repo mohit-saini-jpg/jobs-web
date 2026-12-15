@@ -43,3 +43,5 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
 - SR fix: `sr_coverage_complete()`; ab samples me numeric data miss 0 (category/subject/physical tables, eligibility).
 - Live par ~400 pages me source PDF mirror/CDN links mile; host-pattern guard + validate check lagaya.
 - Bacha: FJA data vs samples compare (data file deny-list me); job page compact layout; generator text human tone.
+- FJA samples vs data: 146 haal ki jobs gayab mili. Wajah naya "at a Glance" template + `_is_empty_job`. Fix laga;
+  4 gayab pages offline test me ab parse. 31 jobs title-slug dedup se merge hoti hain (alag vacancy ho sakti hai): abhi nahi chheda.
