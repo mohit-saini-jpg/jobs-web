@@ -58,3 +58,6 @@ Columns: naam | file | purpose | params -> return | logic | calls / called-by | 
   `/state/`, `/education/` = freejobalert (GitHub); Govt Scheme, ImportantCSC PDF/link, Today Updates = self.
 - FJA naya template ("at a Glance" table): `scraper_unified_fja.py` ka `_promote_glance()` facts ko structured fields me daalta hai;
   `_is_empty_job()` title + body wali page ko job maanta hai; har drop `[skip-empty]` log hota hai (2026-12-15).
+- FJA detail completer: `scraper_district.py` ka `_fja_coverage_complete()` jo article text kisi field me nahi aaya use h2 section me jodta hai;
+  `fja_parse_helpers._AD_TEXT_RE` ab sirf akela "Advertisement"/"Sponsored" label ko ad maanta hai.
+- SR lossless guard: `scraper_sarkari.py` ka `sr_lossless_kv()` Dates/Age/Fee ki har "Label : value" line output me rakhta hai (2026-12-15).

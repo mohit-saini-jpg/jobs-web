@@ -45,3 +45,5 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
 - Bacha: FJA data vs samples compare (data file deny-list me); job page compact layout; generator text human tone.
 - FJA samples vs data: 146 haal ki jobs gayab mili. Wajah naya "at a Glance" template + `_is_empty_job`. Fix laga;
   4 gayab pages offline test me ab parse. 31 jobs title-slug dedup se merge hoti hain (alag vacancy ho sakti hai): abhi nahi chheda.
+- Coverage pass 2: FJA 98 state+education article pages par missing text 0 (pehle intro/h3/"Advertisement No." chhoot-te the).
+  SR age/dates lossless. Live ~24k pages par source promo rows mile; cleaner fix, pipeline clean_pages poori site saaf karega.

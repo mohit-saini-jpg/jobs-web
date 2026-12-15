@@ -61,11 +61,28 @@ EMPTY_RE = re.compile(
     r'<div class="inst-box"><i[^>]*></i><span>\s*</span></div>'
     r'|<div style="margin:10px 14px;[^"]*">\s*</div>'
     r'|<p>\s*</p>|<li>\s*</li>')
+# Source site's own promo rows in link tables ("Join WhatsApp | Click Here").
+# Exact label only, so our own "Join WhatsApp Channel" button is not touched.
+PROMO_LABEL = (r"(?:join\s+(?:our\s+)?(?:whatsapp|telegram)(?:\s+(?:group|channel))?"
+               r"|download\s+(?:our\s+|the\s+)?(?:mobile\s+)?app|install\s+(?:the\s+)?app"
+               r"|follow\s+us(?:\s+on\s+\w+)?)")
+PROMO_LABEL_RE = re.compile(r"^\s*" + PROMO_LABEL + r"\s*:?\s*$", re.I)
+PROMO_HTML_RE = re.compile(
+    r"<li>\s*" + PROMO_LABEL + r"\s*</li>"
+    r"|<tr>\s*<td[^>]*>\s*" + PROMO_LABEL + r"\s*</td>.*?</tr>"
+    r'|<div class="lk-row"><span class="lk-label">\s*' + PROMO_LABEL + r"\s*</span>.*?</div>\n?",
+    re.S | re.I)
+# promo labels glued into a text run ("... Official Website Join WhatsApp Join Telegram Download App")
+PROMO_RUN_RE = re.compile(r"(?:\s*\|?\s*(?:join\s+(?:whatsapp|telegram)|download\s+app)\b){2,}\s*"
+                          r"|\s*\b(?:join\s+(?:whatsapp|telegram)|download\s+app)\s*$", re.I)
+_PROMO_KEYS = ("join whatsapp", "join telegram", "download app", "join our", "follow us", "install app")
 TAIL_JUNK_RE = re.compile(r"[^\w.,;:)!?\"'%]+$")  # arrows, emoji and spaces left before a cut
 
 
 def clean_text(text):
     """Clean one piece of plain text (no tags). Returns it unchanged when nothing matches."""
+    if PROMO_RUN_RE.search(text):
+        text = PROMO_RUN_RE.sub(" ", text).rstrip()
     m = CUT_RE.search(text)
     if m:
         text = TAIL_JUNK_RE.sub("", text[:m.start()])
@@ -84,8 +101,10 @@ def clean_data(obj):
     metadata and stay as they are. Links stay too (the generator already blocks source-site
     links), except the source site's Google profile link. List items left empty are dropped."""
     if isinstance(obj, dict):
-        return {k: (v if str(k).startswith("_") else clean_data(v)) for k, v in obj.items()}
+        return {k: (v if str(k).startswith("_") else clean_data(v)) for k, v in obj.items()
+                if not PROMO_LABEL_RE.match(str(k).replace("_", " "))}
     if isinstance(obj, list):
+        obj = [v for v in obj if not _is_promo_item(v)]
         out = [clean_data(v) for v in obj]
         return [v for v, old in zip(out, obj) if not (isinstance(old, str) and old.strip() and not v.strip())]
     if isinstance(obj, str):
@@ -93,6 +112,16 @@ def clean_data(obj):
             return "" if "profile.google.com/@" in obj.lower() and BRANDS_RE.search(obj) else obj
         return clean_text(obj)
     return obj
+
+
+def _is_promo_item(v):
+    """A link-table row / list entry that is only the source site's promo."""
+    if isinstance(v, str):
+        return bool(PROMO_LABEL_RE.match(v))
+    if isinstance(v, dict):
+        first = next((x for x in v.values() if isinstance(x, str) and x.strip()), "")
+        return bool(PROMO_LABEL_RE.match(first))
+    return False
 
 
 def _has_filler(text):
@@ -142,9 +171,11 @@ def clean_html(page):
     has_src = any(k in low for k in _SRC_KEYS)   # cheap pre-check before the host regex
     if not ((has_src and (BRANDS_RE.search(page) or SOURCE_HOST_RE.search(page)))
             or RESIDUE_RE.search(page) or CUT_RE.search(page)
+            or (any(k in low for k in _PROMO_KEYS) and PROMO_HTML_RE.search(page))
             or "official document is important" in page
             or "also includes important dates" in page or "complete details about vacancy" in page):
         return page
+    page = PROMO_HTML_RE.sub("", page)
     page = LINK_ROW_RE.sub(_drop_row, page)
     pieces = SCRIPT_RE.split(page)
     for i in range(0, len(pieces), 2):  # outside <script>/<style> only
@@ -169,10 +200,12 @@ def clean_html(page):
 def source_traces(page):
     """Source-site link/naam jo page par abhi bhi dikhta hai (guard/report ke liye)."""
     low = page.lower()
+    promo = ([m.group(0)[:40] for m in PROMO_HTML_RE.finditer(page)]
+             if any(k in low for k in _PROMO_KEYS) else [])
     if not any(k in low for k in _SRC_KEYS):
-        return []
+        return promo
     body = SCRIPT_RE.sub(" ", page)
-    return SOURCE_HOST_RE.findall(body) + [m.group(0) for m in BRANDS_RE.finditer(body)]
+    return SOURCE_HOST_RE.findall(body) + [m.group(0) for m in BRANDS_RE.finditer(body)] + promo
 
 
 def main():

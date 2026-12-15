@@ -30,3 +30,4 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
   `RESIDUE_RE`, `source_traces()`), `scripts/validate.py` source-trace check. Live pages bhi saaf kiye.
 - Naya `scripts/scraper_coverage_check.py`. PC `scraper_sarkari.py` me `sr_coverage_complete()` (repo ke bahar).
 - `scraper/scraper_unified_fja.py`: `_promote_glance()`, naya `_is_empty_job()`, `[skip-empty]` log (FJA ~14% jobs drop fix).
+- FJA `_fja_coverage_complete()`, `_AD_TEXT_RE` false-positive fix; SR `sr_lossless_kv()` + dummyAdmitCardDate; `strip_source_promo` promo rows cleaner.

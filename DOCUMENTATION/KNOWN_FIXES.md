@@ -78,3 +78,19 @@ Template:
 - Root cause: naye FJA pages me facts sirf "<Org> at a Glance" table me; `_is_empty_job()` ko <2 fields mile -> junk maana.
 - Fix: `scraper/scraper_unified_fja.py:_promote_glance` (glance -> basic_details/dates/age/pay) + naya `_is_empty_job` (title + body = job) + `[skip-empty]` log.
 - Verify: run log me `[skip-empty]` ginti kam; `valid` ~= scraped | Prevent: har drop ab log hota hai.
+
+### FJA detail content chhoot-ta tha (intro, h3, "Advertisement No." lines) [2026-12-15]
+- Symptom: education/state article ka 2nd intro paragraph, h3 sub-heading, "Advertisement No. ..." / "Centrally Sponsored" wali lines data me nahi.
+- Root cause: parser sirf h2 sections ka 1st intro leta tha; `is_ad_text()` har "advertisement"/"sponsored" shabd ko ad maan ke hataata tha.
+- Fix: `scraper/scraper_district.py:_fja_coverage_complete` (bacha text apne h2 section me) + `scraper/fja_parse_helpers.py:_AD_TEXT_RE` (sirf akela "Advertisement"/"Sponsored" label).
+- Verify: 98 FJA state+education sample pages par missing text 0 | Prevent: completer har run me chalta hai.
+
+### Source promo rows live par ("Join WhatsApp / Join Telegram / Download App") [2026-12-15]
+- Symptom: ~24k job pages par Important Links me source site ki promo rows (link hata tha, text bacha tha).
+- Fix: `scripts/strip_source_promo.py` PROMO_LABEL_RE / PROMO_HTML_RE / PROMO_RUN_RE: data (`clean_data`) + HTML (`clean_html`) dono se hatao; `source_traces` ab inhe bhi report karta hai (validate.py guard).
+- Verify: pipeline ka `clean_pages.py` push ke baad poori site saaf karta hai.
+
+### SR age/dates adhoore ("37 Male", "42 Female" gayab; Dummy Admit Card date admit card me) [2026-12-15]
+- Root cause: number cleaning + date-label map collision ("dummy admit card" -> admitCardDate).
+- Fix: `scraper_sarkari.py:sr_lossless_kv` (Dates/Age/Fee ki har line output me) + `sr_map_date_label` me dummyAdmitCardDate.
+- Verify: `python scripts/scraper_coverage_check.py sr` me age/date lines miss nahi.

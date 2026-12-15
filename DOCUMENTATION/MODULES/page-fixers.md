@@ -48,3 +48,4 @@ paida hota hai.
 
 - `strip_source_promo.py` (2026-12-15): `SOURCE_HOST_RE` source host + mirror/CDN links hatata hai (lk-row, lnk-btn,
   baaki `<a>` unwrap); `RESIDUE_RE` brand-cut ke bache tukde; `source_traces()` guard jo `scripts/validate.py` use karta hai.
+- `strip_source_promo.py`: source promo rows (Join WhatsApp/Telegram, Download App) `PROMO_LABEL_RE`/`PROMO_HTML_RE`/`PROMO_RUN_RE` se data aur HTML dono se hatte hain; `source_traces` inhe bhi report karta hai (2026-12-15).

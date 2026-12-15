@@ -2718,10 +2718,73 @@ def extract_job_page(session, url: str) -> dict:
                     job["basic_details"]["short_information"] = txt[:600]
                     break
 
+        # ── COVERAGE COMPLETER (2026-12): koi content na chhoote ──
+        try:
+            _fja_coverage_complete(content, job)
+        except Exception as _ce:
+            print(f"    [COVERAGE] {url} -> {_ce}")
+
     except Exception as e:
         print(f"    [ERROR] {url} -> {e}")
 
     return job
+
+
+def _fja_coverage_complete(content, job: dict) -> int:
+    """Parsers ke baad jo article text job me kahin nahi aaya (h2 se pehle ke
+    intro paragraphs, h3 sub-headings, extra p/li, table rows) use uske h2
+    section ke content_sections text me jodo. Source-site brand/promo baad me
+    strip_source_promo.clean_data hataata hai. Returns: kitne items jode."""
+    norm = lambda t: re.sub(r"[^a-z0-9]", "", str(t).lower())
+    blob = norm(json.dumps(job, ensure_ascii=False))
+    bd = job.setdefault("basic_details", {})
+
+    # 1) Intro: pehle h2 se pehle ke saare <p> -> short_information
+    intro = []
+    for el in content.find_all(recursive=False):
+        if el.name == "h2":
+            break
+        if el.name == "p":
+            t = clean(el.get_text())
+            if len(t) > 40 and not is_ad_text(t):
+                intro.append(t)
+    if intro and any(norm(t) not in blob for t in intro):
+        bd["short_information"] = " ".join(intro)[:1500]
+        blob = norm(json.dumps(job, ensure_ascii=False))
+
+    secs = job.setdefault("content_sections", [])
+    by_head = {(x.get("heading") or "").strip().lower(): x for x in secs if isinstance(x, dict)}
+    added = 0
+    for el in content.find_all(["p", "li", "h3", "h4", "tr"]):
+        if el.name != "tr" and el.find(["p", "li", "table"]):
+            continue
+        if el.name in ("p", "li", "h3", "h4") and el.find_parent("table"):
+            continue
+        if el.name == "li" and el.find_parent("li"):
+            continue
+        if el.name == "tr":
+            cells = [clean(c.get_text(" ")) for c in el.find_all(["td", "th"])]
+            cells = [c for c in cells if c]
+            if not cells or all(norm(c) in blob for c in cells):
+                continue
+            t = " | ".join(cells)
+        else:
+            t = clean(el.get_text(" "))
+        if len(t) < 4 or len(t) > 1500 or norm(t) in blob or is_ad_text(t):
+            continue
+        h2 = el.find_previous("h2")
+        head = clean(h2.get_text()) if h2 and content in h2.parents else "Overview"
+        sec = by_head.get(head.lower())
+        if sec is None:
+            sec = {"heading": head, "text": "", "tables": []}
+            secs.append(sec)
+            by_head[head.lower()] = sec
+        if el.name in ("h3", "h4"):
+            t = t.rstrip(":") + ":"
+        sec["text"] = (str(sec.get("text") or "") + " " + t).strip()
+        blob += norm(t)
+        added += 1
+    return added
 
 
 # ============================================================

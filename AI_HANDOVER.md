@@ -75,6 +75,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-15: FJA detail completer (koi article text na chhoote), SR lossless dates/age, source promo rows (Join WhatsApp/Telegram) cleaner.
 - 2026-12-15: FJA ~14% jobs/run chupchap drop hoti thi (naya "at a Glance" template); `_promote_glance()` fix.
 - 2026-12-15: source PDF mirror/CDN links (~400 pages) ka leak band (host-pattern guard + validate check).
   PC scraper me `sr_coverage_complete()`; offline check `scripts/scraper_coverage_check.py`.

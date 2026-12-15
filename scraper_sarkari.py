@@ -7631,6 +7631,7 @@ def sr_map_date_label(label):
     if "answer key" in l:                          return "answerKeyDate"
     if "objection" in l:                           return "objectionDate"
     if "result" in l:                              return "resultDate"
+    if "dummy" in l and "admit" in l:              return "dummyAdmitCardDate"
     if "admit card" in l or "hall ticket" in l:    return "admitCardDate"
     if "noc" in l or "no objection" in l:          return "nocSubmissionLastDate"
     if "exam city" in l or "city detail" in l or "city avail" in l: return "examCityDate"
@@ -8035,6 +8036,73 @@ def _cov_nearest_heading(el):
             continue   # "300/-", "62 Years" jaise value — heading nahi
         return sr_scrub_text(h).rstrip(" :")
     return "Other Details"
+
+
+def sr_lossless_kv(soup, out):
+    """LOSSLESS GUARD (2026-12): "Important Dates" / "Age Limit" / "Application
+    Fee" blocks ki har "Label : value" line output me honi chahiye. Map
+    collisions (Dummy Admit Card vs Admit Card) aur number-cleaning
+    ("37 Male" -> "37", "42 Female" gayab) se data chhoot jata tha.
+    Jo value kisi key me nahi mili, use label ki camelCase key se jodo."""
+    targets = (("important dates", "importantDates"), ("age limit", "ageLimit"),
+               ("application fee", "applicationFee"))
+    norm = lambda t: re.sub(r"[^a-z0-9]", "", str(t).lower())
+    camel = lambda t: (lambda k: (k[:1].lower() + k[1:]))(
+        re.sub(r"[^a-z0-9]+", " ", t.lower()).strip().title().replace(" ", ""))
+    added = 0
+    for h in soup.find_all(["h2", "h3", "h4"]):
+        ht = h.get_text(" ", strip=True).lower()
+        key = next((k for w, k in targets if w in ht), None)
+        if not key:
+            continue
+        ul = h.find_next(["ul", "ol"])
+        if not ul or ul.find_previous(["h2", "h3", "h4"]) is not h:
+            continue
+        dest = out.get(key)
+        if not isinstance(dest, dict):
+            dest = {}
+        lines = []
+        for li in ul.find_all("li", recursive=False):
+            txt = sr_scrub_text(li.get_text(" ", strip=True))
+            if not txt or ":" not in txt:
+                continue
+            label, val = [x.strip() for x in txt.split(":", 1)]
+            if label and val and len(label) <= 60:
+                lines.append((label, val))
+        # 1) Galat/adhoori mapped value sudharo (same key, poori value daalo)
+        for label, val in lines:
+            l = label.lower()
+            if key == "importantDates":
+                mk = sr_map_date_label(label)
+            elif key == "ageLimit":
+                mk = "minAge" if "minimum" in l else ("maxAge" if "maximum" in l else "")
+            else:
+                mk = ""
+            if not mk or mk not in dest or norm(dest[mk]) == norm(val):
+                continue
+            cur = norm(dest[mk])
+            other_owner = any(norm(v2) == cur and lb2 != label for lb2, v2 in lines)
+            if (cur and norm(val).startswith(cur) and not other_owner) or \
+               (other_owner and sr_map_date_label(label) == mk and key == "importantDates"
+                and not any(lb2 != label and sr_map_date_label(lb2) == mk and norm(v2) == cur
+                            for lb2, v2 in lines)):
+                dest[mk] = val
+        have = norm(json.dumps(dest, ensure_ascii=False))
+        for label, val in lines:
+            if norm(val) in have:
+                continue
+            ck = camel(label)[:40] or "item"
+            base, n = ck, 2
+            while ck in dest:
+                extra = camel(" ".join(re.findall(r"[A-Za-z]+", val))[:20])
+                ck = (base + extra[:1].upper() + extra[1:]) if extra and n == 2 else f"{base}{n}"
+                n += 1
+            dest[ck] = val
+            have += norm(val)
+            added += 1
+        if dest:
+            out[key] = dest
+    return added
 
 
 def sr_coverage_complete(soup, out):
@@ -8810,6 +8878,12 @@ def sr_scrape_detail(category, url):
              _find_link("question paper") or
              _find_link("objection"))
         if u: out["answerKeyUrl"] = u
+
+    # LOSSLESS GUARD: dates/age/fee ki koi line na chhoote
+    try:
+        sr_lossless_kv(soup, out)
+    except Exception as _e:
+        print("  [LOSSLESS] error:", _e)
 
     # COVERAGE COMPLETER: jo data structured parsers se chhoot gaya use jodo
     try:

@@ -272,7 +272,10 @@ AD_NOISE_TAGS = ["style", "noscript", "iframe", "ins"]
 # Text jahan bhi recommendation/ad residue ho.
 _AD_TEXT_RE = re.compile(
     r"(don'?t\s*miss|also\s*read|you\s*may\s*(also\s*)?like|"
-    r"recommended\s*for\s*you|trending\s*now|sponsored|advertisement|"
+    # "advertisement" sirf akela ad-label ho tab (2026-12 fix): "Advertisement
+    # No. 24/SPSC/..." asli job info hai, pehle chupchap drop ho jaata tha.
+    r"recommended\s*for\s*you|trending\s*now|^\s*sponsored(\s+(content|links?|posts?|ads?))?\s*:?\s*$|"
+    r"^\s*advertisements?\s*:?\s*$|"
     r"related\s*(posts|articles|jobs))",
     re.IGNORECASE,
 )
