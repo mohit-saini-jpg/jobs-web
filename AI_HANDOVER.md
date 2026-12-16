@@ -75,6 +75,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-16: GSC 404 cleanup (middleware junk-tail 301, 3 naye 301, 8 naye 410). GSC: sitemap sirf index, `/` + `/category/` Request indexing, Rich Results 2 job pages valid. GSC: 504 indexed, 5,754 Discovered-not-indexed.
 - 2026-12-16: SEO audit A-H done + permanent SEO system (roz `seo_crawl.py --fix --report` -> `docs/SEO_REPORT.md`, SEO gate `validate.py --fail`, IndexNow badle URL, job page hub links). Local CI jaisa run: `python scripts/local_pipeline.py`.
 - 2026-12-16: SEO audit `docs/SEO_AUDIT.md` (crawler `scripts/seo_crawl.py`): menu 301/404 links, redirect chains, khaali FAQ answer, adhoore titles, source badge/profile link theek; validate 0 errors.
 - 2026-12-15: detail page compact layout (type-wise 4 facts + pehla button, links upar, chhote tables); TEMPLATE_VERSION bump. Test: `scripts/render_detail_samples.py`.
@@ -95,7 +96,8 @@ python -m py_compile <file> ; node --check <file>
 ## 8. Pending (top)
 
 Poori list: `DOCUMENTATION/PENDING_TASKS.md`.
-- Owner: Vercel me `GROQ_API_KEY` + redeploy; Search Console me sirf `sitemap-index.xml`; `/` aur `/category/` Request indexing; Rich Results Test 2 job pages.
+- Owner: Vercel me `GROQ_API_KEY` + redeploy (baaki GSC kaam 2026-12-16 ho gaye).
+- GSC 404 report me 'Validate fix' ek baar aur dabao jab naya deploy live ho.
 - `docs/SEO_REPORT.md` ke warnings (dup titles, thin pages) dekhte rehna.
 - Detail page human text: `DOCUMENTATION/NEXT_CHAT_PROMPTS.md` Prompt 2 naye chat me (Prompt 1 layout ho gaya).
 - claude-mem plugin owner khud install kare (setup choices). 1-2 hafte baad `/cco audit` se token bachat naapo.

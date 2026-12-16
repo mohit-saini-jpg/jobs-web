@@ -125,6 +125,11 @@ export default function middleware(request) {
   const url = new URL(request.url);
   const p = url.pathname;
 
+  // 00) junk tail after a real page: icon-font private-use chars + text, e.g.
+  // /section/upsc-jobs/%EE%85%8D%EE%A2%9E%EE%A2%B6Jun (GSC 404, 2026-12-16) -> 301 to the page itself.
+  const junk = p.match(/^(\/[^?#]*?\/)%EE%[0-9A-F%]{4}/i);
+  if (junk) return redirect(url.origin, junk[1], url.search);
+
   // 0) legacy /jobs/{slug}/{utility}.html leak from the disabled nav-grid widget
   const leak = p.match(JOBS_SLUG_HTML_LEAK);
   if (leak) {

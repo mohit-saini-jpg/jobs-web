@@ -145,3 +145,8 @@ Template:
 - Fix: redirect-guard ab rule hatata hai aur source `_gone_urls.txt` (410) me; permanent block target page na ho to rule nahi jodta.
   Purane rules: `scripts/home_redirects_to_gone.py`. Guard: `validate.py [seo-system]` (`/jobs/` -> `/` = error).
 
+
+## GSC 404: page URL ke peeche icon-font kachra (`/section/upsc-jobs/%EE%85%8D...Jun`) (2026-12-16)
+- Root cause: kisi purane page/scraper ne icon-font ke private-use chars (U+E000-F8FF) + text URL me jod diye; Google ne crawl kiye -> 404.
+- Fix: `middleware.js` rule `00)`: path me `/%EE%..` ke baad ka hissa hata kar parent page par 301 (`api/old-url.js` bhi yahi middleware chalata hai).
+- GSC 404 list (1,000 examples) check: 368 ab live, 155 pehle se 301, 406 pehle se 410; naye 3 -> 301, 8 -> 410.
