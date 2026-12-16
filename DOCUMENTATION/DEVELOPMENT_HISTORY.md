@@ -61,3 +61,5 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
   Expired job turant noindex,follow (pehle 90 din), har active job sitemap me, thin pages /all-jobs/ se jude. Junk files delete.
   Roz CI: sitemap final HTML par, `seo_crawl.py --fix --report` (docs/SEO_REPORT.md), IndexNow sirf badle URL, aakhir me
   `validate.py --fail` SEO gate (deploy nahi rukta, run laal hota hai). Job pages par category/state/qualification links.
+
+- 2026-12-16: GSC 404 cleanup — middleware junk-tail 301 rule, 3 naye 301 + 8 naye 410; GSC Request indexing (/ , /category/), Rich Results 2 job pages pass.
