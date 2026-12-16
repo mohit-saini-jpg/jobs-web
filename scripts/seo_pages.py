@@ -422,7 +422,10 @@ def fix_schema(page):
                 return ""
         elif kind == "FAQPage":
             asked = [q for q in node.get("mainEntity") or []
-                     if isinstance(q, dict) and squash(plain(str(q.get("name", "")))) in seen]
+                     if isinstance(q, dict) and squash(plain(str(q.get("name", "")))) in seen
+                     # Google rejects a Question with an empty acceptedAnswer.text (SEO audit 2026-12-16)
+                     and isinstance(q.get("acceptedAnswer"), dict)
+                     and plain(str(q["acceptedAnswer"].get("text") or "")).strip()]
             figures = notification_figures(page)
             asked = [q for q in asked if not unproven(json.dumps(q, ensure_ascii=False), figures)]
             if not asked:

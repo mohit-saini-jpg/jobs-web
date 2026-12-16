@@ -576,20 +576,20 @@
       <div class="offcanvas-group">
         <div class="offcanvas-group-title">Jobs</div>
         <a href="/category/study">Study wise jobs</a>
-        <a href="/category/popular">Popular job categories</a>
+        <a href="/section/top-20-jobs/">Popular job categories</a>
         <a href="/category/state">State wise jobs</a>
       </div>
 
       <div class="offcanvas-group">
         <div class="offcanvas-group-title">Admissions</div>
-        <a href="/category/admissions">Admissions</a>
-        <a href="/category/admit-result">Admit Card / Result / Answer Key / Syllabus</a>
+        <a href="/section/admissions/">Admissions</a>
+        <a href="/section/results/">Admit Card / Result / Answer Key / Syllabus</a>
       </div>
 
       <div class="offcanvas-group">
         <div class="offcanvas-group-title">More</div>
-        <a href="/category/khabar">Latest Khabar</a>
-        <a href="/category/study-material">Study Material & Top Courses</a>
+        <a href="/section/today-updates/">Latest Khabar</a>
+        <a href="/category/study/">Study Material & Top Courses</a>
       </div>
 
       <div class="offcanvas-cta" id="header-links-mobile"></div>

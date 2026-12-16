@@ -42,6 +42,8 @@ Other builders:
 |---|---|---|---|---|---|
 | `main()` | `build_redirect_map.py` | `_redirects` -> JS maps | () -> None | 2 JS files likhta hai | CRITICAL |
 | `query_key()` | `build_redirect_map.py` | query wale rule ki key (middleware.js ka `queryKey()` isi jaisa) | path, query -> str | - | CRITICAL: dono ek jaise rehne chahiye |
+| chain collapse (`main()` andar `final()`) | `build_redirect_map.py` | A->B->C ko A->C; `vercel.json` exact rules bhi follow | map -> map | loop par ruk jata | CRITICAL |
+| `smart_title_cut()` | `generate_all.py` | `<title>` word par kaatna; aakhri joiner (&, for, how...) aur khula "(" hatana | text, limit -> str | - | careful |
 | `main()` | `build_gone_map.py` | `_gone_urls.txt` -> `gone-map.js`; zinda page ko 410 nahi | () -> None | file likhta hai | CRITICAL |
 | `canonical_slug()` | `update_sections_index.py` | generator jaisa slug | job -> slug | - | careful: `generate_all.py` se match rehna chahiye |
 

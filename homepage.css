@@ -33,3 +33,4 @@
 .sub-title{color:rgba(255,255,255,.88);font-size:.66rem;font-weight:600;white-space:nowrap}
 @keyframes starBtnGlow{0%,100%{box-shadow:0 4px 18px rgba(217,119,6,.55)}50%{box-shadow:0 4px 26px rgba(245,158,11,.88)}}
 @media (max-width:400px){.btn-star-cta{padding:7px 14px 7px 9px;gap:8px}.bolt-icon{width:30px;height:30px;font-size:1.02rem}.main-title{font-size:.78rem;white-space:normal}.sub-title{font-size:.6rem}}
+.sr-job-link .sr-job-title{display:inline}.sr-job-link .sr-job-date{display:inline;white-space:normal;margin-left:6px;font-size:.62rem;font-weight:600;color:#475569}.sr-job-link .sr-job-date b{color:#b91c1c;font-weight:800;white-space:nowrap}

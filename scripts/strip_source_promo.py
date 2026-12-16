@@ -45,14 +45,16 @@ SCRIPT_RE = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>)", re.S | re
 # Links that point at a source site or its PDF mirror / CDN. Host-based, so a new
 # mirror of the same brand (doc.sarkariresults.org.in, sarkariresultshine.b-cdn.net)
 # is caught too. Same pattern as generate_all.py _BLOCKED_HOST_RE.
-SOURCE_HOST = (r"https?://(?:[^/?#\"'\s]*[.@])?(?:[a-z0-9-]*(?:sarkariresult|freejobalert|sarkarinetwork)"
-               r"[a-z0-9-]*\.[a-z0-9.-]+|sarkari\.network)(?=[:/?#\"'\s]|$)")
+SOURCE_HOST = (r"(?:https?://(?:[^/?#\"'\s]*[.@])?(?:[a-z0-9-]*(?:sarkariresult|freejobalert|sarkarinetwork)"
+               r"[a-z0-9-]*\.[a-z0-9.-]+|sarkari\.network)(?=[:/?#\"'\s]|$)"
+               # a source brand's social profile (profile.google.com/@freejobalertupdates, t.me/...)
+               r"|https?://[^/?#\"'\s]+/@?(?:freejobalert|sarkariresult|sarkarinetwork)[a-z0-9_.-]*)")
 SOURCE_HOST_RE = re.compile(SOURCE_HOST, re.I)
 _SRC_KEYS = ("sarkari", "freejobalert", "free job alert")
 # a whole link button / row that points at a source host
 SOURCE_BTN_RE = re.compile(
-    r'<a\b[^>]*href="' + SOURCE_HOST + r'[^"]*"[^>]*class="[^"]*lnk-btn[^"]*"[^>]*>.*?</a>'
-    r'|<a\b[^>]*class="[^"]*lnk-btn[^"]*"[^>]*href="' + SOURCE_HOST + r'[^"]*"[^>]*>.*?</a>', re.S | re.I)
+    r'<a\b[^>]*href="' + SOURCE_HOST + r'[^"]*"[^>]*class="[^"]*(?:lnk-btn|apply-cta-link)[^"]*"[^>]*>.*?</a>'
+    r'|<a\b[^>]*class="[^"]*(?:lnk-btn|apply-cta-link)[^"]*"[^>]*href="' + SOURCE_HOST + r'[^"]*"[^>]*>.*?</a>', re.S | re.I)
 # any other anchor to a source host: keep the visible text, drop the link
 SOURCE_A_RE = re.compile(r'<a\b[^>]*href="' + SOURCE_HOST + r'[^"]*"[^>]*>(.*?)</a>', re.S | re.I)
 LINK_ROW_RE = re.compile(
@@ -167,6 +169,9 @@ def _clean_json_script(tag):
 
 
 def clean_html(page):
+    # Old pages (written once, skip_if_exists) still carry the scraper category code in
+    # the badge ("SR Answer Key"); generate_all.py stopped writing it on 2026-12-15.
+    page = SRC_BADGE_RE.sub(r"\1", page)
     low = page.lower()
     has_src = any(k in low for k in _SRC_KEYS)   # cheap pre-check before the host regex
     if not ((has_src and (BRANDS_RE.search(page) or SOURCE_HOST_RE.search(page)))
@@ -198,6 +203,7 @@ def clean_html(page):
 
 
 # internal category code shown as a label ("SR Result" badge) = source hint
+SRC_BADGE_RE = re.compile(r'(<span class="badge badge-cat">(?:<i[^>]*></i>)?\s*)(?:SR|SN|SHINE|FJA)[ _](?=(?:Latest|Result|Admit|Answer|Upcoming|Admission))', re.I)
 SRC_CODE_RE = re.compile(r">\s*(?:<i[^>]*></i>\s*)?(?:SR|SN|SHINE|FJA)[ _](?:Latest|Result|Admit|Answer|Upcoming|Admission)", re.I)
 
 

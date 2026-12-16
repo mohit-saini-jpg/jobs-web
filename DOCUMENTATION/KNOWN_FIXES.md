@@ -109,3 +109,19 @@ Template:
 - Symptom: result/admission/education pages ke `<title>`, meta description, share text me org/course/state + "Posts".
 - Root cause: `build_detail_page` me khaali vacancies ko fact box ke liye org/course se badla jata tha; wahi variable title me gaya.
 - Fix: post count `_dp_posts` (swap se pehle) se title/meta/share. Guard: `scripts/render_detail_samples.py` old vs new title compare.
+
+### Internal link 301 se ghoomta hai / menu link 404 [2026-12-16]
+- Symptom: header/homepage ke state links `/state/x/` (301 -> `/state-jobs/x/`), 5 state 404; "Results" menu admissions par.
+- Root cause: `header.html`/`index.html` me purane URL; redirect baad me bane, links nahi badle.
+- Fix: links seedhe final URL par. Guard: `scripts/validate.py` `[nav-redirect-links]` (shared files ke 301 links gin-ta hai).
+
+### Redirect chain A -> B -> C [2026-12-16]
+- Root cause: `_redirects` me naya rule purane target ko phir redirect karta tha; `vercel.json` ke kuch target bhi `_redirects` me redirect.
+- Fix: `build_redirect_map.py` har target ko final tak le jata hai (vercel.json exact rules bhi). vercel.json me 4 destination seedhe.
+
+### Badge "SR Answer Key" / source profile "Direct Link" purane pages par [2026-12-16]
+- Root cause: generator fix (2026-12-15) sirf naye pages par; purane pages `skip_if_exists` se dobara nahi bante. "Direct Link" `profile.google.com/@freejobalertupdates` host-based block se bach jata tha.
+- Fix: `strip_source_promo.clean_html()` me `SRC_BADGE_RE` + `SOURCE_HOST` me source brand profile path; `generate_all.py` `_BLOCKED_PROFILE_RE` in `is_blocked()`. Guard: `validate.py` source trace.
+
+### FAQPage khaali answer [2026-12-16]
+- Fix: `scripts/seo_pages.py:fix_schema` khaali `acceptedAnswer.text` wala question hatata hai.

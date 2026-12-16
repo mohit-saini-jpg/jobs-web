@@ -24,7 +24,8 @@ Kaam: bane pages ko jaanchna. Kuch galti khud theek karta hai, kuch sirf report.
 | `checks/meta_head.py` | title/description/canonical gayab ya dohra | guardian | careful |
 | `checks/seo_policy.py` | schema page se match (fix `scripts/seo_pages.py` se) | guardian | careful |
 | `checks/sitemap_sync.py` | sitemap vs disk | guardian | careful |
-| `scripts/validate.py` | link, slug, blocked domain, page quality guard (sirf report) | auto-update, regen, guardian | careful |
+| `scripts/validate.py` | link, slug, blocked domain, page quality guard, shared files ke 301 links `[nav-redirect-links]` (sirf report) | auto-update, regen, guardian | careful |
+| `scripts/seo_crawl.py` | poori local site ka SEO crawler (title/desc/canonical/h1/schema/links/orphan), sirf padhta hai, ~15 min | haath se | yes |
 | `scripts/verify_seo.py` | pipeline ki aakhri niyam jaanch | auto-update (soft) | yes |
 | `scripts/seo_health_check.py` | live site jaanch; galti par run fail (email) | seo-health | yes |
 | `.github/workflows/check_broken_links.py` | gayab slug par 301 likhna | check-broken-links | careful: `_redirects` likhta hai |

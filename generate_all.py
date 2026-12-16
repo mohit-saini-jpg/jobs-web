@@ -203,6 +203,14 @@ def is_garbage_title(title):
 TODAY    = date.today().isoformat()
 TODAY_ISO = date.today().strftime('%Y-%m-%dT00:00:00+05:30')   # ISO 8601 with IST tz
 YEAR     = date.today().year
+# Year roll (2026-12-16): site ke apne headings / buttons / SEO text me likha
+# purana saal (2025 .. YEAR-1) naye saal me badal deta hai, jaise 1 Jan 2027 ko
+# "SARKARI JOBS BY CATEGORY 2026" -> "... 2027". Tareekh (2026-12-16, 16/12/2026)
+# aur URL/slug ke andar ka saal nahi chhedta. Job titles par mat chalao: woh data hai.
+_YEAR_ROLL_RX = re.compile(r'(?<![\w/.:-])(20[2-9]\d)(?![\w/.:-])')
+def _roll_year(text):
+    if not text: return text
+    return _YEAR_ROLL_RX.sub(lambda m: str(YEAR) if 2025 <= int(m.group(1)) < YEAR else m.group(1), text)
 from datetime import datetime as _dt_assetver
 ASSET_VER = _dt_assetver.now().strftime('%Y%m%d%H%M%S')  # cache-bust query for shared JS
 BLOCKED  = {'sarkariresult.com','freejobalert.com','sarkarinetwork.com','sarkariresultshine.com'}
@@ -1281,7 +1289,19 @@ def smart_title_cut(text, limit=60):
     if len(text) <= limit:
         return text
     cut = text[:limit].rsplit(' ', 1)[0]
-    return cut.rstrip(' ,;:-–(')
+    # SEO audit 2026-12-16: do not end on a dangling joiner ("... Criteria & How",
+    # "... Apply Online for") or an unclosed "(": Google shows that as a broken title.
+    _dangling = {'&', '&amp;', 'and', 'or', 'for', 'of', 'to', 'the', 'in', 'on', 'at',
+                 'with', 'how', 'by', 'from', 'a', 'an', '|', '-', '–', '/'}
+    while ' ' in cut:
+        head, last = cut.rsplit(' ', 1)
+        if last.lower().strip(' ,;:') in _dangling:
+            cut = head.rstrip(' ,;:-–(')
+            continue
+        break
+    if cut.count('(') > cut.count(')'):
+        cut = cut[:cut.rfind('(')]
+    return cut.rstrip(' ,;:-–(|&/') or text[:limit].rsplit(' ', 1)[0]
 
 def clean_slug(s):
     s = str(s or '').strip()
@@ -1336,9 +1356,13 @@ _BLOCKED_HOST_RE = re.compile(
     r"^https?://(?:[^/?#]*[.@])?(?:[a-z0-9-]*(?:sarkariresult|freejobalert|sarkarinetwork)"
     r"[a-z0-9-]*\.[a-z0-9.-]+|sarkari\.network)(?=[:/?#]|$)", re.I)
 
+# A source brand's social profile used as "Direct Link" (profile.google.com/@freejobalertupdates).
+_BLOCKED_PROFILE_RE = re.compile(r"^https?://[^/?#]+/@?(?:freejobalert|sarkariresult|sarkarinetwork)", re.I)
+
 def is_blocked(url):
     u = str(url).strip()
-    return bool(_BLOCKED_HOST_RE.match(u)) or any(d in u.lower() for d in BLOCKED)
+    return (bool(_BLOCKED_HOST_RE.match(u)) or bool(_BLOCKED_PROFILE_RE.match(u))
+            or any(d in u.lower() for d in BLOCKED))
 
 def _smart_truncate(text, limit):
     """H3 FIX: truncate on a word boundary with an ellipsis, never mid-word.
@@ -5359,8 +5383,8 @@ REL_CATS_HTML = '''<details class="rel-section rel-collapsible">
       <a href="/state-jobs/uttar-pradesh/" class="rel-btn">Uttar Pradesh Jobs</a>
       <a href="/state-jobs/uttarakhand/" class="rel-btn">Uttarakhand Jobs</a>
       <a href="/state-jobs/west-bengal/" class="rel-btn">West Bengal Jobs</a>
-      <a href="/state-jobs/andaman-and-nicobar/" class="rel-btn">Andaman &amp; Nicobar Jobs</a>
-      <a href="/state-jobs/dadra-and-nagar-haveli/" class="rel-btn">Dadra &amp; Nagar Haveli Jobs</a>
+      <a href="/state-jobs/andaman-nicobar/" class="rel-btn">Andaman &amp; Nicobar Jobs</a>
+      <a href="/state-jobs/dadra-nh/" class="rel-btn">Dadra &amp; Nagar Haveli Jobs</a>
       <a href="/state/" class="rel-btn rel-btn-all"><i class="fa-solid fa-list"></i> All State Jobs</a>
     </div>
   </div>
@@ -6475,6 +6499,7 @@ SECTION_META_DESC = {
     'importantcsc-pdf':    "CSC Important PDF Forms 2026: Download government forms, certificates, application PDFs for Common Service Centre services.",
     'syllabus':            "Government Exam Syllabus 2026: Download latest syllabus PDF for SSC, Railway, UPSC, Bank, Police, Teaching and state PSC exams.",
 }
+SECTION_META_DESC = {_k: _roll_year(_v) for _k, _v in SECTION_META_DESC.items()}
 
 
 # ── STATE-WISE RICH SEO CONTENT (unique per state, injected by _seo_listing_content) ──
@@ -6853,6 +6878,7 @@ _STATE_SEO_CONTENT = {
 <h2>Department Wise Recruitment in Ladakh</h2>
 <p>Ladakh Police UT, SNM Hospital health staff, UT Education teacher recruitment aur PWD technical posts : yeh Ladakh ke top hiring departments hain 2026 mein. LAHDC notifications follow karo aur Top Sarkari Jobs par Ladakh Recruitment 2026 ka poora update paao.</p>""",
 }
+_STATE_SEO_CONTENT = {_k: _roll_year(_v) for _k, _v in _STATE_SEO_CONTENT.items()}
 # ── END STATE SEO CONTENT ────────────────────────────────────────────────────
 
 
@@ -6999,6 +7025,96 @@ def _page_exists_on_disk(slug):
         _DISK_JOB_SLUGS = set(os.path.basename(os.path.dirname(p))
                               for p in _g.glob(str(ROOT / 'jobs' / '*' / 'index.html')))
     return slug in _DISK_JOB_SLUGS
+
+# ── Smart card date + post count (listing cards + homepage section cards) ──
+# Each card shows ONE date that fits its category: an Admit Card list shows
+# the admit-card / exam date, a Result list the result date, an Answer Key
+# list the answer-key date, everything else the last date to apply. Only
+# values present in the record are used (never a guessed date).
+_CD_KEYS = {
+    'admit':   (('Admit Card', ('admitCardDate', 'admit_card_date', 'revised_admit_card_date'), 'admitcard'),
+                ('Exam', ('examDate', 'exam_date', 'revised_exam_date', 'written_exam_date'), 'examdate')),
+    'result':  (('Result', ('resultDate', 'result_date'), 'result'),
+                ('Exam', ('examDate', 'exam_date', 'revised_exam_date'), 'examdate')),
+    'answer':  (('Answer Key', ('answerKeyDate', 'answer_key_date'), 'answerkey'),
+                ('Exam', ('examDate', 'exam_date', 'revised_exam_date'), 'examdate')),
+    'upcoming': (('Start', ('applicationBegin', 'application_begin', 'application_start', 'application_start_date', 'start_date'), ''),
+                 ('Last Date', ('lastDateApplyOnline', 'last_date_to_apply', 'last_date_apply_online', 'last_date'), '')),
+}
+_CD_DEFAULT = (('Last Date', ('lastDateApplyOnline', 'last_date_to_apply', 'last_date_apply_online', 'last_date',
+                              'application_last_date', 'extended_last_date'), ''),
+               ('Exam', ('examDate', 'exam_date'), ''),
+               ('Interview', ('interview_date',), ''))
+_CD_EMPTY_RX = re.compile(r'^(?:-+|n/?a|na|nil|none|not (?:available|mentioned|announced)|tba|update soon)\.?$', re.I)
+
+def _card_kind(*hints):
+    """'admit' / 'result' / 'answer' / 'upcoming' / '' from a section key,
+    category or title (first hint that matches wins)."""
+    for h in hints:
+        h = str(h or '').lower().replace('_', '-')
+        if not h: continue
+        if 'admit' in h: return 'admit'
+        if 'answer' in h: return 'answer'
+        if 'result' in h: return 'result'
+        if 'upcoming' in h: return 'upcoming'
+    return ''
+
+def _clean_card_date(v):
+    v = re.sub(r'\s*\([^)]*\)', '', safe(v)).strip(' .,:-')
+    if not v or _CD_EMPTY_RX.match(v): return ''
+    _head = re.split(r'\s*[,;|]\s*|\s+(?:up ?to|till|upto)\s+', v, maxsplit=1)[0]
+    if re.search(r'\d', _head) and len(_head) >= 6:
+        v = _head          # "08.01.2027, up to 05:30 PM" -> "08.01.2027"
+    v = re.sub(r'\s+from the\b.*$', '', v, flags=re.I)
+    if len(v) > 26:
+        v = v[:26].rsplit(' ', 1)[0].rstrip(' ,-') + '…'
+    return v
+
+def _card_date(dates, kind=''):
+    """(label, value) for the card, or ('', '')."""
+    if not isinstance(dates, dict): return ('', '')
+    low = {str(k).lower().replace('_', ''): k for k in dates}
+    vague = ('', '')   # e.g. "Before Exam": used only if no real date exists
+    for lbl, keys, token in _CD_KEYS.get(kind, _CD_DEFAULT):
+        cands = list(keys)
+        if token:   # e.g. 'scaleIMainsAdmitCardAvailable' on an admit-card record
+            cands += [k for lk, k in low.items() if token in lk]
+        for k in cands:
+            v = _clean_card_date(dates.get(k))
+            if not v: continue
+            if re.search(r'\d', v): return (lbl, v)
+            if not vague[1]: vague = (lbl, v)
+    return vague
+
+_YEAR_RX = re.compile(r'^(?:19|20)\d{2}$')
+def _card_posts(v, title=''):
+    """Real post count as a plain number string, or ''. Takes the number from
+    the vacancy field; falls back to 'N Posts' in the title. Years, zero and
+    absurd values are dropped instead of shown."""
+    for src in (safe(v), ''):
+        m = re.search(r'\d[\d,]*', src)
+        if m:
+            n = m.group(0).replace(',', '')
+            if n.isdigit() and not _YEAR_RX.match(n) and 0 < int(n) <= 500000:
+                return str(int(n))
+    m = (re.search(r'(\d[\d,]*)\+?\s*(?:posts?|vacanc|seats?|पद)', safe(title), re.I)
+         or re.search(r'\bfor\s+(\d[\d,]*)\s+(?=[A-Z])', safe(title)))   # "Apply for 48 Scientific Assistant"
+    if m:
+        n = m.group(1).replace(',', '')
+        if n.isdigit() and not _YEAR_RX.match(n) and 0 < int(n) <= 500000:
+            return str(int(n))
+    return ''
+
+
+def _si_item(slug, name, job, cat, ld=''):
+    """sections-index row: date picked for the category (Admit Card date on
+    an admit-card row, Result date on a result row, ...) plus its label 'dl'."""
+    _dl, _dv = _card_date((job or {}).get('important_dates') or (job or {}).get('importantDates') or {},
+                          _card_kind(cat, (job or {}).get('category', ''), name))
+    if not _dv:
+        _dv = _clean_card_date(ld)
+        _dl = 'Last Date' if _dv else ''
+    return {'slug': slug, 'name': name, 'date': _dv, 'dl': _dl}
 
 def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html='', list_noun='Jobs', render_cards=True):
     # _DISK_JOB_SLUGS freezes on its first-ever call (often triggered early,
@@ -7194,6 +7310,8 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
         # apply_online: try direct key, then click_here[0] as fallback
         _il = job.get('important_links') or {}
         _ul = job.get('useful_links') or {}
+        if not isinstance(_il, dict): _il = {}
+        if not isinstance(_ul, dict): _ul = {}
         def _get_link(key):
             v = safe(_il.get(key,'') or _ul.get(key,''))
             if v and not v.startswith('[') and not v.startswith('{'):
@@ -7246,34 +7364,39 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
             if jstatus in _smap:
                 _bg, _cl, _lb = _smap[jstatus]
                 status_badge = f'<span class="jm-badge" style="background:{_bg};color:{_cl}">{_lb}</span>'
-        _vac_noun  = "Posts" if _row_url.startswith("/jobs/") else list_noun
-        _mode_span = f'<span class="jc-mode">{e(jmode)}</span>' if jmode and _row_url.startswith("/jobs/") else ''
-        # A /state/ or /district/ landing card isn't a job -- its "vacancy"
-        # count is really how many job listings exist for that region, so the
-        # row label should read "Total Jobs", not "Total Post" (which implies
-        # this card itself is a specific recruitment with N vacancies). Drop
-        # the trailing noun too so it doesn't read "Total Jobs: 5 Jobs".
-        _total_label = 'Total Jobs' if _is_landing_summary else 'Total Post'
-        if _is_landing_summary:
-            _vac_noun = ''
-        _jc_rows = '' if not _show_job_info else (
-            (f'<tr><th><i class="fa-solid fa-graduation-cap"></i> Post Name</th><td>{e(jpost)}</td></tr>' if jpost and not _is_landing_summary else '') +
-            (f'<tr><th><i class="fa-solid fa-book-open"></i> Qualification</th><td>{e(jqual)}</td></tr>' if jqual else '') +
-            (f'<tr><th><i class="fa-solid fa-users"></i> {_total_label}</th><td><span class="jc-vac">{e(jvac)}</span> {e(_vac_noun)} {_mode_span}</td></tr>' if jvac else '') +
-            (f'<tr><th><i class="fa-solid fa-calendar-days"></i> Last Date</th><td class="jc-date{urgent_cls}">{e(jld)}</td></tr>' if jld else '')
-        )
-        _hint_html  = f'<div class="jc-apply-hint">{e(_card_hint)} <i class="fa-solid fa-arrow-right"></i></div>' if _card_hint else ''
-        _links_html = f'<div class="job-card-links" onclick="event.stopPropagation()">{ql}</div>' if ql else ''
-        # Quick View: popup with the key facts of the linked page (fetched on
-        # click by /tsj-quick-view.js), so the reader need not open each page.
-        _qv_html = (f'<button type="button" class="jc-qv" data-u="{_row_url}" '
-                    f'aria-label="Quick view: {e(jtitle)}"><i class="fa-solid fa-eye"></i> Quick View</button>')
-        _footer_html = f'<div class="jc-footer">{_hint_html}{_qv_html}{_links_html}</div>'
+        # Compact card (2026-12-16): title + ONE meta line -- the date that
+        # fits the category (Admit Card / Result / Answer Key / Exam / Last
+        # Date) and the real post count. Post Name / Qualification rows, the
+        # "Apply Now" hint and Quick View were dropped so more cards fit on
+        # one screen; their text stays in data-* attributes for search.
+        _kind = _card_kind(_url_key, job.get('category', ''), jtitle)
+        _dl, _dv = _card_date(dates, _kind)
+        if not _dv and jld and not _kind:
+            _dl, _dv = 'Last Date', _clean_card_date(jld)
+        _pc = _card_posts(jvac, jtitle)
+        urgent_cls = ''
+        if _dv and _dl == 'Last Date':
+            for fmt in ['%d %b %Y', '%d %B %Y', '%d/%m/%Y', '%d-%m-%Y', '%d.%m.%Y']:
+                try:
+                    _dd = (datetime.strptime(_dv, fmt).date() - date.today()).days
+                    if 0 <= _dd <= 7: urgent_cls = ' urgent'
+                    break
+                except Exception:
+                    pass
+        _meta = ''
+        if _dv:
+            _meta += f'<span class="jc-d{urgent_cls}"><i class="fa-solid fa-calendar-days"></i> {e(_dl)}: <b>{e(_dv)}</b></span>'
+        if _pc:
+            _pn = ('Jobs' if _is_landing_summary else ('Post' if _pc == '1' else 'Posts'))
+            _meta += f'<span class="jc-p"><i class="fa-solid fa-users"></i> <b>{_pc}</b> {_pn}</span>'
+        if jmode and _row_url.startswith('/jobs/') and _show_job_info:
+            _meta += f'<span class="jc-mode">{e(jmode)}</span>'
+        _meta += status_badge
+        if ql:
+            _meta += f'<span class="job-card-links" onclick="event.stopPropagation()">{ql}</span>'
         cards_html += f'''<article class="job-card" data-title="{e(jtitle.lower())}" data-org="{e(jorg.lower())}" data-qual="{e(_jqual_search)}" data-post="{e(_jpost_search)}" onclick="if(!getSelection().toString()){{location.href='{_row_url}'}}">
   <div class="job-card-title"><span class="jc-sn">{_idx}</span><h2><a href="{_row_url}">{e(jtitle)}</a></h2></div>
-  {f'<table class="jc-info">{_jc_rows}</table>' if _jc_rows else ''}
-  {status_badge}
-  {_footer_html}
+  {f'<div class="jc-meta">{_meta}</div>' if _meta else ''}
 </article>'''
 
     if not cards_html:
@@ -7429,7 +7552,7 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
     body = (f'<div class="cat-wrap">'
             f'<h1 class="cat-h1" style="margin:12px 10px 4px">{e(title)}</h1>'
             f'{share_row}'
-            f'<p class="cat-count" id="catCount" style="margin:0 10px 12px;color:#64748b;font-size:.78rem">{len(jobs)} records</p>'
+            + (f'<p class="cat-count" id="catCount" style="margin:0 10px 12px;color:#64748b;font-size:.78rem">{len(jobs)} records</p>' if render_cards else '') +
             f'{top_html}'
             f'{_search_and_cards}'
             f'{_seo_listing_content(title, jobs, canon_url)}'
@@ -7480,7 +7603,6 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
 <div id="footerPlaceholder">{_LIGHT_FOOTER_NAV}</div>
 <script src="/tsj-footer-init.js?v={ASSET_VER}"></script>
 <script src="/tsj-menu.js?v={ASSET_VER}" defer></script>
-<script src="/tsj-quick-view.js?v={ASSET_VER}" defer></script>
 </body>
 </html>'''
 
@@ -9841,8 +9963,37 @@ for cat_key, url_slug in FJA_CAT_MAP.items():
     write(str(ROOT/'section'/url_slug/'index.html'), build_listing_page(f"{lbl}", jobs, f"{BASE_URL}/section/{url_slug}/", []))
     sec_count += 1
 
+# Offline Form (2026-12-16): sarkariresultshine ka scrape band hai, isliye
+# Offline Form card + /section/offline-form/ freejobalert ki un jobs se bante
+# hain jinka apply mode Offline hai (title ya application_mode se). Purane
+# Offline Form detail pages SARK me rehte hain aur bante rehte hain.
+def _fja_offline_jobs(limit=None):
+    _out, _seen = [], set()
+    for _uj in ((CJ.get('freejobalert_unified') or {}).get('deduped_jobs') or []):
+        _bd = (_uj.get('basic_details') or {})
+        _t = safe(_bd.get('job_title', ''))
+        if not _t or _t in _seen: continue
+        _modes = (_t + ' ' + safe(_bd.get('application_mode', '') or _uj.get('apply_mode', ''))).lower()
+        if 'offline' not in _modes: continue
+        if not _page_exists_on_disk(get_canonical_slug(_uj)): continue
+        _seen.add(_t); _out.append(_uj)
+        if limit and len(_out) >= limit: break
+    return _out
+
 for cat_key, url_slug in SARK_CAT_MAP.items():
     sark_jobs = [j for j in SARK if j.get('category') == cat_key]
+    if cat_key == 'OFFLINE_FORM':
+        sark_jobs = [{   # FJA Offline jobs only (see note above), SARK-shaped
+            'category': 'OFFLINE_FORM',
+            'title': safe((_uj.get('basic_details') or {}).get('job_title', '')),
+            'slug': get_canonical_slug(_uj),
+            'organization': safe((_uj.get('basic_details') or {}).get('organization_name', '')),
+            'total_post': safe((_uj.get('basic_details') or {}).get('total_vacancies', '')),
+            'apply_mode': 'Offline',
+            'important_dates': (_uj.get('important_dates') or {}),
+            'important_links': (_uj.get('important_links') or {}),
+            'useful_links': {}, 'status': '',
+        } for _uj in _fja_offline_jobs()]
 
     # ── FALLBACK: OFFLINE_FORM + LATEST_JOBS NEW + UPCOMING_JOBS + ADMISSIONS ─
     # SARK mein ye categories empty hain (SR block). Data 2 sources se lo:
@@ -10462,7 +10613,7 @@ for _si_cat, _si_jobs in FJA.items():
         _sl = get_canonical_slug(_j)
         _imp = (_j.get('important_dates') or {})
         _ld  = safe(_imp.get('last_date_to_apply','') or _imp.get('last_date',''))
-        _si_items.append({'slug':_sl,'name':_t,'date':_ld})
+        _si_items.append(_si_item(_sl, _t, _j, _si_cat, _ld))
     if _si_items:
         sections_index[_si_cat] = _si_items
 
@@ -10483,7 +10634,7 @@ for _sj in SARK:
     if _scat not in sections_index:
         sections_index[_scat] = []
     if len(sections_index[_scat]) < 10:
-        sections_index[_scat].append({'slug':_sl,'name':_st,'date':_ld})
+        sections_index[_scat].append(_si_item(_sl, _st, _sj, _scat, _ld))
 
 # ── DEDUP CATEGORY CROSS-LISTING (Phase 7: Category Union) ────────────────────
 # After dedup_engine.py runs, master records have _all_categories = union of
@@ -10502,7 +10653,7 @@ for _si_cat, _si_jobs in FJA.items():
         _sl = get_canonical_slug(_j)
         _imp = (_j.get('important_dates') or {})
         _ld  = safe(_imp.get('last_date_to_apply','') or _imp.get('last_date',''))
-        _item = {'slug': _sl, 'name': _t, 'date': _ld}
+        _item = _si_item(_sl, _t, _j, '', _ld)
         # Register in each category from _all_categories
         for _extra_cat in _all_cats:
             if _extra_cat == _si_cat: continue   # already added above
@@ -10558,7 +10709,7 @@ for _sj in _read_jobs_file(_up_path):
                (_sj.get('important_dates') or {}).get('last_date_apply_online','') or
                (_sj.get('important_dates') or {}).get('last_date_to_apply','') or
                (_sj.get('important_dates') or {}).get('last_date',''))
-    _up_items.append({'slug':_sl,'name':_st,'date':_ld})
+    _up_items.append(_si_item(_sl, _st, _sj, 'upcoming', _ld))
 # Fallback: SARK from current JSON
 if not _up_items:
     for _sj in SARK:
@@ -10568,7 +10719,7 @@ if not _up_items:
         _sl = get_canonical_slug(_sj)
         _imp = _sj.get('important_dates') or {}
         _ld = safe(_imp.get('last_date_apply_online','') or _imp.get('last_date_to_apply','') or _imp.get('last_date',''))
-        _up_items.append({'slug':_sl,'name':_st,'date':_ld})
+        _up_items.append(_si_item(_sl, _st, _sj, 'upcoming', _ld))
 if _up_items:
     sections_index['UPCOMING_JOBS'] = _up_items[:10]
     print(f"  [UPCOMING_JOBS] {len(_up_items[:10])} items loaded")
@@ -10583,7 +10734,7 @@ for _sj in _read_jobs_file(_adm_path):
                (_sj.get('important_dates') or {}).get('last_date_apply_online','') or
                (_sj.get('important_dates') or {}).get('last_date_to_apply','') or
                (_sj.get('important_dates') or {}).get('last_date',''))
-    _adm_items.append({'slug':_sl,'name':_st,'date':_ld})
+    _adm_items.append(_si_item(_sl, _st, _sj, 'admission', _ld))
 if not _adm_items:
     for _sj in SARK:
         if _sj.get('category') != 'ADMISSIONS': continue
@@ -10592,7 +10743,7 @@ if not _adm_items:
         _sl = get_canonical_slug(_sj)
         _imp = _sj.get('important_dates') or {}
         _ld = safe(_imp.get('last_date_apply_online','') or _imp.get('last_date_to_apply','') or _imp.get('last_date',''))
-        _adm_items.append({'slug':_sl,'name':_st,'date':_ld})
+        _adm_items.append(_si_item(_sl, _st, _sj, 'admission', _ld))
 if _adm_items:
     sections_index['ADMISSIONS'] = _adm_items[:10]
     print(f"  [ADMISSIONS] {len(_adm_items[:10])} items loaded")
@@ -10603,6 +10754,8 @@ if _adm_items:
 # the authoritative, freshest source. Overwriting it unconditionally here with
 # an older FJA-based guess caused the homepage card to go stale while the
 # section page stayed fresh, since the two used different data sources.)
+sections_index['OFFLINE_FORM'] = [_si_item(get_canonical_slug(_fj), safe((_fj.get('basic_details') or {}).get('job_title', '')), _fj, 'OFFLINE_FORM')
+                                  for _fj in _fja_offline_jobs(10)]
 if not sections_index.get('OFFLINE_FORM'):
     _offline_items = []; _offline_seen = set()
     for _fj in (list(FJA.get('Latest_Notifications',[])) +
@@ -10753,6 +10906,11 @@ for _sec_key, _sec_items in list(sections_index.items()):
 if _recon_fixed or _recon_removed:
     print(f"  [reconcile] sections-index fixed {_recon_fixed} slugs, removed {_recon_removed} dead items")
 
+for _rows in sections_index.values():
+    for _it in (_rows if isinstance(_rows, list) else []):
+        if isinstance(_it, dict) and 'dl' not in _it:
+            _it['date'] = _clean_card_date(_it.get('date', ''))
+            _it['dl'] = 'Last Date' if _it['date'] else ''
 write(str(ROOT/'sections-index.json'), json.dumps(sections_index, ensure_ascii=False, separators=(',',':')))
 
 # ── HOMEPAGE SR-SECTION CARDS: server-side pre-render (LCP fix) ─────────────
@@ -10765,6 +10923,30 @@ write(str(ROOT/'sections-index.json'), json.dumps(sections_index, ensure_ascii=F
 # here in Python and inject real HTML at generation time. tsj9's own JS
 # still runs afterwards to refresh the cards in the background — it already
 # skips replacing the DOM once it finds >=20 real (non-skeleton) cards.
+# ── SARKARI JOBS BY CATEGORY (2026-12-16): /category/<slug>/ + /category/ hub
+# Har job uske apne text (title, org, post, qualification) se category me jaati
+# hai -- category_pages.py. Khaali category ka page bhi guide text ke saath banta hai.
+_CAT_COUNTS = {}
+try:
+    import category_pages as _catp
+    _cat_pool, _cat_seen = [], set()
+    for _uj in ((CJ.get('freejobalert_unified') or {}).get('deduped_jobs') or []):
+        _cs = get_canonical_slug(_uj)
+        if _cs in _cat_seen or not _page_exists_on_disk(_cs): continue
+        _cat_seen.add(_cs); _cat_pool.append(_uj)
+    for _sj in SARK:
+        if _sj.get('category') not in ('SR_Latest_Jobs', 'LATEST_JOBS NEW', 'OFFLINE_FORM'): continue
+        _nj = _normalize_sarkari_job(dict(_sj))
+        _cs = get_canonical_slug(_nj)
+        _cs = _dedup_sark_slugs.get(_cs, _cs)
+        if _cs in _cat_seen or not _page_exists_on_disk(_cs): continue
+        _cat_seen.add(_cs); _cat_pool.append(_nj)
+    _CAT_COUNTS = _catp.build_category_pages(_cat_pool, safe, e, build_listing_page, write, ROOT, BASE_URL, YEAR)
+    _CAT_COUNTS['_total'] = len(_cat_pool)
+    print(f"  [category] {len(_CAT_COUNTS) - 1} category pages, {len(_cat_pool)} jobs classified")
+except Exception as _cat_err:
+    print(f"  [category] skipped: {_cat_err}")
+
 _HOMEPAGE_SECS = [
     ('Latest Jobs',          'SR_Latest_Jobs',       '/section/latest-jobs/',           '#1a56db'),
     ('Result',               'SR_Result',             '/section/results/',               '#9b1c1c'),
@@ -10773,7 +10955,6 @@ _HOMEPAGE_SECS = [
     ('Answer Key',           'SR_Answer_Key',         '/section/answer-key/',            '#713f12'),
     ('Offline Form',         'OFFLINE_FORM',          '/section/offline-form/',          '#1e3a5f'),
     ('Upcoming Jobs',        'UPCOMING_JOBS',         '/section/upcoming-jobs/',         '#14532d'),
-    ('Latest Jobs New',      'LATEST_JOBS NEW',       '/section/latest-jobs-new/',       '#1a56db'),
     ('Latest Notifications', 'Latest_Notifications',  '/section/latest-notifications/',  '#1a56db'),
     ('10th Pass Jobs',       '10TH_Pass',             '/section/10th-pass-jobs/',        '#9b1c1c'),
     ('12th Pass Jobs',       '12TH_Pass',             '/section/12th-pass-jobs/',        '#14532d'),
@@ -10813,8 +10994,8 @@ def _render_homepage_sr_cards(sec_index, max_items=5):
             n += 1
             li_parts.append(
                 f'<li><a href="{e(href)}"{tgt} class="sr-job-link"><span class="sr-num">{n}</span>'
-                f'<span class="sr-job-title">{e(nm[:80])}</span>'
-                + (f'<span class="sr-job-date">{e(dt[:10])}</span>' if dt else '')
+                f'<span class="sr-job-title">{e(nm if len(nm) <= 80 else nm[:80].rsplit(" ", 1)[0] + "…")}</span>'
+                + (f'<span class="sr-job-date">{e((it.get("dl") or "Last Date") + ": ")}<b>{e(dt[:28])}</b></span>' if dt else '')
                 + ('<span style="margin-left:3px;font-size:.58rem;color:#7c3aed;">↗</span>' if is_ext else '')
                 + '</a></li>'
             )
@@ -10884,6 +11065,21 @@ if __import__('os').path.exists(_idx_path):
         r'(<div id="sr-sections-grid" class="sr-sections-grid">)(.*?)(</div>\s*</div>\s*<div id="dynamic-sections")',
         lambda _m: _m.group(1) + _sr_cards_html + _m.group(3),
         _idx_new, count=1, flags=_re.S)
+    # Home "Sarkari Jobs by Category" bar: real counts + links to /category/ pages
+    if _CAT_COUNTS:
+        for _nm, _cs in (('Railway Jobs', 'railway-jobs'), ('Bank Jobs', 'bank-jobs'), ('Police Jobs', 'police-jobs'),
+                         ('Army Jobs', 'army-jobs'), ('Teaching Jobs', 'teaching-jobs'), ('Medical Jobs', 'medical-jobs'),
+                         ('View All Categories', '')):
+            _cn = _CAT_COUNTS.get(_cs or '_total', 0)
+            _idx_new = _re.sub(
+                r'<a href="[^"]*"( class="cbi cbi-tile"[^>]*>(?:(?!</a>).)*?<span>' + _re.escape(_nm) + r'</span>\s*<small class="cbi-count">)[^<]*(</small>)',
+                lambda _m, _cs=_cs, _cn=_cn: f'<a href="/category/{_cs + "/" if _cs else ""}"' + _m.group(1) + (f'{_cn} Jobs' if _cn else 'New Soon') + _m.group(2),
+                _idx_new, count=1, flags=_re.S)
+        _idx_new = _idx_new.replace('<a href="/section/top-20-jobs/" aria-label="View all job categories">',
+                                    '<a href="/category/" aria-label="View all job categories">', 1)
+    _gi = _idx_new.find('<div id="sr-sections-grid"'); _gj = _idx_new.find('<div id="dynamic-sections"')
+    if 0 <= _gi < _gj:   # headings, FAQ, footer, meta: year roll (job titles in the grid untouched)
+        _idx_new = _roll_year(_idx_new[:_gi]) + _idx_new[_gi:_gj] + _roll_year(_idx_new[_gj:])
     if _idx_new != _idx:
         open(_idx_path, 'w', encoding='utf-8').write(_idx_new)
 

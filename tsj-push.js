@@ -345,9 +345,14 @@
   }
 
   function showPrompt() {
+    // Install sheet / iOS guide open? Wait so two popups never stack.
+    if (document.getElementById('tsj-sheet') || document.getElementById('tsj-ios')) { setTimeout(showPrompt, 20000); return; }
     if (!canPrompt()) {
       // Show unblock banner if blocked
-      if (typeof Notification !== 'undefined' && Notification.permission === 'denied') {
+      // Auto path: blocked hint at most once per 3 days (was every page load).
+      if (typeof Notification !== 'undefined' && Notification.permission === 'denied' &&
+          Date.now() - (+sg('tsj_v4_blk') || 0) > 3*864e5) {
+        ss('tsj_v4_blk', Date.now());
         showBlockedBanner();
       }
       return;
@@ -357,6 +362,7 @@
 
     var el = document.createElement('div');
     el.id  = 'tsj-pp';
+    document.body.classList.add('tsj-pop-on');
     el.setAttribute('role','dialog');
     el.setAttribute('aria-label','Instant Sarkari Job Alerts subscription prompt');
     el.innerHTML =
@@ -422,6 +428,7 @@
       '<div class="bls">'+step+'</div></div>'+
       '<button class="blc" id="blc">✕</button>';
     document.body.appendChild(el);
+    document.body.classList.add('tsj-pop-on');
     raf2(function(){ el.classList.add('bls2'); });
     document.getElementById('blc').addEventListener('click', function(){ rmEl(el); });
     setTimeout(function(){ rmEl(el); }, 12000);
@@ -458,7 +465,7 @@
 
   function bellCSS() { return '#tsj-bell{position:fixed;bottom:calc(126px + env(safe-area-inset-bottom,0px));right:14px;z-index:149;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#1a56db,#0d2257);color:#fff;font-size:22px;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(26,86,219,.45);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;animation:bellring 3s ease-in-out infinite}@media(min-width:901px){#tsj-bell{bottom:76px}}@keyframes bellring{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-15deg)}96%{transform:rotate(15deg)}99%{transform:rotate(-8deg)}}'; }
 
-  function blockedCSS() { return '#tsj-bl{position:fixed;bottom:calc(68px + env(safe-area-inset-bottom,0px));left:10px;right:10px;max-width:420px;margin:0 auto;z-index:2147483644;background:#1e3a5f;color:#fff;border-radius:14px;box-shadow:0 4px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:10px;padding:12px 13px;transform:translateY(140%);opacity:0;transition:transform .4s cubic-bezier(.34,1.2,.64,1),opacity .3s}@media(min-width:600px){#tsj-bl{left:50%;transform:translateX(-50%) translateY(140%);width:400px}}#tsj-bl.bls2{transform:translateY(0);opacity:1}@media(min-width:600px){#tsj-bl.bls2{transform:translateX(-50%) translateY(0)}}.blt{flex:1;min-width:0}.bln{font-size:.82rem;font-weight:800;margin-bottom:3px}.bls{font-size:.72rem;opacity:.85;line-height:1.4}.bls b{color:#fbbf24}.blc{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:50%;min-width:28px;min-height:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}'; }
+  function blockedCSS() { return '#tsj-bl{position:fixed;bottom:calc(68px + env(safe-area-inset-bottom,0px));left:10px;right:10px;max-width:330px;margin:0 auto;z-index:2147483644;background:#1e3a5f;color:#fff;border-radius:10px;box-shadow:0 3px 14px rgba(0,0,0,.22);display:flex;align-items:center;gap:7px;padding:7px 8px;transform:translateY(140%);opacity:0;transition:transform .4s cubic-bezier(.34,1.2,.64,1),opacity .3s}@media(min-width:600px){#tsj-bl{left:50%;transform:translateX(-50%) translateY(140%);width:330px}}#tsj-bl.bls2{transform:translateY(0);opacity:1}@media(min-width:600px){#tsj-bl.bls2{transform:translateX(-50%) translateY(0)}}#tsj-bl>span{font-size:15px!important}.blt{flex:1;min-width:0}.bln{font-size:.72rem;font-weight:800;margin-bottom:1px}.bls{font-size:.62rem;opacity:.85;line-height:1.3}.bls b{color:#fbbf24}.blc{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:50%;min-width:22px;min-height:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}body.tsj-pop-on #tsj-fab{display:none!important}'; }
 
   function iosCSS() { return '#tsj-ios{position:fixed;bottom:0;left:0;right:0;z-index:2147483647;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -4px 40px rgba(0,0,0,.2);padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(100%);opacity:0;transition:transform .4s cubic-bezier(.34,1.2,.64,1),opacity .3s}#tsj-ios.iosh{transform:translateY(0);opacity:1}'; }
 
@@ -466,7 +473,7 @@
   // HELPERS
   // ══════════════════════════════════════════════════════════════════
   function injectCSS(id, css) { if (!document.getElementById(id)) { var s=document.createElement('style'); s.id=id; s.textContent=css; document.head.appendChild(s); } }
-  function rmEl(el)  { if (el && el.parentNode) { el.classList.remove('ts','pps2','bls2','iosh'); setTimeout(function(){ if(el.parentNode) el.remove(); }, 400); } }
+  function rmEl(el)  { if (el && (el.id === 'tsj-bl' || el.id === 'tsj-pp')) document.body.classList.remove('tsj-pop-on'); if (el && el.parentNode) { el.classList.remove('ts','pps2','bls2','iosh'); setTimeout(function(){ if(el.parentNode) el.remove(); }, 400); } }
   function raf2(fn)  { requestAnimationFrame(function(){ requestAnimationFrame(fn); }); }
   function esc(s)    { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 

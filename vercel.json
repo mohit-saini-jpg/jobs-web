@@ -717,7 +717,7 @@
     },
     {
       "source": "/upsc-jobs/",
-      "destination": "/section/upsc-jobs/",
+      "destination": "/section/latest-jobs/",
       "statusCode": 301
     },
     {
@@ -747,12 +747,12 @@
     },
     {
       "source": "/defence-jobs/",
-      "destination": "/section/defence-jobs/",
+      "destination": "/section/army-jobs/",
       "statusCode": 301
     },
     {
       "source": "/medical-jobs/",
-      "destination": "/section/medical-jobs/",
+      "destination": "/section/healthcare-jobs/",
       "statusCode": 301
     },
     {
@@ -802,7 +802,7 @@
     },
     {
       "source": "/haryana-jobs/",
-      "destination": "/section/haryana-jobs/",
+      "destination": "/state-jobs/haryana/",
       "statusCode": 301
     },
     {

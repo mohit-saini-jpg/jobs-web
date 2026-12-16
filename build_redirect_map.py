@@ -90,6 +90,36 @@ def main():
             key = query_key(split.path, split.query)
             query_mapping.setdefault(key, dst)
 
+    # SEO (2026-12-16): collapse redirect chains. A -> B -> C cost Googlebot two
+    # hops (and some never followed the second); now A -> C directly. Exact
+    # vercel.json redirects are followed too, because Vercel answers them before
+    # this map (e.g. /state/x/ -> /state-jobs/x/). Loops stop at the last new hop.
+    hops = dict(mapping)
+    try:
+        with open(os.path.join(ROOT, "vercel.json"), encoding="utf-8") as f:
+            for r in json.load(f).get("redirects", []):
+                s, d = r.get("source", ""), r.get("destination", "")
+                if not r.get("has") and ":" not in s and "*" not in s and ":" not in d and d.startswith("/"):
+                    hops.setdefault(s, d)
+    except (OSError, ValueError) as e:
+        print(f"[redirect-map] WARNING vercel.json not read: {e}")
+
+    def final(dst):
+        seen = set()
+        while dst in hops and dst not in seen:
+            seen.add(dst)
+            dst = hops[dst]
+        return dst
+
+    collapsed = 0
+    for table in (mapping, query_mapping):
+        for k, dst in list(table.items()):
+            end = final(dst)
+            if end != dst and end != k:
+                table[k] = end
+                collapsed += 1
+    print(f"[redirect-map] collapsed {collapsed} redirect chains to their final target")
+
     header = "// AUTO-GENERATED from _redirects by build_redirect_map.py — do not edit.\n"
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(header + "export default " + json.dumps(mapping, ensure_ascii=False, separators=(",", ":")) + ";\n")

@@ -196,6 +196,29 @@ if os.environ.get('GITHUB_STEP_SUMMARY'):
     with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as fh:
         fh.write('### Page quality guard\n\n| Rule | Pages |\n|---|---|\n' + '\n'.join(_summary) + '\n')
 
+# ── Internal links that hit a 301 (SEO audit 2026-12-16) ────────────────────────
+# Shared nav/source files are copied into every page, so one link there that
+# goes through a redirect costs Googlebot an extra hop on thousands of pages.
+print('\n[nav-redirect-links] shared files linking to a redirected URL')
+try:
+    import json as _json
+    _rm = _json.loads(open('redirect-map.js', encoding='utf-8').read().split('export default ', 1)[1].rstrip().rstrip(';'))
+    _rm.update({r['source']: r['destination'] for r in _json.load(open('vercel.json', encoding='utf-8')).get('redirects', [])
+                if not r.get('has') and ':' not in r['source']})
+    _nav_bad = []
+    for _f in ('header.html', 'footer.html', 'index.html', 'tools/index.html', 'sitemap.html', 'script.js', 'smart-search.js'):
+        if not os.path.isfile(_f):
+            continue
+        for _u in set(re.findall(r'''href=["'](/[^"'?#\s]*)["']''', open(_f, encoding='utf-8', errors='ignore').read())):
+            if _u in _rm or (_u + '/') in _rm:
+                _nav_bad.append(f'{_f}: {_u}')
+    if _nav_bad:
+        warn(f'{len(_nav_bad)} link(s) go through a 301, point them at the final URL, e.g. {_nav_bad[0]}')
+    else:
+        print('  OK')
+except (OSError, ValueError, IndexError) as _e:
+    warn(f'nav-redirect-links check skipped: {_e}')
+
 # ── Summary ────────────────────────────────────────────────────────────────────
 print()
 print(f'VALIDATION SUMMARY:')

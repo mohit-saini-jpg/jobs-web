@@ -10,7 +10,7 @@ Function ki line: [FUNCTION_INDEX.md](FUNCTION_INDEX.md). Purana file-by-file na
 | `generate_all.py`, `update_sections_index.py`, `build_*.py` (root), `scripts/build_job_index.py`, `scripts/build_chat_index.py`, `scripts/render_detail_samples.py` | [generator](MODULES/generator.md) |
 | `scripts/clean_pages.py`, `scripts/seo_pages.py`, `scripts/strip_source_promo.py`, `scripts/fix_tables.py`, root `fix_*.py`, `expire_jobs.py`, `heal_jobposting_schema.py` | [page-fixers](MODULES/page-fixers.md) |
 | `scripts/extract_facts.py`, `ai_html_enricher.py`, `patch_ai_html.py` | [ai-facts](MODULES/ai-facts.md) |
-| `seo_guardian.py`, `checks/`, `scripts/validate.py`, `scripts/verify_seo.py`, `scripts/seo_health_check.py` | [seo-guardian-checks](MODULES/seo-guardian-checks.md) |
+| `seo_guardian.py`, `checks/`, `scripts/validate.py`, `scripts/seo_crawl.py`, `scripts/verify_seo.py`, `scripts/seo_health_check.py` | [seo-guardian-checks](MODULES/seo-guardian-checks.md) |
 | `scripts/build_sitemaps.py`, Google/IndexNow JS in `.github/workflows/`, `sitemap-*.js` | [sitemaps-indexing](MODULES/sitemaps-indexing.md) |
 | `.github/workflows/*.yml`, `.github/actions/` | [workflows](MODULES/workflows.md) |
 | `middleware.js`, `vercel.json`, `vercel-ignore.js`, `api/` | [vercel-server](MODULES/vercel-server.md) |

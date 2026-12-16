@@ -103,15 +103,15 @@ html.js-faq .faq-a.open,.faq-a.open,.faq-a[style*="block"],.faq-a[style*="flex"]
 .search-bar{display:flex;gap:8px;margin-bottom:12px}
 .search-bar input{flex:1;min-width:200px;padding:9px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:.84rem;outline:none}
 .search-bar input:focus{border-color:#1d4ed8;box-shadow:0 0 0 2px #dbeafe}
-.job-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px 20px;margin-bottom:16px;box-shadow:0 2px 10px rgba(15,23,42,.06);transition:box-shadow .15s,transform .08s;cursor:pointer;-webkit-user-select:none;user-select:none}
+.job-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:9px 11px;margin-bottom:7px;box-shadow:0 1px 4px rgba(15,23,42,.05);transition:box-shadow .15s,transform .08s;cursor:pointer;-webkit-user-select:none;user-select:none}
 .job-card:active{transform:scale(.997)}
 .job-card-title a{pointer-events:none}
 .job-card:hover{box-shadow:0 4px 16px rgba(15,23,42,.1)}
-.job-card-title{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.job-card-title{display:flex;gap:8px;align-items:flex-start;margin-bottom:0}
 .job-card-title h2{margin:0;flex:1;min-width:0;font-size:inherit;font-weight:inherit}
-.job-card-title a{font-size:1.12rem;font-weight:800;color:#0f172a;line-height:1.4;text-decoration:none}
+.job-card-title a{font-size:.92rem;font-weight:800;color:#1d4ed8;line-height:1.35;text-decoration:none}
 .job-card-title a:hover{color:#1d4ed8;text-decoration:underline}
-.jc-sn{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;background:#0d2257;color:#fff;border-radius:10px;font-size:1rem;font-weight:800;margin-top:1px}
+.jc-sn{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#0d2257;color:#fff;border-radius:6px;font-size:.7rem;font-weight:800;margin-top:1px}
 .jc-info{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #111;border-radius:10px;overflow:hidden;margin-bottom:4px}
 .jc-info th{width:36%;text-align:left;padding:10px 12px;font-size:.83rem;font-weight:800;color:#0f172a;border-bottom:1px solid #111;border-right:1px solid #111;background:#fff;white-space:nowrap;vertical-align:top}
 .jc-info th i{width:16px;color:#0f172a;margin-right:6px}
@@ -121,6 +121,13 @@ html.js-faq .faq-a.open,.faq-a.open,.faq-a[style*="block"],.faq-a[style*="flex"]
 .jc-mode{color:#7c3aed;font-weight:700}
 .jc-date{font-weight:800;color:#0f172a}
 .jc-date.urgent{color:#dc2626}
+.jc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;margin:4px 0 0 30px;font-size:.74rem;color:#475569;line-height:1.35}
+.jc-meta i{font-size:.68rem;color:#64748b;margin-right:2px}
+.jc-meta b{color:#0f172a;font-weight:800}
+.jc-d.urgent b{color:#dc2626}
+.jc-p b{color:#15803d}
+.jc-meta .jm-badge{font-size:.64rem;font-weight:700;padding:1px 7px;border-radius:10px}
+.jc-meta .jl-btn{min-height:22px;padding:2px 7px;font-size:.66rem}
 .jc-footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
 .jc-apply-hint{font-size:.86rem;font-weight:800;color:#1d4ed8;display:flex;align-items:center;gap:6px;flex-shrink:0}
 .jc-apply-hint i{font-size:.78rem}

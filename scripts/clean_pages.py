@@ -325,6 +325,23 @@ def twin(m):
     return '%s/category/study/%s/"' % (m.group(1), m.group(2))
 
 
+EMPTY_AI_PAIR = "<!-- TSJ_AI_BLOCK_START --><!-- TSJ_AI_BLOCK_END -->"
+
+
+def drop_empty_ai_markers(page):
+    """Empty AI marker pairs pile up on some pages (10 pages had up to 11). Keep one
+    pair only when the page has no other AI block; validate.py counts them."""
+    start = "<!-- TSJ_AI_BLOCK_START -->"
+    if page.count(start) < 2 or EMPTY_AI_PAIR not in page:
+        return page
+    keep_one = page.count(start) == page.count(EMPTY_AI_PAIR)
+    first = page.find(EMPTY_AI_PAIR)
+    page = re.sub(re.escape(EMPTY_AI_PAIR) + r"\n?", "", page)
+    if keep_one:
+        page = page[:first] + EMPTY_AI_PAIR + "\n" + page[first:]
+    return page
+
+
 def clean(page, folder, link):
     if NOINDEX_EMPTY_LISTS and 'class="cat-h1"' in page and ">0 records<" in page:
         page = ROBOTS_RE.sub(r"\1noindex,follow\2", page)
@@ -353,6 +370,7 @@ def clean(page, folder, link):
     if folder == "jobs":
         page = old_closed_noindex(page)
     page = fill_share_description(page)
+    page = drop_empty_ai_markers(page)
     return add_summary(page) if 'class="cat-h1"' in page and folder != "vle" else page
 
 

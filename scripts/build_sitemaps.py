@@ -232,7 +232,8 @@ def without_empty_lists(urls):
     def empty(u):
         with open(os.path.join(ROOT, u[len(BASE):].strip("/"), "index.html"), encoding="utf-8", errors="ignore") as f:
             page = f.read()
-        return 'class="cat-h1"' in page and ">0 records<" in page
+        # Category guide pages (data-seo-hub) stay in the sitemap even with 0 jobs
+        return 'class="cat-h1"' in page and ">0 records<" in page and 'data-seo-hub="1"' not in page
     return [u for u in urls if not empty(u)]
 
 def write_urlset(path, urls, changefreq="weekly", priority="0.7", as_is=()):

@@ -53,3 +53,7 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
   pehli screen me (10 sample screenshot 375px). Badge/share ek line, notice header ke neeche, result/admit/answer key me
   links card upar, 2-col table label 34%. URL/slug/schema/title nahi chhede. Scheme/CSC (_du_page) is me shaamil nahi.
 - Title bug: result/admission/education pages ke `<title>` me org/course/state + "Posts" aata tha. Ab asli post count; JSON-LD 10 samples me same.
+- 2026-12-16 SEO audit: ~24.8k local pages crawler se jaanche. Sitemap saaf (koi noindex/redirect/404 nahi), expired JobPosting 0.
+  Theek kiye: menu ke 35 state links (301/404), galat Results/Answer Key menu, 28 redirect chains, khaali FAQ answer,
+  adhoore titles, 1,190 purane pages par source badge/profile link/khaali AI marker. validate.py 0 errors.
+  Owner faisla baaki: 1,201 redirect-to-home, 2,780 orphan indexable job pages, kachre root HTML/sitemap files (docs/SEO_AUDIT.md).
