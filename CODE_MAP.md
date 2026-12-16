@@ -67,8 +67,13 @@ rebuild-section-data, fix-duplicates-onetime, google-index-manual, google-index-
 10. `expire_jobs.py --fix`, `lang` hi-IN se en-IN (sed)
 11. workflow ke andar ka Python (section data), `update_sections_index.py`
 12. `scripts/build_chat_index.py`
-13. `seo_guardian.py --changed-only`, `scripts/clean_pages.py`, `scripts/verify_seo.py`
-14. commit, push, sitemap ping, `indexnow-ping.js`
+13. `seo_guardian.py --changed-only`, `scripts/clean_pages.py`
+14. SEO system: `scripts/build_sitemaps.py` (final HTML par dobara), `scripts/seo_crawl.py --fix --report`
+    (auto-fix + `docs/SEO_REPORT.md`), `scripts/verify_seo.py`, `scripts/validate.py` (report)
+15. commit (+ `$RUNNER_TEMP/changed-files.txt`), push, sitemap ping, `indexnow-ping.js` (sirf badle URL)
+16. `scripts/validate.py --fail` (SEO gate: deploy ke baad, galti par run laal)
+
+Local par yahi kram: `python scripts/local_pipeline.py`.
 
 Dhyaan: `scripts/validate.py` 13 Dec 2026 se roz ki pipeline me `verify_seo.py` ke baad chalta hai
 (sirf report, pipeline nahi rokta). Manual full regen aur SEO Guardian bhi ise chalate hain.
@@ -244,7 +249,7 @@ jab tak `.min.js` dobara na bane. Wo sirf manual full regen me banti hai (terser
 | `jobs/*/index.html` | `generate_all`, `fix_schema_dates`, `repair_titles`, `dedupe_canonical`, `fix_ai_duplication`, `inject_dynamic_headings`, `expire_jobs`, `seo_guardian`+checks, `clean_pages`+`seo_pages`, `ai_html_enricher`, `patch_ai_html`, `extract_facts` | ek ka fix doosra mita de. Fix wahan karein jahan HTML paida hota hai |
 | `_redirects` | `generate_all` (2-3 jagah), `check_broken_links`, `scripts/merge_sark_hex_duplicates` | rule ka kram badalna |
 | `sections-index.json` | `generate_all`, auto-update ke andar ka Python, `update_sections_index`, rebuild-section workflow, `scripts/rebuild_sections_index`, merge scripts | aakhri likhne wala jeetta hai |
-| `sitemap*.xml` | `scripts/build_sitemaps`, `.github/workflows/build_sitemaps`, `generate_sitemap.js`, `sitemap-generator.js`, `sitemap-auto.js`, `sitemap-jobs-generator.js` | workflow ke hisaab se alag sitemap |
+| `sitemap*.xml` | `scripts/build_sitemaps`, `.github/workflows/build_sitemaps`, `generate_sitemap.js`, `sitemap-generator.js`, `sitemap-jobs-generator.js` | workflow ke hisaab se alag sitemap |
 | `index.html` | `generate_all`, `update_sections_index`, sed version bump | homepage cards |
 | `version.json`, `sw.js` | `generate_version.js` (do copy), `generate_all` (`version.json`) | cache |
 | `Complete_Jobs_Full_Data.json` | `scraper_merge` (3 raaste), `generate_all` (`data/` wali copy) | do push ek saath |
@@ -272,13 +277,13 @@ aapke PC se chalana is jaanch me nahi dikhta. **Mitane se pehle poochhein.**
 - Ek baar wale/utility: `fix_jobposting_schema.py`, `patch_link_labels.py`, `check_internal_links.py`,
   `ai_quota_monitor.py`, `scripts/merge_duplicate_jobs.py`, `scripts/merge_sark_hex_duplicates.py`,
   `scripts/sanitize_short_info.py`, `scripts/rebuild_sections_index.py`
-- JS: `send-notification.js`, `sitemap-auto.js`, `sitemap-jobs-generator.js`, `script-patch.js`,
+- JS: `send-notification.js`, `sitemap-jobs-generator.js`, `script-patch.js`,
   `job-table-fixer.js`, `perf-boost.js`, `seo-meta.js`
 - **Mat chalana:** `scripts/fix_seo.py` (toota hua)
 - Shayad bekaar (naam se andaza, jaanch nahi ki): `auto-update-jobs.yml.txt`, `gitignore`,
-  `htaccess-config.htaccess`, `netlify.toml`, `JOB_HTML_PATCH_INSTRUCTIONS.html`,
-  `integration-snippet.html`, `preload_snippet.html`, `seo-optimization-code.html`,
-  `seo-audit-report.html`, `og-template.html`, `DHFJH.png`, purane `*_REPORT.md`
+  `htaccess-config.htaccess`, `netlify.toml`, `DHFJH.png`, purane `*_REPORT.md`
+  (SEO audit 16 Dec 2026: junk HTML, `sitemap-auto.js`, `tsj-quick-view.js`, purane sitemap
+  delete hue; unke URL `_gone_urls.txt` me 410)
 - `.github/workflows/patch_generator.py` chalta hai, par `generate_all.py` me ab wo naam nahi
   hain jinhe wo theek karta tha, isliye kuch nahi badalta.
 

@@ -36,7 +36,13 @@ canonical, robots, h1, hreflang, JSON-LD, links, head CSS/JS, img), har sitemap 
 | Viewport | har asli page par |
 | Font Awesome / detail CSS | async + `<noscript>`, block nahi karte |
 
-## Owner ka faisla chahiye (delete / noindex / URL)
+## Owner ke faisle: sab ho gaye (2026-12-16)
+
+A: 174 successor 301 + 1,023 -> 410 (`scripts/home_redirects_to_gone.py`). B: expired noindex,follow (0 din), active jobs sitemap (umar seema hati),
+thin pages `/all-jobs/` me linked. C: `/jobs/` -> `/all-jobs/` 301. D-F: 12 files delete, URL 410. G: 5 conflict saaf (validate guard).
+H: `seo_crawl.py fix_dup_titles` (har page ka apna h1). Roz ki jaanch: `docs/SEO_REPORT.md`.
+
+## Purani list (faisle se pehle)
 
 | # | Issue | Ginti | Sujhav |
 |---|---|---|---|

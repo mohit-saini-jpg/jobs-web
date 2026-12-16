@@ -38,6 +38,9 @@ try:
 except Exception:
     _JOB_LASTMOD = {}
 
+_DM_RE = re.compile(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})')
+
+
 def _lastmod_for(url):
     """Return a real lastmod for /jobs/<slug>/ URLs from first-seen data, or
     None when the date is unknown. Stamping unknown pages with today's date
@@ -46,8 +49,19 @@ def _lastmod_for(url):
         if "/jobs/" in url:
             slug = url.rstrip("/").rsplit("/", 1)[-1]
             d = _JOB_LASTMOD.get(slug)
-            if d and len(str(d)) >= 10:
-                return str(d)[:10]
+            d = str(d)[:10] if d and len(str(d)) >= 10 else None
+            # SEO system (2026-12-16): job ka asli update (JSON-LD dateModified, data ke
+            # last_updated se) first-seen se naya ho to wahi. Aaj ki tareekh nahi lete:
+            # wo build-date fallback bhi ho sakti hai.
+            try:
+                with open(os.path.join(ROOT, "jobs", slug, "index.html"), encoding="utf-8", errors="ignore") as f:
+                    m = _DM_RE.search(f.read(60000))
+                dm = m.group(1) if m else None
+                if dm and dm < TODAY and (not d or dm > d):
+                    d = dm
+            except OSError:
+                pass
+            return d
     except Exception:
         pass
     return None
@@ -62,7 +76,9 @@ def _lastmod_for(url):
 FRESH_DAYS = 14
 # The owner agreed on 8 Dec 2026; None switches it off. 90 = job pages first seen more than
 # 90 days ago leave the sitemap unless their JobPosting is still open. The pages stay live.
-MAX_AGE_DAYS = 90
+# SEO audit B (owner, 16 Dec 2026): every active (not expired) job page goes in the
+# sitemap, however old; expired ones are noindex (clean_pages.py) and left out.
+MAX_AGE_DAYS = None
 
 def _fresh_job_urls(job_urls):
     cutoff = (date.today() - timedelta(days=FRESH_DAYS)).isoformat()
@@ -109,8 +125,9 @@ MIN_WORDS = 250
 _STRIP_RE = re.compile(r"<script.*?</script>|<style.*?</style>|<nav.*?</nav>|<footer.*?</footer>|<[^>]+>", re.S)
 _H1_RE = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S)
 
-def quality_job_urls(job_urls):
-    """Return ([(url, title)] newest first, {"thin": n, "duplicate": n})."""
+def quality_job_urls(job_urls, keep_thin=False):
+    """Return ([(url, title)] newest first, {"thin": n, "duplicate": n}).
+    keep_thin=True also keeps thin and same-heading pages (for /all-jobs/ links: no orphan pages)."""
     def first_seen(u):
         return str(_JOB_LASTMOD.get(u.rstrip("/").rsplit("/", 1)[-1]) or "")[:10]
 
@@ -121,13 +138,15 @@ def quality_job_urls(job_urls):
             page = f.read()
         if len(_STRIP_RE.sub(" ", page).split()) < MIN_WORDS:
             skipped["thin"] += 1
-            continue
+            if not keep_thin:
+                continue
         m = _H1_RE.search(page)
         title = " ".join(re.sub(r"<[^>]+>", " ", m.group(1)).split()) if m else ""
         key = re.sub(r"\W+", " ", title).strip().lower()
         if key and key in seen:
             skipped["duplicate"] += 1
-            continue
+            if not keep_thin:
+                continue
         seen.add(key)
         kept.append((u, title or slug.replace("-", " ").title()))
     return kept, skipped

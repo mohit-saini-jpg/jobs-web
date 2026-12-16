@@ -14,13 +14,28 @@ const https = require('https');
 const fs    = require('fs');
 const path  = require('path');
 
-const KEY   = process.env.INDEXNOW_KEY || '';
 const HOST  = 'www.topsarkarijobs.com';
 const SITE  = `https://${HOST}`;
 
+// Key: secret INDEXNOW_KEY, warna repo root ki key file (<32 hex>.txt jiska content = naam).
+// Key public hoti hai (Bing usi file ko site par padhta hai), secret nahi.
+function findKeyFile() {
+  try {
+    for (const f of fs.readdirSync(process.cwd())) {
+      const m = f.match(/^([0-9a-f]{32})\.txt$/);
+      if (m && fs.readFileSync(f, 'utf8').trim() === m[1]) return m[1];
+    }
+  } catch (e) { /* ignore */ }
+  return '';
+}
+const KEY = process.env.INDEXNOW_KEY || findKeyFile();
+
 if (!KEY) {
-  console.warn('⚠️  INDEXNOW_KEY not set — skipping IndexNow ping');
+  console.warn('⚠️  INDEXNOW_KEY not set and no key file — skipping IndexNow ping');
   process.exit(0);
+}
+if (!fs.existsSync(`${KEY}.txt`)) {
+  console.warn(`⚠️  key file ${KEY}.txt repo me nahi — Bing key verify nahi kar payega`);
 }
 
 // ── Base URLs to always submit ─────────────────────────────────────────
@@ -58,7 +73,23 @@ for (const p of indexPaths) {
   }
 }
 
-const ALL_URLS = [...BASE_URLS, ...jobUrls];
+// SEO system (2026-12-16): is run me jo pages bane/badle (CHANGED_FILES = git diff --name-only
+// list, workflow commit step likhta hai) wahi bhejo. noindex pages nahi bhejte.
+const SCOPE = /^(jobs|category|section|qualification|state-jobs|all-jobs|education)\/.*index\.html$/;
+let changedUrls = [];
+const CF = process.env.CHANGED_FILES || '';
+if (CF && fs.existsSync(CF)) {
+  for (const f of fs.readFileSync(CF, 'utf8').split(/\r?\n/)) {
+    if (!SCOPE.test(f) || !fs.existsSync(f)) continue;
+    const head = fs.readFileSync(f, 'utf8').slice(0, 20000);
+    if (/<meta\s+name=["']robots["'][^>]*noindex/i.test(head)) continue;
+    changedUrls.push(`${SITE}/${f.replace(/index\.html$/, '')}`);
+  }
+  console.log(`📋 ${changedUrls.length} new/changed indexable URLs from ${CF}`);
+  if (changedUrls.length) jobUrls = [];
+}
+
+const ALL_URLS = [...new Set([...BASE_URLS, ...changedUrls, ...jobUrls])].slice(0, 10000);
 console.log(`📡 Submitting ${ALL_URLS.length} URLs to IndexNow...`);
 
 // ── Build IndexNow payload ─────────────────────────────────────────────

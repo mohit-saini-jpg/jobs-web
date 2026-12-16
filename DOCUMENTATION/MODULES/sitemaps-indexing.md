@@ -7,11 +7,10 @@ index status lena, aur SEO reports.
 
 | File | Kaam | Input -> Output | Kaun chalata | Safe to modify |
 |---|---|---|---|---|
-| `scripts/build_sitemaps.py` | **mukhya sitemap** disk ke pages se | pages -> `sitemap*.xml`; `MAX_AGE_DAYS` 90 | auto-update, delete-old | **CRITICAL** |
+| `scripts/build_sitemaps.py` | **mukhya sitemap** disk ke pages se | pages -> `sitemap*.xml`; `MAX_AGE_DAYS` None (har active job; expired bahar) | auto-update, delete-old | **CRITICAL** |
 | `.github/workflows/build_sitemaps.py` | purani copy | same | sirf full regen | careful |
 | `.github/workflows/generate_sitemap.js` | job sitemap | `jobs-index.json` -> `sitemap-jobs.xml` | full regen | careful |
 | `sitemap-generator.js` | sitemap (purana) | main data -> sitemap | delete-old | careful |
-| `sitemap-auto.js` | purana | - | koi nahi | unused |
 | `sitemap-jobs-generator.js` | purana | - | koi nahi | unused |
 | `.github/workflows/google-index-submit.js` | Google Indexing API (quota-safe) | naye job URL -> Google | google-index-daily, manual | careful: quota |
 | `.github/workflows/save-google-index-state.js` | state file race-safe commit | -> `data/google_index_state.json` | google-index-daily | careful |
@@ -36,3 +35,13 @@ Secrets (sirf naam): `GOOGLE_INDEXING_SA_JSON`, `INDEXNOW_KEY`.
 | `publish()` | `.github/workflows/google-index-submit.js` | Google ko URL | url -> result | JWT token | `getAccessToken()` / | network | quota par rukta | careful | - |
 | `mergeStates()` | `.github/workflows/save-google-index-state.js` | local + origin state milana (race) | a, b -> state | union | / `main()` | git push | retry | careful | - |
 | `postIndexNow()` | `.github/workflows/indexnow-ping.js` | IndexNow POST | urls -> None | - | / | network | - | yes | - |
+
+## SEO system (2026-12-16)
+
+- Sitemap: har active (validThrough aage/nahi) job, umar ki seema nahi; expired = noindex (`clean_pages.OLD_CLOSED_NOINDEX_DAYS = 0`) aur bahar.
+  lastmod = first-seen, ya JSON-LD `dateModified` (aaj se pehle aur naya ho to). Final HTML par dobara banta hai (workflow).
+- `/all-jobs/`: `quality_job_urls(keep_thin=True)`: thin pages sitemap se bahar par link hote hain (orphan nahi).
+- Category/section pages: `without_empty_lists()`: khaali list sitemap me nahi, job aate hi apne aap andar.
+- IndexNow (`.github/workflows/indexnow-ping.js`): commit step `$RUNNER_TEMP/changed-files.txt` likhta hai; sirf naye/badle
+  indexable pages (noindex nahi). Key: secret `INDEXNOW_KEY`, warna root ki key file `<32hex>.txt` (abhi `81ee32a562315ef5f3b03a8cf23bb1e2.txt`).
+- `/jobs/` -> `/all-jobs/` 301 (`vercel.json` + `_redirects`).

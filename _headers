@@ -81,22 +81,6 @@
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
 # ── AUDIT FIX: Internal/admin pages — noindex ─────────────────────────
-/cache-dashboard.html
-  X-Robots-Tag: noindex, nofollow
-  Cache-Control: no-cache
-
-/seo-audit-report.html
-  X-Robots-Tag: noindex, nofollow
-  Cache-Control: no-cache
-
-/JOB_HTML_PATCH_INSTRUCTIONS.html
-  X-Robots-Tag: noindex, nofollow
-  Cache-Control: no-cache
-
-/seo-optimization-code.html
-  X-Robots-Tag: noindex, nofollow
-  Cache-Control: no-cache
-
 /DEPLOYMENT.md
   X-Robots-Tag: noindex, nofollow
 

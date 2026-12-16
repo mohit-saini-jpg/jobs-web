@@ -176,6 +176,8 @@
     }
   ],
   "redirects": [
+    { "source": "/jobs", "destination": "/all-jobs/", "statusCode": 301 },
+    { "source": "/jobs/", "destination": "/all-jobs/", "statusCode": 301 },
     {
       "source": "/api/og",
       "has": [{ "type": "query", "key": "type", "value": "results" }],

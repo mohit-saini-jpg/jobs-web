@@ -12,7 +12,6 @@ padta hai (sirf manual full regen me terser se). `index.html` min wali file leta
 | `smart-search.js` (-> `smart-search.min.js`) | search dropdown | `index.html` | careful |
 | `seo-engine.js` (-> `seo-engine.min.js`) | browser me SEO tags | kuch root pages | careful |
 | `tsj-init.js` | header lagana | lagbhag saare pages | **careful: har page** |
-| `tsj-quick-view.js` | listing cards ka "Quick View" popup (linked page se facts) | listing pages (dusra session hata raha hai) | yes |
 | `tsj-footer-init.js` | footer lagana | saare pages | careful |
 | `tsj-config.js` | static page config | saare pages | careful |
 | `tsj-menu.js` | mobile/desktop menu | saare pages | careful |

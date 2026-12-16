@@ -40,9 +40,6 @@ Disallow: /sw.js
 
 # Block utility/internal pages
 Disallow: /404.html
-Disallow: /cache-dashboard.html
-Disallow: /seo-audit-report.html
-Disallow: /JOB_HTML_PATCH_INSTRUCTIONS.html
 Disallow: /.github/
 Disallow: /node_modules/
 

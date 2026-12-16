@@ -404,6 +404,17 @@ jobs:
         continue-on-error: true
         run: python3 scripts/clean_pages.py
 
+      # SEO SYSTEM (2026-12-16): final HTML par sitemap dobara (expired = noindex = bahar,
+      # naye category/section pages andar), phir crawler har page jaanchta hai, jo apne aap
+      # theek ho sakta hai theek karta hai (clean_pages/seo_pages), baaki docs/SEO_REPORT.md me.
+      - name: 🗺️ Rebuild sitemaps on final HTML
+        continue-on-error: true
+        run: python3 scripts/build_sitemaps.py
+
+      - name: 🔎 SEO crawl — auto-fix + report
+        continue-on-error: true
+        run: python3 scripts/seo_crawl.py --fix --report | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Verify structured data (warns if an old SEO problem returns)
         continue-on-error: true
         run: python3 scripts/verify_seo.py | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
@@ -450,6 +461,7 @@ jobs:
           # staged here too or middleware.js keeps serving a stale Gone list.
           git add gone-map.js _gone_urls.txt 2>/dev/null || true
           git add seo_guardian_report.json 2>/dev/null || true
+          git add docs/SEO_REPORT.md 2>/dev/null || true
           git add education/ 2>/dev/null || true
           git add haryana/ andhra-pradesh/ arunachal-pradesh/ assam/ bihar/ 2>/dev/null || true
           git add chhattisgarh/ delhi/ goa/ gujarat/ himachal-pradesh/ 2>/dev/null || true
@@ -458,6 +470,9 @@ jobs:
           git add nagaland/ odisha/ punjab/ rajasthan/ sikkim/ 2>/dev/null || true
           git add tamil-nadu/ telangana/ tripura/ uttar-pradesh/ uttarakhand/ 2>/dev/null || true
           git add west-bengal/ andaman-and-nicobar/ chandigarh/ ladakh/ 2>/dev/null || true
+
+          # IndexNow (neeche) sirf is run me bane/badle pages bhejta hai
+          git diff --staged --name-only --diff-filter=AMR > "$RUNNER_TEMP/changed-files.txt" || true
 
           if git diff --staged --quiet; then
             echo "✅ No changes to commit"
@@ -537,6 +552,7 @@ jobs:
         continue-on-error: true
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          CHANGED_FILES: ${{ runner.temp }}/changed-files.txt
         run: node .github/workflows/indexnow-ping.js
 
       # ── STEP 12a: Google Indexing API — MOVED (2026-07-13) ────────
@@ -568,3 +584,9 @@ jobs:
           echo "- **Time (IST):** $(TZ='Asia/Kolkata' date '+%Y-%m-%d %H:%M')" >> $GITHUB_STEP_SUMMARY
           echo "- **Source:** Complete_Jobs_Full_Data.json (single source)" >> $GITHUB_STEP_SUMMARY
           echo "- **Race condition:** None (all steps in one job, one commit)" >> $GITHUB_STEP_SUMMARY
+
+      # ── SEO GATE (2026-12-16): deploy ke BAAD chalta hai (site update nahi rukta), par
+      # koi nayi SEO galti (crawl critical, /jobs/ -> homepage 301, redirect conflict ...)
+      # ho to run laal hota hai. Detail: docs/SEO_REPORT.md.
+      - name: 🚦 SEO gate (validate.py --fail)
+        run: python3 scripts/validate.py --fail

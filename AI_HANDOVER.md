@@ -75,6 +75,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-16: SEO audit A-H done + permanent SEO system (roz `seo_crawl.py --fix --report` -> `docs/SEO_REPORT.md`, SEO gate `validate.py --fail`, IndexNow badle URL, job page hub links). Local CI jaisa run: `python scripts/local_pipeline.py`.
 - 2026-12-16: SEO audit `docs/SEO_AUDIT.md` (crawler `scripts/seo_crawl.py`): menu 301/404 links, redirect chains, khaali FAQ answer, adhoore titles, source badge/profile link theek; validate 0 errors.
 - 2026-12-15: detail page compact layout (type-wise 4 facts + pehla button, links upar, chhote tables); TEMPLATE_VERSION bump. Test: `scripts/render_detail_samples.py`.
 - 2026-12-15: `<title>`/meta/share me "(Course Name Posts)" / "(Andhra Pradesh Posts)" bug fix (asli post count `_dp_posts`).
@@ -94,7 +95,8 @@ python -m py_compile <file> ; node --check <file>
 ## 8. Pending (top)
 
 Poori list: `DOCUMENTATION/PENDING_TASKS.md`.
-- SEO audit owner faisle A-H (`docs/SEO_AUDIT.md`): 1,201 redirect-to-home, 2,780 orphan job pages, kachre root HTML/sitemap files, `/jobs/` template.
+- Owner: Vercel me `GROQ_API_KEY` + redeploy; Search Console me sirf `sitemap-index.xml`; `/` aur `/category/` Request indexing; Rich Results Test 2 job pages.
+- `docs/SEO_REPORT.md` ke warnings (dup titles, thin pages) dekhte rehna.
 - Detail page human text: `DOCUMENTATION/NEXT_CHAT_PROMPTS.md` Prompt 2 naye chat me (Prompt 1 layout ho gaya).
 - claude-mem plugin owner khud install kare (setup choices). 1-2 hafte baad `/cco audit` se token bachat naapo.
 - `scripts/validate.py` ka slug check theek karna.
@@ -102,6 +104,7 @@ Poori list: `DOCUMENTATION/PENDING_TASKS.md`.
 
 ## 9. Known bugs (top)
 
+- `scripts/inject_dynamic_headings.py` ~24 min leta hai (local); `clean_pages.py` ~20 min.
 Poori list: `DOCUMENTATION/KNOWN_ISSUES.md`.
 - `patch_ai_html.py` khaali AI marker jodta rehta hai (cleaner hata deta hai; jad abhi baaki).
 - `scripts/validate.py` ka pehla slug check khali chalta hai.

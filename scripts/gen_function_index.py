@@ -56,7 +56,7 @@ UNUSED = {
     "fix_jobposting_schema.py", "patch_link_labels.py", "check_internal_links.py",
     "ai_quota_monitor.py", "scripts/merge_duplicate_jobs.py",
     "scripts/merge_sark_hex_duplicates.py", "scripts/sanitize_short_info.py",
-    "scripts/rebuild_sections_index.py", "send-notification.js", "sitemap-auto.js",
+    "scripts/rebuild_sections_index.py", "send-notification.js",
     "sitemap-jobs-generator.js", "script-patch.js", "job-table-fixer.js",
     "perf-boost.js", "seo-meta.js", "scripts/fix_seo.py",
 }

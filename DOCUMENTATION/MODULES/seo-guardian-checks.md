@@ -25,7 +25,9 @@ Kaam: bane pages ko jaanchna. Kuch galti khud theek karta hai, kuch sirf report.
 | `checks/seo_policy.py` | schema page se match (fix `scripts/seo_pages.py` se) | guardian | careful |
 | `checks/sitemap_sync.py` | sitemap vs disk | guardian | careful |
 | `scripts/validate.py` | link, slug, blocked domain, page quality guard, shared files ke 301 links `[nav-redirect-links]` (sirf report) | auto-update, regen, guardian | careful |
-| `scripts/seo_crawl.py` | poori local site ka SEO crawler (title/desc/canonical/h1/schema/links/orphan), sirf padhta hai, ~15 min | haath se | yes |
+| `scripts/seo_crawl.py` | **SEO system**: har indexable page (title/desc/canonical/ek h1/JSON-LD/expired JobPosting/301-404 links/orphan job/thin/dup title). `--fix` clean_pages chalata hai + dup title h1 se; `--report` -> `docs/SEO_REPORT.md` + `reports/seo_crawl.json` (validate.py padhta hai); `--fail` | auto-update (clean_pages ke baad), local_pipeline | **CRITICAL** |
+| `scripts/home_redirects_to_gone.py` | `_redirects` ke `/jobs/x/ -> /` (soft-404) ko successor 301 ya `_gone_urls.txt` 410 banata hai; idempotent, `--dry-run` | haath se (validate.py error deta hai to) | careful |
+| `scripts/local_pipeline.py` | CI ke build steps local par same kram me (scraper/push/ping nahi); `--no-gen` | haath se | yes |
 | `scripts/verify_seo.py` | pipeline ki aakhri niyam jaanch | auto-update (soft) | yes |
 | `scripts/seo_health_check.py` | live site jaanch; galti par run fail (email) | seo-health | yes |
 | `.github/workflows/check_broken_links.py` | gayab slug par 301 likhna | check-broken-links | careful: `_redirects` likhta hai |
@@ -50,3 +52,13 @@ Global checks: `detect_global()` / `fix_global()`. `checks/` me nayi file turant
 ## Dhyaan
 
 - `scripts/validate.py` ka pehla check khali chalta hai (`jobs-index.json` dict hai, list maanta hai). KNOWN_ISSUES me.
+
+## SEO system (2026-12-16)
+
+Roz: `clean_pages.py` -> `build_sitemaps.py` -> `seo_crawl.py --fix --report` -> `validate.py` (report) -> commit -> IndexNow
+(sirf badle URL) -> `validate.py --fail` (SEO gate, deploy ke baad; galti par run laal).
+- CRITICAL (validate error): title/desc/canonical gayab, h1 != 1, JSON-LD invalid, expired JobPosting indexable,
+  internal link 301/404, indexable job page orphan. Warning: title > 70, desc > 165, dup title, thin (< 250 shabd).
+- Auto-fix: `seo_pages.fix_links` (301 -> final, mara link -> text), `fix_title` (TITLE_MAX 70), `fix_description`
+  (DESC_MAX 160), `one_h1`; crawler `fix_dup_titles` (har page ka apna h1).
+- validate.py `[seo-system]`: crawl critical, `/jobs/` -> homepage 301, ek source ke 2 redirect target.

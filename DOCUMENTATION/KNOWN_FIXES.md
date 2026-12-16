@@ -125,3 +125,23 @@ Template:
 
 ### FAQPage khaali answer [2026-12-16]
 - Fix: `scripts/seo_pages.py:fix_schema` khaali `acceptedAnswer.text` wala question hatata hai.
+
+### SEO system: galtiyan wapas na aayein [2026-12-16]
+- Root cause: SEO jaanch sirf haath se (audit) hoti thi; har run naye 301 links, adhoore/lambe title, expired index pages,
+  orphan pages, homepage 301 (soft-404) chupchap wapas aa sakte the. Sitemap 90 din se purani active jobs chhod deta tha.
+- Fix: `scripts/seo_crawl.py --fix --report` roz CI me (clean_pages ke baad): auto-fix (`seo_pages` fix_links/fix_title/
+  fix_description/one_h1 + dup title h1 se), baaki `docs/SEO_REPORT.md`. Sitemap final HTML par dobara; expired noindex (0 din);
+  `/all-jobs/` thin pages bhi link; job page par category/state/qualification hub links; IndexNow sirf badle URL.
+- Guard: `validate.py [seo-system]` (crawl critical, `/jobs/`->`/` 301, redirect conflict) + workflow ka aakhri step
+  `validate.py --fail` (run laal). Homepage 301 dobara dikhe: `python scripts/home_redirects_to_gone.py`.
+
+### Windows par generate_all.py aakhri summary par UnicodeEncodeError [2026-12-16]
+- Root cause: stdout pipe/file cp1252; box/emoji print. Fix: `generate_all.py` top par `sys.stdout.reconfigure(encoding='utf-8', errors='replace')`.
+- Local poora CI jaisa check: `python scripts/local_pipeline.py` (sirf generate_all chalane par post-steps chhootte hain, galat errors dikhte hain).
+
+### `/jobs/x/ -> /` 301 (soft-404) har run wapas aata tha [2026-12-16]
+- Root cause: `generate_all.py` `[redirect-guard]` mare target wale rule ko `/` par mod deta tha; `_PERMANENT_REDIRECTS`
+  wahi rule (mare `-f` target ke saath) har run top par dobara jodta tha -> har run ek naya `/` rule.
+- Fix: redirect-guard ab rule hatata hai aur source `_gone_urls.txt` (410) me; permanent block target page na ho to rule nahi jodta.
+  Purane rules: `scripts/home_redirects_to_gone.py`. Guard: `validate.py [seo-system]` (`/jobs/` -> `/` = error).
+

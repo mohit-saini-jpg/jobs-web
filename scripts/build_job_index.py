@@ -116,7 +116,8 @@ def add_link(rel, before):
 
 def main():
     live = sm.urls_from_dir("jobs", exclude_expired=True)
-    listed, skipped = sm.quality_job_urls(live)
+    # thin pages bhi list: sitemap se bahar hain par orphan nahi rehne chahiye (SEO audit B)
+    listed, skipped = sm.quality_job_urls(live, keep_thin=True)
     if len(listed) < 100:
         raise SystemExit(f"Only {len(listed)} jobs found; leaving /all-jobs/ unchanged")
 

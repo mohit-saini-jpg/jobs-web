@@ -66,3 +66,14 @@ Other builders:
 - `class="apply-cta"` sirf job/offline/admission/scheme par (expire_jobs.py closed job me ise hatata hai);
   baaki types `apply-cta-link`.
 - Test bina poora build: `python scripts/render_detail_samples.py <out_dir>` (repo me kuch nahi likhta).
+
+## Hub links (2026-12-16)
+
+`build_detail_page()` me `_hub_links_html(job_obj, bd, title)`: job ki category (`category_pages.classify`),
+state (`_HUB_STATE_RE`, `state-jobs/<slug>/`) aur qualification (`_HUB_QUALS` FJA lists se) pages ke links,
+sirf jinka page maujood ho. stdout/stderr UTF-8 (Windows cp1252 crash fix).
+`[redirect-guard]`: mara target = rule hatao + `_gone_urls.txt` (410), `/` par kabhi nahi. `_PERMANENT_REDIRECTS` target page na ho to skip.
+
+## `category_pages.py`
+
+`/category/<slug>/` (55) + `/category/` hub: `CATEGORIES` (slug, naam, regex, SEO text), `classify()` (title/org/post se), `build_category_pages()` (generate_all.py bulata hai; khaali category par bhi guide text, job aate hi list bharti hai). `HOME_BAR` home category bar ki ginti. Hub links (`_hub_links_html`, `clean_pages.add_hub_links`) bhi `classify()` use karte hain.

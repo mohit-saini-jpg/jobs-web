@@ -57,3 +57,7 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
   Theek kiye: menu ke 35 state links (301/404), galat Results/Answer Key menu, 28 redirect chains, khaali FAQ answer,
   adhoore titles, 1,190 purane pages par source badge/profile link/khaali AI marker. validate.py 0 errors.
   Owner faisla baaki: 1,201 redirect-to-home, 2,780 orphan indexable job pages, kachre root HTML/sitemap files (docs/SEO_AUDIT.md).
+- 2026-12-16 SEO system: owner ne audit A-H manzoor kiye. Homepage 301 wale purane job URL: sahi page mila to 301, warna 410.
+  Expired job turant noindex,follow (pehle 90 din), har active job sitemap me, thin pages /all-jobs/ se jude. Junk files delete.
+  Roz CI: sitemap final HTML par, `seo_crawl.py --fix --report` (docs/SEO_REPORT.md), IndexNow sirf badle URL, aakhir me
+  `validate.py --fail` SEO gate (deploy nahi rukta, run laal hota hai). Job pages par category/state/qualification links.

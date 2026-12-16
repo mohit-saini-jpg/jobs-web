@@ -219,6 +219,38 @@ try:
 except (OSError, ValueError, IndexError) as _e:
     warn(f'nav-redirect-links check skipped: {_e}')
 
+# ── SEO system (2026-12-16) ────────────────────────────────────────────────────
+# 1) scripts/seo_crawl.py --report ka nateeja: koi CRITICAL bacha = error (docs/SEO_REPORT.md dekho).
+# 2) _redirects: /jobs/ page homepage par 301 nahi (soft-404) -> successor 301 ya _gone_urls.txt (410).
+# 3) _redirects: ek source ke 2 alag target nahi.
+print('\n[seo-system] crawl critical + redirect rules')
+try:
+    _sc = json.load(open('reports/seo_crawl.json', encoding='utf-8'))
+    if _sc.get('critical'):
+        _cc = {k: v for k, v in _sc.get('counts', {}).items() if v and k in (
+            'no_title', 'no_desc', 'no_canonical', 'no_h1', 'multi_h1', 'ld_invalid', 'jp_expired_indexed',
+            'link_301', 'link_404', 'orphan_job')}
+        err(f"seo_crawl {_sc.get('date')}: {_sc['critical']} critical SEO issue(s) {_cc} -- see docs/SEO_REPORT.md")
+    else:
+        print(f"  OK crawl {_sc.get('date')}: 0 critical in {_sc.get('pages')} pages")
+except (OSError, ValueError) as _e:
+    warn(f'seo crawl report missing ({_e}); run: python scripts/seo_crawl.py --fix --report')
+_home, _src = [], {}
+for _ln in open('_redirects', encoding='utf-8'):
+    _p = _ln.split()
+    if len(_p) < 2 or _ln.startswith('#'):
+        continue
+    if _p[0].startswith('/jobs/') and _p[1] in ('/', 'https://www.topsarkarijobs.com/'):
+        _home.append(_p[0])
+    _src.setdefault(_p[0], set()).add(_p[1])
+_conf = [s for s, t in _src.items() if len(t) > 1]
+if _home:
+    err(f'{len(_home)} /jobs/ rule(s) 301 to homepage (soft-404), e.g. {_home[0]} -- run scripts/home_redirects_to_gone.py')
+if _conf:
+    err(f'{len(_conf)} _redirects source(s) with 2+ targets, e.g. {_conf[0]}')
+if not _home and not _conf:
+    print('  OK redirects')
+
 # ── Summary ────────────────────────────────────────────────────────────────────
 print()
 print(f'VALIDATION SUMMARY:')

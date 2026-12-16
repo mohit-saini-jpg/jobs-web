@@ -12,7 +12,11 @@ Output  : /jobs/ /state/ /education/ /category/study/
           jobs-index.json  sections-index.json
 """
 
-import json, re, os, html as _html, shutil, hashlib
+import json, re, os, html as _html, shutil, hashlib, sys
+# Windows console/pipe (cp1252) emoji/box print par crash karta tha; UTF-8 + replace.
+for _s in (sys.stdout, sys.stderr):
+    try: _s.reconfigure(encoding='utf-8', errors='replace')
+    except Exception: pass
 from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import quote as _url_quote
@@ -1609,7 +1613,8 @@ _HASH_RE = re.compile(r'<!-- TSJ_HASH:([0-9a-f]{16}) -->')
 # 20261215.1 — compact detail header (type-wise 4 facts + pehla button, links
 #              section upar result/admit/answer key me, chhote tables). BUMP taaki
 #              saare purane /jobs/ pages naye layout me dobara banein.
-TEMPLATE_VERSION = '20261216.1-datatext'
+# 20261216.2 — SEO hub links (_hub_links_html: category/state/qualification) har job page par.
+TEMPLATE_VERSION = '20261216.2-hublinks'
 
 def _page_content_hash(job_obj):
     """16-char MD5 of body-feeding job fields (ai_* excluded — those are patched
@@ -6316,7 +6321,7 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
                                   org=_rj_org,
                                   qual=safe(badge_label),
                                   state=_rj_state, limit=8)
-    rel_links = _rj_html + REL_CATS_HTML
+    rel_links = _hub_links_html(job_obj, bd, title) + _rj_html + REL_CATS_HTML
 
     body = f'''<div class="pg-wrap">
   {bc_html}
@@ -7870,6 +7875,54 @@ FJA     = {cat: [j for j in jobs if not is_garbage_title(
            for cat, jobs in FJA_RAW.items() if isinstance(jobs, list)}
 SARK    = [j for j in (CJ.get('sarkari_data',{}) or {}).get('jobs', []) if not is_garbage_title(j.get('title',''))]
 
+# ── SEO HUB LINKS (2026-12-16): har job page se uski category, state aur
+# qualification hub pages ke links. Sirf wahi hub jiska page/slot sach me hai.
+# qualification: FJA list jisme job aaya (QUAL_SLUG_ORDER wale hi pages bante hain).
+_HUB_QUALS = {}
+_HUB_QUAL_OK = {QUAL_SLUG.get(_q, slugify(_q)) for _q in QUAL_SLUG_ORDER}
+for _hq_cat, _hq_jobs in FJA.items():
+    _hq_slug = QUAL_SLUG.get(_hq_cat, slugify(_hq_cat))
+    if _hq_slug not in _HUB_QUAL_OK:
+        continue
+    _hq_label = QUAL_LABEL.get(_hq_cat, _hq_cat.replace('_', ' ').title())
+    for _hq_job in _hq_jobs:
+        _hq_k = (_hq_job.get('basic_details') or {}).get('job_title', '') or _hq_job.get('title', '')
+        _hq_l = _HUB_QUALS.setdefault(safe(_hq_k).strip().lower(), [])
+        if len(_hq_l) < 3 and (_hq_slug, _hq_label) not in _hq_l:
+            _hq_l.append((_hq_slug, _hq_label))
+# state-jobs/<slug>/ canonical hubs (alias folders jaise jk / dadra-nh chhod kar)
+_HUB_STATES = [(s, s.replace('-', ' ')) for s in sorted(os.listdir(str(ROOT/'state-jobs')))
+               if os.path.isfile(str(ROOT/'state-jobs'/s/'index.html'))
+               and s not in ('jk', 'dadra-nh', 'andaman-nicobar', 'daman-diu')] if (ROOT/'state-jobs').is_dir() else []
+_HUB_STATE_RE = [(s, re.compile(r'\b' + re.escape(n).replace(r'\ ', r'[\s-]+') + r'\b', re.I)) for s, n in _HUB_STATES]
+
+
+def _hub_links_html(job_obj, bd, title):
+    """<nav> with links to the job's category / state / qualification hubs ('' if none)."""
+    try:
+        import category_pages as _hcp
+    except Exception:
+        return ''
+    links = []
+    for _cs, _cj in _hcp.classify([job_obj if job_obj.get('basic_details') or job_obj.get('title')
+                                    else {'title': title}], safe).items():
+        if _cj and os.path.isfile(str(ROOT/'category'/_cs/'index.html')) and len(links) < 3:
+            links.append((f'/category/{_cs}/', _hcp._BY_SLUG[_cs][1]))
+    _loc = ' '.join(safe(x) for x in (bd.get('job_location'), bd.get('state'), job_obj.get('state'), title,
+                                      bd.get('organization_name') or job_obj.get('organization')) if x)
+    for _ss, _rx in globals().get('_HUB_STATE_RE', []):
+        if _rx.search(_loc):
+            links.append((f'/state-jobs/{_ss}/', _ss.replace('-', ' ').title() + ' Govt Jobs'))
+            break
+    for _qs, _ql in globals().get('_HUB_QUALS', {}).get(safe(title).strip().lower(), []):
+        links.append((f'/qualification/{_qs}/', f'{_ql} Jobs'))
+    if not links:
+        return ''
+    _a = ''.join(f'<a href="{h}" class="rel-btn">{e(t)}</a>' for h, t in links)
+    return ('<nav class="rel-section hub-links" aria-label="Browse related job pages">'
+            '<div class="rel-head"><i class="fa-solid fa-sitemap"></i> Browse Related</div>'
+            f'<div class="rel-card-body" style="padding:0 14px 14px">{_a}</div></nav>')
+
 # ── FIX: Correct scraper mis-categorisation of SR_Admission ──────────────────
 # The scraper sometimes tags recruitment/exam items (UPSSSC, NTA, TET, RO/ARO…)
 # as SR_Admission. Real admissions say "admission", "counselling", "entrance",
@@ -8964,6 +9017,10 @@ _pr_existing = open(_pr_path, encoding='utf-8').read() if os.path.exists(_pr_pat
 _pr_added = []
 for _pr_src, _pr_dst in _PERMANENT_REDIRECTS:
     _pr_rule = f"{_pr_src}  {_pr_dst}  301"
+    # target page hi nahi bana to rule mat jodo (redirect-guard use 410 karta hai; har run dobara jodna = churn)
+    _pr_dm = re.match(r'^/jobs/([^/]+)/$', _pr_dst)
+    if _pr_dm and not (ROOT/'jobs'/_pr_dm.group(1)/'index.html').exists():
+        continue
     if _pr_rule not in _pr_existing:
         _pr_added.append(_pr_rule)
         _pr_existing += _pr_rule  # update in-memory check
@@ -11516,22 +11573,30 @@ def validate_and_heal_redirects():
         if _nxt is None:
             return False   # dead end: not a real file, and no further rule
         return _resolves(_nxt, _hops + 1)
+    # SEO system (2026-12-16): dead end ko homepage "/" par bhejna Google ke liye soft-404 tha.
+    # Ab rule hatta hai aur source _gone_urls.txt me jata hai (middleware 410 Gone).
     healed = 0
-    out_lines = []
+    out_lines, _gone_new = [], []
+    _gpath = str(ROOT/'_gone_urls.txt')
+    _gone_have = set(open(_gpath, encoding='utf-8').read().split()) if os.path.exists(_gpath) else set()
     for line in lines:
         stripped = line.strip()
         m = None if stripped.startswith('#') else _RULE_RE.match(stripped)
         if m:
             src, dest, tag = m.groups()
             if not _resolves(dest):
-                out_lines.append(f"{src}  /  {tag}")
+                if src not in _gone_have and '?' not in src:
+                    _gone_new.append(src); _gone_have.add(src)
                 healed += 1
                 continue
         out_lines.append(line)
     if healed:
-        with open(rpath, 'w', encoding='utf-8') as f:
+        with open(rpath, 'w', encoding='utf-8', newline='\n') as f:
             f.write('\n'.join(out_lines) + ('\n' if out_lines else ''))
-    print(f"  [redirect-guard] {len(lines)} rules checked, {healed} dead-end destination(s) healed -> /")
+    if _gone_new:
+        with open(_gpath, 'a', encoding='utf-8', newline='\n') as f:
+            f.write('# == redirect-guard: target mar gaya, successor nahi -> 410 ==\n' + '\n'.join(_gone_new) + '\n')
+    print(f"  [redirect-guard] {len(lines)} rules checked, {healed} dead-end rule(s) -> 410 gone ({len(_gone_new)} new)")
 
 # ── PERMANENT GUARD: auto-merge exact-fingerprint duplicate job pages ───────
 # Safety net for the _fingerprint()/_FP_STOP root-cause fix above: catches

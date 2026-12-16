@@ -237,7 +237,9 @@ CANONICAL_RE = re.compile(r'(<link\s+rel="canonical"\s+href="https://www\.topsar
 
 # Owner agreed on 13 Dec 2026. Pages stay live (no URL breaks), only Google is told to skip them.
 STATE_COPY_NOINDEX = True    # /state/<state>/<job>/: old copies of /jobs/<slug>/ pages
-OLD_CLOSED_NOINDEX_DAYS = 90  # job whose last date passed this many days ago; None = off
+# SEO audit B (owner, 16 Dec 2026): expired job = noindex,follow right away (was 90 days).
+# Page stays live; if the last date moves forward the noindex is undone automatically.
+OLD_CLOSED_NOINDEX_DAYS = 0  # job whose last date passed this many days ago; None = off
 STATE_COPY_RE = re.compile(r'<link\s+rel="canonical"\s+href="https://www\.topsarkarijobs\.com/state/[^/"]+/[^/"]+/"')
 VALID_THROUGH_RE = re.compile(r'"validThrough"\s*:\s*"(\d{4}-\d{2}-\d{2})')
 OLD_CLOSED_MARK = "<!--TSJ_OLD_CLOSED_NOINDEX-->"
@@ -342,6 +344,50 @@ def drop_empty_ai_markers(page):
     return page
 
 
+_HUB = {}
+
+
+def _hub_data():
+    """category_pages.classify + state-jobs hubs, loaded once (SEO system 2026-12-16)."""
+    if not _HUB:
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        try:
+            import category_pages
+            _HUB["cp"] = category_pages
+        except Exception:
+            _HUB["cp"] = None
+        states = [s for s in sorted(os.listdir("state-jobs")) if os.path.isfile("state-jobs/%s/index.html" % s)
+                  and s not in ("jk", "dadra-nh", "andaman-nicobar", "daman-diu")] if os.path.isdir("state-jobs") else []
+        _HUB["st"] = [(s, re.compile(r"\b" + re.escape(s).replace(r"\-", r"[\s-]+") + r"\b", re.I)) for s in states]
+    return _HUB
+
+
+def add_hub_links(page):
+    """Old job pages (not rebuilt by generate_all.py) get the same category/state hub links
+    that _hub_links_html() puts on new pages. Pages that have them already are left alone."""
+    if "hub-links" in page or "</body>" not in page:
+        return page
+    h1 = H1_RE.search(page)
+    if not h1:
+        return page
+    title = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", h1.group(1))).split())
+    hub, links = _hub_data(), []
+    if hub["cp"]:
+        for slug, jobs in hub["cp"].classify([{"title": title}], str).items():
+            if jobs and os.path.isfile("category/%s/index.html" % slug) and len(links) < 3:
+                links.append(("/category/%s/" % slug, hub["cp"]._BY_SLUG[slug][1]))
+    for slug, rx in hub["st"]:
+        if rx.search(title):
+            links.append(("/state-jobs/%s/" % slug, slug.replace("-", " ").title() + " Govt Jobs"))
+            break
+    if not links:
+        return page
+    nav = ('<nav class="rel-section hub-links" aria-label="Browse related job pages" style="max-width:900px;margin:12px auto;padding:0 12px">'
+           '<strong>Browse Related:</strong> ' + " | ".join('<a href="%s">%s</a>' % (h, html.escape(t)) for h, t in links) + "</nav>\n")
+    i = page.rfind("</body>")
+    return page[:i] + nav + page[i:]
+
+
 def clean(page, folder, link):
     if NOINDEX_EMPTY_LISTS and 'class="cat-h1"' in page and ">0 records<" in page:
         page = ROBOTS_RE.sub(r"\1noindex,follow\2", page)
@@ -369,6 +415,7 @@ def clean(page, folder, link):
     page = fix_seo(page)
     if folder == "jobs":
         page = old_closed_noindex(page)
+        page = add_hub_links(page)
     page = fill_share_description(page)
     page = drop_empty_ai_markers(page)
     return add_summary(page) if 'class="cat-h1"' in page and folder != "vle" else page

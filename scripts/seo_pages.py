@@ -647,12 +647,40 @@ def page_types(text):
     return {t for t in PAGE_TYPES if t in low}
 
 
+# First word of a two-word phrase ("Admit Card", "Answer Key"): a title must not end on it.
+PHRASE_HEAD_RE = re.compile(r"\s+(?:admit|answer|last|merit|seat|score|cut|walk)\s*$", re.I)
+NEWS_RE = re.compile(r"\b(?:admit card|result|answer key|exam|score|cut ?off|merit|interview|syllabus|counselling)\b", re.I)
+
+
+def fit_title(text, limit=None):
+    """SEO system (2026-12-16): keep a <title> within TITLE_MAX without a broken ending.
+    Drops the site name, then "Recruitment" before the year on result/admit/answer-key pages,
+    then cuts at a word and removes any dangling joiner or phrase head ("... 2026 Admit")."""
+    limit = limit or TITLE_MAX
+    if len(text) <= limit:
+        return text
+    if text.endswith(BRAND):
+        text = text[:-len(BRAND)]
+    if len(text) > limit and NEWS_RE.search(text):
+        text = re.sub(r"\s+Recruitment(?=\s+20\d\d\b)", "", text, 1)
+    if len(text) <= limit:
+        return text
+    text = shorten(text, limit)
+    while " " in text and (DANGLING_RE.search(text) or PHRASE_HEAD_RE.search(text)):
+        text = text.rsplit(" ", 1)[0].rstrip(" ,-–|:(")
+    return text
+
+
+# A cut-off title end: a joiner word / punctuation, or a phrase head (crawler warning + fix trigger).
+CUT_END_RE = re.compile(r"(?:\s+(?:for|and|of|the|to|in|&|&amp;)|\s*[-–—:,(|])\s*$", re.I)
+
+
 def weak_title(bare, heading):
     """A title cut short, ending mid-phrase, or naming another kind of page than the heading."""
     bare = " ".join(bare.split()).rstrip(" |")
     if not bare or not heading:
         return False
-    if DANGLING_RE.search(bare):
+    if DANGLING_RE.search(bare) or PHRASE_HEAD_RE.search(bare):
         return True
     if page_types(heading) and page_types(bare) - page_types(heading):
         return True
@@ -696,11 +724,16 @@ def fix_title(page):
     # Long titles: the site name is the part Google can do without.
     if len(new) > 65 and new.endswith(BRAND):
         new = new[:-len(BRAND)]
+    # SEO system (2026-12-16): hard length limit, cut at a word (no dangling "for"/"&").
+    if len(new) > TITLE_MAX:
+        new = fit_title(new)
     if new == old:
         return page
     return page[:title.start(2)] + html.escape(new, quote=False) + page[title.end(2):]
 
 
+TITLE_MAX = 70   # SEO system: <title> length limit
+DESC_MAX = 160   # SEO system: meta description length limit
 DESC_RE = re.compile(r'(<meta\s+name="description"\s+content=")([^"]*)(")')
 TAIL = "apply links on Top Sarkari Jobs."
 
@@ -714,10 +747,19 @@ def stat(page, label):
 def fix_description(page):
     desc = DESC_RE.search(page)
     h1 = H1_RE.search(page)
+    title = TITLE_RE.search(page)
+    if not desc and h1 and title and 'name="description"' not in page:
+        # SEO system (2026-12-16): missing description is built from the page's own heading
+        text = shorten(plain(h1.group(1)).rstrip(" .-–") + ". Eligibility, last date, fee, selection process and official links.", DESC_MAX)
+        return page[:title.end()] + '\n<meta name="description" content="%s">' % html.escape(text, quote=True) + page[title.end():]
     if not desc or not h1:
         return page
     old = html.unescape(desc.group(2)).strip()
     heading = plain(h1.group(1))
+    # SEO system (2026-12-16): any page, description over the limit is cut at a word.
+    if len(old) > DESC_MAX:
+        cut = shorten(old, DESC_MAX - 1).rstrip(" ,;:") + "."
+        return page[:desc.start(2)] + html.escape(cut, quote=True) + page[desc.end(2):]
     if 'class="detail-h1"' in page:
         if len(old) >= 110 and not old.startswith("The official notification does not"):
             return page
@@ -737,8 +779,26 @@ def fix_description(page):
     return page[:desc.start(2)] + html.escape(new, quote=True) + page[desc.end(2):]
 
 
+EXTRA_H1_RE = re.compile(r"<h1\b([^>]*)>(.*?)</h1>", re.S)
+
+
+def one_h1(page):
+    """SEO system (2026-12-16): a page keeps its first <h1>; later ones become <h2>."""
+    if page.count("<h1") < 2:
+        return page
+    seen = []
+
+    def demote(m):
+        if not seen:
+            seen.append(1)
+            return m.group(0)
+        return "<h2%s>%s</h2>" % (m.group(1), m.group(2))
+    return EXTRA_H1_RE.sub(demote, page)
+
+
 def fix_head(page):
     """hreflang must name the canonical address; every indexable page needs one H1."""
+    page = one_h1(page)
     canon = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', page)
     if canon:
         page = re.sub(r'(<link[^>]*\bhreflang="[^"]*"[^>]*\bhref=")[^"]*(")',
