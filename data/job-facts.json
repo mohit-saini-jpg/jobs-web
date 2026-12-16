@@ -88,6 +88,13 @@
 "pdf": "https://www.aees.gov.in/DOCUMENTS/rv/PGT%20%20TGT%20promotion%20circular%20for%20vacancy%20year%202025.pdf",
 "v": 2
 },
+"aera-director-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='aera.gov.in', port=443): Max retries exceeded with url: /uploads/topics/17972482649877.pdf (Ca",
+"pdf": "https://aera.gov.in/uploads/topics/17972482649877.pdf",
+"tries": 1,
+"v": 2
+},
 "aft-chandigarh-recruitment-2026-apply-offline-for-57-stenographer-deo-and-more-p": {
 "checked": "2026-12-13",
 "error": "HTTPSConnectionPool(host='aft.gov.in', port=443): Max retries exceeded with url: /public/upload_document/1795670671.pdf ",
@@ -657,6 +664,13 @@
 "tries": 3,
 "v": 2
 },
+"amu-assistant-professor-foreign-languages-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='api.amu.ac.in', port=443): Max retries exceeded with url: /storage/file/8012/notice-and-circul",
+"pdf": "https://api.amu.ac.in/storage/file/8012/notice-and-circular/1797318489.pdf",
+"tries": 1,
+"v": 2
+},
 "amu-assistant-professor-ilmul-advia-recruitment-2026-apply-online": {
 "checked": "2026-12-11",
 "error": "HTTPSConnectionPool(host='api.amu.ac.in', port=443): Max retries exceeded with url: /storage/file/8010/notice-and-circul",
@@ -665,10 +679,10 @@
 "v": 2
 },
 "amu-assistant-professor-kulliyat-recruitment-2026-apply-online": {
-"checked": "2026-12-15",
+"checked": "2026-12-16",
 "error": "HTTPSConnectionPool(host='api.amu.ac.in', port=443): Max retries exceeded with url: /storage/file/8010/notice-and-circul",
 "pdf": "https://api.amu.ac.in/storage/file/8010/notice-and-circular/1797233633.pdf",
-"tries": 1,
+"tries": 2,
 "v": 2
 },
 "amu-assistant-professor-public-health-dentistry-recruitment-2026-apply-online": {
@@ -1159,6 +1173,11 @@
 "pdf": "https://cdn.s3waas.gov.in/s3ba2fd310dcaa8781a9a652a31baf3c68/uploads/2026/12/17961241246127.pdf",
 "v": 2
 },
+"atma-recruitment-2026-apply-offline-for-15-block-technology-manager-assistant-te": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s3df877f3865752637daa540ea9cbc474f/uploads/2026/11/17954122349173.pdf",
+"v": 2
+},
 "aud-delhi-recruitment-2026-apply-online-for-6-steno-deputy-registrar-and-more-po": {
 "checked": "2026-12-12",
 "pdf": "https://aud.delhi.gov.in/sites/default/files/2026-11/2026_detailed_advertisement_nts_2.pdf",
@@ -1263,10 +1282,10 @@
 "v": 2
 },
 "bcas-recruitment-2026-apply-offline-for-35-aviation-security-officer-dispatch-ri": {
-"checked": "2026-12-15",
+"checked": "2026-12-16",
 "error": "HTTPSConnectionPool(host='vacancy.dopt.gov.in', port=443): Max retries exceeded with url: /Uploads/cicvilqR1Sm.pdf (Caus",
 "pdf": "https://vacancy.dopt.gov.in/Uploads/cicvilqR1Sm.pdf",
-"tries": 1,
+"tries": 2,
 "v": 2
 },
 "bdo-canning-ii-development-block-asha-recruitment-2026-apply-offline-for-26-post": {
@@ -1424,10 +1443,10 @@
 "v": 2
 },
 "blw-recruitment-2026-apply-offline-for-16-staff-nurse-pharmacist-and-more-posts": {
-"checked": "2026-12-15",
+"checked": "2026-12-16",
 "error": "HTTPSConnectionPool(host='blw.indianrailways.gov.in', port=443): Max retries exceeded with url: /admin/cms/downloadCmsDo",
 "pdf": "https://blw.indianrailways.gov.in/admin/cms/downloadCmsDoc?path=/opt/mount/pu/blw/department/Features/1797250529122Para-Medical_Notification.pdf",
-"tries": 1,
+"tries": 2,
 "v": 2
 },
 "bmc-recruitment-2026-apply-offline-for-19-medical-officer-gynaecologist-and-more": {
@@ -1777,6 +1796,11 @@
 "pdf": "https://cdn.s3waas.gov.in/s302522a2b2726fb0a03bb19f2d8d9524d/uploads/2026/12/17968927534572.pdf",
 "v": 2
 },
+"cdpo-bani-recruitment-2026-apply-offline-for-4-sangini-sahayika-posts": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s3eb163727917cbba1eea208541a643e74/uploads/2026/12/17967254992344.pdf",
+"v": 2
+},
 "cdpo-basohli-recruitment-2026-apply-offline-for-8-anganwadi-worker-anganwadi-hel": {
 "checked": "2026-12-13",
 "pdf": "https://cdn.s3waas.gov.in/s3eb163727917cbba1eea208541a643e74/uploads/2026/12/17970725381683.pdf",
@@ -1807,9 +1831,19 @@
 "pdf": "https://cdn.s3waas.gov.in/s3884d247c6f65a96a7da4d1105d584ddd/uploads/2026/12/17969705016934.pdf",
 "v": 2
 },
+"cdpo-pulwama-sahayikas-recruitment-2026-apply-offline-for-7-posts": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s3c75b6f114c23a4d7ea11331e7c00e73c/uploads/2026/12/17966375465716.pdf",
+"v": 2
+},
 "cdpo-pulwama-sangini-recruitment-2026-apply-offline": {
 "checked": "2026-12-10",
 "pdf": "https://cdn.s3waas.gov.in/s3c75b6f114c23a4d7ea11331e7c00e73c/uploads/2026/12/17966374114327.pdf",
+"v": 2
+},
+"cdpo-recruitment-2026-apply-offline-for-5-sanginis-sahayikas-posts": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s31141938ba2c2b13f5505d7c424ebae5f/uploads/2026/12/17969777664228.pdf",
 "v": 2
 },
 "cdpo-sangini-recruitment-2026-apply-offline": {
@@ -2018,6 +2052,11 @@
 "pdf": "https://cdn.s3waas.gov.in/s300ec53c4682d36f5c4359f4ae7bd7ba1/uploads/2026/12/17969004431750.pdf",
 "v": 2
 },
+"cluj-faculty-recruitment-2026-apply-online-for-14-professor-associate-professor": {
+"checked": "2026-12-16",
+"pdf": "https://clujammu.ac.in/v1/notificationupload/119337423_Re-Advertisement%20Notice%20for%20the%20posts%20of%20Professors,%20Associate%20Professors%20and%20Assistant%20Professors.pdf",
+"v": 2
+},
 "cmd-recruitment-2026-apply-online-for-3-management-trainee-project-trainee-posts": {
 "checked": "2026-12-11",
 "pdf": "https://cmd.kerala.gov.in/wp-content/uploads/2026/12/Management-Trainee-Project-Trainee-Notification-Final.pdf",
@@ -2107,6 +2146,11 @@
 "pdf": "https://kalahandi.odisha.gov.in/sites/default/files/2026-12/Advertisement%20for%20engagement%20of%20Guest%20Teachers.pdf",
 "v": 2
 },
+"collector-district-magistrate-khammam-district-road-safety-coordinator-recruitme": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s31c383cd30b7c298ab50293adfecb7b18/uploads/2026/12/17973276201289.pdf",
+"v": 2
+},
 "collector-office-ahmedabad-recruitment-2026-apply-offline-for-20-additional-publ": {
 "checked": "2026-12-11",
 "pdf": "https://cdn.s3waas.gov.in/s34558dbb6f6f8bb2e16d03b85bde76e2c/uploads/2026/12/17968152298090.pdf",
@@ -2172,6 +2216,13 @@
 "conservator-of-forest-plantation-research-evaluation-jharkhand-senior-research-f": {
 "checked": "2026-12-10",
 "pdf": "https://forest.jharkhand.gov.in/admin/deptorders/departmental-orders_290.pdf",
+"v": 2
+},
+"copa-deputy-chief-mechanical-engineer-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='cochinport.gov.in', port=443): Max retries exceeded with url: /uploads/tenders_attachments/car",
+"pdf": "https://cochinport.gov.in/uploads/tenders_attachments/career_1220_1797327658_655.pdf",
+"tries": 1,
 "v": 2
 },
 "copa-dy-chief-engineer-recruitment-2027-apply-offline": {
@@ -2259,6 +2310,13 @@
 "error": "HTTPSConnectionPool(host='csb.gov.in', port=443): Max retries exceeded with url: /sites/default/files/2026-12/Advertisem",
 "pdf": "https://csb.gov.in/sites/default/files/2026-12/Advertisement%20of%20JRF.pdf",
 "tries": 3,
+"v": 2
+},
+"csd-deputy-general-manager-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='vacancy.dopt.gov.in', port=443): Max retries exceeded with url: /Uploads/defense-compressedPLe",
+"pdf": "https://vacancy.dopt.gov.in/Uploads/defense-compressedPLezP.pdf",
+"tries": 1,
 "v": 2
 },
 "csir-cbri-multi-tasking-staff-recruitment-2026-apply-online": {
@@ -2420,6 +2478,13 @@
 "error": "HTTPSConnectionPool(host='www.hillagric.ac.in', port=443): Max retries exceeded with url: /info/jobs_advt/2026/2026-12-0",
 "pdf": "https://www.hillagric.ac.in/info/jobs_advt/2026/2026-12-04-Felloship%20Notice%20Entomology.pdf",
 "tries": 3,
+"v": 2
+},
+"cskhpkv-vice-chancellor-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='www.hillagric.ac.in', port=443): Max retries exceeded with url: /aboutus/registrar/pdf/2026/Re",
+"pdf": "https://www.hillagric.ac.in/aboutus/registrar/pdf/2026/Rectt/2026-12-15-VC%20ADV-41379-41478-15.12.2026.pdf",
+"tries": 1,
 "v": 2
 },
 "cskhpkv-young-professional-ii-recruitment-2026-apply-offline": {
@@ -2731,6 +2796,11 @@
 "department-of-commerce-csez-development-commissioner-recruitment-2026-apply-offl": {
 "checked": "2026-12-11",
 "pdf": "https://seepz.gov.in/uploads/17961264356b0eb6e359e48_Vacancy%20Circular%20dated%2020.11.2026.pdf",
+"v": 2
+},
+"department-of-consumer-affairs-director-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://consumeraffairs.gov.in/public/upload/admin/cmsfiles/circulars/Vaxancy_Circular_IILM_15122026_2026-12-15_16-01-20.pdf",
 "v": 2
 },
 "department-of-official-language-administrative-officer-recruitment-2027-apply-of": {
@@ -3091,6 +3161,11 @@
 "pdf": "https://cdn.s3waas.gov.in/s3ce78d1da254c0843eb23951ae077ff5f/uploads/2026/12/17969855566610.pdf",
 "v": 2
 },
+"district-magistrate-office-aligarh-recruitment-2026-apply-offline-for-3-district": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s38f85517967795eeef66c225f7883bdcb/uploads/2026/12/17973164841186.pdf",
+"v": 2
+},
 "district-magistrate-office-ballia-recruitment-2026-apply-offline-for-44-panchaya": {
 "checked": "2026-12-09",
 "pdf": "https://cdn.s3waas.gov.in/s32b44928ae11fb9384c4cf38708677c48/uploads/2026/12/17967290644016.pdf",
@@ -3304,6 +3379,11 @@
 "tries": 3,
 "v": 2
 },
+"dmu-deputy-registrar-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://dmu.ac.in/storage/pdfs/fHWhnCo6VE4JlLoWqqyEqPfV8FyZgdUr2iRVPiVF.pdf",
+"v": 2
+},
 "dmu-recruitment-2026-apply-offline-for-29-professor-assistant-professor-posts": {
 "address": {
 "city": "Imphal",
@@ -3312,6 +3392,11 @@
 },
 "checked": "2026-12-12",
 "pdf": "https://dmu.ac.in/storage/pdfs/mnoZHTRiG3u8wWQrRCP5SaymHeICvM9X5To35ls4.pdf",
+"v": 2
+},
+"dmu-recruitment-2026-apply-offline-for-46-ldc-laboratory-assistant-and-more-post": {
+"checked": "2026-12-16",
+"pdf": "https://dmu.ac.in/storage/pdfs/cpTDdUoPbgwaxB3TagcUv3ThTUrD0jhCPaOpZIMd.pdf",
 "v": 2
 },
 "dnhdd-samagra-shiksha-teacher-recruitment-2026-apply-offline-for-221-primary-sch": {
@@ -3611,6 +3696,11 @@
 "tries": 3,
 "v": 2
 },
+"dtc-chief-medical-officer-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://dtc.delhi.gov.in/sites/default/files/DTC/circulars-orders/recruitment.pdf",
+"v": 2
+},
 "du-non-teaching-recruitment-2026-apply-online-for-112-technical-assistant-and": {
 "checked": "2026-12-08",
 "pdf": "https://www.du.ac.in/uploads/new-web/02122026-4Advt.%20328%20Scheme%20of%20Examination.pdf",
@@ -3630,6 +3720,17 @@
 "duk-recruitment-2026-apply-online-for-2-placement-officer-admissions-and-outreac": {
 "checked": "2026-12-08",
 "pdf": "https://duk.ac.in/data/2026/12/Notification-KUDSIT-568-AD_AIII-2026.pdf"
+},
+"durgapur-sdo-asha-recruitment-2026-apply-offline-for-9-posts": {
+"address": {
+"city": "DURGAPUR",
+"pin": "713216",
+"state": "PASCHIM BARDHAMAN",
+"street": "OFFICE OF THE SUB DIVISIONAL MAGISTRATE, DURGAPUR, CITY CENTRE, DISTRICT- PASCHIM BARDHAMAN, PIN-713216"
+},
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s332bb90e8976aab5298d5da10fe66f21d/uploads/2026/12/17972423647778.pdf",
+"v": 2
 },
 "dusib-recruitment-2026-apply-offline-for-42-chief-engineer-superintending-engine": {
 "checked": "2026-12-08",
@@ -3696,6 +3797,11 @@
 "echs-uttarakhand-recruitment-2026-apply-offline-for-33-driver-peon-and-more-post": {
 "checked": "2026-12-15",
 "pdf": "https://www.echs.gov.in/assets/advertisement/Advt%20of%20joshimath.pdf",
+"v": 2
+},
+"eflu-guest-faculty-in-chinese-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"pdf": "https://efluniversity.ac.in/uploads/notices/Local_Notification_for_Guest_Faculty_Online_Interview_in_Chinese_c68d461208fb05b8.pdf",
 "v": 2
 },
 "embassy-of-india-marketing-assistant-commercial-wing-recruitment-2026-apply-onli": {
@@ -3848,6 +3954,11 @@
 "checked": "2026-12-08",
 "pdf": "https://www.gbpuat.ac.in/employments/Form21_Advertisement_PA_Project.pdf"
 },
+"gbpuat-project-assistant-entomology-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://www.gbpuat.ac.in/employments/adv2-9-12-26.pdf",
+"v": 2
+},
 "gbpuat-project-assistant-recruitment-2026-apply-offline": {
 "checked": "2026-12-09",
 "pdf": "https://www.gbpuat.ac.in/employments/adv-7-12-26.pdf",
@@ -3866,6 +3977,11 @@
 },
 "checked": "2026-12-08",
 "pdf": "https://www.gbpuat.ac.in/employments/RF%20VS.pdf",
+"v": 2
+},
+"gbu-assistant-professor-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"pdf": "https://www.gbu.ac.in/Content/gbudata/jobs/Updated%20Advt-Walk-In-SoBT.pdf",
 "v": 2
 },
 "gbu-junior-research-fellow-microbial-bioengineering-and-biomaterials-laboratory": {
@@ -3940,6 +4056,11 @@
 "pdf": "https://mdu.ac.in/UpFiles/UpPdfFiles/2026/Dec/4_12-12-2026_17-31-00_Avertisement.pdf",
 "v": 2
 },
+"ggsipu-faculty-recruitment-2026-apply-online-for-3-professor-associate-assistant": {
+"checked": "2026-12-16",
+"pdf": "https://www.ipu.ac.in/Pubinfo2027/nt151226175926_65a5dc5647b67cce.pdf",
+"v": 2
+},
 "gipe-research-associate-recruitment-2026-apply-online": {
 "address": {
 "city": "PUNE",
@@ -3964,6 +4085,13 @@
 "pdf": "https://gbpant.delhi.gov.in/sites/default/files/gbpant/circulars-orders/adobe_scan_11_dec_2026.pdf",
 "v": 2
 },
+"gmc-doda-faculty-recruitment-2026-apply-online-for-40-professor-associate-profes": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='gmcdoda.jk.gov.in', port=443): Max retries exceeded with url: /pdf/xcuiyt.pdf (Caused by Conne",
+"pdf": "https://gmcdoda.jk.gov.in/pdf/xcuiyt.pdf",
+"tries": 1,
+"v": 2
+},
 "gmc-patiala-house-surgeon-recruitment-2026-apply-offline-for-20-posts": {
 "checked": "2026-12-09",
 "pdf": "https://gmcpatiala.edu.in/wp-content/uploads/2026/12/Regarding-Selection-of-House-Surgeons.pdf",
@@ -3972,6 +4100,20 @@
 "gmc-senior-resident-recruitment-2026-apply-online-for-49-posts": {
 "checked": "2026-12-13",
 "pdf": "https://www.gmc.edu.in/_files/ugd/9090ab_a5e5ab82dc884b13b5482d9399ae026a.pdf",
+"v": 2
+},
+"gmc-thiruvananthapuram-project-research-scientist-i-senior-software-engineer-r": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='tmc.kerala.gov.in', port=443): Max retries exceeded with url: /uploads/forms/5163_20261215_100",
+"pdf": "https://tmc.kerala.gov.in/uploads/forms/5163_20261215_100314.pdf",
+"tries": 1,
+"v": 2
+},
+"gmc-thiruvananthapuram-project-research-scientist-ii-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='tmc.kerala.gov.in', port=443): Max retries exceeded with url: /uploads/forms/5163%20-%202_2026",
+"pdf": "https://tmc.kerala.gov.in/uploads/forms/5163%20-%202_20261215_100439.pdf",
+"tries": 1,
 "v": 2
 },
 "gmch-chandigarh-child-psychologist-recruitment-2026-apply-offline": {
@@ -4091,6 +4233,17 @@
 "health-department-diu-recruitment-2026-walkin-for-8-radiographer-x-ray-technicia": {
 "checked": "2026-12-15",
 "pdf": "https://cdn.s3waas.gov.in/s3beb22fb694d513edcf5533cf006dfeae/uploads/2026/12/17972373972916.pdf",
+"v": 2
+},
+"hgcd-recruitment-2026-apply-offline-for-176-home-guard-volunteer-marine-home-gua": {
+"address": {
+"city": "Panaji",
+"pin": "403001",
+"state": "Goa",
+"street": "Goa Reserve Police Camp, Altinho, Panaji – Goa"
+},
+"checked": "2026-12-16",
+"pdf": "https://www.goa.gov.in/wp-content/uploads/2026/11/HomeGuardAndCivilDefenceOrganization18112027Adv.pdf",
 "v": 2
 },
 "himtu-vice-chancellor-recruitment-2026-apply-offline": {
@@ -4696,6 +4849,13 @@
 "tries": 3,
 "v": 2
 },
+"iifm-recruitment-2026-apply-offline-for-9-assistant-assistant-manager-and-more-p": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='iifm.ac.in', port=443): Max retries exceeded with url: /uploads/files/ADVTDEPU.pdf (Caused by ",
+"pdf": "https://iifm.ac.in/uploads/files/ADVTDEPU.pdf",
+"tries": 1,
+"v": 2
+},
 "iift-accounts-officer-recruitment-2026-apply-offline": {
 "address": {
 "city": "New Delhi",
@@ -4874,6 +5034,13 @@
 "error": "HTTPSConnectionPool(host='www.iiitnr.ac.in', port=443): Max retries exceeded with url: /sites/default/files/employment_d",
 "pdf": "https://www.iiitnr.ac.in/sites/default/files/employment_documents/RECRUITMENT%20ADVERTISEMENT%20NOV%202026.pdf",
 "tries": 3,
+"v": 2
+},
+"iiit-pune-assistant-professor-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='iiitp.ac.in', port=443): Max retries exceeded with url: /careers-documents/01.12.2026%20%20ASS",
+"pdf": "https://iiitp.ac.in/careers-documents/01.12.2026%20%20ASSISTANT%20PROFESSOR%20TEMPORARY.docx.pdf",
+"tries": 1,
 "v": 2
 },
 "iiit-pune-recruitment-2026-apply-online-for-3-npdf-senior-research-fellow-posts": {
@@ -5317,6 +5484,13 @@
 "iit-delhi-project-associate-i-recruitment-2026-apply-online": {
 "checked": "2026-12-12",
 "pdf": "https://ird.iitd.ac.in/api/uploadsProjectPositions/project_position_1796193323674_v6iw361-31be29e4.pdf",
+"v": 2
+},
+"iit-delhi-project-attendant-centre-for-biomedical-engineering-recruitment-2026-a": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='ird.iitd.ac.in', port=443): Max retries exceeded with url: /api/uploadsProjectPositions/projec",
+"pdf": "https://ird.iitd.ac.in/api/uploadsProjectPositions/project_position_1797319146278_6et81pt-0ffd8235.pdf",
+"tries": 1,
 "v": 2
 },
 "iit-delhi-recruitment-2026-apply-online-for-10-project-scientist-project-manager": {
@@ -6202,6 +6376,21 @@
 "pdf": "https://cdnbbsr.s3waas.gov.in/s395192c98732387165bf8e396c0f2dad2/uploads/2026/11/202611231758560871.pdf",
 "v": 2
 },
+"jerc-principal-private-secretary-recruitment-2027-apply-online": {
+"address": {
+"city": "Gurugram",
+"pin": "122015",
+"state": "Haryana",
+"street": "3rd and 4th Floor, Plot No, 55-56, Udyog Vihar, Phase-IV, Sector-18"
+},
+"checked": "2026-12-16",
+"pdf": "https://jercuts.gov.in/wp-content/uploads/2026/10/final-website-pps_merged.pdf",
+"salary": [
+6600,
+6600
+],
+"v": 2
+},
 "jharkhand-finance-department-recruitment-2026-apply-online-for-2-program-directo": {
 "checked": "2026-12-14",
 "error": "HTTPSConnectionPool(host='finance.jharkhand.gov.in', port=443): Read timed out. (read timeout=30)",
@@ -6507,6 +6696,18 @@
 "tries": 3,
 "v": 2
 },
+"kasaragod-district-court-confidential-assistant-grade-ii-recruitment-2026-apply": {
+"checked": "2026-12-16",
+"pdf": "https://cdnbbsr.s3waas.gov.in/s3ec037a430339c10c642c4b2251756fd1/uploads/2026/12/2026121573.pdf",
+"v": 2
+},
+"kav-recruitment-2026-apply-online-for-2-assistant-professor-lecturer-posts": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='kav.ac.in', port=443): Max retries exceeded with url: /kav_uploads/news/072015.pdf (Caused by ",
+"pdf": "https://kav.ac.in/kav_uploads/news/072015.pdf",
+"tries": 1,
+"v": 2
+},
 "kbc-nmu-research-associate-recruitment-2026-apply-online": {
 "checked": "2026-12-11",
 "pdf": "https://nmu.ac.in/portals/0/Job%20Openings/Advt%20RAssociate.pdf",
@@ -6642,6 +6843,11 @@
 ],
 "v": 2
 },
+"keshav-mahavidyalaya-counsellor-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"pdf": "https://www.du.ac.in/uploads/new-web/12122026-KMV_Advt.%20of%20Counsellor.pdf",
+"v": 2
+},
 "kesnik-finishing-school-for-skill-improvement-recruitment-2026-apply-offline": {
 "checked": "2026-12-09",
 "pdf": "https://statenirmithi.kerala.gov.in/wp-content/uploads/2026/12/Site-Finishing-School.pdf",
@@ -6692,6 +6898,18 @@
 "pdf": "https://kmclu.ac.in/public/media/files/181600Advertisement%20of%20assistant%20professor,%202378%2011-Dec-2026%2017-37-00.pdf",
 "v": 2
 },
+"kmscl-recruitment-2026-apply-online-for-108-deo-pharmacist-and-more-posts": {
+"checked": "2026-12-16",
+"error": "Stream has ended unexpectedly",
+"pdf": "https://cmd.kerala.gov.in/wp-content/uploads/2026/12/KMSCL-Recruitment-Notification-Final.pdf",
+"tries": 1,
+"v": 2
+},
+"knc-assistant-professor-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"pdf": "https://www.du.ac.in/uploads/new-web/09122026_Advertisement-Guest-Mathematics.pdf",
+"v": 2
+},
 "kozhikode-district-court-computer-assistanttypist-recruitment-2026-apply-offline": {
 "checked": "2026-12-09",
 "pdf": "https://cdnbbsr.s3waas.gov.in/s3ec020e1ebad68af7f0ae4830b7ac92bc/uploads/2026/12/2026120980.pdf",
@@ -6699,6 +6917,11 @@
 },
 "kpesrb-assistant-manager-recruitment-2026-apply-online": {
 "checked": "2026-12-11",
+"pdf": "https://kpesrb.kerala.gov.in/wp-content/uploads/2026/11/042-2026-Assistant-Manager-Keltron-Marketing-Office-Mumbai-Kerala-State-Electronics-Development-Corporation-Limited.pdf",
+"v": 2
+},
+"kpesrb-assistant-manager-recruitment-2026-apply-online-keltron-marketing-office": {
+"checked": "2026-12-16",
 "pdf": "https://kpesrb.kerala.gov.in/wp-content/uploads/2026/11/042-2026-Assistant-Manager-Keltron-Marketing-Office-Mumbai-Kerala-State-Electronics-Development-Corporation-Limited.pdf",
 "v": 2
 },
@@ -6801,9 +7024,29 @@
 "tries": 3,
 "v": 2
 },
+"kufos-curator-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"pdf": "https://kufos.ac.in/wp-content/uploads/2026/12/Notification-with-Application-form-13.pdf",
+"v": 2
+},
 "kufos-guest-faculty-recruitment-2026-apply-offline": {
 "checked": "2026-12-12",
 "pdf": "https://kufos.ac.in/wp-content/uploads/2026/11/Notification-with-Application-form-13.pdf",
+"v": 2
+},
+"kufos-research-fellow-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"pdf": "https://kufos.ac.in/wp-content/uploads/2026/12/Notification-with-Application-1.pdf",
+"v": 2
+},
+"kv-gunupur-tgt-recruitment-2026-walk-in": {
+"checked": "2026-12-16",
+"pdf": "https://cdnbbsr.s3waas.gov.in/s3kv062ff646b97f46bee3cf5f697bea7d/uploads/2026/12/2026121587.pdf",
+"v": 2
+},
+"kv-vfj-jabalpur-recruitment-2026-walkin-for-2-tgt-english-tgt-social-science-and": {
+"checked": "2026-12-16",
+"pdf": "https://cdnbbsr.s3waas.gov.in/s3kv02e077c7ddfefcf86f844278f15ebb/uploads/2026/12/2026121596.pdf",
 "v": 2
 },
 "kvafsu-laboratory-technician-recruitment-2026-walkin": {
@@ -6838,6 +7081,11 @@
 "lbsh-senior-resident-anesthesia-recruitment-2026-walkin": {
 "checked": "2026-12-09",
 "pdf": "https://health.delhi.gov.in/sites/default/files/Health/circulars-orders/wlbsh_10.pdf",
+"v": 2
+},
+"lbsnsu-part-time-music-instructor-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://slbsrsv.ac.in/sites/default/files/%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%A4%20%E0%A4%97%E0%A4%BE%E0%A4%AF%E0%A4%A8%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%95_0.pdf",
 "v": 2
 },
 "ldcl-trainee-recruitment-2026-apply-offline": {
@@ -6887,6 +7135,11 @@
 "pdf": "https://mjp.maharashtra.gov.in/wp-content/uploads/2026/12/DocScanner-08-Dec-2026-10-53-am-1.pdf",
 "v": 2
 },
+"mahila-mahavidyalaya-karad-lecturer-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"pdf": "https://www.unishivaji.ac.in/uploads/recruitment/2026/Dec/07-Dec/Karad.pdf",
+"v": 2
+},
 "maids-project-research-scientist-i-recruitment-2026-apply-offline": {
 "address": {
 "city": "New Delhi",
@@ -6902,6 +7155,16 @@
 "pdf": "https://maids.delhi.gov.in/sites/default/files/maids/circulars-orders/recruitment_of_project_research_scientist-ii_medical).pdf",
 "v": 2
 },
+"maitreyi-college-guest-faculty-recruitment-2026-apply-online": {
+"address": {
+"city": "NEW DELHI",
+"pin": "110021",
+"street": "MAITREYI COLLEGE"
+},
+"checked": "2026-12-16",
+"pdf": "https://www.du.ac.in/uploads/new-web/15122026-maitreyi-Guest-Zoology-1.pdf",
+"v": 2
+},
 "malkangiri-municipal-council-jalasathi-recruitment-2026-apply-offline": {
 "checked": "2026-12-08",
 "pdf": "https://malkangiri.odisha.gov.in/sites/default/files/2026-12/6193.pdf",
@@ -6910,6 +7173,11 @@
 "mamc-recruitment-2026-apply-online-for-10-deo-mts-and-more-posts": {
 "checked": "2026-12-08",
 "pdf": "https://mamc.delhi.gov.in/sites/default/files/mamc/circulars-orders/irdl.pdf",
+"v": 2
+},
+"mamc-senior-resident-pharmacology-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"pdf": "https://mamc.delhi.gov.in/sites/default/files/mamc/circulars-orders/926_0001.pdf",
 "v": 2
 },
 "manipur-police-recruitment-2026-2698-constable-si-and-other-posts": {
@@ -6977,6 +7245,20 @@
 "pdf": "https://mumbaiport.gov.in/WriteReadData/RTF1984/1795160254.pdf",
 "v": 2
 },
+"mbpa-senior-associate-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"error": "Stream has ended unexpectedly",
+"pdf": "https://mumbaiport.gov.in/WriteReadData/RTF1984/1796354750.pdf",
+"tries": 1,
+"v": 2
+},
+"mca-recruitment-2026-apply-online-for-18-judicial-member-technical-member-posts": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='vacancy.dopt.gov.in', port=443): Max retries exceeded with url: /Uploads/CORPORATEF15DU.pdf (C",
+"pdf": "https://vacancy.dopt.gov.in/Uploads/CORPORATEF15DU.pdf",
+"tries": 1,
+"v": 2
+},
 "mcd-kasturba-hospital-junior-resident-recruitment-2026-walkin": {
 "checked": "2026-12-09",
 "pdf": "https://mcdonline.nic.in/portal/downloadFile/walk_in_interview_for_the_post_of_junior_residents_for_a_period_of_six_months_extendadle_further_for_six_months_in_kh_mcd_2612070513321232.pdf",
@@ -7039,6 +7321,15 @@
 "pdf": "https://mdu.ac.in/UpFiles/UpPdfFiles/2026/Dec/4_12-03-2026_13-11-16_Advertisement%20(2).pdf",
 "v": 2
 },
+"mdu-rohtak-recruitment-2026-walkin-for-13-prt-tgt-mathematics-and-more-posts": {
+"checked": "2026-12-16",
+"pdf": "https://mdu.ac.in/UpFiles/UpPdfFiles/2026/Dec/4_12-03-2026_15-54-13_UCS_Teachers_Adv.2026.pdf",
+"salary": [
+20000,
+25000
+],
+"v": 2
+},
 "mea-consultant-in-cccs-recruitment-2026-apply-offline": {
 "address": {
 "city": "New Delhi",
@@ -7063,6 +7354,11 @@
 "merb-recruitment-2026-apply-online-for-9-assistant-professorlecturer-in-khasi-an": {
 "checked": "2026-12-11",
 "pdf": "https://megeducation.gov.in/edu_dept/notices_and_circulars/2026/KHASI%20&%20GARO%20MERB%20Advertisement.pdf",
+"v": 2
+},
+"merc-electricity-ombudsman-recruitment-2027-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://merc.gov.in/wp-content/uploads/2026/12/Advt.-English.pdf",
 "v": 2
 },
 "mgcub-recruitment-2026-walkin-for-5-assistant-professor-part-time-faculty-posts": {
@@ -7131,6 +7427,11 @@
 "mgu-care-work-for-differently-abled-students-recruitment-2026-apply-offline": {
 "checked": "2026-12-11",
 "pdf": "https://www.mgu.ac.in/uploads/2026/12/notification-aaya.pdf?x70356=",
+"v": 2
+},
+"mgu-instrument-technician-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"pdf": "https://www.mgu.ac.in/uploads/2026/12/61272-AD_A5-1-2021-_-_-_5-3.pdf?x60927=",
 "v": 2
 },
 "mgug-bronchoscopy-technician-recruitment-2026-apply-online": {
@@ -7215,6 +7516,17 @@
 "minority-welfare-department-recruitment-2026-apply-offline-for-30-secondary-teac": {
 "checked": "2026-12-08",
 "pdf": "https://cdn.s3waas.gov.in/s3b5b41fac0361d157d9673ecb926af5ae/uploads/2026/12/17963712337444.pdf",
+"v": 2
+},
+"mmmut-junior-research-assistant-electronics-communication-engineering-recruitmen": {
+"address": {
+"city": "Gorakhpur",
+"pin": "273010",
+"state": "Uttar Pradesh",
+"street": "Madan Mohan Malaviya University of Technology"
+},
+"checked": "2026-12-16",
+"pdf": "https://www.mmmut.ac.in/News_content/03014advertisment_11282026.pdf",
 "v": 2
 },
 "mmmut-junior-research-fellow-recruitment-2026-apply-online": {
@@ -7307,6 +7619,11 @@
 "pdf": "https://moef.gov.in/storage/tender/1795004025.pdf",
 "v": 2
 },
+"mohfw-director-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"pdf": "https://nti.gov.in/wp-content/uploads/2026/10/9051e0f89d771f330b3e7c9f6339aa2a.pdf",
+"v": 2
+},
 "moil-advisor-recruitment-2026-apply-offline": {
 "address": {
 "city": "NAGPUR",
@@ -7351,6 +7668,11 @@
 "pdf": "https://mpkv.ac.in/Uploads/AKMU/20261126_092630_a97ff38ed21ddd1849b0ea7e17e50990.pdf",
 "v": 2
 },
+"mpkv-recruitment-2026-apply-offline-for-5-junior-clerk-peon-and-more-posts": {
+"checked": "2026-12-16",
+"pdf": "https://mpkv.ac.in/Uploads/AKMU/20261215_153317_a4fc321336e772c1a5e6f59241ad524f.pdf",
+"v": 2
+},
 "mplun-recruitment-2026-apply-offline-for-10-assistant-peon-posts": {
 "checked": "2026-12-14",
 "error": "HTTPSConnectionPool(host='mplun.mpmsme.gov.in', port=443): Max retries exceeded with url: /uploads/files/Class-3%20and%2",
@@ -7393,6 +7715,13 @@
 "tries": 3,
 "v": 2
 },
+"mrvc-general-manager-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='mrvc.indianrailways.gov.in', port=443): Max retries exceeded with url: /uploads/GM%20ST%20Noti",
+"pdf": "https://mrvc.indianrailways.gov.in/uploads/GM%20ST%20Notification%2019_11_2026.pdf",
+"tries": 1,
+"v": 2
+},
 "mrvc-project-engineer-recruitment-2026-apply-online-for-6-posts": {
 "checked": "2026-12-14",
 "error": "HTTPSConnectionPool(host='mrvc.indianrailways.gov.in', port=443): Max retries exceeded with url: /uploads/SKM_C226i26112",
@@ -7415,6 +7744,11 @@
 "msrtsc-recruitment-2026-apply-offline-for-retired-group-a-group-b-officer-posts": {
 "checked": "2026-12-09",
 "pdf": "https://maharashtra.gov.in/Site/Upload/PDF/Recruitment-Retired-Officers09-12-2026.pdf",
+"v": 2
+},
+"mswwda-executive-engineer-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://megsoil.gov.in/notice/2026-12-14-MSWWDA-ADB-14-84-727Megh%20soil%20advt.pdf",
 "v": 2
 },
 "mtda-recruitment-2026-apply-offline-for-5-mts-administrative-accounts-officer-an": {
@@ -7452,6 +7786,13 @@
 "mumbai-port-authority-specialist-recruitment-2026-apply-online": {
 "checked": "2026-12-08",
 "pdf": "https://mumbaiport.gov.in/WriteReadData/RTF1984/1796216162.pdf"
+},
+"murshidabad-university-guest-teacher-chemistry-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"error": "403 Client Error: Forbidden for url: https://www.msduniv.ac.in/Notice/f959b24d2ea74d24acd2e013aece5160.pdf",
+"pdf": "https://www.msduniv.ac.in/Notice/f959b24d2ea74d24acd2e013aece5160.pdf",
+"tries": 1,
+"v": 2
 },
 "mvh-junior-resident-mbbs-recruitment-2026-walk-in-for-6-posts": {
 "checked": "2026-12-08",
@@ -7525,6 +7866,16 @@
 "pdf": "https://www.nam.kerala.gov.in/images/careers/1796197028142.pdf",
 "v": 2
 },
+"nam-recruitment-2026-walkin-for-6-deo-state-program-manager-and-more-posts": {
+"checked": "2026-12-16",
+"pdf": "https://cdnbbsr.s3waas.gov.in/s3f3ac63c91272f19ce97c7397825cc15f/uploads/2026/12/20261215261068882.pdf",
+"v": 2
+},
+"namo-hospital-daman-medical-officer-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://cdnbbsr.s3waas.gov.in/s371e09b16e21f7b6919bbfc43f6a5b2f0/uploads/2026/12/202612081971515459.pdf",
+"v": 2
+},
 "national-security-guard-recruitment-2026-apply-offline-for-2-stenographer-ldc-po": {
 "checked": "2026-12-11",
 "error": "HTTPSConnectionPool(host='nsg.mha.gov.in', port=443): Max retries exceeded with url: /resources/uploads/PageContentPdf/1",
@@ -7559,6 +7910,13 @@
 "ncb-assistant-director-recruitment-2027-apply-offline": {
 "checked": "2026-12-09",
 "pdf": "https://csharyana.gov.in/wp-content/uploads/2026/11/Assistant-Director-Cyber.pdf",
+"v": 2
+},
+"ncb-deputy-director-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='home.wb.gov.in', port=443): Max retries exceeded with url: /public/uploads/notices/2026/notice",
+"pdf": "https://home.wb.gov.in/public/uploads/notices/2026/notice_108_20261215.pdf",
+"tries": 1,
 "v": 2
 },
 "nccs-intern-recruitment-2026-apply-online": {
@@ -7654,6 +8012,11 @@
 "checked": "2026-12-08",
 "pdf": "https://cdnbbsr.s3waas.gov.in/s33de568f8597b94bda53149c7d7f5958c/uploads/2026/12/202612021560211873.pdf"
 },
+"ncpul-principal-publication-officer-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://urducouncil.nic.in/sites/default/files/Career/INSTRUCTIONS_PPO.pdf",
+"v": 2
+},
 "ncrb-joint-assistant-director-recruitment-2027-apply-offline": {
 "checked": "2026-12-08",
 "pdf": "https://www.ncrb.mha.gov.in/uploads/files/1JAD-NCRB18112026.pdf",
@@ -7662,6 +8025,11 @@
 "ncrl-senior-research-fellow-recruitment-2026-apply-online": {
 "checked": "2026-12-12",
 "pdf": "https://www.iiitb.ac.in/includefiles/userfiles/files/SRF_networking_Cybersecurity(1).pdf",
+"v": 2
+},
+"ncrl-srf-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"pdf": "https://www.iiitb.ac.in/includefiles/userfiles/files/srf_iot_Nov2026_ver2.pdf",
 "v": 2
 },
 "ncsc-recruitment-2026-apply-offline-for-11-law-officer-research-officer-and-more": {
@@ -7697,6 +8065,13 @@
 "error": "HTTPSConnectionPool(host='gad.cg.gov.in', port=443): Max retries exceeded with url: /statecirculars/Criculars/Scan-file-",
 "pdf": "https://gad.cg.gov.in/statecirculars/Criculars/Scan-file-2000-2002/year2026/202600514_001.pdf",
 "tries": 3,
+"v": 2
+},
+"ncst-research-officer-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='ncst.gov.in', port=443): Max retries exceeded with url: /uploads-dev/recruitment/Filling_up_th",
+"pdf": "https://ncst.gov.in/uploads-dev/recruitment/Filling_up_the_post_of_RO_in_NCST_by_deputation_0001.pdf",
+"tries": 1,
 "v": 2
 },
 "ncw-recruitment-2026-apply-offline-for-21-legal-assistant-research-assistant-and": {
@@ -7758,6 +8133,11 @@
 ],
 "v": 2
 },
+"nehu-guest-faculty-recruitment-2026-notification-out-apply-online-for-103-posts": {
+"checked": "2026-12-16",
+"pdf": "https://nehu.ac.in/public/assets/files/advertisements/20261214055356_New-Doc-2026-12-10-163617.pdf",
+"v": 2
+},
 "nehu-junior-research-fellow-recruitment-2026-apply-offline": {
 "checked": "2026-12-08",
 "pdf": "https://nehu.ac.in/public/assets/files/advertisements/20261202112452_Advertisement-Project-SRJoshi.pdf",
@@ -7771,6 +8151,13 @@
 "nems-trainer-of-teachers-recruitment-2026-apply-online-for-18-posts": {
 "checked": "2026-12-08",
 "pdf": "https://samagra.nagaland.gov.in/wp-content/uploads/2026/12/TOT.pdf",
+"v": 2
+},
+"nesac-recruitment-2026-walkin-for-12-project-associate-junior-research-fellow-an": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='nesac.gov.in', port=443): Max retries exceeded with url: /assets/resources/2026/12/Recruitment",
+"pdf": "https://nesac.gov.in/assets/resources/2026/12/Recruitment-Advertisement-Bilingual-151226_Final.pdf",
+"tries": 1,
 "v": 2
 },
 "nfsu-assistant-professor-recruitment-2027-apply-online": {
@@ -7814,6 +8201,21 @@
 "pdf": "https://beta.nfsu.ac.in/data/pdfs/Contarctual_Recruitment/Recruitment%20for%20Engagement%20in%20Scientific%20Position%20(Contractual)%20at%20NFSU%20Guwahati%20Campus.pdf",
 "v": 2
 },
+"nfsu-officer-on-special-duty-recruitment-2026-walkin": {
+"address": {
+"city": "Goa",
+"pin": "403401",
+"state": "Goa",
+"street": "Curti, Ponda"
+},
+"checked": "2026-12-16",
+"pdf": "https://beta.nfsu.ac.in/data/pdfs/Contarctual_Recruitment/Advertisement-NFSU%20Goa-OSD_04.12.2026.pdf",
+"salary": [
+100000,
+150000
+],
+"v": 2
+},
 "ngt-consultant-recruitment-2026-apply-offline": {
 "checked": "2026-12-08",
 "pdf": "https://www.greentribunal.gov.in/sites/default/files/public_notice/Adv.%2001.12.2026.pdf"
@@ -7823,6 +8225,20 @@
 "error": "HTTPSConnectionPool(host='nhmharyana.gov.in', port=443): Max retries exceeded with url: /Writereaddata/userfiles/file/pd",
 "pdf": "https://nhmharyana.gov.in/Writereaddata/userfiles/file/pdfs/DetailedadvertisementDAM_11122026.pdf",
 "tries": 3,
+"v": 2
+},
+"nhm-dnh-dd-recruitment-2026-walkin-for-3-audiologist-psychologist-and-more-posts": {
+"checked": "2026-12-16",
+"pdf": "https://cdnbbsr.s3waas.gov.in/s371e09b16e21f7b6919bbfc43f6a5b2f0/uploads/2026/12/202612031742406965.pdf",
+"v": 2
+},
+"nhm-kerala-recruitment-2026-walkin-for-2-team-leader-public-health-consultant-po": {
+"checked": "2026-12-16",
+"pdf": "https://arogyakeralam.gov.in/wp-content/uploads/2020/04/Image_5395.pdf",
+"salary": [
+55250,
+55250
+],
 "v": 2
 },
 "nhm-malkangiri-recruitment-2026-apply-offline-for-10-medical-officer-nrc-counsel": {
@@ -7838,6 +8254,15 @@
 "nhm-sambhal-medical-officer-recruitment-2026-apply-offline-for-26-posts": {
 "checked": "2026-12-12",
 "pdf": "https://cdn.s3waas.gov.in/s3efe937780e95574250dabe07151bdc23/uploads/2026/12/17969079752135.pdf",
+"v": 2
+},
+"nhm-thiruvananthapuram-recruitment-2026-apply-online-for-specialist-doctor-medic": {
+"checked": "2026-12-16",
+"pdf": "https://arogyakeralam.gov.in/wp-content/uploads/2020/04/Notification-Dec-2026.pdf",
+"salary": [
+50000,
+50000
+],
 "v": 2
 },
 "nhm-uttarakhand-senior-consultant-recruitment-2026-apply-offline": {
@@ -8006,6 +8431,15 @@
 ],
 "v": 2
 },
+"nii-senior-research-fellow-biochemistry-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"pdf": "https://www.nii.res.in/sites/default/files/announcement/events/Otsuka%20SRF%20(December%202026).pdf",
+"salary": [
+42000,
+42000
+],
+"v": 2
+},
 "nii-senior-research-fellow-recruitment-2026-apply-online": {
 "checked": "2026-12-09",
 "pdf": "https://www.nii.res.in/sites/default/files/announcement/events/SRF_Otsuka%20%28Dec%2026%29.pdf",
@@ -8061,6 +8495,13 @@
 "tries": 3,
 "v": 2
 },
+"nims-senior-resident-medical-gastroenterology-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='nims.edu.in', port=443): Max retries exceeded with url: /NIMSWP/upload/recruitment_uploads/202",
+"pdf": "https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-11/RecruitmentofSeniorResidentMD.pdf",
+"tries": 1,
+"v": 2
+},
 "nims-system-administrator-recruitment-2026-apply-offline": {
 "checked": "2026-12-15",
 "error": "HTTPSConnectionPool(host='nims.edu.in', port=443): Max retries exceeded with url: /NIMSWP/upload/recruitment_uploads/202",
@@ -8087,9 +8528,25 @@
 "pdf": "https://www.niperguwahati.ac.in/DOC/RECRUITMENT/PROJECT-POSITONS/PS-I-Eng-Advt_301126.pdf",
 "v": 2
 },
+"niper-guwahati-director-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://pharma-dept.gov.in/sites/default/files/Revised%20Advt%20and%20Application%20Form%20-%20(1).pdf",
+"salary": [
+225000,
+225000
+],
+"v": 2
+},
 "niper-guwahati-project-scientist-i-recruitment-2026-apply-online": {
 "checked": "2026-12-11",
 "pdf": "https://www.niperguwahati.ac.in/DOC/RECRUITMENT/PROJECT-POSITONS/PS-I-Hindi-Advt_301126.pdf",
+"v": 2
+},
+"niper-hajipur-recruitment-2026-walkin-for-4-health-economist-scientist-d-and-mor": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='niperhajipur.ac.in', port=443): Max retries exceeded with url: /wp-content/uploads/2026/12/Rec",
+"pdf": "https://niperhajipur.ac.in/wp-content/uploads/2026/12/Recruitment_HTAIn-Hajipur-1.pdf",
+"tries": 1,
 "v": 2
 },
 "niper-hyderabad-recruitment-2026-apply-online-for-7-assistant-registrar-and-more": {
@@ -8151,6 +8608,11 @@
 "checked": "2026-12-07",
 "pdf": "https://nitandhra.ac.in/main/Recruitment/2026/Adhoc/LCA-%20Notification%20DSHM_04_12_2026%20(1).pdf"
 },
+"nit-calicut-jrfproject-associate-i-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"pdf": "https://nitc.ac.in/imgserver/uploads/attachments/Ed__c9b02489-0028-4b44-81e3-951456f4d29c_.pdf",
+"v": 2
+},
 "nit-calicut-junior-research-fellow-architecture-and-planning-recruitment-2026-ap": {
 "checked": "2026-12-12",
 "pdf": "https://nitc.ac.in/imgserver/uploads/attachments/Ed__51e8f81f-37e8-447f-8f4a-23117a2080eb_.pdf",
@@ -8178,6 +8640,20 @@
 "nit-calicut-junior-research-fellowproject-associate-i-chemical-engineering-recru": {
 "checked": "2026-12-12",
 "pdf": "https://nitc.ac.in/imgserver/uploads/attachments/Ed__0787de6e-6c37-4165-8333-89c8033365b3_.pdf",
+"v": 2
+},
+"nit-calicut-project-associate-i-electrical-engineering-recruitment-2026-apply-on": {
+"address": {
+"city": "Kerala",
+"pin": "673601",
+"street": "N.l.T Campus [P.O)"
+},
+"checked": "2026-12-16",
+"pdf": "https://nitc.ac.in/imgserver/uploads/attachments/Ed__390579e6-6f3a-461a-ae35-eb2caa57877e_.pdf",
+"salary": [
+31000,
+31000
+],
 "v": 2
 },
 "nit-calicut-project-associate-i-recruitment-2026-apply-online": {
@@ -8393,6 +8869,17 @@
 "pdf": "https://www.nitrkl.ac.in/docs/Career/Faculty/2026/17112026105639623.pdf",
 "v": 2
 },
+"nit-rourkela-research-fellow-recruitment-2026-walkin": {
+"address": {
+"city": "Rourkela",
+"pin": "769008",
+"state": "Odisha",
+"street": "Sector 1"
+},
+"checked": "2026-12-16",
+"pdf": "https://nitrkl.ac.in/docs/Career/ProjectFelow/2026/05122026172617414.pdf",
+"v": 2
+},
 "nit-uttarakhand-junior-research-fellow-recruitment-2026-apply-online": {
 "checked": "2026-12-12",
 "pdf": "https://nituk.ac.in/uploads/topics/17967928575179.pdf",
@@ -8406,6 +8893,20 @@
 "nit-warangal-junior-research-fellow-chemistry-recruitment-2026-apply-online": {
 "checked": "2026-12-11",
 "pdf": "https://nitw.ac.in/api/static/files/JRF_07122026_2026-12-7-15-57-38.pdf",
+"v": 2
+},
+"nit-warangal-senior-project-associate-recruitment-2026-apply-online": {
+"address": {
+"pin": "506004",
+"state": "Telangana",
+"street": "National Institute of Technology Warangal"
+},
+"checked": "2026-12-16",
+"pdf": "https://nitw.ac.in/api/static/files/Project_Staff_CDS_11122026_2026-12-11-10-50-56.pdf",
+"salary": [
+57000,
+57000
+],
 "v": 2
 },
 "nitc-recruitment-2026-apply-online-for-6-hostel-attendant-junior-technical-assis": {
@@ -8442,6 +8943,16 @@
 "nitttr-chandigarh-professor-in-education-recruitment-2026-apply-offline": {
 "checked": "2026-12-08",
 "pdf": "https://nitttrchd.ac.in/pdf/2025/DETAILED%20ADVERTISEMENT-03.PDF"
+},
+"nitttr-consultant-recruitment-2026-apply-online": {
+"address": {
+"city": "Kolkata",
+"pin": "700106",
+"street": "Block-FC, Sector-III, Salt Lake"
+},
+"checked": "2026-12-16",
+"pdf": "https://www.nitttrkol.ac.in/media/download/recruitment/Advt.%20No.%2007-2026-27%20for%20consultant.%20NITTTR,%20Guwahati.pdf",
+"v": 2
 },
 "nitw-visiting-consultant-recruitment-2026-apply-online": {
 "checked": "2026-12-08",
@@ -8494,11 +9005,28 @@
 "pdf": "https://newmangaloreport.gov.in/sites/default/files/2026-11/Engineer%20Gr%20ll%2027112026_0001.pdf",
 "v": 2
 },
+"nmpa-financial-advisor-and-chief-accounts-officer-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"pdf": "https://newmangaloreport.gov.in/index.php/sites/default/files/2026-12/Notification%20of%20FACAO%20with%20Annexure%20I%20to%20III%20dated%2014122026.pdf",
+"v": 2
+},
+"nmpa-pilot-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://newmangaloreport.gov.in/sites/default/files/2026-12/Notification%20of%20Pilot%2014122026%20%281%29.pdf",
+"v": 2
+},
 "npc-project-executive-recruitment-2026-apply-online": {
 "checked": "2026-12-14",
 "error": "HTTPSConnectionPool(host='npcindia.gov.in', port=443): Max retries exceeded with url: /api/v1/careers/files/career_20261",
 "pdf": "https://npcindia.gov.in/api/v1/careers/files/career_20261209050430_980dcee4e94247cfbef662a26ba9a210.pdf",
 "tries": 3,
+"v": 2
+},
+"npc-project-executive-recruitment-2026-apply-online-regional-directorate": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='npcindia.gov.in', port=443): Max retries exceeded with url: /api/v1/careers/files/career_20261",
+"pdf": "https://npcindia.gov.in/api/v1/careers/files/career_20261209050430_980dcee4e94247cfbef662a26ba9a210.pdf",
+"tries": 1,
 "v": 2
 },
 "npc-recruitment-2026-apply-online-for-4-coe-manager-manager-outreach-and-more-po": {
@@ -8515,6 +9043,13 @@
 "tries": 3,
 "v": 2
 },
+"npsc-controller-of-examinations-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='ipr.nagaland.gov.in', port=443): Read timed out. (read timeout=30)",
+"pdf": "https://ipr.nagaland.gov.in/sites/default/files/2026-11/DOC-20261113-WA0032.pdf",
+"tries": 1,
+"v": 2
+},
 "nrb-recruitment-2026-apply-online-for-4-office-assistant-domain-expert-and-more": {
 "checked": "2026-12-13",
 "error": "HTTPSConnectionPool(host='ninpune.ayush.gov.in', port=443): Max retries exceeded with url: /resources/pdf/notices/Detail",
@@ -8525,6 +9060,13 @@
 "nsez-recruitment-2026-apply-offline-for-6-assistant-preventive-officer-and-more": {
 "checked": "2026-12-09",
 "pdf": "https://www.nsez.gov.in/Resources/Vacancy/Vacancy%20Circular_101126.pdf",
+"v": 2
+},
+"nsi-young-professional-of-organic-chemistry-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='nsi.gov.in', port=443): Max retries exceeded with url: /storage/files/1/Vacancies/Engagement_Y",
+"pdf": "https://nsi.gov.in/storage/files/1/Vacancies/Engagement_Young_Professional_Organic_Chemistry-17112026.pdf",
+"tries": 1,
 "v": 2
 },
 "nsktu-tirupati-recruitment-2027-apply-online-for-11-udc-group-c-mts-and-more-pos": {
@@ -8622,6 +9164,44 @@
 "pdf": "https://sambalpur.odisha.gov.in/sites/default/files/2026-12/Advertisement%20G.c.pur_.pdf",
 "v": 2
 },
+"panjab-university-anthropology-recruitment-2026-walkin-for-7-part-time-clerk-res": {
+"address": {
+"city": "Chandigarh",
+"pin": "160014",
+"state": "Chandigarh",
+"street": "Department of Anthropology Panjab University"
+},
+"checked": "2026-12-16",
+"pdf": "https://jobs.puchd.ac.in/includes/jobs/2026/20261209120514-Advertisement-Patti.pdf",
+"v": 2
+},
+"panjab-university-field-investigator-recruitment-2026-walk-in": {
+"checked": "2026-12-16",
+"pdf": "https://rpc.puchd.ac.in/includes/noticeboard/2026/20261210145749-advtliversafeinitiative.pdf?2026",
+"salary": [
+15000,
+15000
+],
+"v": 2
+},
+"panjab-university-project-assistant-healthcare-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"pdf": "https://rpc.puchd.ac.in/includes/noticeboard/2026/20261210145523-advtlkihealthcare.pdf?2026",
+"salary": [
+15000,
+15000
+],
+"v": 2
+},
+"panjab-university-project-assistant-state-support-mission-recruitment-2026-walki": {
+"checked": "2026-12-16",
+"pdf": "https://rpc.puchd.ac.in/includes/noticeboard/2026/20261210145610-advtlkisocialwelfare.pdf?2026",
+"salary": [
+15000,
+15000
+],
+"v": 2
+},
 "partap-college-of-education-professor-in-education-recruitment-2026-apply-online": {
 "checked": "2026-12-08",
 "pdf": "https://facultyjobs.puchd.ac.in/uploads/advt/A490-advertisement-ADD_(1).pdf",
@@ -8676,6 +9256,13 @@
 "error": "HTTPSConnectionPool(host='pilbs.punjab.gov.in', port=443): Max retries exceeded with url: /media/documents/advertisement",
 "pdf": "https://pilbs.punjab.gov.in/media/documents/advertisement.pdf",
 "tries": 2,
+"v": 2
+},
+"pjtau-teaching-associate-seed-science-and-technology-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='pjtau.edu.in', port=443): Max retries exceeded with url: /wp-content/uploads/2026/12/WALK-IN-I",
+"pdf": "https://pjtau.edu.in/wp-content/uploads/2026/12/WALK-IN-INTERVIEW.pdf",
+"tries": 1,
 "v": 2
 },
 "pm-shri-kv-khanapara-recruitment-2026-walkin-for-5-tgt-pgt-and-more-posts": {
@@ -8736,9 +9323,24 @@
 "pdf": "https://cdn.s3waas.gov.in/s31141938ba2c2b13f5505d7c424ebae5f/uploads/2026/12/17969017008198.pdf",
 "v": 2
 },
+"ppcl-recruitment-2026-apply-offline-for-3-stenographer-gri-stenographer-grii-pos": {
+"checked": "2026-12-16",
+"pdf": "https://dpar.py.gov.in/SS2/Deputation/DepuCirPPCL14Dec26.pdf",
+"v": 2
+},
 "prakasam-district-court-special-judicial-magistrate-recruitment-2026-apply-offli": {
 "checked": "2026-12-12",
 "pdf": "https://cdnbbsr.s3waas.gov.in/s3ec0151be2fed6c55f5aa0c16ff14c140/uploads/2026/11/2026112324.pdf",
+"v": 2
+},
+"precizioniq-recruitment-2026-apply-online-for-biostatistician-senior-biostatisti": {
+"checked": "2026-12-16",
+"pdf": "https://rcb.res.in/files/advertisement-files/precizioniq_biostatistician_jd_final.pdf",
+"v": 2
+},
+"precizioniq-research-assistant-in-metabolomics-recruitment-2027-apply-online": {
+"checked": "2026-12-16",
+"pdf": "https://rcb.res.in/files/advertisement-files/precizioniq_research_assistant_metabolomics_jd.pdf",
 "v": 2
 },
 "principal-district-court-sangareddy-special-judicial-magistrate-of-second-class": {
@@ -8754,6 +9356,20 @@
 "principal-district-sessions-judge-west-champaran-recruitment-2026-apply-offline": {
 "checked": "2026-12-10",
 "pdf": "https://cdnbbsr.s3waas.gov.in/s3ec02b22b257ad0519d4500539da3c8bc/uploads/2026/11/2026111940.pdf",
+"v": 2
+},
+"prl-post-doctoral-fellow-recruitment-2026-apply-online": {
+"address": {
+"city": "Ahmedabad",
+"pin": "380009",
+"street": "Navrangpura"
+},
+"checked": "2026-12-16",
+"pdf": "https://www.prl.res.in/~notices/websitedocs/2026/11/27/ADVT_152026-27-11-2026-12-02-08.pdf",
+"salary": [
+58000,
+67000
+],
 "v": 2
 },
 "pserc-deputy-registrardy-director-recruitment-2026-apply-offline": {
@@ -8832,6 +9448,17 @@
 "pdf": "https://www.ssvv.ac.in/download/advt/advt-2026/ramdulari_advt.pdf",
 "v": 2
 },
+"ram-lal-anand-college-guest-faculty-microbiology-recruitment-2026-apply-online": {
+"address": {
+"city": "New Delhi",
+"pin": "110021",
+"state": "Delhi",
+"street": "Benito Juarez Road"
+},
+"checked": "2026-12-16",
+"pdf": "https://rlacollege.edu.in/uploads/focus/RLAC-notice.pdf",
+"v": 2
+},
 "rampurhat-health-district-recruitment-2026-apply-online-for-12-medical-officer-a": {
 "checked": "2026-12-12",
 "pdf": "https://cdn.s3waas.gov.in/s3fc3cf452d3da8402bebb765225ce8c0e/uploads/2026/11/17939653056084.pdf",
@@ -8867,6 +9494,21 @@
 "pdf": "https://rcb.res.in/files/advertisement-files/advt._no.47_project_2026_hr.pdf",
 "v": 2
 },
+"rcb-project-srf-recruitment-2026-walkin": {
+"address": {
+"city": "Faridabad",
+"pin": "121001",
+"state": "Haryana",
+"street": "3rd Milestone, Faridabad-Gurgaon Expressway, NCR Biotech Science Cluster, Faridabad"
+},
+"checked": "2026-12-16",
+"pdf": "https://rcb.res.in/files/advertisement-files/advt._no.49_project_2026_hr.pdf",
+"salary": [
+53340,
+53340
+],
+"v": 2
+},
 "rcb-research-associate-i-recruitment-2026-apply-online": {
 "address": {
 "city": "Faridabad",
@@ -8876,6 +9518,13 @@
 },
 "checked": "2026-12-09",
 "pdf": "https://rcb.res.in/files/advertisement-files/advt._no._46_project_2026_hr.pdf",
+"v": 2
+},
+"rcc-administrative-medical-officer-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='rcctvm.gov.in', port=443): Max retries exceeded with url: /uploads/Downloadtemsuppy/Notificati",
+"pdf": "https://rcctvm.gov.in/uploads/Downloadtemsuppy/Notification%20of%20AMO-1797322684740441350.pdf",
+"tries": 1,
 "v": 2
 },
 "rcc-assistant-internal-audit-officer-recruitment-2026-walkin": {
@@ -9010,6 +9659,16 @@
 "pdf": "https://rpcau.ac.in/wp-content/uploads/2026/12/Advertisement-RA-YP-II.pdf",
 "v": 2
 },
+"rrap-cari-consultant-store-recruitment-2026-walk-in": {
+"address": {
+"city": "Mumbai",
+"pin": "400018",
+"street": "Poddar Medical Campus, Dr. Annie Besant Road, Worli"
+},
+"checked": "2026-12-16",
+"pdf": "https://ccras.nic.in/wp-content/uploads/2026/12/10122026-Advertisement-Consultant-Store-CARI-Mumbai.pdf",
+"v": 2
+},
 "rri-assistant-administrative-officer-i-recruitment-2026-apply-offline": {
 "address": {
 "pin": "560080",
@@ -9131,6 +9790,16 @@
 "pdf": "https://sportsauthorityofindia.nic.in/sai_new/public/assets/uploads/jobs/aae81279-a8b5-4b78-9a8a-df55eabb0f53.pdf",
 "v": 2
 },
+"sail-director-in-charge-recruitment-2026-apply-online": {
+"address": {
+"city": "New Delhi",
+"pin": "110003",
+"street": "Public Enterprises Bhawan, BlockNo. 14, CGO Complex, Lodhi Road"
+},
+"checked": "2026-12-16",
+"pdf": "https://steel.gov.in/sites/default/files/2026-12/Bhilai%20Steel%20plant%20SAIL-Adv.pdf",
+"v": 2
+},
 "sainik-school-chittorgarh-tgt-recruitment-2026-apply-offline": {
 "address": {
 "city": "Chittorgarh",
@@ -9156,11 +9825,31 @@
 "pdf": "https://facultyjobs.puchd.ac.in/uploads/advt/A489-advertisement-add_of_Prospective_in_Education_nov_2026_(1).pdf",
 "v": 2
 },
+"sakhi-one-stop-centre-tenkasi-it-staff-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s37cbbc409ec990f19c78c75bd1e06f215/uploads/2026/12/17969781508116.pdf",
+"v": 2
+},
 "samagra-shiksha-biswanath-recruitment-2026-apply-offline-for-3-peon-cum-matron-a": {
 "checked": "2026-12-14",
 "error": "HTTPSConnectionPool(host='biswanath.assam.gov.in', port=443): Max retries exceeded with url: /sites/default/files/public",
 "pdf": "https://biswanath.assam.gov.in/sites/default/files/public_utility/Advertisement_4.pdf",
 "tries": 3,
+"v": 2
+},
+"samagra-shiksha-kalahandi-srp-recruitment-2026-27-apply-offline-for-120-secondar": {
+"checked": "2026-12-16",
+"pdf": "https://kalahandi.odisha.gov.in/sites/default/files/2026-12/3347%20Notification.pdf",
+"v": 2
+},
+"samagra-shiksha-mahasamund-recruitment-2026-apply-offline-for-2-physiotherapist": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s300ac8ed3b4327bdd4ebbebcb2ba10a00/uploads/2026/12/17973284514092.pdf",
+"v": 2
+},
+"samagra-shiksha-mahasamund-recruitment-2026-apply-offline-for-part-time-yoga-spo": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s300ac8ed3b4327bdd4ebbebcb2ba10a00/uploads/2026/12/17973279111158.pdf",
 "v": 2
 },
 "samagra-shikshana-karnataka-mental-health-counsellor-recruitment-2026-apply-offl": {
@@ -9176,6 +9865,11 @@
 "samastipur-district-court-recruitment-2026-apply-offline-for-3-clerk-stenographe": {
 "checked": "2026-12-08",
 "pdf": "https://cdnbbsr.s3waas.gov.in/s3ec01a9986cb066812f440bc2bb6e3c13/uploads/2026/12/2026120223.pdf"
+},
+"samrat-vikramaditya-vishwavidyalaya-visiting-vidwan-recruitment-2026-apply-offli": {
+"checked": "2026-12-16",
+"pdf": "https://vikramuniv.ac.in/uploads/gallery/media/1797320096-7782672176b20eda00f7b0!Visiting%20Faculty%20Advertisement%20Institute%20of%20Dairy%20Technology%20(2).pdf?1797320342",
+"v": 2
 },
 "sanskrit-mahavidyalaya-rampur-principal-recruitment-2026-apply-offline": {
 "checked": "2026-12-15",
@@ -9202,6 +9896,11 @@
 "pdf": "https://www.sctimst.ac.in/Recruitment/RESOURCES/H_2026-27_2969.pdf",
 "v": 2
 },
+"sctimst-project-research-scientist-ii-recruitment-2026-walk-in": {
+"checked": "2026-12-16",
+"pdf": "https://www.sctimst.ac.in/Recruitment/RESOURCES/H_2026-27_2902.pdf",
+"v": 2
+},
 "sctimst-scientist-c-recruitment-2026-apply-online-for-medical-and-non-medical-po": {
 "checked": "2026-12-08",
 "pdf": "https://www.sctimst.ac.in/Recruitment/RESOURCES/H_2026-27_2865.pdf",
@@ -9214,6 +9913,25 @@
 "sdm-kb-recruitment-2026-apply-offline-for-9-case-worker-multi-purpose-staffcook": {
 "checked": "2026-12-08",
 "pdf": "https://cdn.s3waas.gov.in/s34b0a59ddf11c58e7446c9df0da541a84/uploads/2026/12/17962852583333.pdf",
+"v": 2
+},
+"sdo-asansol-asha-worker-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s332bb90e8976aab5298d5da10fe66f21d/uploads/2026/12/17972509127172.pdf",
+"v": 2
+},
+"seb-tet-i-english-medium-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='ojas.gujarat.gov.in', port=443): Max retries exceeded with url: /ojas1/AdvtDetailFiles/SEB_202",
+"pdf": "https://ojas.gujarat.gov.in/ojas1/AdvtDetailFiles/SEB_202627_52.pdf",
+"tries": 1,
+"v": 2
+},
+"seb-tet-i-hindi-medium-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='ojas.gujarat.gov.in', port=443): Max retries exceeded with url: /ojas1/AdvtDetailFiles/SEB_202",
+"pdf": "https://ojas.gujarat.gov.in/ojas1/AdvtDetailFiles/SEB_202627_53.pdf",
+"tries": 1,
 "v": 2
 },
 "sebi-part-time-counsellor-recruitment-2026-apply-online": {
@@ -9254,6 +9972,11 @@
 "sgkm-assistant-professor-recruitment-2026-apply-offline": {
 "checked": "2026-12-08",
 "pdf": "https://www.lkouniv.ac.in/site/writereaddata/siteContent/2026120716085684649155_07126.pdf",
+"v": 2
+},
+"sgmh-recruitment-2026-apply-online-for-25-senior-resident-posts": {
+"checked": "2026-12-16",
+"pdf": "https://health.delhi.gov.in/sites/default/files/Health/circulars-orders/wsgm_18.pdf",
 "v": 2
 },
 "sha-kerala-recruitment-2026-apply-online-for-3-manager-medical-auditor-posts": {
@@ -9354,6 +10077,13 @@
 ],
 "v": 2
 },
+"sknau-coa-jhilai-guestoutsource-faculty-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='www.sknau.ac.in', port=443): Max retries exceeded with url: /uploads/tenders/10/1796719516_doc",
+"pdf": "https://www.sknau.ac.in/uploads/tenders/10/1796719516_doc.pdf",
+"tries": 1,
+"v": 2
+},
 "sknau-coa-lalsot-guest-faculty-recruitment-2026-walkin": {
 "checked": "2026-12-09",
 "pdf": "https://www.sknau.ac.in/uploads/tenders/3/1796558883_doc.pdf",
@@ -9434,6 +10164,11 @@
 },
 "checked": "2026-12-13",
 "pdf": "https://smportkolkata.shipping.gov.in/smpk/wp-content/uploads/2026/10/Circular-DM-ME-Deputation-OCR.pdf",
+"v": 2
+},
+"spa-new-delhi-recruitment-2026-apply-online-for-2-visiting-professor-visiting-fa": {
+"checked": "2026-12-16",
+"pdf": "https://spa.ac.in/sites/default/files/2026-12/VF_Visiting_Faculty.pdf",
 "v": 2
 },
 "spa-new-delhi-visiting-faculty-architectural-conservation-recruitment-2026-apply": {
@@ -9519,6 +10254,13 @@
 "pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_STENO-LDC_2026.pdf",
 "v": 2
 },
+"suoh-driver-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"error": "402 Client Error:  for url: https://www.suoh.ac.in/SUOH_Driver_Walk_in_Interview_Advertisement_.pdf",
+"pdf": "https://www.suoh.ac.in/SUOH_Driver_Walk_in_Interview_Advertisement_.pdf",
+"tries": 1,
+"v": 2
+},
 "suoh-recruitment-2026-apply-offline-for-7-visiting-consultant-posts": {
 "address": {
 "city": "Sonipat",
@@ -9559,6 +10301,13 @@
 "pdf": "https://cdnbbsr.s3waas.gov.in/s3ee8fe9093fbbb687bef15a38facc44d2/uploads/2026/11/202611301356947385.pdf",
 "v": 2
 },
+"svnit-architect-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='www.svnit.ac.in', port=443): Max retries exceeded with url: /Data/jobs/2026/December/15_12_202",
+"pdf": "https://www.svnit.ac.in/Data/jobs/2026/December/15_12_2026_Adv_5_Architect.pdf",
+"tries": 1,
+"v": 2
+},
 "svnit-assistant-professor-grade-i-recruitment-2026-apply-online-for-17-posts": {
 "address": {
 "city": "Surat",
@@ -9577,6 +10326,13 @@
 "svnit-data-analyst-recruitment-2026-walkin": {
 "checked": "2026-12-08",
 "pdf": "https://www.svnit.ac.in/Data/jobs/2026/December/Advertisement%20for%20Data%20Analyst%20at%20Department%20of%20Civil%20Engineering.pdf",
+"v": 2
+},
+"svnit-environment-planner-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='www.svnit.ac.in', port=443): Max retries exceeded with url: /Data/jobs/2026/December/15_12_202",
+"pdf": "https://www.svnit.ac.in/Data/jobs/2026/December/15_12_2026_Adv_2_Environment%20planner.pdf",
+"tries": 1,
 "v": 2
 },
 "svnit-intern-recruitment-2026-apply-online": {
@@ -9618,6 +10374,27 @@
 ],
 "v": 2
 },
+"svnit-surat-gis-expert-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='www.svnit.ac.in', port=443): Max retries exceeded with url: /Data/jobs/2026/December/15_12_202",
+"pdf": "https://www.svnit.ac.in/Data/jobs/2026/December/15_12_2026_Adv_4_GIS%20Expert.pdf",
+"tries": 1,
+"v": 2
+},
+"svnit-surat-junior-urban-planner-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='www.svnit.ac.in', port=443): Max retries exceeded with url: /Data/jobs/2026/December/15_12_202",
+"pdf": "https://www.svnit.ac.in/Data/jobs/2026/December/15_12_2026_Adv_1_Junior%20Urban%20planner.pdf",
+"tries": 1,
+"v": 2
+},
+"svnit-transport-planner-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='www.svnit.ac.in', port=443): Max retries exceeded with url: /Data/jobs/2026/December/15_12_202",
+"pdf": "https://www.svnit.ac.in/Data/jobs/2026/December/15_12_2026_Adv_3_Transport%20planner.pdf",
+"tries": 1,
+"v": 2
+},
 "svsu-consultant-senior-recruitment-2026-walkin": {
 "address": {
 "city": "Palwal",
@@ -9651,11 +10428,67 @@
 "pdf": "https://sxcjpr.edu.in/wp-content/uploads/2026/12/Notice-regarding-Earn-while-you-Learn-Scheme-2026.pdf",
 "v": 2
 },
+"sxuk-field-investigator-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"error": "Stream has ended unexpectedly",
+"pdf": "https://sxuk.edu.in/public/uploads/notices/notice_1797315569_6b20dbf1dc37c.pdf",
+"tries": 1,
+"v": 2
+},
 "tafcofed-social-mobilization-recruitment-2026-apply-online": {
 "checked": "2026-12-14",
 "error": "HTTPSConnectionPool(host='fisheries.tn.gov.in', port=443): Max retries exceeded with url: /frontend/whatsnews/2026112604",
 "pdf": "https://fisheries.tn.gov.in/frontend/whatsnews/20261126045154_6b07baea85973.pdf",
 "tries": 3,
+"v": 2
+},
+"tahsil-office-mangrulpir-revenue-sevak-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s3093f65e080a295f8076b1c5722a46aa2/uploads/2026/12/17973312524951.pdf",
+"v": 2
+},
+"tahsildar-deoni-mahasul-sevak-recruitment-2026-apply-offline-for-7-posts": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s317e62166fc8586dfa4d1bc0e1742c08b/uploads/2026/12/17973321608989.pdf",
+"v": 2
+},
+"tahsildar-office-korchi-revenue-servant-recruitment-2026-apply-offline-for-8-pos": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s35e388103a391daabe3de1d76a6739ccd/uploads/2026/12/17973412468509.pdf",
+"v": 2
+},
+"taluka-selection-committee-ahmadpur-revenue-sevak-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s317e62166fc8586dfa4d1bc0e1742c08b/uploads/2026/12/17973394856232.pdf",
+"v": 2
+},
+"taluka-selection-committee-chakur-revenue-sevak-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s317e62166fc8586dfa4d1bc0e1742c08b/uploads/2026/12/17973322754187.pdf",
+"v": 2
+},
+"taluka-selection-committee-jalkot-revenue-servant-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s317e62166fc8586dfa4d1bc0e1742c08b/uploads/2026/12/17973360521444.pdf",
+"v": 2
+},
+"taluka-selection-committee-udgir-kotwal-recruitment-2026-apply-offline-for-11-po": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s317e62166fc8586dfa4d1bc0e1742c08b/uploads/2026/12/17973188512365.pdf",
+"v": 2
+},
+"tamil-nadu-forest-department-hardware-engineer-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='forests.tn.gov.in', port=443): Max retries exceeded with url: /frontend/gos/Hardware_Engineer6",
+"pdf": "https://forests.tn.gov.in/frontend/gos/Hardware_Engineer62.pdf",
+"tries": 1,
+"v": 2
+},
+"tamil-nadu-forest-department-software-engineer-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='forests.tn.gov.in', port=443): Max retries exceeded with url: /frontend/gos/Software_Engineer8",
+"pdf": "https://forests.tn.gov.in/frontend/gos/Software_Engineer83.pdf",
+"tries": 1,
 "v": 2
 },
 "tanuvas-technician-recruitment-2026-apply-online": {
@@ -9706,10 +10539,8 @@
 "v": 2
 },
 "thoothukudi-dcpu-social-worker-recruitment-2026-apply-offline": {
-"checked": "2026-12-15",
-"error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
+"checked": "2026-12-16",
 "pdf": "https://cdn.s3waas.gov.in/s3019d385eb67632a7e958e23f24bd07d7/uploads/2026/12/17972384953529.pdf",
-"tries": 1,
 "v": 2
 },
 "thsti-recruitment-2026-walkin-for-18-project-assistant-project-research-scientis": {
@@ -9720,6 +10551,16 @@
 },
 "checked": "2026-12-12",
 "pdf": "https://thsti.res.in/public/upload/news/1795244307img.pdf",
+"v": 2
+},
+"thsti-recruitment-2026-walkin-for-2-data-manager-project-assistant-posts": {
+"address": {
+"city": "Faridabad",
+"pin": "121001",
+"street": "3rd Milestone, Faridabad-Gurugram Expressway"
+},
+"checked": "2026-12-16",
+"pdf": "https://thsti.res.in/public/upload/news/1797340248img.pdf",
 "v": 2
 },
 "thsti-recruitment-2026-walkin-for-3-project-associate-i-project-associate-ii-pos": {
@@ -9826,11 +10667,64 @@
 "pdf": "https://tiss.ac.in/uploads/files/Advertisement_Social_Workers_Mumbai.pdf",
 "v": 2
 },
+"tits-bhiwani-recruitment-2026-apply-offline-for-34-professor-associate-professor": {
+"address": {
+"city": "Bhiwani",
+"pin": "127021",
+"state": "Haryana",
+"street": "Birla Colony"
+},
+"checked": "2026-12-16",
+"pdf": "https://mdu.ac.in/UpFiles/UpPdfFiles/2026/Dec/4_12-15-2026_10-28-20_Adv%20The%20Tech%20Inst%20of%20Textile%20and%20Sc.pdf",
+"v": 2
+},
 "tlda-milk-tester-recruitment-2026-walkin": {
 "checked": "2026-12-11",
 "error": "HTTPSConnectionPool(host='ardd.tripura.gov.in', port=443): Max retries exceeded with url: /sites/default/files/2026-12/N",
 "pdf": "https://ardd.tripura.gov.in/sites/default/files/2026-12/Notice%20of%20Walk-in-%20Interview%20(Milk%20Tester)%20from%209.12.2026%20to%2011.10.2026.pdf",
 "tries": 3,
+"v": 2
+},
+"tmc-actrec-ac-technician-recruitment-2026-walkin": {
+"address": {
+"city": "Navi Mumbai",
+"pin": "410210",
+"street": "Ground Floor, Pushp Building, TMC-ACTREC, Sec-22"
+},
+"checked": "2026-12-16",
+"pdf": "https://actrec.gov.in/sites/default/files/2026-12/Walk%20in%20AC%20Technician%2016.12.2026.pdf",
+"salary": [
+26630,
+35000
+],
+"v": 2
+},
+"tmc-actrec-administrative-assistant-recruitment-2026-walkin": {
+"address": {
+"city": "Navi Mumbai",
+"pin": "410210",
+"street": "Ground floor, Khanolkar Shodhika Building , TMC-ACTREC, Sec-22"
+},
+"checked": "2026-12-16",
+"pdf": "https://actrec.gov.in/sites/default/files/2026-12/OS-A%20148%20Admin%20Assistant%20Multi%20-Skilled%2024.12.2026..pdf",
+"salary": [
+26630,
+35000
+],
+"v": 2
+},
+"tmc-actrec-diesel-mechanic-recruitment-2026-walkin": {
+"address": {
+"city": "Kharghar",
+"pin": "410210",
+"street": "Ground Floor, Pushp Building, TMC-ACTREC, Sec-22"
+},
+"checked": "2026-12-16",
+"pdf": "https://actrec.gov.in/sites/default/files/2026-12/Walk%20in%20diesel%20mechanic%2016.12.2026.pdf",
+"salary": [
+26630,
+35000
+],
 "v": 2
 },
 "tmc-actrec-health-worker-recruitment-2026-walkin": {
@@ -9916,8 +10810,9 @@
 "v": 2
 },
 "tnrd-cuddalore-panchayat-secretary-recruitment-2026-apply-online-for-72-posts": {
-"checked": "2026-12-08",
-"pdf": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/12/17963728738465.pdf"
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s3a96b65a721e561e1e3de768ac819ffbb/uploads/2026/12/17963728738465.pdf",
+"v": 2
 },
 "tnrd-dindigul-village-panchayat-secretary-recruitment-2026-apply-online": {
 "checked": "2026-12-08",
@@ -10108,6 +11003,28 @@
 "pdf": "https://www.ubkv.ac.in/wp-content/uploads/Walk-in-Interview-UBKV-DR-591_01.12.2026.pdf",
 "v": 2
 },
+"ubkv-research-assistant-recruitment-2026-walkin": {
+"address": {
+"city": "Coochbehar",
+"pin": "736165",
+"state": "West Bengal",
+"street": "P.0, Pundibari"
+},
+"checked": "2026-12-16",
+"pdf": "https://www.ubkv.ac.in/wp-content/uploads/Walk-in-Interview-UBKV-DR-595_01.12.2026.pdf",
+"v": 2
+},
+"ubkv-research-scholar-seed-science-and-technology-recruitment-2026-walkin": {
+"address": {
+"city": "Coochbehar",
+"pin": "736165",
+"state": "West Bengal",
+"street": "P.O. Pundibari"
+},
+"checked": "2026-12-16",
+"pdf": "https://www.ubkv.ac.in/wp-content/uploads/Walk-in-Interview-UBKV-DR-593_01.12.2026.pdf",
+"v": 2
+},
 "ubkv-technical-assistant-recruitment-2026-walkin": {
 "checked": "2026-12-11",
 "pdf": "https://www.ubkv.ac.in/wp-content/uploads/Walk-in-Interview-UBKV-DR-597_04.12.2026.pdf",
@@ -10121,6 +11038,16 @@
 },
 "checked": "2026-12-13",
 "pdf": "https://www.du.ac.in/uploads/new-web/19102026-ucms-advt-26.pdf",
+"v": 2
+},
+"uerc-consultant-recruitment-2026-apply-offline": {
+"address": {
+"city": "Dehradun",
+"pin": "248171",
+"street": "Vidyut Niyamak Bhawan, Near ISBT, PO- Majra"
+},
+"checked": "2026-12-16",
+"pdf": "https://cdnbbsr.s3waas.gov.in/s3cf05968255451bdefe3c5bc64d550517/uploads/2026/12/202612141719635178.pdf",
 "v": 2
 },
 "ufd-recruitment-2026-apply-offline-for-6-research-assistant-posts": {
@@ -10205,9 +11132,26 @@
 "pdf": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611251036354999.pdf",
 "v": 2
 },
+"university-of-rajasthan-project-assistant-botany-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='uniraj.ac.in', port=443): Read timed out. (read timeout=30)",
+"pdf": "https://uniraj.ac.in/circular/notice/1529-15-12-2026.pdf",
+"tries": 1,
+"v": 2
+},
 "unom-recruitment-2026-apply-online-for-5-lab-assistant-deo-lab-technician-and-mo": {
 "checked": "2026-12-09",
 "pdf": "https://www.unom.ac.in/webportal/uploads/appointments/MRU%20advertisement%20December%202026_20261208061435_6538.pdf",
+"v": 2
+},
+"uoa-research-assistant-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"pdf": "https://allduniv.ac.in/upload/file_collection/Advertisement%20CST-UP%20project-2026@Dr.%20Manoj%20Kumar%20Gangwar.pdf",
+"v": 2
+},
+"uoc-assistant-professor-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"pdf": "https://docs.uoc.ac.in/website/vacancies/2026-12-15%2011:59:20_vac2180.pdf",
 "v": 2
 },
 "uoh-anrf-junior-research-fellow-recruitment-2026-apply-online": {
@@ -10219,9 +11163,33 @@
 ],
 "v": 2
 },
+"uoh-guest-faculty-education-and-education-technology-recruitment-2026-apply-onli": {
+"checked": "2026-12-16",
+"pdf": "https://uohyd.ac.in/careers-uoh/files/postings/12047.pdf",
+"v": 2
+},
 "uoh-guest-faculty-mathematics-statistics-recruitment-2026-apply-online": {
 "checked": "2026-12-12",
 "pdf": "https://uohyd.ac.in/careers-uoh/files/postings/12031.pdf",
+"v": 2
+},
+"uoh-guest-faculty-telugu-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"pdf": "https://uohyd.ac.in/careers-uoh/files/postings/12051.pdf",
+"v": 2
+},
+"uoh-junior-research-fellow-project-associate-recruitment-2026-apply-offline": {
+"address": {
+"city": "Gachibowli",
+"pin": "500046",
+"street": "School of Life Sciences, University of Hyderabad"
+},
+"checked": "2026-12-16",
+"pdf": "https://uohyd.ac.in/careers-uoh/files/postings/12050.pdf",
+"salary": [
+37200,
+37200
+],
 "v": 2
 },
 "uoh-laboratory-assistant-recruitment-2026-apply-online": {
@@ -10233,6 +11201,21 @@
 },
 "checked": "2026-12-11",
 "pdf": "https://uohyd.ac.in/careers-uoh/files/postings/12046.pdf",
+"v": 2
+},
+"uoh-project-associate-1b-recruitment-2026-apply-offline": {
+"address": {
+"city": "Hyderabad",
+"pin": "500046",
+"state": "Telangana",
+"street": "P.O. Central University Campus, Gachibowli"
+},
+"checked": "2026-12-16",
+"pdf": "https://uohyd.ac.in/careers-uoh/files/postings/12049.pdf",
+"salary": [
+30000,
+30000
+],
 "v": 2
 },
 "uoh-project-associate-1b-recruitment-2026-apply-online": {
@@ -10290,6 +11273,11 @@
 ],
 "v": 2
 },
+"uok-vice-chancellor-recruitment-2027-apply-online": {
+"checked": "2026-12-16",
+"pdf": "https://uok.ac.in/notifications/2696_Detailed%20Advertisement%20of%20%20UOK%20with%20CV.pdf",
+"v": 2
+},
 "up-police-si-recruitment-2026-notification-out-for-1668-posts-apply-online": {
 "checked": "2026-12-12",
 "error": "PDF too large",
@@ -10300,6 +11288,11 @@
 "up-polytechnic-jeecup-admissions-2027-apply-online": {
 "checked": "2026-12-08",
 "pdf": "https://cdnbbsr.s3waas.gov.in/s325db67c5657914454081c6a18e93d6dd/uploads/2026/11/20261130479036053.pdf",
+"v": 2
+},
+"upreat-law-clerk-cum-research-assistant-recruitment-2026-apply-online": {
+"checked": "2026-12-16",
+"pdf": "https://efilingreat.up.gov.in/cms/assets/uploads/pdffile/1797243769.pdf",
 "v": 2
 },
 "upsc-assistant-legislative-counsel-recruitment-2026-apply-online": {
@@ -10319,6 +11312,13 @@
 "error": "HTTPSConnectionPool(host='adminreform.upsdc.gov.in', port=443): Read timed out. (read timeout=30)",
 "pdf": "https://adminreform.upsdc.gov.in/uploadpdf/adv-10-2026.pdf",
 "tries": 3,
+"v": 2
+},
+"upsrlm-retainer-consultant-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='srlm.up.gov.in', port=443): Max retries exceeded with url: /site/writereaddata/UploadNews/pdf/",
+"pdf": "https://srlm.up.gov.in/site/writereaddata/UploadNews/pdf/RetainerConsultantVacancy.pdf",
+"tries": 1,
 "v": 2
 },
 "utdb-recruitment-2026-apply-offline-for-8-deo-additional-project-director-and-mo": {
@@ -10388,6 +11388,13 @@
 "error": "403 Client Error: Forbidden for url: https://vigilance.mizoram.gov.in/uploads/qms/790bc5dec6177e17d76b318444033327/adver",
 "pdf": "https://vigilance.mizoram.gov.in/uploads/qms/790bc5dec6177e17d76b318444033327/advertisement-for-the-post-of-director-acb.pdf",
 "tries": 3,
+"v": 2
+},
+"vikram-dev-university-part-time-faculty-recruitment-2026-walkin": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='vikramdevuniversity.ac.in', port=443): Max retries exceeded with url: /API//writable/uploads/2",
+"pdf": "https://vikramdevuniversity.ac.in/API//writable/uploads/20261117/1794916749_09572f151773a7d30517.pdf",
+"tries": 1,
 "v": 2
 },
 "virudhunagar-district-support-persons-recruitment-2026-apply-offline-for-20-post": {
@@ -10491,6 +11498,17 @@
 ],
 "v": 2
 },
+"vpa-dy-chief-vigilance-officer-recruitment-2026-apply-offline": {
+"address": {
+"city": "Visakhapatnam",
+"pin": "530035",
+"state": "A.P",
+"street": "Administrative Building, Port Area"
+},
+"checked": "2026-12-16",
+"pdf": "https://vpt.shipping.gov.in/admin_assets/uploads/1793357416_Notification_Dt_30102026_of_DCVO.pdf",
+"v": 2
+},
 "vrde-recruitment-2026-apply-online-for-15-paid-internship-posts": {
 "checked": "2026-12-12",
 "error": "HTTPSConnectionPool(host='www.drdo.gov.in', port=443): Max retries exceeded with url: /drdo/sites/default/files/vacancy/",
@@ -10501,6 +11519,13 @@
 "vssut-guest-faculty-recruitment-2026-walkin": {
 "checked": "2026-12-08",
 "pdf": "https://www.vssut.ac.in/images/documents/doc_1796460237.pdf",
+"v": 2
+},
+"wb-home-and-hill-affairs-department-consultant-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"error": "HTTPSConnectionPool(host='home.wb.gov.in', port=443): Max retries exceeded with url: /public/uploads/notices/2026/notice",
+"pdf": "https://home.wb.gov.in/public/uploads/notices/2026/notice_105_20261215.pdf",
+"tries": 1,
 "v": 2
 },
 "wccb-recruitment-2026-apply-offline-for-14-stenographer-grade-i-personal-assista": {
@@ -10534,6 +11559,11 @@
 "wcscdwd-recruitment-2026-walkin-for-15-chairperson-child-welfare-committee-and-m": {
 "checked": "2026-12-09",
 "pdf": "https://sikkim.gov.in/uploads/EmploymentNotice/Employment_Notice_WCSC&DW_Department_20261205.pdf",
+"v": 2
+},
+"west-bengal-government-asha-recruitment-2026-apply-offline": {
+"checked": "2026-12-16",
+"pdf": "https://cdn.s3waas.gov.in/s332bb90e8976aab5298d5da10fe66f21d/uploads/2026/12/17972509581772.pdf",
 "v": 2
 },
 "west-champaran-civil-court-recruitment-2026-apply-offline-for-3-clerk-stenograph": {
@@ -10582,6 +11612,11 @@
 "zila-panchayat-koriya-gram-panchayat-sachiv-recruitment-2026-apply-offline-for-1": {
 "checked": "2026-12-12",
 "pdf": "https://cdn.s3waas.gov.in/s3eb160de1de89d9058fcb0b968dbbbd68/uploads/2026/11/17957827552691.pdf",
+"v": 2
+},
+"zp-chandrapur-recruitment-2026-apply-offline-for-2-gynecologist-mobile-gynecolog": {
+"checked": "2026-12-16",
+"pdf": "https://cdnbbsr.s3waas.gov.in/s307a9d3fed4c5ea6b17e80258dee231fa/uploads/2026/12/20261214154237298.pdf",
 "v": 2
 },
 "zp-jalgaon-yoga-instructor-malefemale-recruitment-2026-apply-offline": {
