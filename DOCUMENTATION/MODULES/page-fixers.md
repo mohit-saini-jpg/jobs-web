@@ -16,7 +16,7 @@ paida hota hai.
 | `scripts/fix_tables.py` | scraped tables padhne layak | `clean_pages.py` import | careful |
 | `scripts/hub_summary.py` | list pages ka summary paragraph | `clean_pages.py` | careful |
 | `scripts/repair_titles.py` | beech me kate `<title>` | auto-update | careful |
-| `scripts/dedupe_canonical.py` | dohre job page par canonical | auto-update, regen | careful: galat page index se bahar |
+| `scripts/dedupe_canonical.py` | dohre job page par canonical (key: h1 + Last Date + Vacancies; Location sirf saaf alag ho to; chhoti h1 + title; jobs/state/education) | auto-update, regen | careful: galat page index se bahar |
 | `scripts/fix_ai_duplication.py` | dohra AI block hatana | auto-update, regen | careful |
 | `scripts/inject_dynamic_headings.py` | generic `<h2>` ko job wali heading | auto-update, regen | careful |
 | `expire_jobs.py` | last date nikalne par page par "closed" (schema nahi chhoota) | auto-update, guardian | careful |

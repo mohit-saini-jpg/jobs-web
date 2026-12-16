@@ -153,6 +153,14 @@ def autofix(res):
     return len(todo)
 
 
+def last_date(rel):
+    from seo_pages import stat
+    page = open(rel, encoding='utf-8', errors='surrogateescape').read()
+    ld = re.sub(r'\s+', ' ', stat(page, 'Last Date') or '').strip()
+    ld = re.split(r'\s+(?:till|upto|up to|at|by)\b', ld, 1)[0]
+    return ld if 0 < len(ld) <= 20 else ''
+
+
 def fix_dup_titles(res):
     """Same <title> on several indexable pages: each takes its own h1 (cut to TITLE_MAX)
     when that makes the group unique. Pages with the same h1 too are left (real duplicates:
@@ -166,8 +174,18 @@ def fix_dup_titles(res):
         if len(rels) < 2:
             continue
         new = {rel: shorten(res[rel].get('h1', ''), TITLE_MAX) for rel in rels}
-        if any(not v for v in new.values()) or len(set(new.values())) < len(rels):
+        if any(not v for v in new.values()):
             continue
+        if len(set(new.values())) < len(rels):
+            # Same heading, different jobs (2026-12-16: 564 pages): tell them apart by the
+            # page's own Last Date. Only when every last date is known and different.
+            lds = {rel: last_date(rel) for rel in rels}
+            if not all(lds.values()) or len(set(lds.values())) < len(rels):
+                continue
+            new = {rel: shorten(res[rel]['h1'], TITLE_MAX - len(lds[rel]) - 13) + ' | Last Date ' + lds[rel]
+                   for rel in rels}
+            if len(set(new.values())) < len(rels):
+                continue
         for rel, t in new.items():
             t2 = t + BRAND if len(t) + len(BRAND) <= TITLE_MAX else t
             page = open(rel, encoding='utf-8', errors='surrogateescape', newline='').read()
@@ -237,6 +255,12 @@ def main():
     res = crawl(paths, {})
     fixed = (autofix(res) + fix_dup_titles(res)) if '--fix' in sys.argv else 0
     count, ex = summarize(res)
+    if '--fix' in sys.argv and count['orphan_job']:
+        # A page can change after build_job_index (closed/canonical by a later fixer, 2026-12-16 CI):
+        # rebuild the /all-jobs/ list and crawl it again so the orphan gets its link.
+        subprocess.run([sys.executable, 'scripts/build_job_index.py'], check=False)
+        crawl([p for p in walk() if p.replace('\\', '/').startswith('all-jobs/')], res)
+        count, ex = summarize(res)
     crit = sum(count[k] for k in CRITICAL)
     if '--report' in sys.argv:
         write_report(count, ex, fixed, len(res))

@@ -150,3 +150,12 @@ Template:
 - Root cause: kisi purane page/scraper ne icon-font ke private-use chars (U+E000-F8FF) + text URL me jod diye; Google ne crawl kiye -> 404.
 - Fix: `middleware.js` rule `00)`: path me `/%EE%..` ke baad ka hissa hata kar parent page par 301 (`api/old-url.js` bhi yahi middleware chalata hai).
 - GSC 404 list (1,000 examples) check: 368 ab live, 155 pehle se 301, 406 pehle se 410; naye 3 -> 301, 8 -> 410.
+
+## Duplicate titles 721 + "Google chose different canonical" (2026-12-16)
+- Root cause: ek hi job ke do page (alag slug, `-quick-overview`, `/jobs/` + `/education/`). `dedupe_canonical.py` Location bhi key me rakhta tha ("Delhi" vs "New Delhi" -> alag), chhoti h1 (<20) skip, `education/` scan nahi.
+- Fix: key = h1 + Last Date + Vacancies; Location sirf tab alag jab dono bhare aur ek doosre me na aayen; chhoti h1 ke saath `<title>` bhi key me; `education/*/*/` bhi. Local: 721 -> 324.
+- Same h1 + alag job: `seo_crawl.py fix_dup_titles` title ke aakhir me `| Last Date <date>` (sirf jab sabki last date pata aur alag ho).
+
+## SEO gate fail: `_redirects` source with 2+ targets (2026-12-16)
+- Root cause: `.github/workflows/check_broken_links.py` poora rule text match karta tha; prefix-match ka target run-run badla to usi source ka doosra rule juda.
+- Fix: source pe pehle se rule ho to naya nahi jodta. Orphan 1 (page job index ke baad badla): `seo_crawl.py --fix` orphan mile to `build_job_index.py` dobara chalata hai.

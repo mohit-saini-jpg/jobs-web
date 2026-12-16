@@ -24,6 +24,9 @@ def norm(s):
 
 # Load current redirects
 existing = open(redirects_path, encoding='utf-8').read() if os.path.exists(redirects_path) else ''
+# One source = one target (2026-12-16: the prefix pick changed between runs and appended a 2nd
+# target for the same source -> validate.py [seo-system] error). Skip sources that already have a rule.
+existing_src = {l.split()[0] for l in existing.splitlines() if l.strip() and not l.startswith('#')}
 
 # Get all valid disk pages (exclude "Page Not Available" pages)
 disk_pages = set()
@@ -95,7 +98,7 @@ truly_missing = []
 for broken_slug, match, match_type, cat in broken:
     if match and match_type in ('fuzzy', 'prefix'):
         rule = f"/jobs/{broken_slug}/  /jobs/{match}/  301"
-        if rule not in existing:
+        if f"/jobs/{broken_slug}/" not in existing_src:
             new_rules.append(rule)
             print(f"  REDIRECT: {broken_slug[:55]}")
             print(f"         -> {match[:55]}")

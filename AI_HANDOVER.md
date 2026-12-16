@@ -75,6 +75,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-16: Ranking: duplicate pages ka canonical (dedupe_canonical wider), dup title last-date fallback, CI SEO gate ke 2 errors ki jad theek (check_broken_links ek source ek target; orphan self-heal).
 - 2026-12-16: GSC 404 cleanup (middleware junk-tail 301, 3 naye 301, 8 naye 410). GSC: sitemap sirf index, `/` + `/category/` Request indexing, Rich Results 2 job pages valid. GSC: 504 indexed, 5,754 Discovered-not-indexed.
 - 2026-12-16: SEO audit A-H done + permanent SEO system (roz `seo_crawl.py --fix --report` -> `docs/SEO_REPORT.md`, SEO gate `validate.py --fail`, IndexNow badle URL, job page hub links). Local CI jaisa run: `python scripts/local_pipeline.py`.
 - 2026-12-16: SEO audit `docs/SEO_AUDIT.md` (crawler `scripts/seo_crawl.py`): menu 301/404 links, redirect chains, khaali FAQ answer, adhoore titles, source badge/profile link theek; validate 0 errors.

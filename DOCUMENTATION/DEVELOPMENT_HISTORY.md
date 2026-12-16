@@ -63,3 +63,5 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
   `validate.py --fail` SEO gate (deploy nahi rukta, run laal hota hai). Job pages par category/state/qualification links.
 
 - 2026-12-16: GSC 404 cleanup — middleware junk-tail 301 rule, 3 naye 301 + 8 naye 410; GSC Request indexing (/ , /category/), Rich Results 2 job pages pass.
+
+- 2026-12-16: Ranking fixes — dedupe_canonical wider grouping (dup titles 721->324 local), dup title last-date fallback, broken-link fixer one-target-per-source, seo_crawl orphan self-heal.
