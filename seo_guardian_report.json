@@ -1,19 +1,25 @@
 {
-  "timestamp": "2026-12-16T06:21:07.362151+00:00",
+  "timestamp": "2026-12-16T11:47:41.522597+00:00",
   "mode": "changed-only",
   "dry_run": false,
-  "files_scanned": 21012,
+  "files_scanned": 21055,
   "issues_found_by_check": {
-    "job_facts": 9025,
-    "seo_policy": 19566,
-    "jobposting_schema": 262,
-    "slug_validate": 34,
+    "job_facts": 9023,
+    "seo_policy": 19696,
+    "jobposting_schema": 264,
+    "slug_validate": 32,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 28405,
+  "issues_auto_fixed": 28533,
   "unfixable": [
     {
       "file": "jobs/1-2026-5/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/1293-new-haryana-govt-jobs-2026-apply-online/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -31,6 +37,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/13713-new-gujarat-govt-jobs-2026-apply-online/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/13899-new-gujarat-govt-jobs-2026-apply-online/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -43,7 +55,19 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/25-new-tripura-govt-jobs-2026-apply-online/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/2722-new-uttarakhand-govt-jobs-2026-apply-online/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/2732-new-uttarakhand-govt-jobs-2026-apply-online/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -56,6 +80,24 @@
     },
     {
       "file": "jobs/428-new-telangana-govt-jobs-2026-apply-online/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/453-new-telangana-govt-jobs-2026-apply-online/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/738-new-kerala-govt-jobs-2026-apply-online/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/79-new-chandigarh-govt-jobs-2026-apply-online/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -170,12 +212,6 @@
     },
     {
       "file": "jobs/allahabad-university-junior-research-assistant-recruitment-2026-apply-online-dep/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Prayagraj/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/allahabad-university-junior-research-assistant-recruitment-2027-apply-online-dep/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Prayagraj/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
@@ -419,12 +455,6 @@
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
-    },
-    {
-      "file": "jobs/bsi-publication-assistant-recruitment-2027-apply-offline/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Kolkata/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/bsi-staff-car-driver-recruitment-2027-apply-offline/index.html",
@@ -1165,12 +1195,6 @@
       "reason": "region differs on weak/bad signal (Lakshadweep/ -> Kerala/695001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/iica-research-assistant-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Manesar/ -> Delhi/110001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/iiest-shibpur-field-worker-recruitment-2026-apply-online/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -1201,6 +1225,12 @@
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Andhra Pradesh/520001 [L_DISTRICT]) — manual review"
     },
     {
+      "file": "jobs/iim-indore-safety-manager-recruitment-2026-apply-online/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (on the rolls of a manpower agency/ -> Madhya Pradesh/462001 [L_DISTRICT]) — manual review"
+    },
+    {
       "file": "jobs/iim-raipur-gynaecologist-recruitment-2026-apply-online/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -1219,22 +1249,16 @@
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Chhattisgarh/492001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/iiser-kolkata-recruitment-2026-apply-online-for-3-junior-research-fellow-field-a/index.html",
+      "file": "jobs/iiser-mohali-project-research-scientist-i-recruitment-2026-apply-online/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (IISER Kolkata and BCKV (one JRF)/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
+      "reason": "region differs on weak/bad signal (IISER Mohali/ -> Punjab/141001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/iit-guwahati-jrf-gate-mechanical-engineering-recruitment-2026-apply-online/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (IIT Guwahati/ -> Assam/781001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/iit-indore-senior-research-fellow-srf-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Indore/ -> Madhya Pradesh/462001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/iit-jam-exam-day-instructions-2026-reporting-time-entry-rules/index.html",
@@ -1249,10 +1273,22 @@
       "reason": "region differs on weak/bad signal (Indian Institute of Technology Kanpur/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
     },
     {
+      "file": "jobs/iit-kanpur-project-scientistproject-engineer-recruitment-2026-apply-online/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (IIT Kanpur/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
+    },
+    {
       "file": "jobs/iit-kanpur-project-technical-support-ii-recruitment-2026-apply-online/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Kanpur/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/iit-kanpur-senior-project-manager-recruitment-2026-apply-online/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (IIT Kanpur/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/iit-kharagpur-junior-research-fellow-embedded-engineer-recruitment-2026-apply/index.html",
@@ -1367,12 +1403,6 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Kolkata/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/iwai-principal-private-secretary-recruitment-2026-apply-offline/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Noida/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/jadavpur-university-operator-recruitment-2026-apply-offline/index.html",
@@ -1873,12 +1903,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/nitttr-consultant-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Guwahati/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/nitttr-kolkata-office-assistant-recruitment-2026-apply-online/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2287,6 +2311,12 @@
       "reason": "region differs on weak/bad signal (Lucknow/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
     },
     {
+      "file": "jobs/sh-college-student-development-officer-recruitment-2026-apply-online/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Kochi/ -> Kerala/695001 [L_DISTRICT]) — manual review"
+    },
+    {
       "file": "jobs/sirsa-health-department-volunteer-vacancy-2026-free-application-form-apply-now/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2353,12 +2383,6 @@
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Odisha/751001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/svnit-security-officer-recruitment-2026-apply-offline/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Surat (headquarters of the appointee)/ -> Gujarat/380001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/telangana-awt-recruitment-2026-notification-out-apply-online-for-64-anganwadi-te/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2399,12 +2423,6 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/tmc-actrec-programmer-recruitment-2026-walkin/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Navi Mumbai/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/tmc-kolkata-fellowship-recruitment-2026-apply-online/index.html",
@@ -2575,12 +2593,6 @@
       "reason": "region differs on weak/bad signal (Vellore District/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/visakhapatnam-port-authority-senior-assistant-traffic-manager-recruitment-2026-a/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Visakhapatnam/ -> Andhra Pradesh/520001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/wbjee-counselling-2026-date-complete-schedule/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2704,139 +2716,121 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/ranchi-university-m-sc-result-2026/index.html"
+      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Result']: jobs/rajasthan-staff-selection-board-rssb-ldc-junior-assistant-recruitment-2026-admit/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/gurucharan-university-fyimp-admit-card-2026/index.html"
+      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/uttar-pradesh-up-atal-awasiya-vidyalaya-samiti-special-educator-special-teacher/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/ipmat-exam-date-2027-overview/index.html"
+      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Answer']: jobs/bsf-assistant-sub-inspector-asi-stenographer-and-head-constable-hc-ministerial-r/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/gurucharan-university-admit-card-2026/index.html"
+      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Result']: jobs/upsc-combined-geo-scientist-examination-2026-download-mains-exam-result-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['id fa-briefcase\"></i> SR Admit']: jobs/bihar-bpsc-integrated-72nd-combined-preliminary-competitive-exam-2026-pre-exam-d/index.html"
+      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Result']: jobs/ssc-delhi-police-constable-driver-recruitment-2025-additional-result/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/up-environment-department-junior-research-fellow-jrf-recruitment-2026-apply-onli/index.html"
+      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/delhi-district-session-court-dsssb-sweeper-safai-karamchari-and-chowkidar-advt-n/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Result']: jobs/uttar-pradesh-tet-exams-uptet-2021-primary-and-junior-level-result-2026/index.html"
+      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/railway-rrb-junior-engineer-cen-042026-recruitment-2026-apply-online-for-4028-po/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/nic-scientific-technical-assistant-online-form/index.html"
+      "reason": "validate [ERROR] source trace ['freejobalert']: jobs/vksu-semester-5-admit-card-2026-overview/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/bseb-ofss-class-11-admission-2026-overview/index.html"
+      "reason": "validate [ERROR] source trace ['freejobalert']: jobs/ap-lawcet-2026-phase-2-seat-allotment-overview/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['freejobalert', 'Freejobalert']: jobs/midnapore-medical-college-neet-cutoff-2026/index.html"
+      "reason": "validate [ERROR] source trace ['id fa-briefcase\"></i> SR Admit']: jobs/bihar-police-csbc-constable-operator-recruitment-2026-admit-card/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/jiwaji-university-mpharm-result-2026/index.html"
+      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Result']: jobs/rajasthan-rpsc-school-lecturer-pgt-teacher-recruitment-2025-result/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/lnmu-semester-4-result-2024-28/index.html"
+      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/uppsc-combined-state-upper-subordinate-services-pcs-gen-spl-examination-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/delhi-cantonment-board-dcb-recruitment-2026-apply-online-for-ae-je-09-post/index.html"
+      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/up-state-council-for-vocational-training-scvtup-2026-admissions-apply-online-for/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/vciwu-ug-time-table-2026/index.html"
+      "reason": "validate [ERROR] source trace ['id fa-briefcase\"></i> SR Admit']: jobs/railway-rrb-technician-cen-022026-recruitment-2026-exam-city-admit-card-for-6557/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['id fa-briefcase\"></i> SR Admit']: jobs/uppsc-gic-lecturer-admit-card-2026-for-1516-post/index.html"
+      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Result']: jobs/uppsc-gic-lecturer-recruitment-2025-download-answer-key-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Answer']: jobs/railway-rrb-group-d-various-posts-of-level-1-cen-092025-recruitment-2026-admit-c/index.html"
+      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Result']: jobs/bseb-deled-result-2026-face-to-face-course/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Result']: jobs/state-bank-of-india-sbi-probationary-officers-po-recruitment-2026-pre-score-card/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-deen-dayal-lado-lakshmi-yojana-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Answer']: jobs/all-india-bar-examination-aibe-21th-final-answer-key/index.html"
+      "reason": "validate [ERROR] source trace ['freejobalert']: jobs/gujarat-neet-mds-round-2-merit-list-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/kslu-result-2026/index.html"
+      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/uttar-pradesh-upessc-up-trained-graduate-teacher-tgt-teacher-recruitment-2026-ap/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['Freejobalert', 'freejobalert']: jobs/kolhan-university-b-ed-3rd-semester-result-2026-overview/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/repco-bank-manager-recruitment-2026-apply-offline/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/haryana-pg-admission-online-form-2026/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/haryana-open-fresh-10th-12th-online-form/index.html"
+      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Result']: jobs/upsssc-livestock-extension-officer-leo-main-examination-2026-download-eligibilit/index.html"
     },
     {
       "file": "",
@@ -2848,7 +2842,37 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
+      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/haryana-htet-november-2026-online-form-4730c7ebb3/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/iift-network-manager-recruitment-2026-apply-online/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/haryana-open-fresh-10th-12th-online-form/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
       "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/bel-deputy-manager-senior-engineer-recruitment-2026-apply-offline/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/repco-bank-manager-recruitment-2026-apply-offline/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/mdu-dde-ug-pg-admission-online-form-2026/index.html"
     },
     {
       "file": "",
@@ -2866,43 +2890,19 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/iift-network-manager-recruitment-2026-apply-online/index.html"
+      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/haryana-pg-admission-online-form-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/haryana-htet-november-2026-online-form-4730c7ebb3/index.html"
+      "reason": "validate [WARN]  2 page(s): JobPosting employer is the default \"Government of India\", e.g. jobs/latest-himachal-pradesh-government-jobs-apply-online/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/mdu-dde-ug-pg-admission-online-form-2026/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [WARN]  570 page(s): source box name \"Quick Overview\" in a heading, e.g. jobs/ranchi-university-m-sc-result-2026/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [WARN]  1 page(s): JobPosting employer is the default \"Government of India\", e.g. jobs/uttar-pradesh-atal-awasiya-vidyalaya-samiti-prayagraj-admission-offline-form-202/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [WARN]  842 page(s): source site name left on page, e.g. jobs/ranchi-university-m-sc-result-2026/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [WARN]  50 page(s): job closed more than 90 days ago is still indexable, e.g. jobs/haryana-police-sweeper-bharti-2026-apply-offline/index.html"
+      "reason": "validate [WARN]  144 page(s): source site name left on page, e.g. jobs/vksu-semester-5-admit-card-2026-overview/index.html"
     },
     {
       "file": "category/popular/index.html",
@@ -3071,6 +3071,12 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/428-new-telangana-govt-jobs-2026-apply-online/"
+    },
+    {
+      "file": "jobs/79-new-chandigarh-govt-jobs-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/79-new-chandigarh-govt-jobs-2026-apply-online/"
     },
     {
       "file": "jobs/83-new-chandigarh-govt-jobs-2026-apply-online/index.html",
@@ -3509,12 +3515,6 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/ada-consultant-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/adarsh-mahila-mahavidyalaya-bhiwani-recruitment-2026-rejected-candidates-list-ou/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/adarsh-mahila-mahavidyalaya-bhiwani-recruitment-2026-rejected-candidates-list-ou/"
     },
     {
       "file": "jobs/adarsha-vidyalaya-recruitment-2026-apply-offline-for-10-guest-educator-posts/index.html",
@@ -4111,5 +4111,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               209 urls [ok]"
   ],
-  "duration_sec": 977.7
+  "duration_sec": 606.0
 }
