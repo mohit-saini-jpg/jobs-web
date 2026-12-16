@@ -390,6 +390,8 @@ INTENT_FIELDS = {
 
 PROMPT_TEMPLATE = """\
 You are a veteran Sarkari Naukri journalist writing for Indian government job aspirants.
+Use ONLY the PAGE FACTS below. Never add general advice, tips, salary comparisons or
+any number/date that is not in the facts. FAQ answers must quote the facts.
 Write in natural Hinglish (Hindi words in English script + English terms mixed naturally).
 Never use an em dash (—) anywhere in the output. Use a comma, colon, period, or a new
 sentence instead.
@@ -407,13 +409,6 @@ Generate EXACTLY this JSON (no extra text, no markdown):
   "ai_title":              "<SEO title ≤65 chars, brand name first>",
   "ai_meta_description":   "<compelling meta ≤155 chars, include key facts>",
   "ai_h1":                 "<punchy H1, different from title, ≤80 chars>",
-  "ai_overview":           "<2-3 sentences natural Hinglish overview, aspirant-friendly>",
-  "ai_expert_analysis":    "<2-3 sentences expert take on this {intent_noun}>",
-  "ai_who_should_apply":   "{f_who}",
-  "ai_preparation_tips":   "{f_prep}",
-  "ai_salary_insights":    "{f_salary}",
-  "ai_job_profile_analysis":"{f_profile}",
-  "ai_selection_strategy": "{f_strategy}",
   "ai_expanded_faqs":      [
     {{"question":"<Q?>","answer":"<A>"}},
     {{"question":"<Q?>","answer":"<A>"}},
@@ -709,7 +704,13 @@ def patch_html(original: str, result: dict, facts: dict | None = None, intent: s
 
     # 1. Build AI sections HTML (FAQ alag rakha jaayega — wo hamesha page ke
     #    sabse last mein jaata hai, baaki cards ke saath nahi)
-    ai_cards = [
+    # 2026-12: commentary cards (Overview, Expert Analysis, Who Should Apply,
+    # Preparation Tips, Salary/Cutoff Insights, Job Profile, Next Steps ...)
+    # are no longer added: they were general LLM text, not facts from the
+    # notification, and every page read the same. generate_all.py also drops
+    # them from pages that still have them (page_text.strip_ai_commentary).
+    ai_cards = []
+    _old_ai_cards = [
         ("ai_overview",             "fa-circle-info",        "1d4ed8,#3b82f6"),
         ("ai_expert_analysis",      "fa-lightbulb",          "7c3aed,#a855f7"),
         ("ai_who_should_apply",     "fa-user-check",         "0f766e,#0891b2"),
@@ -779,6 +780,15 @@ def patch_html(original: str, result: dict, facts: dict | None = None, intent: s
                     html = html[:pos] + ai_block + html[pos:]
                     break
 
+    if not ai_html and not faq_block:
+        # Nothing to add, but keep an (empty) marker so the page counts as
+        # enriched and the nightly run does not call the API for it again.
+        for tag in ["</article>", "</main>", "</body>"]:
+            pos = html.rfind(tag)
+            if pos != -1:
+                html = html[:pos] + f"\n{AI_MARKER}\n{AI_MARKER}\n" + html[pos:]
+                break
+
     if faq_block:
         # FAQ hamesha page content ka sabse last section hona chahiye (SEO/UX
         # ke hisab se) — isliye ye alag se </article>/</main>/</body> ke
@@ -833,6 +843,8 @@ def patch_html(original: str, result: dict, facts: dict | None = None, intent: s
 
     return html
 
+_SENTINEL_RX = re.compile(r'\n?<!-- (?:tsj-ai-enriched|TSJ_AI_[A-Z_]+) -->\n?')
+
 def _dedup_section_cards(html):
     """Remove duplicate sec-card blocks that share the same <h2> heading,
     keeping the first occurrence. Ported as-is from generate_all.py's own
@@ -847,6 +859,10 @@ def _dedup_section_cards(html):
         if m:
             key = re.sub(r'\s+', ' ', m.group(1)).strip().lower()
             if key in seen and key not in ('additional details',):
+                # The split part also holds whatever follows the card up to
+                # the next one, e.g. the opening <!-- tsj-ai-enriched --> of
+                # the next block. Keep those markers so pairs stay balanced.
+                out.append(''.join(_SENTINEL_RX.findall(p)))
                 continue
             seen.add(key)
         out.append(p)

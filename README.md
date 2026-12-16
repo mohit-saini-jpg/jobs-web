@@ -91,7 +91,7 @@ python3 ai_quota_monitor.py --estimate   # kab complete hoga
 - ✅ Normalizer: 4 source shapes (SR/FJA/State/Education) se sahi facts
 - ✅ content_hash caching: deterministic, cache-hit confirmed
 - ✅ Facts (title, totalPost, vacancyDetails) AI ke baad **bilkul unchanged**
-- ✅ AI sections (Overview, Expert Analysis, FAQ, How-to-Apply) render hote hain
+- ✅ AI sections ab sirf title/meta/H1/FAQ (2026-12 se Expert Analysis jaise commentary cards band, dekho `docs/DETAIL_PAGE_TEXT.md`)
 - ✅ Duplicate-card bug pakda + fix kiya
 - ✅ Non-AI jobs — zero regression
 - ✅ H1 jaan-bujh ke fact-based (dedup safety)

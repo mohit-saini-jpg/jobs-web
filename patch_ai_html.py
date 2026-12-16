@@ -93,7 +93,9 @@ def sec_card(heading, icon, grad, body):
     )
 
 def render_ai_sections(job):
-    """Same as generate_all._render_ai_sections()"""
+    """Same as generate_all._render_ai_sections(): DISABLED since 2026-12.
+    The cards were general LLM commentary, not facts from the notification."""
+    return ""
     out = ""
     ai_cards = [
         ("ai_overview",             "Overview",           "fa-circle-info",        "1d4ed8,#3b82f6"),

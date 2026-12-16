@@ -8,7 +8,7 @@ Bhai, koi bhi tool ya prompt "Google 100% trust karega" ya "fast indexing guaran
 
 1. **Word-for-word overlap kam karta hai** — source sites (FreeJobAlert, Shine, SarkariResult) ke saath jo exact-text-match hota tha, wo overview/FAQ/how-to-apply sections me **kam ho jata hai** kyunki AI naya phrasing likhta hai.
 
-2. **Naye sections add karta hai** jo source sites nahi dete — Expert Analysis, Preparation Tips, Selection Strategy. Ye genuinely **extra value** hai, sirf paraphrase nahi.
+2. **(2026-12 se band)** Pehle ye Expert Analysis, Preparation Tips, Selection Strategy jaise sections add karta tha. Wo general LLM text tha, notification ka data nahi, aur har page par ek jaisa padhta tha, isliye hata diya. Ab page ka har sentence job data se aata hai (`docs/DETAIL_PAGE_TEXT.md`).
 
 3. **Cost-efficient hai** — content_hash caching ki wajah se, jo job ek baar process ho gayi aur uske facts change nahi hue, usko dobara AI call nahi lagti. ~70-90% cost saving (verified in this session's testing).
 

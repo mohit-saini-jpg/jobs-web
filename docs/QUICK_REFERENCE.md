@@ -141,7 +141,7 @@ After day 6:
 
 - ✅ Quota monitor shows increasing "Jobs with AI"
 - ✅ GitHub Actions log shows "[AI CACHE HIT]" + "[AI CACHE MISS]" lines
-- ✅ Sample job pages have "Overview", "Expert Analysis" sections
+- ✅ Sample job pages have short headings ("Important Dates", "Overview") and NO "Expert Analysis"-type cards (see `docs/DETAIL_PAGE_TEXT.md`)
 - ✅ Fact tables (vacancy, dates) still exact same numbers
 - ✅ 6 days pass, estimate says "~0 days remaining" or "COMPLETE"
 

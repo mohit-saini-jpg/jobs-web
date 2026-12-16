@@ -16,6 +16,7 @@ import json, re, os, html as _html, shutil, hashlib
 from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import quote as _url_quote
+import page_text as _page_text  # detail-page text cleanup (short headings, no AI commentary)
 
 # ── Config ────────────────────────────────────────────────────
 ROOT     = Path('.')
@@ -1241,6 +1242,9 @@ def slugify(text):
 # real short_information field. Strip it before it reaches meta-descriptions
 # or AI prompts, preventing polluted/identical content across 350+ pages.
 _DONT_MISS_RE = re.compile(r"DON[’‘']?T\s+MISS.*", re.I | re.S)
+_READ_NOTIF_RE = re.compile(
+    r"\.*\s*Read the (?:full |official )?notification for\b[^.]{0,250}?"
+    r"\b(?:all )?other (?:information|info|details)\b\s*\.*", re.I)
 
 def sanitize_short_info(text):
     """Remove leaked 'Don't Miss' sidebar widget text from short_information."""
@@ -1251,6 +1255,14 @@ def sanitize_short_info(text):
     # not a summary of the job: shown as the overview intro it says nothing (563 jobs, Dec 2026).
     if len(cleaned) < 160 and re.match(r'the official notification does not (?:yet )?(?:specify|mention|give|state|list)', cleaned, re.I):
         return ''
+    # Source-site boilerplate tail ("Read the notification for eligibility,
+    # post information, ... and all other information"), often twice in a row:
+    # same words on every page, tells the reader nothing about this job.
+    if _READ_NOTIF_RE.search(cleaned):
+        cleaned = _READ_NOTIF_RE.sub('. ', cleaned)
+        cleaned = re.sub(r'\s+([.,])', r'\1', re.sub(r'\s{2,}', ' ', cleaned))
+        cleaned = re.sub(r'(?:\.\s*){2,}', '. ', cleaned).strip(' .')
+        cleaned = (cleaned + '.') if cleaned else ''
     return cleaned
 
 def _norm_slug(s):
@@ -1573,7 +1585,7 @@ _HASH_RE = re.compile(r'<!-- TSJ_HASH:([0-9a-f]{16}) -->')
 # 20261215.1 — compact detail header (type-wise 4 facts + pehla button, links
 #              section upar result/admit/answer key me, chhote tables). BUMP taaki
 #              saare purane /jobs/ pages naye layout me dobara banein.
-TEMPLATE_VERSION = '20261215.1-compact'
+TEMPLATE_VERSION = '20261216.1-datatext'
 
 def _page_content_hash(job_obj):
     """16-char MD5 of body-feeding job fields (ai_* excluded — those are patched
@@ -1604,13 +1616,11 @@ def _preserve_ai_blocks(old_html, new_html):
     """
     if _AI_MARKER not in old_html or _AI_MARKER in new_html:
         return new_html
-    blocks = re.findall(re.escape(_AI_MARKER) + r'(.*?)' + re.escape(_AI_MARKER),
-                        old_html, re.DOTALL)
-    # sirf card blocks (jinme FAQ-wrap nahi) — FAQ base khud deta hai
-    cards = [b for b in blocks if 'class="faq-wrap"' not in b and b.strip()]
-    if not cards:
-        return new_html
-    inject = ''.join(f'\n{_AI_MARKER}\n{b}{_AI_MARKER}\n' for b in cards)
+    # 2026-12: AI commentary cards are no longer carried over (general LLM
+    # text, not job data; see page_text.strip_ai_commentary). Only an EMPTY
+    # marker pair is kept so ai_html_enricher.py still treats the page as
+    # done and does not spend API calls on it again.
+    inject = f'\n{_AI_MARKER}\n{_AI_MARKER}\n'
     # Shift only: anchor just before FAQ instead of the first sec-card (same
     # preserved card HTML/markers as before, only the insertion point moved).
     _faq_m = re.search(
@@ -1870,7 +1880,20 @@ def render_basic_details(bd):
         v = safe(bd.get(k,''))
         if not v or k in done: continue
         done.add(k)
-        rows += f'<tr><th>{e(key_label(k))}</th><td>{e(v)}</td></tr>'
+        _lbl = key_label(k)
+        # Label/value mismatch: a post code ("DEO") or a bare count in the
+        # organization row, or a bare count in the post row. Drop the row.
+        if k == 'organization_name' and _org_looks_like_post(v, bd.get('post_name', '')):
+            continue
+        if k == 'post_name' and re.fullmatch(r'[\d,\s]+', v):
+            continue
+        # Scraper sometimes puts the post name in total_vacancies ("Manager and
+        # Junior Executive"): a count label with no number in it is wrong.
+        if k == 'total_vacancies' and not re.search(r'\d', v):
+            if safe(bd.get('post_name', '')):
+                continue
+            _lbl = 'Post Name'
+        rows += f'<tr><th>{e(_lbl)}</th><td>{e(v)}</td></tr>'
     for k, v in bd.items():
         if k in done: continue
         sv = safe(v)
@@ -2017,6 +2040,54 @@ def _clean_section_items(items):
         seen.add(k); ded.append(x)
     return ded
 
+# Boilerplate "How to Apply" lines the Sarkari source repeats on every page.
+# They tell the reader nothing from the job data. A line is dropped only when it
+# matches one of these AND carries no date, number or link of its own.
+_GENERIC_STEP_RX = [re.compile(p, re.I) for p in (
+    r'^kindly\s+check\s+and\s+coll(?:ect|ege)\s+the\s+all\s+document',
+    r'^kindly\s+ready\s+scan\s+document',
+    r'^before\s+(?:apply\s+online\s*/\s*)?submit\s+(?:the\s+)?application\s+form\s+must\s+check',
+    r'^if\s+(?:the\s+)?candidate\s+required\s+to\s+pay',
+    r'^take\s+a\s+print\s*-?\s*out\s+of\s+(?:the\s+)?final\s+submitted\s+form',
+    r'^candidate\s+read\s+the\s+notification\s+before\s+apply',
+    r'^for\s+the\s+latest\s+updates\s+on\b',
+    r'^admit\s+card,\s*answer\s+key,?\s+and\s+result\.?$',
+)]
+
+def _is_generic_step(s):
+    t = re.sub(r'\s+', ' ', str(s or '')).strip()
+    if not t:
+        return True
+    # A year ("... Recruitment 2026") is not a fact of its own; a date, count,
+    # advt no or link is.
+    if re.search(r'\d|https?://|www\.', re.sub(r'\b(?:19|20)\d{2}\b', '', t)):
+        return False
+    return any(rx.search(t) for rx in _GENERIC_STEP_RX)
+
+def _drop_generic_steps(items):
+    return [s for s in items if not _is_generic_step(s)]
+
+# Organization field must name a body, not a post. The Sarkari source sometimes
+# puts a post code there ("DEO"). Such a value is dropped, never replaced.
+_POST_CODES = frozenset((
+    'deo', 'dea', 'mts', 'ldc', 'udc', 'aso', 'gd', 'tgt', 'pgt', 'prt', 'je',
+    'ae', 'si', 'asi', 'clerk', 'steno', 'stenographer', 'peon', 'driver',
+    'constable', 'jsa', 'ssa', 'jja', 'po', 'so', 'staff nurse', 'nurse',
+    'teacher', 'lecturer', 'apprentice', 'trainee', 'data entry operator',
+    'multi tasking staff', 'junior assistant', 'assistant', 'computer operator'))
+
+def _org_looks_like_post(org, post=''):
+    o = re.sub(r'\s+', ' ', str(org or '')).strip(' .,;-').lower()
+    if not o:
+        return False
+    if re.fullmatch(r'[\d,\s]+', o):
+        return True
+    p = re.sub(r'\s+', ' ', str(post or '')).strip(' .,;-').lower()
+    if p and o == p:
+        return True
+    parts = [x.strip() for x in re.split(r'\s*(?:,|/|&|\band\b)\s*', o) if x.strip()]
+    return bool(parts) and all(x in _POST_CODES for x in parts)
+
 def render_list_items(items, ordered=False):
     filtered = [safe(s) for s in (items if isinstance(items, list) else [str(items)]) if safe(s)]
     filtered = _clean_section_items(filtered)
@@ -2123,7 +2194,7 @@ def render_hta(steps):
     if not steps: return ''
     if isinstance(steps, str): steps = [s.strip() for s in steps.split('\n') if s.strip()]
     filtered = [safe(s) for s in steps if safe(s)]
-    filtered = _clean_section_items(filtered)[:25]   # C4: cap + clean
+    filtered = _drop_generic_steps(_clean_section_items(filtered))[:25]   # C4: cap + clean
     if not filtered: return ''
     items = ''.join(f'<li class="hta-item"><span class="hta-num">{i+1}</span><span>{e(s)}</span></li>'
                     for i, s in enumerate(filtered))
@@ -2472,6 +2543,7 @@ def brand_help_faq(job_obj):
         return None
     cat = (job_obj.get('category', '') or '').upper()
     tl = title.lower()
+    title = _seo_heading_title(job_obj) or title   # short name, not the full headline
 
     def hit(*words):
         return any(w in cat or w in tl for w in words)
@@ -2479,26 +2551,25 @@ def brand_help_faq(job_obj):
     SITE = "www.topsarkarijobs.com"
     if hit('ANSWER', 'answer key'):
         q = f"Where can I download the official Answer Key for {title}?"
-        a = (f"Ans: The official answer key and question-paper solutions for {title} "
-             f"can be downloaded through the verified link listed on {SITE}.")
+        a = (f"The official answer key and question-paper solutions can be downloaded "
+             f"through the verified link listed on {SITE}.")
     elif hit('ADMIT', 'admit card', 'hall ticket', 'call letter'):
         q = f"How can I download the Admit Card for {title}?"
-        a = (f"Ans: The admit card / hall ticket for {title} can be downloaded from "
-             f"the official portal using the direct link provided on {SITE}.")
+        a = (f"The admit card / hall ticket can be downloaded from the official portal "
+             f"using the direct link provided on {SITE}.")
     elif hit('RESULT', 'merit list', 'score card', 'cut off', 'cutoff'):
         q = f"How can I check the result for {title}?"
-        a = (f"Ans: You can check the marks, merit list and cut-off for {title} "
-             f"through the official result link provided on {SITE}.")
+        a = (f"Marks, merit list and cut-off can be checked through the official result "
+             f"link provided on {SITE}.")
     elif hit('ADMISSION', 'SYLLABUS', 'YOJANA', 'SCHEME', 'SCHOLARSHIP',
              'syllabus', 'admission', 'yojana', 'scheme', 'scholarship'):
         q = f"Where can I get the latest official updates for {title}?"
-        a = (f"Ans: All official PDFs, notifications and step-by-step guides for "
-             f"{title} are available on {SITE}.")
+        a = (f"All official PDFs, notifications and step-by-step guides are available "
+             f"on {SITE}.")
     else:
         q = f"How can I apply for {title}?"
-        a = (f"Ans: You can apply online through the official recruitment link "
-             f"provided for {title} on {SITE}. Read the full notification and check "
-             f"your eligibility before applying on the official portal.")
+        a = (f"Use the official recruitment link provided on {SITE}. Read the full "
+             f"notification and check your eligibility before applying on the official portal.")
     return {"question": q, "answer": a}
 
 
@@ -2511,6 +2582,9 @@ def auto_generate_faqs(job_obj):
     dates = job_obj.get('important_dates', {}) or {}
     # title/org/posts: try basic_details first, then flat sarkari keys
     title = safe(bd.get('job_title','') or job_obj.get('title','') or job_obj.get('post_name','') or 'this recruitment')
+    # Questions use the short name; answers never repeat it (the full title in
+    # every Q and A made all FAQs read the same).
+    title = _seo_heading_title(job_obj) or title
     org   = safe(bd.get('organization_name','') or job_obj.get('organization','') or job_obj.get('organisation',''))
     posts = safe(bd.get('total_vacancies','') or job_obj.get('total_post','') or job_obj.get('total_vacancy','') or job_obj.get('vacancies',''))
     mode  = safe(bd.get('application_mode','') or job_obj.get('apply_mode','') or job_obj.get('application_mode',''))
@@ -2555,26 +2629,26 @@ def auto_generate_faqs(job_obj):
 
     # Category-specific lead questions
     if 'RESULT' in cat:
-        if org: add(f"Who has released the result for {title}?", f"The result for {title} has been released by {org}.")
+        if org: add(f"Who has released the result for {title}?", f"The result has been released by {org}.")
         if site: add(f"How can candidates check the {title} result?", f"Candidates can check and download the result from the official website {site}.")
         add(f"What details are needed to download the {title} result?", "Candidates typically need their registration/roll number and date of birth or password to access the result.")
     elif 'ADMIT' in cat:
-        if org: add(f"Who issues the admit card for {title}?", f"The admit card for {title} is issued by {org}.")
+        if org: add(f"Who issues the admit card for {title}?", f"The admit card is issued by {org}.")
         if site: add(f"How can candidates download the {title} admit card?", f"Candidates can download the admit card by logging in with their credentials on the official website {site}.")
         add(f"What details are required to download the {title} admit card?", "Candidates usually need their registration number/application number along with their date of birth or password.")
         if exam: add(f"When is the examination for {title}?", f"As per the notification, the examination date is {exam}.")
     elif 'ANSWER' in cat:
-        if org: add(f"Who released the answer key for {title}?", f"The answer key for {title} has been released by {org}.")
+        if org: add(f"Who released the answer key for {title}?", f"The answer key has been released by {org}.")
         if site: add(f"How can candidates download the {title} answer key?", f"The answer key can be downloaded from the official website {site}.")
     elif 'ADMISSION' in cat or 'ADMISSIONS' in cat:
-        if last: add(f"What is the last date to apply for {title}?", f"The last date to apply for {title} is {last}.")
+        if last: add(f"What is the last date to apply for {title}?", f"Applications close on {last}.")
         if qual: add(f"What is the eligibility for {title}?", f"The required eligibility is: {qual}")
         if fee: add(f"What is the application fee for {title}?", f"The application fee is {fee}.")
 
     # Generic job FAQs (apply to most categories) — only if data present
-    if last: add(f"What is the last date to apply for {title}?", f"The last date to submit the online application for {title} is {last}.")
-    if start: add(f"When does the application for {title} start?", f"The online application process for {title} starts from {start}.")
-    if posts: add(f"How many vacancies are available in {title}?", f"A total of {posts} vacancies are available under {title}.")
+    if last: add(f"What is the last date to apply for {title}?", f"The last date to apply is {last}.")
+    if start: add(f"When does the application for {title} start?", f"Applications open on {start}.")
+    if posts: add(f"How many vacancies are available in {title}?", f"Total vacancies: {posts}.")
     if qual: add(f"What qualification is required for {title}?", f"Candidates must have: {qual}")
     if age:
         _amin = safe(job_obj.get('minimum_age','') or job_obj.get('min_age',''))
@@ -2588,18 +2662,18 @@ def auto_generate_faqs(job_obj):
             else:
                 _ans = f"The minimum age is {age} years. Refer to the official notification for the maximum age and category-wise relaxation."
         else:
-            _ans = age if re.search(r'[.!]$', age.strip()) else f"The age limit for {title} is: {age}."
+            _ans = age if re.search(r'[.!]$', age.strip()) else f"Age limit: {age}."
         add(f"What is the age limit for {title}?", _ans)
-    if fee: add(f"What is the application fee for {title}?", f"The application fee for {title} is {fee}.")
+    if fee: add(f"What is the application fee for {title}?", f"Fee: {fee}.")
     if sel: add(f"What is the selection process for {title}?", f"The selection process includes: {sel}")
-    if sal: add(f"What is the salary / pay scale for {title}?", f"The pay scale for {title} is {sal}.")
+    if sal: add(f"What is the salary / pay scale for {title}?", f"Pay scale: {sal}.")
     if mode: add(f"How can candidates apply for {title}?", f"Candidates can apply in {mode} mode" + (f" through the official website {site}." if site else "."))
     if exam and not any('examination' in f['question'].lower() or 'exam' in f['question'].lower() for f in faqs):
         add(f"When is the exam for {title}?", f"As per the notification, the exam is scheduled for {exam}.")
-    if org: add(f"Which organization has released {title}?", f"{title} has been released by {org}.")
-    if site: add(f"What is the official website for {title}?", f"The official website to apply and check details for {title} is {site}.")
+    if org: add(f"Which organization has released {title}?", f"{org}.")
+    if site: add(f"What is the official website for {title}?", f"{site}")
     if posts and not any('vacanc' in f['question'].lower() for f in faqs):
-        add(f"What is the total number of posts in {title}?", f"There are a total of {posts} posts available under {title}.")
+        add(f"What is the total number of posts in {title}?", f"Total posts: {posts}.")
 
     # ── Content-based fallback for notice/date-sheet/result/admit pages that
     #    have a title + short info + links but no structured job fields.
@@ -2701,6 +2775,29 @@ def render_qualification(val):
                     f'<div style="display:flex;flex-wrap:wrap;gap:6px">{badges}</div></div>')
     return out
 
+_FAQ_DATE_RX = re.compile(
+    r'\b\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+\d{4}\b'
+    r'|\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b', re.I)
+_FAQ_SENTENCE_RX = re.compile(
+    r'\b(?:will\s+(?:begin|start|be\s+held|be\s+conducted|be\s+released)|is\s+scheduled|'
+    r'has\s+been\s+(?:released|extended|postponed))\b', re.I)
+
+def _faq_is_garbled(q, a=''):
+    """Source FAQ whose question had a sentence or date pasted into the topic
+    slot: 'Where can I find the syllabus for the MPESB The Examination will
+    begin on 02 August 2026 Examination?'. A question may hold a date only when
+    it asks about a date."""
+    ql = (q or '').strip()
+    if not ql:
+        return True
+    if ql.count('?') > 1 or len(ql) > 220:
+        return True
+    if _FAQ_SENTENCE_RX.search(ql):
+        return True
+    if _FAQ_DATE_RX.search(ql) and not re.search(r'\b(?:when|date|dates|schedule)\b', ql, re.I):
+        return True
+    return False
+
 def render_faq(faq_list):
     if not isinstance(faq_list, list) or not faq_list: return ''
     items = ''
@@ -2722,6 +2819,8 @@ def render_faq(faq_list):
         # generic "<Exam> Eligibility" label), not a genuine FAQ. Drop it
         # rather than publish a Q/A pair that visibly doesn't match.
         if not _looks_q(q) and not _looks_q(a):
+            continue
+        if _faq_is_garbled(q, a):
             continue
         # strip any pre-existing "Q1." / "Q12)" / "1." numbering from the question text
         # (renderer adds its own Q{n} badge, so leaving it causes "Q1 Q1." double numbering)
@@ -3762,7 +3861,12 @@ def _render_ai_sections(job_obj):
     """Phase 5: render the AI-generated content sections (overview, expert
     analysis, etc.) as section cards — ONLY when the AI field is present.
     Additive: a job with no AI content renders nothing here, exactly as before.
-    Facts (tables/dates/fees) are never produced here — those stay fact-sourced."""
+    Facts (tables/dates/fees) are never produced here — those stay fact-sourced.
+
+    2026-12: DISABLED. These cards were general LLM commentary (Expert
+    Analysis, Who Should Apply, Preparation Tips ...), not facts from the
+    notification. Every detail-page sentence must come from the job data."""
+    return ''
     out = ''
     # (key, heading, icon, color)
     ai_cards = [
@@ -3873,7 +3977,7 @@ def build_all_sections(job_obj):
     _ai_secs_html = _render_ai_sections(job_obj)
     # AI overview replaces the old short-info card: if ai_overview exists, mark
     # short_information as "already handled" so we don't show both (no dup).
-    if safe(job_obj.get('ai_overview', '') or ''):
+    if _ai_secs_html and safe(job_obj.get('ai_overview', '') or ''):
         rendered.add('short_information')
         rendered.add('shortInfo')
     # Check for sarkari titled sections
@@ -4273,6 +4377,11 @@ def build_all_sections(job_obj):
                         ts_html += f'<div class="ts-title">{e(sec_title)}</div>'
                     # Split pipe-separated content into bullet list
                     items_list = [s.strip() for s in sec_text.split('|') if s.strip()]
+                    items_list = _drop_generic_steps(items_list)
+                    if not items_list:
+                        continue
+                    if len(items_list) == 1:
+                        sec_text = items_list[0]
                     if len(items_list) > 1:
                         ts_html += '<ul class="val-list">' + ''.join(f'<li>{e(it)}</li>' for it in items_list) + '</ul>'
                     else:
@@ -4682,6 +4791,8 @@ def build_all_sections(job_obj):
 
     return html
 
+_SENTINEL_RX = re.compile(r'\n?<!-- (?:tsj-ai-enriched|TSJ_AI_[A-Z_]+) -->\n?')
+
 def _dedup_section_cards(html):
     """Remove duplicate sec-card blocks that share the same <h2> heading,
     keeping the first occurrence. Handles both <div class="sec-card"> and
@@ -4696,6 +4807,10 @@ def _dedup_section_cards(html):
         if m:
             key = re.sub(r'\s+', ' ', m.group(1)).strip().lower()
             if key in seen and key not in ('additional details',):
+                # The split part also holds whatever follows the card up to
+                # the next one, e.g. the opening <!-- tsj-ai-enriched --> of
+                # the next block. Keep those markers so pairs stay balanced.
+                out.append(''.join(_SENTINEL_RX.findall(p)))
                 continue
             seen.add(key)
         out.append(p)
@@ -5758,13 +5873,22 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
     faq   = job_obj.get('faq', []) or []
 
     title     = safe(bd.get('job_title','') or job_obj.get('title','') or 'Government Job')
-    org       = safe(bd.get('organization_name','') or job_obj.get('organization','') or job_obj.get('board','') or 'Government of India')
+    _org_raw  = safe(bd.get('organization_name','') or job_obj.get('organization',''))
+    if _org_looks_like_post(_org_raw, bd.get('post_name', '')):
+        _org_raw = ''
+    org       = safe(_org_raw or job_obj.get('board','') or 'Government of India')
     vacancies = safe(bd.get('total_vacancies','') or bd.get('total_posts','') or bd.get('total_post','')
                      or job_obj.get('total_post','') or job_obj.get('total_vacancy','') or job_obj.get('total_posts','')
                      or job_obj.get('totalPost','') or job_obj.get('vacancies',''))
     # Fallback: pull "<n> Posts" / "<n> Vacancies" out of the title if no explicit field
+    # A "Vacancies" stat must be a number: when the field holds a post name
+    # instead, take the count from the title, else drop it.
+    _post_as_vac = ''
+    if vacancies and not re.search(r'\d', vacancies):
+        _post_as_vac, vacancies = vacancies, ''
     if not vacancies:
-        _vm = re.search(r'([\d,]+)\s*(?:posts?|vacanc)', title, re.I)
+        _vm = (re.search(r'([\d,]+)\s*(?:posts?|vacanc)', title, re.I)
+               or re.search(r'\bfor\s+(\d[\d,]*)\s+[^\d]{0,60}?\b(?:posts?|vacanc)', title, re.I))
         if _vm: vacancies = _vm.group(1)
     _dp_posts = vacancies   # compact fact box: asli post count (neeche swap hone se pehle)
     # Result / Admit Card / Answer Key / Admission pages often have no vacancy
@@ -5772,12 +5896,16 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
     # most prominent box on the page looks broken. Swap the stat for something
     # that's actually populated for that content type instead of leaving it blank.
     _stat1_lbl = 'Vacancies'
+    if not vacancies and _post_as_vac:
+        vacancies, _stat1_lbl = _post_as_vac[:22], 'Post'
     if not vacancies:
         _intent0 = page_intent(job_obj)
         if _intent0 == 'admission':
             _c = safe(bd.get('post_name','') or job_obj.get('course_name',''))
-            if _c: vacancies, _stat1_lbl = _c[:22], 'Course'
-        if not vacancies and _intent0 in ('result', 'admitcard', 'answerkey', 'admission'):
+            if _c and _c.strip().lower() not in ('course', 'courses', 'post', 'posts'):
+                vacancies, _stat1_lbl = _c[:22], 'Course'
+        if (not vacancies and _intent0 in ('result', 'admitcard', 'answerkey', 'admission')
+                and org != 'Government of India'):
             vacancies, _stat1_lbl = org[:22], 'Organization'
     last_d    = safe(dates.get('extended_last_date','') or dates.get('date_extended','')
                      or dates.get('last_date_to_apply','') or dates.get('last_date_apply_online','')
@@ -6176,7 +6304,9 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
     # Final safety net: collapse any duplicate section cards that slipped through
     # from different render paths (sarkari sections + structured fields, etc.).
     # Related-Jobs block has no <h2>, so it is never affected.
-    body = _dedup_section_cards(body)
+    # page_text: short headings (H1 already has the title), drop AI commentary
+    # cards, merge same-meaning cards (Overview/Details, Exam Pattern x2 ...).
+    body = _dedup_section_cards(_page_text.humanize_detail_html(body))
 
     # FIX #9: context-aware OG image (fixes the ['/result','/result'] dup bug)
     _intent_img = page_intent(job_obj)
@@ -7134,7 +7264,11 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
         )
         _hint_html  = f'<div class="jc-apply-hint">{e(_card_hint)} <i class="fa-solid fa-arrow-right"></i></div>' if _card_hint else ''
         _links_html = f'<div class="job-card-links" onclick="event.stopPropagation()">{ql}</div>' if ql else ''
-        _footer_html = f'<div class="jc-footer">{_hint_html}{_links_html}</div>' if (_hint_html or _links_html) else ''
+        # Quick View: popup with the key facts of the linked page (fetched on
+        # click by /tsj-quick-view.js), so the reader need not open each page.
+        _qv_html = (f'<button type="button" class="jc-qv" data-u="{_row_url}" '
+                    f'aria-label="Quick view: {e(jtitle)}"><i class="fa-solid fa-eye"></i> Quick View</button>')
+        _footer_html = f'<div class="jc-footer">{_hint_html}{_qv_html}{_links_html}</div>'
         cards_html += f'''<article class="job-card" data-title="{e(jtitle.lower())}" data-org="{e(jorg.lower())}" data-qual="{e(_jqual_search)}" data-post="{e(_jpost_search)}" onclick="if(!getSelection().toString()){{location.href='{_row_url}'}}">
   <div class="job-card-title"><span class="jc-sn">{_idx}</span><h2><a href="{_row_url}">{e(jtitle)}</a></h2></div>
   {f'<table class="jc-info">{_jc_rows}</table>' if _jc_rows else ''}
@@ -7346,6 +7480,7 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
 <div id="footerPlaceholder">{_LIGHT_FOOTER_NAV}</div>
 <script src="/tsj-footer-init.js?v={ASSET_VER}"></script>
 <script src="/tsj-menu.js?v={ASSET_VER}" defer></script>
+<script src="/tsj-quick-view.js?v={ASSET_VER}" defer></script>
 </body>
 </html>'''
 

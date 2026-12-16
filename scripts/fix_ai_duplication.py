@@ -43,8 +43,9 @@ SEC_RE = re.compile(r'<section class="sec-card">.*?</section>', re.DOTALL)
 H2_RE  = re.compile(r'<h2>([^<]+)</h2>')
 
 # AI section headings injected by old patch_ai_html.py
+# 'Overview' is not here: page_text.py now builds a real-data 'Overview' card.
 AI_HEADINGS = {
-    'Overview', 'Expert Analysis', 'Who Should Apply',
+    'Expert Analysis', 'Who Should Apply',
     'Preparation Tips', 'Salary Insights', 'Job Profile', 'Selection Strategy',
 }
 # HTML attributes that appear ONLY in AI sec-cards (gradient colours)
@@ -109,7 +110,9 @@ def fix_page(html: str, path: str) -> tuple[str, list]:
     # Only act on pages that have AI sections WITHOUT existing sentinels
     if _AI_BLOCK_START not in html:
         # Find the AI section block: look for a run of consecutive sec-cards
-        # whose headings are all in AI_HEADINGS or whose gradient is AI-gradient
+        # whose headings are all in AI_HEADINGS. Heading only: the old gradient
+        # test also matched real data cards (Age Limit, Fee, How to Apply) that
+        # share those colours, and wrapped them in an AI block.
         sections = list(SEC_RE.finditer(html))
         ai_run_start = None
         ai_run_end   = None
@@ -118,7 +121,7 @@ def fix_page(html: str, path: str) -> tuple[str, list]:
             sec = m.group(0)
             h2 = H2_RE.search(sec)
             heading = h2.group(1).strip() if h2 else ''
-            is_ai = (heading in AI_HEADINGS) or bool(AI_GRADIENTS.search(sec))
+            is_ai = heading in AI_HEADINGS
 
             if is_ai:
                 if ai_run_start is None:
