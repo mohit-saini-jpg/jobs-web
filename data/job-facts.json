@@ -120,7 +120,7 @@
 },
 "actrec-tendering-engineer-recruitment-2026-walkin": {
 "address": {
-"city": "Navi Mumbai",
+"city": "Kharghar",
 "pin": "410210",
 "street": "Ground Floor, Pushp Building, TMC-ACTREC, Sec-22"
 },
@@ -579,7 +579,7 @@
 "city": "Kalyani",
 "pin": "741245",
 "state": "West Bengal",
-"street": "NH-34 Connector, Basantapur, Saguna, Kalyani, District Nadia, West Bengal"
+"street": "NH-34 Connector"
 },
 "checked": "2026-12-16",
 "pdf": "https://aiimskalyani.edu.in/aiimsapi/uploads/documents/general/faculty_recruitment_2026_27_20261212_225848_5495703e.pdf",
@@ -2393,6 +2393,10 @@
 },
 "checked": "2026-12-16",
 "pdf": "https://clujammu.ac.in/v1/notificationupload/1784216295_Advertisement%20for%20the%20post%20of%20Retired%20Employees%20(Assistant%20Registrar,%20Section%20Officer-Head%20Assistant).pdf",
+"salary": [
+30000,
+30000
+],
 "v": 2
 },
 "cmd-recruitment-2026-apply-online-for-3-management-trainee-project-trainee-posts": {
@@ -4990,6 +4994,10 @@
 "hpslsa-driver-recruitment-2026-apply-online": {
 "checked": "2026-12-16",
 "pdf": "https://cdnbbsr.s3waas.gov.in/s3de85c801b8a305d1be311c4e47503d36/uploads/2026/12/202612021644275527.pdf",
+"salary": [
+21300,
+67800
+],
 "v": 2
 },
 "hrce-district-trustee-committee-member-recruitment-2027-apply-offline": {
@@ -7223,8 +7231,7 @@
 "address": {
 "city": "Kullu",
 "pin": "175101",
-"state": "Himachal Pradesh",
-"street": "DC Office Complex"
+"street": "District branch Kullu"
 },
 "checked": "2026-12-16",
 "pdf": "https://cdn.s3waas.gov.in/s368d30a9594728bc39aa24be94b319d21/uploads/2026/12/17963834252865.pdf",
@@ -9265,7 +9272,7 @@
 "address": {
 "city": "Bhubaneswar",
 "pin": "751013",
-"street": "Pandit Jawaharlal Nehru Marg"
+"street": "Regional Science Centre, Pandit Jawaharlal Nehru Marg"
 },
 "checked": "2026-12-16",
 "pdf": "https://ncsm.gov.in/storage/files/details-of-advertisement.pdf",
@@ -10383,7 +10390,7 @@
 "city": "Cuttack",
 "pin": "753002",
 "state": "Orissa",
-"street": "Registrar (Administration), High Court of Orissa"
+"street": "High Court of Orissa"
 },
 "checked": "2026-12-16",
 "pdf": "https://orissahighcourt.nic.in/uploads/notification/notification_1796274318.pdf",
