@@ -75,6 +75,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-17: Social profiles sab check/fix (naam "Top Sarkari Jobs", ek bio, website, banner `brand/`); sameAs 11 profiles + footer icons (LinkedIn/Pinterest/Quora/Medium).
 - 2026-12-17: SEO warnings: title latakta ant / `&amp;` length, dup title tail (`seo_crawl.tail_titles`), thin job noindex,follow (`seo_crawl.fix_thin`); homepage JS se "Latest Jobs New" card hataya; `sameAs` ek jagah `data/social-profiles.json` (+Bluesky); `DOCUMENTATION/GENERATE_ALL_WALKTHROUGH.md`.
 - 2026-12-17: Yandex Webmaster verified (`yandex_b25f0e47d8c973d6.html` root, mat hatao) + sitemap-index. Bluesky profile `topsarkarijobs.bsky.social`, secret `BLUESKY_HANDLE` set.
 - 2026-12-17: Auto-share: Bluesky + Mastodon (secrets ke baad), RSS `feed.xml` roz. Bing Webmaster me site + sitemap-index pehle se OK.
@@ -107,7 +108,8 @@ Poori list: `DOCUMENTATION/PENDING_TASKS.md`. Agli chat: `DOCUMENTATION/NEXT_CHA
 - `docs/SEO_REPORT.md` ke warnings (dup titles, thin pages) dekhte rehna.
 - Detail page human text: `DOCUMENTATION/NEXT_CHAT_PROMPTS.md` Prompt 2 naye chat me (Prompt 1 layout ho gaya).
 - claude-mem plugin owner khud install kare (setup choices). 1-2 hafte baad `/cco audit` se token bachat naapo.
-- Owner: LinkedIn/Pinterest/Quora/Medium/Mastodon profile URL bhejo -> `data/social-profiles.json` me jodna (Chrome extension connect nahi tha, profiles check baaki).
+- Owner: Mastodon account banao/login karo (mastodon.social par login nahi tha), phir secrets `MASTODON_INSTANCE`, `MASTODON_TOKEN` + URL `data/social-profiles.json`.
+- Owner (optional): Facebook/LinkedIn ke liye brand Page banana (abhi personal profiles hain).
 
 ## 9. Known bugs (top)
 
