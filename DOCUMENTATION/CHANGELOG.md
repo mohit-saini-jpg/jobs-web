@@ -44,3 +44,5 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 - 2026-12-17: Duplicate pages 301 merge (dedupe_canonical), fast location split. Vercel "Account is blocked" = doosra Vercel account bhi repo se juda (site deploy theek).
 
 - 2026-12-17: Social auto-post me Bluesky + Mastodon; RSS feed.xml (scripts/build_rss.py) CI me; homepage par RSS link.
+
+- 2026-12-17: Yandex Webmaster verification file (yandex_b25f0e47d8c973d6.html) + sitemap; Bluesky profile + BLUESKY_HANDLE secret.

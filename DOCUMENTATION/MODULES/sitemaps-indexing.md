@@ -46,3 +46,4 @@ Secrets (sirf naam): `GOOGLE_INDEXING_SA_JSON`, `INDEXNOW_KEY`.
 - IndexNow (`.github/workflows/indexnow-ping.js`): commit step `$RUNNER_TEMP/changed-files.txt` likhta hai; sirf naye/badle
   indexable pages (noindex nahi). Key: secret `INDEXNOW_KEY`, warna root ki key file `<32hex>.txt` (abhi `81ee32a562315ef5f3b03a8cf23bb1e2.txt`).
 - `/jobs/` -> `/all-jobs/` 301 (`vercel.json` + `_redirects`).
+- Verification files root me (mat hatao): `yandex_b25f0e47d8c973d6.html` (Yandex Webmaster).

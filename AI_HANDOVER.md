@@ -75,6 +75,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-17: Yandex Webmaster verified (`yandex_b25f0e47d8c973d6.html` root, mat hatao) + sitemap-index. Bluesky profile `topsarkarijobs.bsky.social`, secret `BLUESKY_HANDLE` set.
 - 2026-12-17: Auto-share: Bluesky + Mastodon (secrets ke baad), RSS `feed.xml` roz. Bing Webmaster me site + sitemap-index pehle se OK.
 - 2026-12-17: Duplicate job pages ab 301 se original me merge (`dedupe_canonical.py`), sirf canonical nahi.
 - 2026-12-16: Ranking: duplicate pages ka canonical (dedupe_canonical wider), dup title last-date fallback, CI SEO gate ke 2 errors ki jad theek (check_broken_links ek source ek target; orphan self-heal).
@@ -99,7 +100,7 @@ python -m py_compile <file> ; node --check <file>
 ## 8. Pending (top)
 
 Poori list: `DOCUMENTATION/PENDING_TASKS.md`.
-- Owner: GitHub secrets `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD`, `MASTODON_INSTANCE`, `MASTODON_TOKEN` (auto-post ke liye).
+- Owner: GitHub secrets `BLUESKY_APP_PASSWORD` (handle set ho gaya), `MASTODON_INSTANCE`, `MASTODON_TOKEN` (auto-post ke liye).
 - Owner: doosra Vercel account (har commit par "Account is blocked." status) me login karke uske `jobs-web` project ka Git disconnect/delete.
 - Owner: Vercel me `GROQ_API_KEY` + redeploy (baaki GSC kaam 2026-12-16 ho gaye).
 - GSC 404 report me 'Validate fix' ek baar aur dabao jab naya deploy live ho.
