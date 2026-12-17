@@ -82,3 +82,22 @@ Test: 5 type ke page generate karke text padho; scripts/validate.py. Docs update
 - Is file ke alawa sirf `generate_all.py` ke relevant functions padho (`grep -n "def "`, line range).
 - Poori site mat banao: jo function/flag ek slug ke liye page bana sake, wahi chalao.
 - Screenshots 0.5 scale; text check ke liye `get_page_text` / JS se headings list.
+
+## Prompt 3 — SEO pending + social profiles (2026-12-17)
+
+```
+Repo: C:\Users\Best\Documents\GitHub\jobs-web-live (live: mohit-saini-jpg/jobs-web). Pehle CLAUDE.md, AI_HANDOVER.md (Latest update + Pending) aur docs/SEO_REPORT.md padho.
+Rule: sirf generator/source script badlo, bana HTML haath se nahi. Nakli data nahi. Purane URL na todo. data/slug-registry.json mat chhedo. Token kam.
+Ho chuka: Vercel me GROQ_API_KEY daal di. Bluesky + Telegram auto-post chal raha hai. Bing + Yandex me site judi.
+
+1) CI: latest "Auto Update Jobs" run dekho (gh run list -R mohit-saini-jpg/jobs-web -w auto-update-jobs.yml). SEO gate (validate.py --fail) pass ho. Fail ho to root cause fix (KNOWN_FIXES pehle grep).
+2) Homepage par "Latest Jobs New" card abhi bhi live hai: kaun likhta hai dhundho (generate_all + post-steps), source me hatao.
+3) validate.py warning: index.html ke 38 link 301 se jaate hain (e.g. /state/gujarat/) — kahan se aate hain, source me final URL karo.
+4) docs/SEO_REPORT.md warnings kam karo: dup titles (~324), jp_no_validthrough (149: last date data se aaye), title_long (48), thin_job (33: noindex,follow ya content), title_cut (17).
+5) Purane pending: validate.py slug check; generate_all.py walk-through doc.
+6) Social profiles: main browser me Facebook, Instagram, YouTube, X, LinkedIn, Pinterest, Quora, Medium ke pages kholunga. Har ek check + fix: naam "Top Sarkari Jobs", website https://www.topsarkarijobs.com, same bio, logo/cover, category, contact. Koi kami ho to theek karo. Site ke footer/Organization schema `sameAs` me in profiles ke URL jodo (generator/source me).
+   Mastodon login karun to use bhi auto-post me jodo (secrets MASTODON_INSTANCE, MASTODON_TOKEN — main khud daalunga).
+7) Test: validate.py 0 errors, seo_crawl 0 critical, py_compile, node --check. Docs sync (CLAUDE.md). Commit, origin/main merge, push (gh auth switch -u mohit-saini-jpg -> push -> gh auth switch -u labnearmecom-ux).
+
+Main khud: blocked Vercel account (har commit par "Account is blocked.") me login karke uska jobs-web project Settings -> Git -> Disconnect ya Delete.
+```

@@ -99,10 +99,9 @@ python -m py_compile <file> ; node --check <file>
 
 ## 8. Pending (top)
 
-Poori list: `DOCUMENTATION/PENDING_TASKS.md`.
+Poori list: `DOCUMENTATION/PENDING_TASKS.md`. Agli chat: `DOCUMENTATION/NEXT_CHAT_PROMPTS.md` Prompt 3.
 - Owner: GitHub secrets `BLUESKY_APP_PASSWORD` (handle set ho gaya), `MASTODON_INSTANCE`, `MASTODON_TOKEN` (auto-post ke liye).
 - Owner: doosra Vercel account (har commit par "Account is blocked." status) me login karke uske `jobs-web` project ka Git disconnect/delete.
-- Owner: Vercel me `GROQ_API_KEY` + redeploy (baaki GSC kaam 2026-12-16 ho gaye).
 - GSC 404 report me 'Validate fix' ek baar aur dabao jab naya deploy live ho.
 - `docs/SEO_REPORT.md` ke warnings (dup titles, thin pages) dekhte rehna.
 - Detail page human text: `DOCUMENTATION/NEXT_CHAT_PROMPTS.md` Prompt 2 naye chat me (Prompt 1 layout ho gaya).
