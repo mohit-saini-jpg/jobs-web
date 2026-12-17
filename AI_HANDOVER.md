@@ -109,7 +109,7 @@ Poori list: `DOCUMENTATION/PENDING_TASKS.md`. Agli chat: `DOCUMENTATION/NEXT_CHA
 - `docs/SEO_REPORT.md` ke warnings (dup titles, thin pages) dekhte rehna.
 - Detail page human text: `DOCUMENTATION/NEXT_CHAT_PROMPTS.md` Prompt 2 naye chat me (Prompt 1 layout ho gaya).
 - claude-mem plugin owner khud install kare (setup choices). 1-2 hafte baad `/cco audit` se token bachat naapo.
-- Owner: Mastodon (mstdn.social) Gmail me confirmation link kholo, login karo; phir secrets `MASTODON_INSTANCE`, `MASTODON_TOKEN` + URL `data/social-profiles.json`.
+- Mastodon (mstdn.social): account bana, staff approval pending. Secret `MASTODON_INSTANCE` daal diya (2026-12-17). Approval mail ke baad: profile setup, app token -> owner secret `MASTODON_TOKEN` daale, URL `data/social-profiles.json`.
 - Owner: FB Page username `topsarkarijobs` Settings me password dekar save karo.
 - Owner (optional): LinkedIn Company Page (abhi personal profile).
 
