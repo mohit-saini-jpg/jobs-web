@@ -73,3 +73,5 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
 - 2026-12-17: Yandex Webmaster verification file (yandex_b25f0e47d8c973d6.html) + sitemap; Bluesky profile + BLUESKY_HANDLE secret.
 
 - 2026-12-17: build_job_index redirected (merged) pages skip karta hai (SEO gate link_301 fix).
+
+- 2026-12-17: SEO warnings fix: title dangling-end/`&amp;` length (seo_pages, seo_crawl), dup title tail, thin job noindex,follow (seo_crawl.fix_thin); homepage JS fallback se "Latest Jobs New" card hataya; social profiles ek jagah `data/social-profiles.json` (+ Bluesky sameAs, `scripts/sync_social_profiles.py`); Instagram `?igsh=` tracking hataya; validate.py khaali slug-check guard; `DOCUMENTATION/GENERATE_ALL_WALKTHROUGH.md`.

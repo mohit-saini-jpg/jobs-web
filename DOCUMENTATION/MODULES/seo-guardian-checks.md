@@ -62,3 +62,9 @@ Roz: `clean_pages.py` -> `build_sitemaps.py` -> `seo_crawl.py --fix --report` ->
 - Auto-fix: `seo_pages.fix_links` (301 -> final, mara link -> text), `fix_title` (TITLE_MAX 70), `fix_description`
   (DESC_MAX 160), `one_h1`; crawler `fix_dup_titles` (har page ka apna h1).
 - validate.py `[seo-system]`: crawl critical, `/jobs/` -> homepage 301, ek source ke 2 redirect target.
+
+### seo_crawl.py update (2026-12-17)
+- Title length `html.unescape` ke baad (`&amp;` = 1 akshar).
+- `tail_titles()`: duplicate title jinke h1 sirf aakhir me alag ("... Pre Exam Date"/"... Postponed"): shared hissa chhota, ant rakha.
+- `fix_thin()`: thin job page (< 250 shabd) par `noindex,follow` + `<!--TSJ_THIN-->`; page bada ho to marker meta wapas hat jata hai.
+- `jp_no_validthrough`: jin pages par notice me pakki last date nahi ("within 30 days") unpar validThrough nahi banta (nakli data nahi); warning info hai.

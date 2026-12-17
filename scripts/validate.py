@@ -62,6 +62,9 @@ else:
         if not page.exists():
             missing_pages.append(slug)
 
+    if not slugs_seen:
+        # Guard (2026-12-17): format badla ya file khaali -> check chupchap 0 slug par "OK" na bole.
+        err(f'jobs-index.json: 0 slugs read (type {type(idx).__name__}) -- slug check ran empty')
     if dup_slugs:
         for s in dup_slugs[:10]:
             err(f'Duplicate slug in jobs-index.json: {s}')

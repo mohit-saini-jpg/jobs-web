@@ -12,12 +12,12 @@ Har indexable page (noindex nahi, canonical khud par) ke liye:
 --fail    : critical > 0 ho to exit 1.
 Run: python scripts/seo_crawl.py --fix --report        (CI: auto-update-jobs.yml, clean_pages ke baad)
 """
-import collections, datetime, json, os, re, subprocess, sys
+import collections, datetime, html, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
-from seo_pages import moved, exists, shorten, plain, TITLE_RE, TITLE_MAX, BRAND, CUT_END_RE, PHRASE_HEAD_RE  # noqa: E402  (same logic as the fixer)
+from seo_pages import moved, exists, shorten, plain, fit_title, TITLE_RE, TITLE_MAX, BRAND, CUT_END_RE, PHRASE_HEAD_RE  # noqa: E402  (same logic as the fixer)
 
 SITE = 'https://www.topsarkarijobs.com'
 SCOPE = ('jobs', 'education', 'category', 'section', 'qualification', 'state-jobs', 'all-jobs', 'district', 'state')
@@ -79,11 +79,14 @@ def check(rel):
             href = href[len(SITE):] or '/'
         if href.startswith('/') and not href.startswith('//') and not RE['tpl'].search(href):
             r['links'].add(href.split('?')[0])
+    if rel.startswith('jobs/'):
+        r['words'] = len(RE['strip'].sub(' ', h).split())
+        r['thin_mark'] = THIN_MARK in head
     if not r['idx']:
         return r
     iss = r['issues']
     t = RE['title'].search(head)
-    title = ' '.join(t.group(1).split()) if t else ''
+    title = ' '.join(html.unescape(t.group(1)).split()) if t else ''  # '&amp;' = 1 char, not 5
     r['title'] = title
     h1m = re.search(r'<h1\b[^>]*>(.*?)</h1>', h, re.S)
     r['h1'] = plain(h1m.group(1)) if h1m else ''
@@ -128,10 +131,8 @@ def check(rel):
             iss.append('link_301')
         elif not exists(p) and p.startswith(('/jobs/', '/section/', '/qualification/', '/category/', '/state-jobs/', '/education/', '/all-jobs/')):
             iss.append('link_404')
-    if rel.startswith('jobs/'):
-        r['words'] = len(RE['strip'].sub(' ', h).split())
-        if r['words'] < MIN_WORDS:
-            iss.append('thin_job')
+    if rel.startswith('jobs/') and r['words'] < MIN_WORDS:
+        iss.append('thin_job')
     r['issues'] = list(dict.fromkeys(iss))
     return r
 
@@ -161,6 +162,26 @@ def last_date(rel):
     return ld if 0 < len(ld) <= 20 else ''
 
 
+def tail_titles(h1s):
+    """{rel: title} keeping each heading's own ending, or {} when that does not make them unique."""
+    words = {rel: h.split() for rel, h in h1s.items()}
+    if any(not w for w in words.values()) or len({' '.join(w).lower() for w in words.values()}) < len(words):
+        return {}
+    cp = 0
+    for col in zip(*words.values()):
+        if len({c.lower() for c in col}) > 1:
+            break
+        cp += 1
+    cut = max(1, cp - 2)  # keep 2 shared words before the difference ("Pre Exam | Date")
+    out = {}
+    for rel, w in words.items():
+        tail = shorten(' '.join(w[cut:]), 35)
+        room = TITLE_MAX - len(tail) - 1
+        head = shorten(' '.join(w[:cut]), room) if room > 15 else ''
+        out[rel] = fit_title(f'{head} {tail}'.strip())
+    return out if len(set(out.values())) == len(out) and all(out.values()) else {}
+
+
 def fix_dup_titles(res):
     """Same <title> on several indexable pages: each takes its own h1 (cut to TITLE_MAX)
     when that makes the group unique. Pages with the same h1 too are left (real duplicates:
@@ -176,6 +197,12 @@ def fix_dup_titles(res):
         new = {rel: shorten(res[rel].get('h1', ''), TITLE_MAX) for rel in rels}
         if any(not v for v in new.values()):
             continue
+        if len(set(new.values())) < len(rels):
+            # Headings differ only at the end ("... Pre Exam Date" / "... Pre Exam Postponed"),
+            # which the cut removed (SEO_REPORT 2026-12-17): shorten the shared part, keep the tail.
+            tails = tail_titles({rel: res[rel].get('h1', '') for rel in rels})
+            if tails:
+                new = tails
         if len(set(new.values())) < len(rels):
             # Same heading, different jobs (2026-12-16: 564 pages): tell them apart by the
             # page's own Last Date. Only when every last date is known and different.
@@ -196,6 +223,36 @@ def fix_dup_titles(res):
             page = page[:m.start(2)] + _h.escape(t2, quote=False) + page[m.end(2):]
             open(rel, 'w', encoding='utf-8', errors='surrogateescape', newline='').write(page)
             changed.append(rel)
+    crawl(changed, res)
+    return len(changed)
+
+
+THIN_MARK = '<!--TSJ_THIN-->'
+THIN_META = '<meta name="robots" content="noindex,follow">' + THIN_MARK
+
+
+def fix_thin(res):
+    """Thin job page (< MIN_WORDS words, SEO_REPORT 2026-12-17): noindex,follow with a marker, so
+    Google skips it but still follows its links. When the page grows (generator adds content)
+    the marker meta is taken off again. Pages with their own robots meta are left alone."""
+    changed = []
+    for rel, x in res.items():
+        if not rel.startswith('jobs/'):
+            continue
+        add = x['idx'] and 'thin_job' in x['issues']
+        drop = x.get('thin_mark') and x.get('words', 0) >= MIN_WORDS
+        if not (add or drop):
+            continue
+        page = open(rel, encoding='utf-8', errors='surrogateescape', newline='').read()
+        head, sep, body = page.partition('</head>')
+        if add and not RE['robots'].search(head):
+            head = re.sub(r'(<head\b[^>]*>)', lambda m: m.group(1) + '\n' + THIN_META, head, 1)
+        elif drop:
+            head = head.replace(THIN_META, '').replace(THIN_MARK, '')
+        else:
+            continue
+        open(rel, 'w', encoding='utf-8', errors='surrogateescape', newline='').write(head + sep + body)
+        changed.append(rel)
     crawl(changed, res)
     return len(changed)
 
@@ -244,8 +301,10 @@ def write_report(count, ex, fixed, total):
     lines += [f'| {LABEL[k]} | {count[k]} | {", ".join(ex[k][:3])} |' for k in CRITICAL if count[k]] or ['| koi nahi | 0 | - |']
     lines += ['', '## Warning (apne aap theek nahi hota, dhyan do)', '', '| Galti | Pages | Udaharan |', '|---|---|---|']
     lines += [f'| {LABEL[k]} | {count[k]} | {", ".join(ex[k][:3])} |' for k in LABEL if k not in CRITICAL and count[k]]
-    lines += ['', 'Thin pages sitemap se bahar hain par `/all-jobs/` se jude hain. Duplicate title zyada tar ek hi org ki',
-              'alag posts ("IIT Kharagpur Junior Research (1 Posts)") hain: data me department aane par apne aap alag honge.', '']
+    lines += ['', 'Thin pages `--fix` par noindex,follow (`<!--TSJ_THIN-->`) ho jate hain, `/all-jobs/` se jude rehte hain.',
+              'Duplicate title zyada tar ek hi org ki alag posts ("IIT Kharagpur Junior Research (1 Posts)") hain:',
+              'data me department/last date aane par apne aap alag honge. "bina validThrough" = notice me pakki last',
+              'date nahi ("within 30 days"): date gadhna nakli data hoga, isliye chhoda.', '']
     open('docs/SEO_REPORT.md', 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))
     return crit
 
@@ -253,7 +312,7 @@ def write_report(count, ex, fixed, total):
 def main():
     paths = walk()
     res = crawl(paths, {})
-    fixed = (autofix(res) + fix_dup_titles(res)) if '--fix' in sys.argv else 0
+    fixed = (autofix(res) + fix_dup_titles(res) + fix_thin(res)) if '--fix' in sys.argv else 0
     count, ex = summarize(res)
     if '--fix' in sys.argv and count['orphan_job']:
         # A page can change after build_job_index (closed/canonical by a later fixer, 2026-12-16 CI):

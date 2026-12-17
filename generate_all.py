@@ -35,6 +35,13 @@ BASE_URL = 'https://www.topsarkarijobs.com'
 # Single source of truth for the site's Organization + WebSite identity,
 # matching the homepage's own @graph exactly (same @id, same data) so every
 # page describes the same entity instead of a separate, drifting redeclaration.
+try:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'social-profiles.json'), encoding='utf-8') as _spf:
+        _SOCIAL_PROFILES = json.load(_spf)['sameAs']
+except (OSError, ValueError, KeyError):
+    _SOCIAL_PROFILES = ['https://www.facebook.com/profile.php?id=61587033757932',
+                        'https://www.instagram.com/topsarkarijobs', 'https://x.com/TopSarkariJobs',
+                        'https://www.youtube.com/@Topsarkarijobs']
 _ORG_SCHEMA_SHARED = {'@context':'https://schema.org','@type':'Organization','@id':BASE_URL+'/#organization',
     'name':'Top Sarkari Jobs','legalName':'Top Sarkari Jobs',
     'alternateName':['TSJ','topsarkarijobs','topsarkarijobs.com'],'url':BASE_URL+'/',
@@ -49,12 +56,7 @@ _ORG_SCHEMA_SHARED = {'@context':'https://schema.org','@type':'Organization','@i
     'contactPoint':[{'@type':'ContactPoint','contactType':'customer support',
                       'email':'Topsarkarijobs.com@gmail.com','url':BASE_URL+'/helpdesk/',
                       'areaServed':'IN','availableLanguage':['Hindi','English']}],
-    'sameAs':['https://www.facebook.com/profile.php?id=61587033757932',
-              'https://www.instagram.com/topsarkarijobs',
-              'https://x.com/TopSarkariJobs',
-              'https://www.youtube.com/@Topsarkarijobs',
-              'https://whatsapp.com/channel/0029Vb2rMdsHbFUyxUBfKk0T',
-              'https://www.snapchat.com/add/topsarkarijobss'],
+    'sameAs':_SOCIAL_PROFILES,  # data/social-profiles.json (ek jagah; static pages: scripts/sync_social_profiles.py)
     'knowsAbout':['Government Jobs India','Sarkari Naukri','SSC Jobs','Railway Jobs',
                    'Bank Jobs','UPSC Jobs','State Government Jobs','Sarkari Result',
                    'Admit Card Download','Answer Key','Online Form']}

@@ -59,3 +59,4 @@ paida hota hai.
 `seo_pages.py`: `TITLE_MAX` 70 / `DESC_MAX` 160 (shabd par kaat), `one_h1()` (doosra h1 -> h2, `fix_head` me).
 `clean_pages.py`: `OLD_CLOSED_NOINDEX_DAYS = 0` (expired job turant noindex,follow; date badhe to wapas index).
 `clean_pages.add_hub_links()`: purane job pages (jo generator dobara nahi banata) par bhi category/state hub links (h1 se), `</body>` se pehle.
+`fit_title()` ab chhote title ka bhi latakta ant hatata hai (`_trim_dangling`: "... Declared on", "... 2026,"); `fix_title()` toote akshar (U+FFFD) ya latakte ant wale title ko h1 se banata hai, detail-h1 na ho tab bhi (2026-12-17).

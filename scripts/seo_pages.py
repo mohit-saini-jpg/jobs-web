@@ -637,7 +637,7 @@ def words_of(text):
 
 
 PAGE_TYPES = ("admit card", "time table", "result", "answer key", "syllabus", "merit list", "cut off", "admission")
-DANGLING_RE = re.compile(r"(?:\s+(?:for|and|of|the|to|in|apply|online|offline|&)|\s*[-–—:,(])\s*$", re.I)
+DANGLING_RE = re.compile(r"(?:\s+(?:for|and|of|the|to|in|on|at|by|with|apply|online|offline|&)|\s*[-–—:,(])\s*$", re.I)
 APPLY_FOR_RE = re.compile(r"\s*[-–—:]\s*apply\s+(?:online|offline|now)?\s*for\s+", re.I)
 APPLY_TAIL_RE = re.compile(r"\s*[-–—:]\s*(?:apply\s+(?:online|offline|now)|online form|walk[\s-]?in)\s*$", re.I)
 
@@ -658,21 +658,29 @@ def fit_title(text, limit=None):
     then cuts at a word and removes any dangling joiner or phrase head ("... 2026 Admit")."""
     limit = limit or TITLE_MAX
     if len(text) <= limit:
-        return text
+        return _trim_dangling(text)
     if text.endswith(BRAND):
         text = text[:-len(BRAND)]
     if len(text) > limit and NEWS_RE.search(text):
         text = re.sub(r"\s+Recruitment(?=\s+20\d\d\b)", "", text, 1)
     if len(text) <= limit:
-        return text
-    text = shorten(text, limit)
+        return _trim_dangling(text)
+    return _trim_dangling(shorten(text, limit))
+
+
+def _trim_dangling(text):
+    """Drop a dangling joiner / phrase head at the end ("... Declared on", "... 2026 Admit").
+    The site name suffix is kept as it is."""
+    brand = text.endswith(BRAND)
+    if brand:
+        text = text[:-len(BRAND)]
     while " " in text and (DANGLING_RE.search(text) or PHRASE_HEAD_RE.search(text)):
         text = text.rsplit(" ", 1)[0].rstrip(" ,-–|:(")
-    return text
+    return text + BRAND if brand else text
 
 
 # A cut-off title end: a joiner word / punctuation, or a phrase head (crawler warning + fix trigger).
-CUT_END_RE = re.compile(r"(?:\s+(?:for|and|of|the|to|in|&|&amp;)|\s*[-–—:,(|])\s*$", re.I)
+CUT_END_RE = re.compile(r"(?:\s+(?:for|and|of|the|to|in|on|with|&|&amp;)|\s*[-–—:,(|])\s*$", re.I)
 
 
 def weak_title(bare, heading):
@@ -719,6 +727,15 @@ def fix_title(page):
         heading = plain(h1.group(1))
         if weak_title(old.replace(BRAND, ""), heading):
             new = title_from_heading(heading)
+            if len(new) + len(BRAND) <= 65:
+                new += BRAND
+    # SEO_REPORT 2026-12-17: broken char ("\ufffd" from a bad en dash) or a dangling end
+    # ("... Declared on", "... 2026,") on pages without the detail-h1 template: take the h1.
+    bare = new[:-len(BRAND)] if new.endswith(BRAND) else new
+    if h1 and new == old and ("\ufffd" in bare or DANGLING_RE.search(bare) or PHRASE_HEAD_RE.search(bare)):
+        heading = plain(h1.group(1)).replace("\ufffd", "-").strip(" ,;:-–")
+        if heading and "\ufffd" not in heading:
+            new = fit_title(title_from_heading(heading))
             if len(new) + len(BRAND) <= 65:
                 new += BRAND
     # Long titles: the site name is the part Google can do without.

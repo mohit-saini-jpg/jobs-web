@@ -169,3 +169,10 @@ Template:
 ## SEO gate: 34 link_301 /all-jobs/ me (2026-12-17)
 - Root cause: duplicate merge (301) ke baad bhi `build_job_index.py` copy pages list karta tha.
 - Fix: `build_job_index.py` `seo_pages.moved()` wale URL list nahi karta.
+
+## SEO_REPORT warnings: title_cut / title_long / dup_title / thin_job (2026-12-17)
+- title_long: crawler `&amp;` ko 5 akshar ginta tha -> `seo_crawl` title `html.unescape` karke naapta hai.
+- title_cut: `fit_title` latakta ant sirf lambe title par hatata tha; `fix_title` sirf `detail-h1` pages par h1 leta tha -> `_trim_dangling` hamesha; U+FFFD/latakte ant par h1 se title.
+- dup_title: h1 alag par farq aakhri shabdon me, 70 par kat jata -> `seo_crawl.tail_titles()`.
+- thin_job: `seo_crawl.fix_thin()` noindex,follow marker ke saath (content badhe to hat jata hai).
+- jp_no_validthrough: data me pakki last date nahi (375 FJA jobs me se listing tables se sirf 3 match) -> validThrough nahi banate.
