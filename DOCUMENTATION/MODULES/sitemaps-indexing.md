@@ -8,6 +8,7 @@ index status lena, aur SEO reports.
 | File | Kaam | Input -> Output | Kaun chalata | Safe to modify |
 |---|---|---|---|---|
 | `scripts/build_sitemaps.py` | **mukhya sitemap** disk ke pages se | pages -> `sitemap*.xml`; `MAX_AGE_DAYS` None (har active job; expired bahar) | auto-update, delete-old | **CRITICAL** |
+| `scripts/build_rss.py` | `feed.xml` (RSS 2.0, naye 100 jobs, sitemap-jobs-new se; title/desc page ka apna) | sitemap -> `feed.xml`; homepage `<link rel="alternate">` | auto-update (sitemaps ke baad) | safe |
 | `.github/workflows/build_sitemaps.py` | purani copy | same | sirf full regen | careful |
 | `.github/workflows/generate_sitemap.js` | job sitemap | `jobs-index.json` -> `sitemap-jobs.xml` | full regen | careful |
 | `sitemap-generator.js` | sitemap (purana) | main data -> sitemap | delete-old | careful |

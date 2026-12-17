@@ -411,6 +411,10 @@ jobs:
         continue-on-error: true
         run: python3 scripts/build_sitemaps.py
 
+      - name: 📰 RSS feed (feed.xml) for feed readers / auto-share tools
+        continue-on-error: true
+        run: python3 scripts/build_rss.py
+
       - name: 🔎 SEO crawl — auto-fix + report
         continue-on-error: true
         run: python3 scripts/seo_crawl.py --fix --report | tee -a "$GITHUB_STEP_SUMMARY"
@@ -436,7 +440,7 @@ jobs:
           git add jobs/ state/ education/ category/ jobs-index.json sections-index.json chat-search-index.json search-index.json 2>/dev/null || true
           git add data/ sitemap-jobs.xml sitemap-jobs-new.xml sitemap-index.xml 2>/dev/null || true
           git rm -q --ignore-unmatch sitemap.xml 2>/dev/null || true
-          git add sitemap-sections.xml sitemap-pages.xml 2>/dev/null || true
+          git add sitemap-sections.xml sitemap-pages.xml feed.xml 2>/dev/null || true
           git add sitemap-categories.xml sitemap-states.xml sitemap-education.xml sitemap-districts.xml 2>/dev/null || true
           git add -u '*.html' 2>/dev/null || true
           git add all-jobs/ 2>/dev/null || true
