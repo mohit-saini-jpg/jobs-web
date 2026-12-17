@@ -18,7 +18,6 @@ Isme `main()` nahi hai: code file ke top level par chalta hai.
 | `scripts/build_job_index.py` | `/all-jobs/` list pages, `llms-full.txt` | job pages -> `all-jobs/`, `data/seo-quality-report.json` | auto-update | careful |
 | `scripts/build_chat_index.py` | chat widget ka search index | data -> `chat-search-index.json` | auto-update | careful |
 | `.github/workflows/generate_version.js` | cache version bump | -> `version.json`, `sw.js` | auto-update, regen | careful: users ko purana cache |
-| `.github/workflows/patch_generator.py` | purani NameError ka patch; ab kuch nahi badalta | `generate_all.py` | auto-update, regen | careful |
 
 ## Key functions (`generate_all.py`)
 

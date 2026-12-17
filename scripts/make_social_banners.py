@@ -15,6 +15,7 @@ FONT_R = r'C:\Windows\Fonts\arial.ttf' if os.name == 'nt' else '/usr/share/fonts
 
 
 def banner(w, h, safe_w, safe_h, name):
+    """w x h banner banao: logo + naam + tagline + website, sab safe_w x safe_h ke beech; brand/<name> me save."""
     img = Image.new('RGB', (w, h), NAVY)
     d = ImageDraw.Draw(img)
     for y in range(h):  # soft vertical gradient navy -> blue
@@ -32,6 +33,7 @@ def banner(w, h, safe_w, safe_h, name):
     tw = x0 + safe_w - tx
 
     def fit(text, path, size):
+        """Sabse bada font size jisme text max width me aa jaye."""
         while size > 10:
             f = ImageFont.truetype(path, size)
             if d.textlength(text, font=f) <= tw:

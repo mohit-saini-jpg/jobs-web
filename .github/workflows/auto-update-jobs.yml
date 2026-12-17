@@ -127,13 +127,6 @@ jobs:
           echo "Output dirs ready (old pages preserved for SEO)"
 
 
-      - name: Patch generate_all.py if needed
-        run: |
-          if grep -q "build_seo_title" generate_all.py 2>/dev/null; then
-            echo "Applying patch..."
-            python3 .github/workflows/patch_generator.py
-          fi
-
       - name: UNIFIED generator - generate_all.py (one item = one URL = one layout)
         run: python3 generate_all.py
 
@@ -466,6 +459,9 @@ jobs:
           git add gone-map.js _gone_urls.txt 2>/dev/null || true
           git add seo_guardian_report.json 2>/dev/null || true
           git add docs/SEO_REPORT.md 2>/dev/null || true
+          # generate_all.py rebuilds Qualification_Wise_Jobs.json every run (/category/study/ fetches it);
+          # it was never staged here, so the live copy stayed stale between manual commits (2026-12-17).
+          git add Qualification_Wise_Jobs.json 2>/dev/null || true
           git add education/ 2>/dev/null || true
           git add haryana/ andhra-pradesh/ arunachal-pradesh/ assam/ bihar/ 2>/dev/null || true
           git add chhattisgarh/ delhi/ goa/ gujarat/ himachal-pradesh/ 2>/dev/null || true

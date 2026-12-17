@@ -14,7 +14,7 @@ Chart: `WORKFLOWS.md` (IST me). Pipeline order: `CODE_MAP.md` section 2.
 | `.github/workflows/check-broken-links.yml` | 03:30, auto-update ke baad | gayab slug par 301 | `_redirects` | careful |
 | `.github/workflows/seo-health.yml` | 03:30 | live site jaanch | kuch nahi | yes |
 | `.github/workflows/ai-nightly.yml` | 04:00, after-run | `scripts/extract_facts.py` | `jobs/`, `data/job-facts.json` | careful |
-| `.github/workflows/ai-patch-html.yml` | 07:30, after-run | `patch_ai_html.py` + extract_facts | `jobs/` | careful |
+| `.github/workflows/ai-patch-html.yml` | 07:30, after-run | `scripts/extract_facts.py` | `jobs/` | careful |
 | `.github/workflows/seo-guardian-fullscan.yml` | 08:00 | `seo_guardian.py --full-scan`, clean_pages | `git add -A` | careful |
 | `.github/workflows/google-index-daily.yml` | 08:30 | Google Indexing API | `data/google_index_state.json` | careful |
 | `.github/workflows/gsc-index-check.yml` | 09:00 | URL inspection | `data/gsc_index_state.json` | careful |

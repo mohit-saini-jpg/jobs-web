@@ -28,6 +28,7 @@ DOC_FILES = ("AI_HANDOVER.md", "MASTER_PROJECT_DOCUMENTATION.md", "CLAUDE.md")
 
 
 def changed_files():
+    """Staged files (ya --all par saari uncommitted) ki list."""
     if "--all" in sys.argv:
         out = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
                              capture_output=True, text=True).stdout
@@ -38,6 +39,7 @@ def changed_files():
 
 
 def install():
+    """.git/hooks/pre-commit me ye check lagao (sirf warn, commit nahi rokta)."""
     hook = ROOT / ".git" / "hooks" / "pre-commit"
     if hook.exists():
         print(f"{hook} already exists. Not overwriting. Add this line to it yourself:")
@@ -49,6 +51,7 @@ def install():
 
 
 def main():
+    """Code badla par docs nahi to warning; --strict par exit 1."""
     if "--install" in sys.argv:
         install()
         return

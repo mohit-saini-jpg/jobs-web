@@ -46,7 +46,7 @@ Function dhoondhna: `DOCUMENTATION/FUNCTION_INDEX.md` me grep (auto-generated, ~
 
 ## 4. Sabse zaroori niyam (CLAUDE.md se)
 
-1. `generate_all.py` / `generate_website.py` **import mat karo**; `generate_all.py` poora mat padho.
+1. `generate_all.py` **import mat karo**; `generate_all.py` poora mat padho.
 2. Generated HTML (`jobs/` etc.) aur badi JSON mat padho.
 3. Secrets kabhi mat likho; sirf naam (`GROQ_API_KEY` jaise).
 4. Purane URL mat todo; slug registry (`data/slug-registry.json`) kabhi mat chhedo.
@@ -75,6 +75,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-17: Pending safai: 24 legacy + 2 bekaar patch files mitayi (tag `pre-legacy-cleanup-2026-12-17`), Qualification JSON ab commit, pre-commit hook, claude-mem install, scraper-sarkari doc.
 - 2026-12-17: Facebook brand Page bana (id 61597633293253), site footer/sameAs usi par.
 - 2026-12-17: Social profiles sab check/fix (naam "Top Sarkari Jobs", ek bio, website, banner `brand/`); sameAs 11 profiles + footer icons (LinkedIn/Pinterest/Quora/Medium).
 - 2026-12-17: SEO warnings: title latakta ant / `&amp;` length, dup title tail (`seo_crawl.tail_titles`), thin job noindex,follow (`seo_crawl.fix_thin`); homepage JS se "Latest Jobs New" card hataya; `sameAs` ek jagah `data/social-profiles.json` (+Bluesky); `DOCUMENTATION/GENERATE_ALL_WALKTHROUGH.md`.
@@ -107,7 +108,7 @@ Poori list: `DOCUMENTATION/PENDING_TASKS.md`. Agli chat: `DOCUMENTATION/NEXT_CHA
 - GSC 404 report me 'Validate fix' ek baar aur dabao jab naya deploy live ho.
 - `docs/SEO_REPORT.md` ke warnings (dup titles, thin pages) dekhte rehna.
 - Detail page human text: `DOCUMENTATION/NEXT_CHAT_PROMPTS.md` Prompt 2 naye chat me (Prompt 1 layout ho gaya).
-- claude-mem plugin owner khud install kare (setup choices). 1-2 hafte baad `/cco audit` se token bachat naapo.
+- claude-mem install ho gaya (2026-12-17, worker port 37737). 1-2 hafte baad `/cco audit` se token bachat naapo.
 - Mastodon (mstdn.social): account bana, staff approval pending. Secret `MASTODON_INSTANCE` daal diya (2026-12-17). Approval mail ke baad: profile setup, app token -> owner secret `MASTODON_TOKEN` daale, URL `data/social-profiles.json`.
 - Owner: FB Page username `topsarkarijobs` Settings me password dekar save karo.
 - Owner (optional): LinkedIn Company Page (abhi personal profile).
@@ -116,8 +117,6 @@ Poori list: `DOCUMENTATION/PENDING_TASKS.md`. Agli chat: `DOCUMENTATION/NEXT_CHA
 
 - `scripts/inject_dynamic_headings.py` ~24 min leta hai (local); `clean_pages.py` ~20 min.
 Poori list: `DOCUMENTATION/KNOWN_ISSUES.md`.
-- `patch_ai_html.py` khaali AI marker jodta rehta hai (cleaner hata deta hai; jad abhi baaki).
-- `scripts/fix_seo.py` toota (SyntaxError): mat chalao.
 - Kai file copies alag-alag (`.github/workflows/` vs root): sahi copy badlo.
 - Scraper lamba chalta hai (150 min limit).
 

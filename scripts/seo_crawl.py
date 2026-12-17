@@ -49,6 +49,7 @@ RE = {
 
 
 def walk():
+    """Homepage + SCOPE folders ke saare index.html (repo-relative path)."""
     out = ['index.html']
     for top in SCOPE:
         for dp, _dn, fn in os.walk(top):
@@ -58,6 +59,7 @@ def walk():
 
 
 def url_of(rel):
+    """File path -> site URL path (jobs/x/index.html -> /jobs/x/)."""
     return '/' if rel == 'index.html' else '/' + rel[:-len('index.html')]
 
 
@@ -138,6 +140,7 @@ def check(rel):
 
 
 def crawl(paths, res):
+    """Har page check() karo; result res[path] me likho."""
     for rel in paths:
         x = check(rel)
         if x is not None:
@@ -146,6 +149,7 @@ def crawl(paths, res):
 
 
 def autofix(res):
+    """Fixable issue wale pages clean_pages.py se theek karo (300 ke batch), phir dobara check. Return: kitne pages."""
     todo = [rel for rel, x in res.items() if set(x['issues']) & FIXABLE]
     for i in range(0, len(todo), 300):
         subprocess.run([sys.executable, 'scripts/clean_pages.py', *todo[i:i + 300]], cwd=ROOT,
@@ -155,6 +159,7 @@ def autofix(res):
 
 
 def last_date(rel):
+    """Page ke "Last Date" se chhota date text (dup title alag karne ke liye); nahi mila to khaali."""
     from seo_pages import stat
     page = open(rel, encoding='utf-8', errors='surrogateescape').read()
     ld = re.sub(r'\s+', ' ', stat(page, 'Last Date') or '').strip()
@@ -267,6 +272,7 @@ def fix_thin(res):
 
 
 def summarize(res):
+    """Saare results se issue count + har issue ke 5 example URL; orphan/dup title bhi yahi ginta hai."""
     inlinks = collections.Counter()
     for rel, x in res.items():
         me = url_of(rel)
@@ -278,6 +284,7 @@ def summarize(res):
     count, ex = collections.Counter(), collections.defaultdict(list)
 
     def note(k, rel):
+        """Issue k ka count badhao, pehle 5 example URL rakho."""
         count[k] += 1
         if len(ex[k]) < 5:
             ex[k].append(url_of(rel))
@@ -298,6 +305,7 @@ def summarize(res):
 
 
 def write_report(count, ex, fixed, total):
+    """reports/seo_crawl.json aur docs/SEO_REPORT.md likho."""
     crit = sum(count[k] for k in CRITICAL)
     os.makedirs('reports', exist_ok=True)
     json.dump({'date': TODAY, 'pages': total, 'critical': crit, 'auto_fixed_pages': fixed,
@@ -319,6 +327,7 @@ def write_report(count, ex, fixed, total):
 
 
 def main():
+    """Crawl, (--fix) autofix + dup title + thin fix, phir (--report) report; critical par exit 1."""
     paths = walk()
     res = crawl(paths, {})
     fixed = (autofix(res) + fix_dup_titles(res) + fix_thin(res)) if '--fix' in sys.argv else 0

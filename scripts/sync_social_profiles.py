@@ -17,6 +17,7 @@ BLOCK = re.compile(r'("sameAs"\s*:\s*)\[([^\]]*)\]')
 
 
 def main():
+    """social-profiles.json ki list static pages ke Organization sameAs me likho (--check: sirf batao)."""
     urls = json.load(open('data/social-profiles.json', encoding='utf-8'))['sameAs']
     stale = []
     for f in FILES:
@@ -25,6 +26,7 @@ def main():
         page = open(f, encoding='utf-8', newline='').read()
 
         def repl(m):
+            """Ek sameAs block: hamara (Facebook id wala) ho to nayi list se badlo, file ka indent rakho."""
             if not any(k in m.group(2) for k in MARKS):
                 return m.group(0)
             body = m.group(2)

@@ -89,16 +89,6 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: 🔧 Patch AI content into HTML files
-        env:
-          SLUG: ${{ github.event.inputs.slug || '' }}
-        run: |
-          if [ -n "$SLUG" ]; then
-            python3 patch_ai_html.py --slug "$SLUG"
-          else
-            python3 patch_ai_html.py
-          fi
-
       # GROQ_API_KEY_FACTS is a second key, so the nightly enrichment does not
       # use up the tokens this step needs. Without it the main key is used.
       - name: 🔎 Read salary and address from official PDFs, update pages
@@ -144,7 +134,6 @@ jobs:
               cp data/job-facts.json /tmp/job-facts.json
               git reset -q --hard origin/main
               cp /tmp/job-facts.json data/job-facts.json
-              python3 patch_ai_html.py ${SLUG:+--slug "$SLUG"}
               python3 scripts/extract_facts.py --apply-only
               git add jobs/ data/job-facts.json
               git commit -m "🤖 AI patched: ${PATCHED} HTML pages updated | ${DATE_IST} IST [skip ci]" || true

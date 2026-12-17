@@ -40,7 +40,7 @@ phir `DOCUMENTATION/CODEBASE_INDEX.md`. 3) `DOCUMENTATION/CHANGELOG.md` + `DEVEL
 
 ## Pakke niyam
 
-- `generate_all.py` aur `generate_website.py` import mat karo: poori site dobara ban jati hai.
+- `generate_all.py` import mat karo: poori site dobara ban jati hai.
 - API key/token/password kisi file, command ya jawab me nahi. Sirf naam. Owner khud daalta hai.
 - Purane URL mat todo; URL badle to 301. `data/slug-registry.json` mat chhedo.
 - Nakli data/review/rating nahi. Salary/PIN/address sirf official source se. Verify na ho to "andaza".

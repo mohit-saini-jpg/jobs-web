@@ -15,7 +15,7 @@ Owner ka PC: scraper_sarkari.py -> merged_sarkari_data.json -> push -> merge-sr 
                                                               v
                              commit "Auto v..." on main -> Vercel deploy (vercel-ignore.js decides)
                                                               v
-   baad me bhi HTML badalta hai: scripts/extract_facts.py, patch_ai_html.py, seo_guardian.py
+   baad me bhi HTML badalta hai: scripts/extract_facts.py, seo_guardian.py
 ```
 
 Detail order: `CODE_MAP.md` section 2. Module detail: [MODULES/](MODULES/).

@@ -26,7 +26,7 @@ Dono ke baad `scraper/scraper_merge.py` sab ek file me jodta hai, phir `auto-upd
 | `scraper/scraper_merge.py` | sab temp data ek file me | temp files -> `Complete_Jobs_Full_Data.json` (backup ke saath) | har scraper, merge-sr | **CRITICAL: poora data** |
 | `scraper/merge_sr_upload.py` | PC upload ko main data me jodna | `merged_sarkari_data.json` -> main data | merge-sr | CRITICAL |
 | `scraper/keep_latest_sr.py` | scrape ke dauran aaya SR upload bachana | scraper copy + repo copy -> main data | scraper-fja-education | careful |
-| `scraper_sarkari.py` | 3 sarkari sites ka scraper (prefix `shine_`, `sr_`, `sn_`) | websites -> `merged_sarkari_data.json`, sr_cache.json (sirf PC par) | owner ka PC | CRITICAL (10k lines, poora mat padho) |
+| `scraper_sarkari.py` | 3 sarkari sites ka scraper (prefix `shine_`, `sr_`, `sn_`) | websites -> `merged_sarkari_data.json`, sr_cache.json (sirf PC par) | owner ka PC | CRITICAL (10k lines, poora mat padho; parser map: [scraper-sarkari](scraper-sarkari.md)) |
 
 ## Key functions
 

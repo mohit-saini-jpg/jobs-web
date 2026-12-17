@@ -10,7 +10,6 @@ patcher ke liye `GROQ_API_KEY_FACTS`). Niyam: sirf PDF me likha tathya; andaza n
 |---|---|---|---|---|
 | `scripts/extract_facts.py` | miss tathya PDF se | PDF + Groq -> `data/job-facts.json`, job pages | ai-nightly, ai-patch-html | careful: galat salary/address ka khatra |
 | `ai_html_enricher.py` | purana AI section + FAQ | job page + Groq -> job page | **koi nahi** (8 Dec 2026 se band: bina PDF galat yogyata) | band rakho |
-| `patch_ai_html.py` | data se AI block lagana | main data -> job page | ai-patch-html (abhi 0 page badalta hai) | careful |
 | `ai_quota_monitor.py` | AI quota ginti | usage file -> report | koi nahi | unused |
 
 ## Key functions
@@ -23,7 +22,6 @@ patcher ke liye `GROQ_API_KEY_FACTS`). Niyam: sirf PDF me likha tathya; andaza n
 | `accept_address()` | `scripts/extract_facts.py` | address/PIN PDF me ho tabhi | value, text -> value | text match | / `main()` | - | - | careful | - |
 | `apply_to_pages()` | `scripts/extract_facts.py` | tathya page par lagana | facts -> None | `clean_pages.py` ke through | / `main()` | pages likhta hai | - | careful | `scripts/verify_seo.py` |
 | `call_groq()` | `ai_html_enricher.py` | purana Groq call | prompt -> text | retry | / `patch_html()` | network | retry | band | - |
-| `patch_html()` | `patch_ai_html.py` | AI block page me | html, job -> html | markers | `render_ai_sections()` / main block | page likhta hai | - | careful | `checks/ai_marker_integrity.py` |
 
 ## Dhyaan
 

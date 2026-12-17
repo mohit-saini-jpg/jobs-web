@@ -16,8 +16,7 @@ PC se SR upload --> Merge SR -----------+
          (umar, fees, yogyata, selection, salary, address) wo official PDF se bharta hai
                                         |
 13:00  AI HTML Patcher (Enrichment ke baad)
-         1. purana step: patch_ai_html.py
-         2. naya step: official PDF se salary, address, PIN aur unke sawal-jawab
+         official PDF se salary, address, PIN aur unke sawal-jawab
 13:30  SEO Guardian full scan --> galtiyan theek, clean_pages
 14:00  Google Indexing API    --> naye URL Google ko bhejta hai
 14:30  Search Console check   --> kaunse URL index hue
@@ -44,7 +43,7 @@ dekhta hai ki koi rozana wala kaam chhoot to nahi gaya.
 ## AI HTML Patcher ke baare me
 
 Purane AI section `ai_html_enricher.py` ne likhe the. 8 December 2026 se wo nahi chalta:
-bina PDF dekhe galat yogyata likh deta tha. Patcher ka purana step (`patch_ai_html.py`) AI data
+bina PDF dekhe galat yogyata likh deta tha. Patcher ka purana step (patch_ai_html, 2026-12-17 ko hataya) AI data
 `Complete_Jobs_Full_Data.json` me dhoondhta hai, jahan wo nahi hota, isliye dekhe
 gaye run me 0 page badle.
 

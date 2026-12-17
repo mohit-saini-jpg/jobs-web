@@ -18,7 +18,7 @@ Aapka PC: scraper_sarkari.py -> merged_sarkari_data.json -> push -> merge-sr ─
                                                                                ▼
                                      commit "Auto v..." main par -> Vercel deploy
                                                                                ▼
-     Uske baad bhi HTML badalta hai: ai_html_enricher.py, patch_ai_html.py,
+     Uske baad bhi HTML badalta hai: ai_html_enricher.py,
      scripts/extract_facts.py, seo_guardian.py
 ```
 
@@ -40,7 +40,7 @@ Samay UTC me. IST = UTC + 5:30. GitHub schedule aksar der se chalta hai.
 | auto-update ke baad, 03:30 | check-broken-links | `.github/workflows/check_broken_links.py` | `_redirects` |
 | 03:30 | seo-health | `scripts/seo_health_check.py` (live site) | kuch nahi |
 | 04:00 | ai-nightly | `scripts/extract_facts.py` | `jobs/`, `data/job-facts.json` |
-| nightly ke baad, 07:30 | ai-patch-html | `patch_ai_html.py`, `scripts/extract_facts.py` | `jobs/`, `data/job-facts.json` |
+| nightly ke baad, 07:30 | ai-patch-html | `scripts/extract_facts.py` | `jobs/`, `data/job-facts.json` |
 | 08:00 | seo-guardian-fullscan | `seo_guardian.py --full-scan`, `scripts/clean_pages.py` | `git add -A` |
 | 08:30 | google-index-daily | `google-index-submit.js`, `save-google-index-state.js` | `data/google_index_state.json` |
 | 09:00 | gsc-index-check | `gsc_check_index_status.js`, `save-gsc-index-state.js` | `data/gsc_index_state.json` |
@@ -57,9 +57,8 @@ rebuild-section-data, fix-duplicates-onetime, google-index-manual, google-index-
 
 1. `data/Complete_Jobs_Full_Data.json` ko root par copy
 2. `.github/workflows/generate_version.js`
-3. `.github/workflows/patch_generator.py` (abhi kuch nahi karta, section 4 dekhein)
-4. `generate_all.py`
-5. `fix_education_schema.py`, `fix_schema_dates.py`
+3. `generate_all.py`
+4. `fix_education_schema.py`, `fix_schema_dates.py`
 6. `build_redirect_map.py`, `build_gone_map.py`, `build_search_index.py`, `build_unindexed_feed.py`
 7. `scripts/repair_titles.py`, `scripts/dedupe_canonical.py`, `scripts/build_job_index.py`
 8. `scripts/build_sitemaps.py`
@@ -253,13 +252,13 @@ jab tak `.min.js` dobara na bane. Wo sirf manual full regen me banti hai (terser
 | `index.html` | `generate_all`, `update_sections_index`, sed version bump | homepage cards |
 | `version.json`, `sw.js` | `generate_version.js` (do copy), `generate_all` (`version.json`) | cache |
 | `Complete_Jobs_Full_Data.json` | `scraper_merge` (3 raaste), `generate_all` (`data/` wali copy) | do push ek saath |
-| AI section | `ai_html_enricher`, `patch_ai_html` | dohra block (isliye `fix_ai_duplication`) |
+| AI section | `ai_html_enricher` | dohra block (isliye `fix_ai_duplication`) |
 
 ### 4.2 Dohra logic / do copy
 
-- `.github/workflows/` aur root dono me: `generate_version.js`, `generate_all_pages.py`,
-  `generate_jobs.py`, `generate_website.py`, `universal-renderer.js`, `faq-init.js`, `styles-detail.css`.
-  Copies ek jaisi nahi hain (line count alag).
+- 2026-12-17: `.github/workflows/` ki purani copies (generators, `faq-init.js`, `universal-renderer.js`)
+  aur root ka `generate_version.js` mita diye. Asli: `.github/workflows/generate_version.js`, root `faq-init.js`,
+  root `universal-renderer.js`.
 - `build_sitemaps.py`: `scripts/` aur `.github/workflows/`.
 - `sw.js` aur `data/sw.js`.
 - Slug, date aur title logic `generate_all.py`, scrapers aur sudhaar scripts me alag alag likha hai.
@@ -270,27 +269,19 @@ jab tak `.min.js` dobara na bane. Wo sirf manual full regen me banti hai (terser
 Jaanch: workflow ke command, Python import, JS import aur HTML ke `src`. Dynamic naam se load ya
 aapke PC se chalana is jaanch me nahi dikhta. **Mitane se pehle poochhein.**
 
-- Generators: `generate_all_pages.py`, `generate_jobs.py`, `generate_website.py` (root aur
-  `.github/workflows/` dono), `.github/workflows/generate_jobs_root.py`, `scripts/generate_pages.py`
-- Copies: `generate_version.js` (root), `.github/workflows/faq-init.js`,
-  `.github/workflows/universal-renderer.js`
-- Ek baar wale/utility: `fix_jobposting_schema.py`, `patch_link_labels.py`, `check_internal_links.py`,
-  `ai_quota_monitor.py`, `scripts/merge_duplicate_jobs.py`, `scripts/merge_sark_hex_duplicates.py`,
-  `scripts/sanitize_short_info.py`, `scripts/rebuild_sections_index.py`
-- JS: `send-notification.js`, `sitemap-jobs-generator.js`, `script-patch.js`,
-  `job-table-fixer.js`, `perf-boost.js`, `seo-meta.js`
-- **Mat chalana:** `scripts/fix_seo.py` (toota hua)
+- 2026-12-17: 24 bekaar files mita di (list: `DOCUMENTATION/MODULES/legacy-unused.md`;
+  wapas: git tag `pre-legacy-cleanup-2026-12-17`).
+- Abhi bhi bina istemal dikhi (nahi mitayi): `check_internal_links.py`, `ai_quota_monitor.py`,
+  `send-notification.js`, `sitemap-jobs-generator.js`
 - Shayad bekaar (naam se andaza, jaanch nahi ki): `auto-update-jobs.yml.txt`, `gitignore`,
   `htaccess-config.htaccess`, `netlify.toml`, `DHFJH.png`, purane `*_REPORT.md`
   (SEO audit 16 Dec 2026: junk HTML, `sitemap-auto.js`, `tsj-quick-view.js`, purane sitemap
   delete hue; unke URL `_gone_urls.txt` me 410)
-- `.github/workflows/patch_generator.py` chalta hai, par `generate_all.py` me ab wo naam nahi
-  hain jinhe wo theek karta tha, isliye kuch nahi badalta.
 
 ## 5. Dikhi hui baatein (abhi theek nahi ki)
 
-- `generate_all.py` `dailyupdates.json` aur `Qualification_Wise_Jobs.json` likhta hai, par
-  auto-update ke `git add` me ye naam se nahi hain. Asar jaancha nahi.
+- (hal 2026-12-17) `Qualification_Wise_Jobs.json` ab auto-update me stage hota hai. `dailyupdates.json`
+  manual input hai, koi script nahi likhta.
 - `vle/` noindex wala badlaav sirf `seo-audit` branch par hai; `origin/main` me nahi.
 - `vle/` me slot number wale folder hain. Maujooda generator sirf district wali file likhta hai
   (andaza: purani files).
@@ -302,7 +293,7 @@ aapke PC se chalana is jaanch me nahi dikhta. **Mitane se pehle poochhein.**
 ## 6. Kya poora nahi padha
 
 **Poori padhi:** `middleware.js`, `vercel-ignore.js`, `api/cron/trigger.js`,
-`punctual_dispatcher.py`, `patch_generator.py`, `scripts/validate.py`, `scripts/clean_pages.py`,
+`punctual_dispatcher.py`, `scripts/validate.py`, `scripts/clean_pages.py`,
 `scripts/extract_facts.py`.
 
 **Kuch hissa padha:** `generate_all.py` (10931 lines; sirf section, functions ke naam, likhne wali
@@ -310,7 +301,7 @@ jagah), `ai_html_enricher.py`, `scripts/seo_pages.py`, workflows (triggers, comm
 `tools/tool-ui.js`, `tools/tool-ui.css`, `vercel.json`.
 
 **Sirf header aur input/output scan:** baaki saari `.py` aur `.js`, jisme `scraper_sarkari.py`,
-`scraper/*.py`, `script.js`, `smart-search.js`, `universal-renderer.js`, `generate_website.py`,
+`scraper/*.py`, `script.js`, `smart-search.js`, `universal-renderer.js`,
 `tsj-chat.js`, `api/chat.js`, `vle/*.js`, `checks/*`.
 
 **Nahi padhi:** `supabase/*.sql` (sirf header), CSS files, `docs/*.md`, tool pages ka andar ka JS,

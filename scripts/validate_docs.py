@@ -137,6 +137,8 @@ def check_paths_and_links(docs, func_names):
     for d in docs:
         if d.name == "FUNCTION_INDEX.md":
             continue  # generated from the code itself
+        if rel(d) in APPEND_ONLY:
+            continue  # history: names files that were later deleted, and old lines can't change
         text = d.read_text(encoding="utf-8", errors="replace")
         # strip fenced code blocks: they hold commands and examples
         body = re.sub(r"```.*?```", "", text, flags=re.S)

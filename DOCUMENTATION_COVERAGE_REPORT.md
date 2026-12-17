@@ -8,7 +8,7 @@ Ye report sach batati hai: kya poora hai, kya nahi. **Function level par 100% na
 | Cheez | Kitna | Sach |
 |---|---|---|
 | Code files (.py .js .yml .sql, bane hue maps chhod kar) kisi module doc me naam se | 181 / 181 | 100%, validator jaanchta hai |
-| Functions jo auto-index me hain (`DOCUMENTATION/FUNCTION_INDEX.md`) | 1996 | Python 100% (ast), sirf `scripts/fix_seo.py` chhoota (SyntaxError, 3 functions) |
+| Functions jo auto-index me hain (`DOCUMENTATION/FUNCTION_INDEX.md`) | 1996 | Python 100% (ast) |
 | Functions jinka purpose code ke docstring/comment se aaya | 714 / 1996 (~36%) | baaki 1282 ka purpose `-`; unka file-level kaam module doc me hai |
 | Functions ki hand-written detail (key functions tables, saare 10 column) | 89 | sirf zaroori entry points; baaki auto columns |
 | Module docs | 14 / 14 | `DOCUMENTATION/PROGRESS.md` |
