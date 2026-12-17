@@ -8,7 +8,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-MARKS = ('61597633293253', '61587033757932')  # hamara Facebook Page id (naya), purana personal profile id
+MARKS = ('facebook.com/topsarkarijobs', '61597633293253', '61587033757932')  # hamara Facebook Page id (naya), purana personal profile id
 FILES = ['index.html', 'footer.html', 'category.html', 'govt-services.html', 'helpdesk.html', 'redirect.html',
          'tools/about.html'] + [f'{d}/index.html' for d in (
              'about', 'apply-request', 'contact', 'correction-policy', 'data', 'disclaimer', 'editorial-policy',

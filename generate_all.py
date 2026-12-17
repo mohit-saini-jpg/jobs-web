@@ -39,7 +39,7 @@ try:
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'social-profiles.json'), encoding='utf-8') as _spf:
         _SOCIAL_PROFILES = json.load(_spf)['sameAs']
 except (OSError, ValueError, KeyError):
-    _SOCIAL_PROFILES = ['https://www.facebook.com/profile.php?id=61597633293253',
+    _SOCIAL_PROFILES = ['https://www.facebook.com/topsarkarijobs',
                         'https://www.instagram.com/topsarkarijobs', 'https://x.com/TopSarkariJobs',
                         'https://www.youtube.com/@Topsarkarijobs']
 _ORG_SCHEMA_SHARED = {'@context':'https://schema.org','@type':'Organization','@id':BASE_URL+'/#organization',
@@ -5504,7 +5504,7 @@ REL_CATS_HTML = '''<details class="rel-section rel-collapsible">
   <a href="https://www.instagram.com/topsarkarijobs" target="_blank" rel="noopener" class="rel-social ig"><i class="fa-brands fa-instagram"></i> Instagram</a>
   <a href="https://x.com/TopSarkariJobs" target="_blank" rel="noopener" class="rel-social tw"><i class="fa-brands fa-x-twitter"></i> X (Twitter)</a>
   <a href="https://www.snapchat.com/add/topsarkarijobss" target="_blank" rel="noopener" class="rel-social sc"><i class="fa-brands fa-snapchat"></i> Snapchat</a>
-  <a href="https://www.facebook.com/profile.php?id=61597633293253" target="_blank" rel="noopener" class="rel-social fb"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+  <a href="https://www.facebook.com/topsarkarijobs" target="_blank" rel="noopener" class="rel-social fb"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
 </div>
 </div>
 

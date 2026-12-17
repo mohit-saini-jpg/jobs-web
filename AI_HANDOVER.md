@@ -110,7 +110,7 @@ Poori list: `DOCUMENTATION/PENDING_TASKS.md`. Agli chat: `DOCUMENTATION/NEXT_CHA
 - Detail page human text: `DOCUMENTATION/NEXT_CHAT_PROMPTS.md` Prompt 2 naye chat me (Prompt 1 layout ho gaya).
 - claude-mem install ho gaya (2026-12-17, worker port 37737). 1-2 hafte baad `/cco audit` se token bachat naapo.
 - Mastodon (mstdn.social): account bana, staff approval pending. Secret `MASTODON_INSTANCE` daal diya (2026-12-17). Approval mail ke baad: profile setup, app token -> owner secret `MASTODON_TOKEN` daale, URL `data/social-profiles.json`.
-- Owner: FB Page username `topsarkarijobs` Settings me password dekar save karo.
+
 - Owner (optional): LinkedIn Company Page (abhi personal profile).
 
 ## 9. Known bugs (top)
