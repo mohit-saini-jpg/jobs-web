@@ -202,6 +202,72 @@ def post_to_telegram(title, url):
 
 
 # =============================================================================
+# Extra free channels (2026-12-17): Bluesky + Mastodon. Each is skipped unless its
+# GitHub secrets are set, so nothing breaks before the owner adds them.
+#   BLUESKY_HANDLE, BLUESKY_APP_PASSWORD  (bsky.app > Settings > App passwords)
+#   MASTODON_INSTANCE (e.g. https://mastodon.social), MASTODON_TOKEN
+#     (instance > Preferences > Development > New application, scope write:statuses)
+# =============================================================================
+
+_BSKY = {}
+
+
+def post_to_bluesky(title, url):
+    handle = os.environ.get("BLUESKY_HANDLE", "").strip()
+    password = os.environ.get("BLUESKY_APP_PASSWORD", "").strip()
+    if not handle or not password:
+        return False
+    try:
+        if "jwt" not in _BSKY:
+            r = requests.post("https://bsky.social/xrpc/com.atproto.server.createSession",
+                              json={"identifier": handle, "password": password}, timeout=15)
+            if not r.ok:
+                print(f"[Bluesky] login failed {r.status_code}: {r.text[:200]}")
+                return False
+            _BSKY.update(jwt=r.json()["accessJwt"], did=r.json()["did"])
+        text = f"{title[:200]}\n\n{url}"
+        start = len(text.encode("utf-8")) - len(url.encode("utf-8"))
+        record = {
+            "$type": "app.bsky.feed.post", "text": text,
+            "createdAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "facets": [{"index": {"byteStart": start, "byteEnd": start + len(url.encode("utf-8"))},
+                        "features": [{"$type": "app.bsky.richtext.facet#link", "uri": url}]}],
+            "embed": {"$type": "app.bsky.embed.external",
+                      "external": {"uri": url, "title": title[:300], "description": "Top Sarkari Jobs"}},
+        }
+        r = requests.post("https://bsky.social/xrpc/com.atproto.repo.createRecord",
+                          headers={"Authorization": "Bearer " + _BSKY["jwt"]},
+                          json={"repo": _BSKY["did"], "collection": "app.bsky.feed.post", "record": record},
+                          timeout=15)
+        if r.ok:
+            print(f"[Bluesky] Posted: {title}")
+            return True
+        print(f"[Bluesky] API error {r.status_code}: {r.text[:200]}")
+    except Exception as e:
+        print(f"[Bluesky] Failed '{title}': {e}")
+    return False
+
+
+def post_to_mastodon(title, url):
+    instance = os.environ.get("MASTODON_INSTANCE", "").strip().rstrip("/")
+    token = os.environ.get("MASTODON_TOKEN", "").strip()
+    if not instance or not token:
+        return False
+    try:
+        r = requests.post(instance + "/api/v1/statuses",
+                          headers={"Authorization": "Bearer " + token, "Idempotency-Key": url},
+                          data={"status": f"🚨 {title[:400]}\n\n{url}\n\n#SarkariNaukri #GovtJobs",
+                                "visibility": "public"}, timeout=15)
+        if r.ok:
+            print(f"[Mastodon] Posted: {title}")
+            return True
+        print(f"[Mastodon] API error {r.status_code}: {r.text[:200]}")
+    except Exception as e:
+        print(f"[Mastodon] Failed '{title}': {e}")
+    return False
+
+
+# =============================================================================
 # Main entry point
 # =============================================================================
 
@@ -252,6 +318,9 @@ def autopost_new_jobs(jobs):
             print(f"[AutoPost] Unexpected Telegram error for '{title}': {e}")
 
         if tg_ok:
+            # Extra channels: best effort, only for a job Telegram accepted (keeps one dedupe list).
+            post_to_bluesky(title, url)
+            post_to_mastodon(title, url)
             _mark_as_posted(url)
         else:
             print(f"[AutoPost] Telegram post failed for '{title}' — will retry next run.")

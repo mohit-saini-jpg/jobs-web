@@ -42,3 +42,5 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 - 2026-12-16: Ranking fixes — dedupe_canonical wider grouping (dup titles 721->324 local), dup title last-date fallback, broken-link fixer one-target-per-source, seo_crawl orphan self-heal.
 
 - 2026-12-17: Duplicate pages 301 merge (dedupe_canonical), fast location split. Vercel "Account is blocked" = doosra Vercel account bhi repo se juda (site deploy theek).
+
+- 2026-12-17: Social auto-post me Bluesky + Mastodon; RSS feed.xml (scripts/build_rss.py) CI me; homepage par RSS link.

@@ -68,7 +68,7 @@ rebuild-section-data, fix-duplicates-onetime, google-index-manual, google-index-
 11. workflow ke andar ka Python (section data), `update_sections_index.py`
 12. `scripts/build_chat_index.py`
 13. `seo_guardian.py --changed-only`, `scripts/clean_pages.py`
-14. SEO system: `scripts/build_sitemaps.py` (final HTML par dobara), `scripts/seo_crawl.py --fix --report`
+14. SEO system: `scripts/build_sitemaps.py` (final HTML par dobara), `scripts/build_rss.py` (feed.xml), `scripts/seo_crawl.py --fix --report`
     (auto-fix + `docs/SEO_REPORT.md`), `scripts/verify_seo.py`, `scripts/validate.py` (report)
 15. commit (+ `$RUNNER_TEMP/changed-files.txt`), push, sitemap ping, `indexnow-ping.js` (sirf badle URL)
 16. `scripts/validate.py --fail` (SEO gate: deploy ke baad, galti par run laal)

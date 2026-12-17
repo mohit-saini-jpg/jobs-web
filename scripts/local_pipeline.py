@@ -32,6 +32,7 @@ STEPS = [
     ('scripts/clean_pages.py',),
     # SEO system: clean_pages ke baad (final HTML), sitemap noindex/expired dekh kar banta hai
     ('scripts/build_sitemaps.py',),
+    ('scripts/build_rss.py',),
     ('scripts/seo_crawl.py', '--fix'),
     ('scripts/validate.py',),
 ]
