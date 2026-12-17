@@ -158,7 +158,7 @@ def last_date(rel):
     from seo_pages import stat
     page = open(rel, encoding='utf-8', errors='surrogateescape').read()
     ld = re.sub(r'\s+', ' ', stat(page, 'Last Date') or '').strip()
-    ld = re.split(r'\s+(?:till|upto|up to|at|by)\b', ld, 1)[0]
+    ld = re.split(r'\s+(?:till|upto|up to|at|by)\b', ld, maxsplit=1)[0]
     return ld if 0 < len(ld) <= 20 else ''
 
 
@@ -227,14 +227,16 @@ def fix_dup_titles(res):
     return len(changed)
 
 
-THIN_MARK = '<!--TSJ_THIN-->'
-THIN_META = '<meta name="robots" content="noindex,follow">' + THIN_MARK
+THIN_MARK = '<!--TSJ_THIN'
+THIN_META = '<meta name="robots" content="noindex,follow">'
+THIN_RE = re.compile(r'<meta name="robots" content="noindex,follow"><!--TSJ_THIN(?: (.*?))?-->')
+ROBOTS_TAG_RE = re.compile(r'<meta\s+name=["\']robots["\']\s+content=["\']([^"\']*)["\'][^>]*>', re.I)
 
 
 def fix_thin(res):
-    """Thin job page (< MIN_WORDS words, SEO_REPORT 2026-12-17): noindex,follow with a marker, so
-    Google skips it but still follows its links. When the page grows (generator adds content)
-    the marker meta is taken off again. Pages with their own robots meta are left alone."""
+    """Thin job page (< MIN_WORDS words, SEO_REPORT 2026-12-17): noindex,follow with a marker that
+    keeps the old robots value, so Google skips the page but still follows its links. When the
+    page grows (generator adds content) the old robots tag comes back."""
     changed = []
     for rel, x in res.items():
         if not rel.startswith('jobs/'):
@@ -245,12 +247,19 @@ def fix_thin(res):
             continue
         page = open(rel, encoding='utf-8', errors='surrogateescape', newline='').read()
         head, sep, body = page.partition('</head>')
-        if add and not RE['robots'].search(head):
-            head = re.sub(r'(<head\b[^>]*>)', lambda m: m.group(1) + '\n' + THIN_META, head, 1)
-        elif drop:
-            head = head.replace(THIN_META, '').replace(THIN_MARK, '')
+        if add:
+            old = ROBOTS_TAG_RE.search(head)
+            if old and 'noindex' in old.group(1).lower():
+                continue
+            tag = THIN_META + THIN_MARK + (' ' + old.group(1) if old else '') + '-->'
+            head = (head[:old.start()] + tag + head[old.end():] if old else
+                    re.sub(r'(<head\b[^>]*>)', lambda m: m.group(1) + '\n' + tag, head, 1))
         else:
-            continue
+            m = THIN_RE.search(head)
+            if not m:
+                continue
+            back = f'<meta name="robots" content="{m.group(1)}"/>' if m.group(1) else ''
+            head = head[:m.start()] + back + head[m.end():]
         open(rel, 'w', encoding='utf-8', errors='surrogateescape', newline='').write(head + sep + body)
         changed.append(rel)
     crawl(changed, res)
