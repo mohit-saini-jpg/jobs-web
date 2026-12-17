@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-17T05:03:36.725607+00:00",
+  "timestamp": "2026-12-17T07:36:52.600359+00:00",
   "mode": "changed-only",
   "dry_run": false,
-  "files_scanned": 21248,
+  "files_scanned": 21247,
   "issues_found_by_check": {
     "job_facts": 9110,
     "seo_policy": 19827,
@@ -10,7 +10,7 @@
     "slug_validate": 22,
     "sitemap_sync": 175
   },
-  "issues_auto_fixed": 28746,
+  "issues_auto_fixed": 28747,
   "unfixable": [
     {
       "file": "jobs/1-2026-5/index.html",
@@ -3007,36 +3007,6 @@
       "reason": "page on disk not in any sitemap: /category/study/pgp/"
     },
     {
-      "file": "jobs/1218-new-haryana-govt-jobs-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/1218-new-haryana-govt-jobs-2026-apply-online/"
-    },
-    {
-      "file": "jobs/15-new-tripura-govt-jobs-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/15-new-tripura-govt-jobs-2026-apply-online/"
-    },
-    {
-      "file": "jobs/474-new-telangana-govt-jobs-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/474-new-telangana-govt-jobs-2026-apply-online/"
-    },
-    {
-      "file": "jobs/553-new-gujarat-govt-jobs-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/553-new-gujarat-govt-jobs-2026-apply-online/"
-    },
-    {
-      "file": "jobs/83-new-chandigarh-govt-jobs-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/83-new-chandigarh-govt-jobs-2026-apply-online/"
-    },
-    {
       "file": "jobs/acpc-gujarat-b-tech-mock-allotment-result-2026-to-be-released-on-june-17-at-guja/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -3493,24 +3463,6 @@
       "reason": "page on disk not in any sitemap: /jobs/kuu-exam-schedule-2026-quick-overview/"
     },
     {
-      "file": "jobs/latest-bihar-government-job-vacancy-notifications-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/latest-bihar-government-job-vacancy-notifications-2026/"
-    },
-    {
-      "file": "jobs/latest-himachal-pradesh-government-jobs-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/latest-himachal-pradesh-government-jobs-apply-online/"
-    },
-    {
-      "file": "jobs/latest-madhya-pradesh-government-jobs-2026-mp-job-vacancy-notifications/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/latest-madhya-pradesh-government-jobs-2026-mp-job-vacancy-notifications/"
-    },
-    {
       "file": "jobs/maa-shakumbhari-university-result-2026/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -3689,12 +3641,6 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/railway-rrb-non-technical-popular-categories-ntpc-102-under-graduate-12th-level/"
-    },
-    {
-      "file": "jobs/rajasthan-govt-jobs-2026-new-vacancy-in-rajasthan/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/rajasthan-govt-jobs-2026-new-vacancy-in-rajasthan/"
     },
     {
       "file": "jobs/rajasthan-rpsc-state-and-sub-services-combined-comp-exam-recruitment-2026/index.html",
@@ -3913,12 +3859,6 @@
       "reason": "page on disk not in any sitemap: /jobs/vciwu-results-2026-quick-overview/"
     },
     {
-      "file": "jobs/wbsedcl-recruitment-2026-apply-online-for-37-security-supervisor-security-office/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/wbsedcl-recruitment-2026-apply-online-for-37-security-supervisor-security-office/"
-    },
-    {
       "file": "jobs/wbuhs-mbbs-result-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -3929,12 +3869,6 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/wbuhs-ug-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/west-bengal-govt-job-vacancy-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/west-bengal-govt-job-vacancy-2026-apply-online/"
     },
     {
       "file": "section/8th-pass-jobs/index.html",
@@ -3995,7 +3929,7 @@
   "seo_clean": true,
   "notes": [
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
-    "build_sitemaps:   sitemap-pages.xml               213 urls [ok]"
+    "build_sitemaps:   sitemap-pages.xml               210 urls [ok]"
   ],
-  "duration_sec": 552.0
+  "duration_sec": 917.4
 }
