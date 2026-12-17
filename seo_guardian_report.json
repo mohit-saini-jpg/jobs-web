@@ -1,17 +1,47 @@
 {
-  "timestamp": "2026-12-16T16:10:08.344035+00:00",
+  "timestamp": "2026-12-17T03:10:39.100855+00:00",
   "mode": "changed-only",
   "dry_run": false,
-  "files_scanned": 21111,
+  "files_scanned": 21330,
   "issues_found_by_check": {
-    "job_facts": 9023,
-    "seo_policy": 19696,
+    "job_facts": 9111,
+    "seo_policy": 19705,
     "jobposting_schema": 263,
-    "slug_validate": 37,
+    "slug_validate": 24,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 28522,
+  "issues_auto_fixed": 28630,
   "unfixable": [
+    {
+      "file": "education/chhattisgarh/cg-vyapam-bsc-nursing-2026-admit-card-out-today/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "education/gujarat/acpc-gujarat-btech-mock-allotment-result-2026-to-be-released-on-june-17-at-gujac/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "education/himachal-pradesh/categories-for-iit-mtech-admission-without-gate-2026/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "education/jharkhand/jharkhand-bed-entrance-exam-2026-overview/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "education/tamil-nadu/bharathiar-university-msc-rank-list-2026-selection-list-released-for-multiple-de/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
     {
       "file": "jobs/1-2026-5/index.html",
       "check": "job_facts",
@@ -217,18 +247,6 @@
       "reason": "region differs on weak/bad signal (Prayagraj/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/allahabad-university-junior-research-assistant-recruitment-2027-apply-online-dep/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Prayagraj/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/allahabad-university-junior-research-assistant-recruitment-2027-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Prayagraj/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/ambala-tubewell-operator-jalkarmi-vacancy-2026-apply-now/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -305,18 +323,6 @@
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
-    },
-    {
-      "file": "jobs/aps-binnaguri-vice-principal-recruitment-2026-apply-offline/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Dist Jalpaiguri (WB)/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/araria-civil-court-recruitment-2026-apply-offline-for-3-stenographer-clerk-peono/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Araria/ -> Bihar/800001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/army-canteen-dehradun-recruitment-2026-accountant-sales-person-clerk-store-helpe/index.html",
@@ -461,12 +467,6 @@
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
-    },
-    {
-      "file": "jobs/bsi-publication-assistant-recruitment-2027-apply-offline/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Kolkata/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/bsi-staff-car-driver-recruitment-2027-apply-offline/index.html",
@@ -841,12 +841,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/fact-barge-master-recruitment-2026-apply-offline/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Kochi/ -> Kerala/695001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/family-id-dob-verification-update-2026-id/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -1207,12 +1201,6 @@
       "reason": "region differs on weak/bad signal (Lakshadweep/ -> Kerala/695001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/iica-research-assistant-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Manesar/ -> Delhi/110001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/iiest-shibpur-field-worker-recruitment-2026-apply-online/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -1267,12 +1255,6 @@
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Chhattisgarh/492001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/iiser-kolkata-recruitment-2026-apply-online-for-3-junior-research-fellow-field-a/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (IISER Kolkata and BCKV (one JRF)/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/iiser-mohali-project-research-scientist-i-recruitment-2026-apply-online/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -1283,12 +1265,6 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (IIT Guwahati/ -> Assam/781001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/iit-indore-senior-research-fellow-srf-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Indore/ -> Madhya Pradesh/462001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/iit-jam-exam-day-instructions-2026-reporting-time-entry-rules/index.html",
@@ -1331,12 +1307,6 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Indian Institute of Technology Kharagpur/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/iit-kharagpur-project-executive-grade-i-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (SRIC/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/iit-kharagpur-senior-project-associate-mathematics-recruitment-2026-apply-online/index.html",
@@ -1433,12 +1403,6 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Kolkata/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/iwai-principal-private-secretary-recruitment-2026-apply-offline/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Noida/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/jadavpur-university-operator-recruitment-2026-apply-offline/index.html",
@@ -1939,12 +1903,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/nitttr-consultant-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Guwahati/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/nitttr-kolkata-office-assistant-recruitment-2026-apply-online/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2105,12 +2063,6 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Pathanamthitta district/ -> Kerala/695001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/patna-civil-court-recruitment-2026-apply-offline-for-3-stenographer-clerk-peonor/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Patna/ -> Bihar/800001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/patna-high-court-computer-operator-cum-typist-recruitment-2026-answer-key/index.html",
@@ -2425,12 +2377,6 @@
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Odisha/751001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/svnit-security-officer-recruitment-2026-apply-offline/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Surat (headquarters of the appointee)/ -> Gujarat/380001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/telangana-awt-recruitment-2026-notification-out-apply-online-for-64-anganwadi-te/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2471,12 +2417,6 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/tmc-actrec-programmer-recruitment-2026-walkin/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Navi Mumbai/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/tmc-kolkata-fellowship-recruitment-2026-apply-online/index.html",
@@ -2647,12 +2587,6 @@
       "reason": "region differs on weak/bad signal (Vellore District/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/visakhapatnam-port-authority-senior-assistant-traffic-manager-recruitment-2026-a/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Visakhapatnam/ -> Andhra Pradesh/520001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/wbjee-counselling-2026-date-complete-schedule/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2776,223 +2710,145 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['id fa-briefcase\"></i> SR Admit']: jobs/bihar-bpsc-integrated-72nd-combined-preliminary-competitive-exam-2026-pre-exam-d/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/up-environment-department-junior-research-fellow-jrf-recruitment-2026-apply-onli/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Result']: jobs/uttar-pradesh-tet-exams-uptet-2021-primary-and-junior-level-result-2026/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/nic-scientific-technical-assistant-online-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/delhi-cantonment-board-dcb-recruitment-2026-apply-online-for-ae-je-09-post/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['id fa-briefcase\"></i> SR Admit']: jobs/uppsc-gic-lecturer-admit-card-2026-for-1516-post/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Answer']: jobs/railway-rrb-group-d-various-posts-of-level-1-cen-092025-recruitment-2026-admit-c/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Result']: jobs/state-bank-of-india-sbi-probationary-officers-po-recruitment-2026-pre-score-card/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Answer']: jobs/all-india-bar-examination-aibe-21th-final-answer-key/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/nta-allahabad-high-court-ro-aro-computer-assistant-online-form-2026/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/uprtou-master-of-arts-ma-yoga-admissions-2026-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/join-indian-navy-102-btech-entry-january-2027-batch-apply-online-for-60-post/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Answer']: jobs/ssc-stenographer-grade-c-and-d-recruitment-2026-exam-date-for-731-post/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Latest']: jobs/uksssc-group-c-various-post-recruitment-2026-apply-online-for-553-post/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
       "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-kanyadan-yojana-online-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['id fa-briefcase\"></i> SR Admit']: jobs/up-polytechnic-jeecup-admissions-admit-card-2026/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-mahila-samman-yojana-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Answer']: jobs/rajasthan-staff-selection-board-rssb-ldc-junior-assistant-recruitment-2026-prima/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/youth-hostel-yojana-online-application-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Answer']: jobs/mpesb-mp-group-2-sub-group-1-krashi-vistar-adhikari-agriculture-extension-office/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkariresultshine.com', 'sarkariresultshine']: jobs/update-birth-certificate-haryana/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['id fa-briefcase\"></i> SR Admit']: jobs/sashastra-seema-bal-ssb-constable-hc-asi-si-recruitment-2026-pet-pst-exam-date/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-death-fund-yojana-online-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['d fa-briefcase\"></i> SR Answer']: jobs/indian-airforce-afcat-022026-batch-recruitment-2026-answer-key/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/indira-gandhi-national-disability-pension-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/repco-bank-manager-recruitment-2026-apply-offline/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-ph-children-pension-yojana-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/haryana-pg-admission-online-form-2026/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-self-marriage-yojana-online-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/haryana-open-fresh-10th-12th-online-form/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-divyang-help-fund-yojana-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/icsil-management-trainee-recruitment-2026-walkin/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-samajik-surksha-yojana-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/bel-deputy-manager-senior-engineer-recruitment-2026-apply-offline/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-divyang-pension-yojana-online-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/indian-air-force-mts-recruitment-2026-notification-out-apply-offline-for-multi/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-copy-apply-online-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/mdu-mercy-special-chance-online-form-2026/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/pm-rashtriya-bal-puraskar-yojana-online-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/iift-network-manager-recruitment-2026-apply-online/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-matrushakti-udyamita-yojana-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/haryana-htet-november-2026-online-form-4730c7ebb3/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/ex-sainik-children-widow-education-yojana-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] Duplicate AI sentinel in: jobs/mdu-dde-ug-pg-admission-online-form-2026/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-unregistered-death-fund-yojana/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [WARN]  1 page(s): source box name \"Quick Overview\" in a heading, e.g. jobs/wbjee-dcap-2026-special-vacancy-allocation/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-cycle-fund-yojana-online-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [WARN]  2 page(s): JobPosting employer is the default \"Government of India\", e.g. jobs/uttar-pradesh-atal-awasiya-vidyalaya-samiti-prayagraj-admission-offline-form-202/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-accidental-treatment-yojana-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [WARN]  1 page(s): source site name left on page, e.g. jobs/bseb-class-10-12-marksheet-2026/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-antyodaya-parivar-utthan-yojana-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [WARN]  50 page(s): job closed more than 90 days ago is still indexable, e.g. jobs/haryana-police-sweeper-bharti-2026-apply-offline/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-widow-pension-yojana-online-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [WARN]  38 link(s) go through a 301, point them at the final URL, e.g. index.html: /state-jobs/"
+      "reason": "validate [WARN]  1 page(s): JobPosting employer is the default \"Government of India\", e.g. jobs/uttar-pradesh-atal-awasiya-vidyalaya-samiti-prayagraj-admission-offline-form-202/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [WARN]  3 page(s): year twice in title, e.g. jobs/railway-rrb-technician-cen-022026-recruitment-2026-exam-city-admit-card-for-6557/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [WARN]  4 page(s): job closed more than 90 days ago is still indexable, e.g. jobs/uppsc-registrar-assistant-architect-reader-professor-inspector-and-other-post-di/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
       "reason": "validate [WARN]  seo crawl report missing ([Errno 2] No such file or directory: 'reports/seo_crawl.json'); run: python scripts/seo_crawl.py --fix --report"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] 1 _redirects source(s) with 2+ targets, e.g. /jobs/si-met-recruitment-2026-apply-offline-for-4-professor-and-nursing-professor-post/"
     },
     {
       "file": "category/index.html",
@@ -3127,280 +2983,46 @@
       "reason": "page on disk not in any sitemap: /category/study/vhse/"
     },
     {
-      "file": "jobs/1326-new-haryana-govt-jobs-2026-apply-online/index.html",
+      "file": "jobs/1293-new-haryana-govt-jobs-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/1326-new-haryana-govt-jobs-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/1293-new-haryana-govt-jobs-2026-apply-online/"
     },
     {
-      "file": "jobs/13899-new-gujarat-govt-jobs-2026-apply-online/index.html",
+      "file": "jobs/13713-new-gujarat-govt-jobs-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/13899-new-gujarat-govt-jobs-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/13713-new-gujarat-govt-jobs-2026-apply-online/"
     },
     {
-      "file": "jobs/1914-new-kerala-govt-jobs-2026-apply-online/index.html",
+      "file": "jobs/25-new-tripura-govt-jobs-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/1914-new-kerala-govt-jobs-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/25-new-tripura-govt-jobs-2026-apply-online/"
     },
     {
-      "file": "jobs/2722-new-uttarakhand-govt-jobs-2026-apply-online/index.html",
+      "file": "jobs/2732-new-uttarakhand-govt-jobs-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/2722-new-uttarakhand-govt-jobs-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/2732-new-uttarakhand-govt-jobs-2026-apply-online/"
     },
     {
-      "file": "jobs/32-new-tripura-govt-jobs-2026-apply-online/index.html",
+      "file": "jobs/453-new-telangana-govt-jobs-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/32-new-tripura-govt-jobs-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/453-new-telangana-govt-jobs-2026-apply-online/"
     },
     {
-      "file": "jobs/428-new-telangana-govt-jobs-2026-apply-online/index.html",
+      "file": "jobs/738-new-kerala-govt-jobs-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/428-new-telangana-govt-jobs-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/738-new-kerala-govt-jobs-2026-apply-online/"
     },
     {
-      "file": "jobs/79-new-chandigarh-govt-jobs-2026-apply-online/index.html",
+      "file": "jobs/abdm-abdm-state-programme-management-unit-recruitment-2026-walkin-for-20-project/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/79-new-chandigarh-govt-jobs-2026-apply-online/"
-    },
-    {
-      "file": "jobs/83-new-chandigarh-govt-jobs-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/83-new-chandigarh-govt-jobs-2026-apply-online/"
-    },
-    {
-      "file": "jobs/a-1-facility-and-property-managers-scientific-officer-recruitment-2026-apply-onl/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/a-1-facility-and-property-managers-scientific-officer-recruitment-2026-apply-onl/"
-    },
-    {
-      "file": "jobs/aaagh-senior-resident-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aaagh-senior-resident-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/aaal-synthetic-flight-instructor-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aaal-synthetic-flight-instructor-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/aadhaar-supervisor-operator-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aadhaar-supervisor-operator-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/aadhaar-supervisor-operator-recruitment-2026-notification-out-apply-online-for/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aadhaar-supervisor-operator-recruitment-2026-notification-out-apply-online-for/"
-    },
-    {
-      "file": "jobs/aadhaar-supervisor-recruitment-2026-notification-out-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aadhaar-supervisor-recruitment-2026-notification-out-apply-online/"
-    },
-    {
-      "file": "jobs/aai-advisor-recruitment-2026-apply-online-for-14-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aai-advisor-recruitment-2026-apply-online-for-14-posts/"
-    },
-    {
-      "file": "jobs/aai-apprentice-recruitment-2026-apply-online-for-graduate-diploma-apprentice-p/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aai-apprentice-recruitment-2026-apply-online-for-graduate-diploma-apprentice-p/"
-    },
-    {
-      "file": "jobs/aai-co-pilot-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aai-co-pilot-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/aai-consultant-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aai-consultant-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/aai-medical-consultant-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aai-medical-consultant-recruitment-2026-apply-offline/"
-    },
-    {
-      "file": "jobs/aai-recruitment-2026-apply-online-for-18-junior-consultant-consultant-and-more/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aai-recruitment-2026-apply-online-for-18-junior-consultant-consultant-and-more/"
-    },
-    {
-      "file": "jobs/aai-recruitment-2026-apply-online-for-quality-manager-compliance-monitoring-ma/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aai-recruitment-2026-apply-online-for-quality-manager-compliance-monitoring-ma/"
-    },
-    {
-      "file": "jobs/aai-sr-assistant-recruitment-2026-apply-online-for-23-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aai-sr-assistant-recruitment-2026-apply-online-for-23-posts/"
-    },
-    {
-      "file": "jobs/aai-ssco-consultant-recruitment-2026-notification-out-apply-online-for-39-post/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aai-ssco-consultant-recruitment-2026-notification-out-apply-online-for-39-post/"
-    },
-    {
-      "file": "jobs/aai-wr-apprentice-recruitment-2026-apply-online-for-36-graduate-diploma-appren/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aai-wr-apprentice-recruitment-2026-apply-online-for-36-graduate-diploma-appren/"
-    },
-    {
-      "file": "jobs/aaiclas-senior-consultant-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aaiclas-senior-consultant-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/aakash-college-hisar-recruitment-2026-apply-now/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aakash-college-hisar-recruitment-2026-apply-now/"
-    },
-    {
-      "file": "jobs/aau-assistant-professor-recruitment-2026-notification-out-apply-online-for-60/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aau-assistant-professor-recruitment-2026-notification-out-apply-online-for-60/"
-    },
-    {
-      "file": "jobs/aau-recruitment-2026-notification-out-apply-online-for-310-atm-btm-computer-prog/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aau-recruitment-2026-notification-out-apply-online-for-310-atm-btm-computer-prog/"
-    },
-    {
-      "file": "jobs/aau-recruitment-2026-walkin-for-12-young-professional-senior-research-fellow-and/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aau-recruitment-2026-walkin-for-12-young-professional-senior-research-fellow-and/"
-    },
-    {
-      "file": "jobs/abdm-recruitment-2026-walkin-for-20-project-manager-business-analyst-and-more-po/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/abdm-recruitment-2026-walkin-for-20-project-manager-business-analyst-and-more-po/"
-    },
-    {
-      "file": "jobs/abg-hospital-senior-resident-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/abg-hospital-senior-resident-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/abgh-delhi-senior-resident-recruitment-2026-walk-in/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/abgh-delhi-senior-resident-recruitment-2026-walk-in/"
-    },
-    {
-      "file": "jobs/abgh-delhi-senior-resident-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/abgh-delhi-senior-resident-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/abgh-senior-resident-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/abgh-senior-resident-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/abhyudaya-bank-chief-executive-officer-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/abhyudaya-bank-chief-executive-officer-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/abhyudaya-bank-recruitment-2026-apply-online-for-manager-credit-officer-and-mo/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/abhyudaya-bank-recruitment-2026-apply-online-for-manager-credit-officer-and-mo/"
-    },
-    {
-      "file": "jobs/abv-iiitm-gwalior-assistant-professor-recruitment-2026-apply-online-for-24-pos/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/abv-iiitm-gwalior-assistant-professor-recruitment-2026-apply-online-for-24-pos/"
-    },
-    {
-      "file": "jobs/abv-iiitm-gwalior-junior-research-fellow-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/abv-iiitm-gwalior-junior-research-fellow-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/abv-iiitm-intern-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/abv-iiitm-intern-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/abv-iiitm-junior-research-fellow-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/abv-iiitm-junior-research-fellow-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/abv-iiitm-recruitment-2026-apply-online-for-2-efpdf-and-ipdf-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/abv-iiitm-recruitment-2026-apply-online-for-2-efpdf-and-ipdf-posts/"
-    },
-    {
-      "file": "jobs/abv-iiitm-research-assistantintern-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/abv-iiitm-research-assistantintern-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/abvims-project-associate-level-1-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/abvims-project-associate-level-1-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/abvims-project-research-scientist-i-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/abvims-project-research-scientist-i-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/acem-paid-intern-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/acem-paid-intern-recruitment-2026-apply-offline/"
-    },
-    {
-      "file": "jobs/acms-administrative-staff-recruitment-2026-apply-online-for-estate-supervisor/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/acms-administrative-staff-recruitment-2026-apply-online-for-estate-supervisor/"
+      "reason": "page on disk not in any sitemap: /jobs/abdm-abdm-state-programme-management-unit-recruitment-2026-walkin-for-20-project/"
     },
     {
       "file": "jobs/acpc-gujarat-b-tech-mock-allotment-result-2026-to-be-released-on-june-17-at-guja/index.html",
@@ -3409,220 +3031,40 @@
       "reason": "page on disk not in any sitemap: /jobs/acpc-gujarat-b-tech-mock-allotment-result-2026-to-be-released-on-june-17-at-guja/"
     },
     {
-      "file": "jobs/actrec-ad-hoc-consultant-pulmonary-medicine-recruitment-2026-walkin/index.html",
+      "file": "jobs/actrec-electrician-recruitment-2026-walkin/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-ad-hoc-consultant-pulmonary-medicine-recruitment-2026-walkin/"
+      "reason": "page on disk not in any sitemap: /jobs/actrec-electrician-recruitment-2026-walkin/"
     },
     {
-      "file": "jobs/actrec-bronchoscopy-technician-recruitment-2026-apply-online/index.html",
+      "file": "jobs/actrec-jr-engineer-recruitment-2026-walk-in/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-bronchoscopy-technician-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/actrec-jr-engineer-recruitment-2026-walk-in/"
     },
     {
-      "file": "jobs/actrec-data-entry-operator-recruitment-2026-walkin/index.html",
+      "file": "jobs/actrec-junior-engineer-recruitment-2026-walkin/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-data-entry-operator-recruitment-2026-walkin/"
+      "reason": "page on disk not in any sitemap: /jobs/actrec-junior-engineer-recruitment-2026-walkin/"
     },
     {
-      "file": "jobs/actrec-diesel-mechanic-recruitment-2026-walkin/index.html",
+      "file": "jobs/actrec-senior-resident-surgical-oncology-recruitment-2026-walkin/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-diesel-mechanic-recruitment-2026-walkin/"
+      "reason": "page on disk not in any sitemap: /jobs/actrec-senior-resident-surgical-oncology-recruitment-2026-walkin/"
     },
     {
-      "file": "jobs/actrec-emergency-medicine-physician-recruitment-2026-apply-online/index.html",
+      "file": "jobs/actrec-tendering-engineer-recruitment-2026-walkin/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-emergency-medicine-physician-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/actrec-tendering-engineer-recruitment-2026-walkin/"
     },
     {
-      "file": "jobs/actrec-internship-under-scientific-social-responsibility-of-anrf-recruitment-202/index.html",
+      "file": "jobs/adupho-asha-recruitment-2026-apply-offline/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-internship-under-scientific-social-responsibility-of-anrf-recruitment-202/"
-    },
-    {
-      "file": "jobs/actrec-junior-research-fellow-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-junior-research-fellow-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/actrec-lab-assistant-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-lab-assistant-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/actrec-medical-officer-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-medical-officer-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/actrec-post-doctoral-fellow-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-post-doctoral-fellow-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/actrec-programmer-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-programmer-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/actrec-project-nurse-iii-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-project-nurse-iii-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/actrec-project-research-scientist-i-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-project-research-scientist-i-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/actrec-project-technical-support-iii-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-project-technical-support-iii-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/actrec-project-technical-support-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-project-technical-support-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/actrec-scientific-assistant-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-scientific-assistant-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/actrec-scientific-officer-recruitment-2026-walk-in/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-scientific-officer-recruitment-2026-walk-in/"
-    },
-    {
-      "file": "jobs/actrec-scientific-officer-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-scientific-officer-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/actrec-senior-resident-recruitment-2026-apply-by-email/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-senior-resident-recruitment-2026-apply-by-email/"
-    },
-    {
-      "file": "jobs/actrec-senior-resident-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-senior-resident-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/actrec-senior-resident-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-senior-resident-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/actrec-staff-nurse-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-staff-nurse-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/actrec-technician-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/actrec-technician-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/ada-consultant-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/ada-consultant-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/adarsh-mahila-mahavidyalaya-bhiwani-recruitment-2026-rejected-candidates-list-ou/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/adarsh-mahila-mahavidyalaya-bhiwani-recruitment-2026-rejected-candidates-list-ou/"
-    },
-    {
-      "file": "jobs/adarsha-vidyalaya-recruitment-2026-apply-offline-for-10-guest-educator-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/adarsha-vidyalaya-recruitment-2026-apply-offline-for-10-guest-educator-posts/"
-    },
-    {
-      "file": "jobs/aditi-mahavidyalaya-recruitment-2026-walkin-for-3-vocalist-assistant-professor-p/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aditi-mahavidyalaya-recruitment-2026-walkin-for-3-vocalist-assistant-professor-p/"
-    },
-    {
-      "file": "jobs/aecs-recruitment-2026-walkin-for-tgt-prt-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aecs-recruitment-2026-walkin-for-tgt-prt-posts/"
-    },
-    {
-      "file": "jobs/aees-254-prt-tgt-pgt-librarian-online-form/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aees-254-prt-tgt-pgt-librarian-online-form/"
-    },
-    {
-      "file": "jobs/aees-teacher-recruitment-2026-last-date-extended-254-vacancies-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aees-teacher-recruitment-2026-last-date-extended-254-vacancies-apply-online/"
-    },
-    {
-      "file": "jobs/aees-teacher-recruitment-2026-notification-out-254-vacancies-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aees-teacher-recruitment-2026-notification-out-254-vacancies-apply-online/"
-    },
-    {
-      "file": "jobs/aees-teaching-recruitment-2026-254-pgt-tgt-prt-other-vacancies/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aees-teaching-recruitment-2026-254-pgt-tgt-prt-other-vacancies/"
-    },
-    {
-      "file": "jobs/aees-teaching-recruitment-2026-notification-out-254-pgt-tgt-prt-other-vacancies/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aees-teaching-recruitment-2026-notification-out-254-pgt-tgt-prt-other-vacancies/"
-    },
-    {
-      "file": "jobs/aees-teaching-various-post-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aees-teaching-various-post-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/afcat-012027-notification-out-apply-online-for-284-indian-air-force-officer-po/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/afcat-012027-notification-out-apply-online-for-284-indian-air-force-officer-po/"
-    },
-    {
-      "file": "jobs/afcat-012027-notification-out-apply-online-from-12-november/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/afcat-012027-notification-out-apply-online-from-12-november/"
+      "reason": "page on disk not in any sitemap: /jobs/adupho-asha-recruitment-2026-apply-offline/"
     },
     {
       "file": "jobs/afms-bsc-nursing-admission-online-form/index.html",
@@ -3631,58 +3073,10 @@
       "reason": "page on disk not in any sitemap: /jobs/afms-bsc-nursing-admission-online-form/"
     },
     {
-      "file": "jobs/afms-ssc-medical-officer-recruitment-2026-notification-out-apply-online-for-12/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/afms-ssc-medical-officer-recruitment-2026-notification-out-apply-online-for-12/"
-    },
-    {
-      "file": "jobs/afms-ssc-medical-officer-recruitment-2026-short-notice-out-apply-online-for-120/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/afms-ssc-medical-officer-recruitment-2026-short-notice-out-apply-online-for-120/"
-    },
-    {
-      "file": "jobs/aft-consultant-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aft-consultant-recruitment-2026-apply-offline/"
-    },
-    {
-      "file": "jobs/aft-jabalpur-recruitment-2026-apply-offline-for-3-junior-accountant-junior-accou/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aft-jabalpur-recruitment-2026-apply-offline-for-3-junior-accountant-junior-accou/"
-    },
-    {
-      "file": "jobs/aft-kolkata-recruitment-2026-apply-offline-for-20-udc-ldc-and-more-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aft-kolkata-recruitment-2026-apply-offline-for-20-udc-ldc-and-more-posts/"
-    },
-    {
-      "file": "jobs/aft-recruitment-2026-apply-offline-for-15-ldc-deo-and-more-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aft-recruitment-2026-apply-offline-for-15-ldc-deo-and-more-posts/"
-    },
-    {
       "file": "jobs/agra-university-b-ed-1st-year-result-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/agra-university-b-ed-1st-year-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/ahv-recruitment-2026-apply-offline-for-2-veterinary-officer-deo-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/ahv-recruitment-2026-apply-offline-for-2-veterinary-officer-deo-posts/"
-    },
-    {
-      "file": "jobs/aiahl-medical-officer-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiahl-medical-officer-recruitment-2026-apply-offline/"
     },
     {
       "file": "jobs/aiapget-notification-2026-overview/index.html",
@@ -3691,515 +3085,977 @@
       "reason": "page on disk not in any sitemap: /jobs/aiapget-notification-2026-overview/"
     },
     {
-      "file": "jobs/aiasl-passenger-service-agent-trainee-recruitment-2026-apply-online/index.html",
+      "file": "jobs/aiims-jodhpur-junior-research-fellow-recruitment-2026-walkin/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiasl-passenger-service-agent-trainee-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/aiims-jodhpur-junior-research-fellow-recruitment-2026-walkin/"
     },
     {
-      "file": "jobs/aiasl-recruitment-2026-apply-offline-for-chief-financial-officer-deputy-chief/index.html",
+      "file": "jobs/aiims-recruitment-2026-apply-online-for-3-project-research-scientist-project-tec/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiasl-recruitment-2026-apply-offline-for-chief-financial-officer-deputy-chief/"
+      "reason": "page on disk not in any sitemap: /jobs/aiims-recruitment-2026-apply-online-for-3-project-research-scientist-project-tec/"
     },
     {
-      "file": "jobs/aibe-22nd-all-india-bar-exam-online-form-2026/index.html",
+      "file": "jobs/air-force-station-recruitment-chandigarh-2026-check-eligibility-detai-ffa638515d/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aibe-22nd-all-india-bar-exam-online-form-2026/"
+      "reason": "page on disk not in any sitemap: /jobs/air-force-station-recruitment-chandigarh-2026-check-eligibility-detai-ffa638515d/"
     },
     {
-      "file": "jobs/aic-audf-chief-executive-officer-recruitment-2026-apply-online/index.html",
+      "file": "jobs/amch-recruitment-2026-walkin-for-13-driver-staff-nurse-and-more-posts/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aic-audf-chief-executive-officer-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/amch-recruitment-2026-walkin-for-13-driver-staff-nurse-and-more-posts/"
     },
     {
-      "file": "jobs/aiesl-chief-executive-officer-recruitment-2026-apply-offline/index.html",
+      "file": "jobs/andhra-university-exam-result-2026-out/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiesl-chief-executive-officer-recruitment-2026-apply-offline/"
+      "reason": "page on disk not in any sitemap: /jobs/andhra-university-exam-result-2026-out/"
     },
     {
-      "file": "jobs/aiesl-recruitment-2026-apply-offline-for-11-regional-security-officer-assistant/index.html",
+      "file": "jobs/angrau-research-associate-genetics-and-plant-breeding-recruitment-2026-walkin/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiesl-recruitment-2026-apply-offline-for-11-regional-security-officer-assistant/"
+      "reason": "page on disk not in any sitemap: /jobs/angrau-research-associate-genetics-and-plant-breeding-recruitment-2026-walkin/"
     },
     {
-      "file": "jobs/aiesl-recruitment-2026-apply-offline-for-executive-finance-senior-executive-fi/index.html",
+      "file": "jobs/angrau-teaching-associate-agronomy-recruitment-2026-walk-in-for-2-posts/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiesl-recruitment-2026-apply-offline-for-executive-finance-senior-executive-fi/"
+      "reason": "page on disk not in any sitemap: /jobs/angrau-teaching-associate-agronomy-recruitment-2026-walk-in-for-2-posts/"
     },
     {
-      "file": "jobs/aiff-recruitment-2026-apply-online-for-12-manager-deputy-manager-and-more-posts/index.html",
+      "file": "jobs/angrau-young-professional-i-mission-for-cotton-productivity-recruitment-2026-wal/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiff-recruitment-2026-apply-online-for-12-manager-deputy-manager-and-more-posts/"
+      "reason": "page on disk not in any sitemap: /jobs/angrau-young-professional-i-mission-for-cotton-productivity-recruitment-2026-wal/"
     },
     {
-      "file": "jobs/aiff-recruitment-2026-apply-online-for-manager-deputy-manager-and-more-posts/index.html",
+      "file": "jobs/apcrda-recruitment-2026-apply-online-for-7-chartered-accountant-executive-accoun/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiff-recruitment-2026-apply-online-for-manager-deputy-manager-and-more-posts/"
+      "reason": "page on disk not in any sitemap: /jobs/apcrda-recruitment-2026-apply-online-for-7-chartered-accountant-executive-accoun/"
     },
     {
-      "file": "jobs/aiia-pharmacist-recruitment-2026-walk-in/index.html",
+      "file": "jobs/aps-binnaguri-vice-principal-recruitment-2026-apply-offline/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiia-pharmacist-recruitment-2026-walk-in/"
+      "reason": "page on disk not in any sitemap: /jobs/aps-binnaguri-vice-principal-recruitment-2026-apply-offline/"
     },
     {
-      "file": "jobs/aiia-young-professional-recruitment-2026-walkin/index.html",
+      "file": "jobs/araria-civil-court-recruitment-2026-apply-offline-for-3-stenographer-clerk-peono/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiia-young-professional-recruitment-2026-walkin/"
+      "reason": "page on disk not in any sitemap: /jobs/araria-civil-court-recruitment-2026-apply-offline-for-3-stenographer-clerk-peono/"
     },
     {
-      "file": "jobs/aiihph-recruitment-2026-apply-online-for-project-research-scientist-posts/index.html",
+      "file": "jobs/assam-b-ed-cet-exam-date-2026-out-schedule-admit-card-exam-pattern/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiihph-recruitment-2026-apply-online-for-project-research-scientist-posts/"
+      "reason": "page on disk not in any sitemap: /jobs/assam-b-ed-cet-exam-date-2026-out-schedule-admit-card-exam-pattern/"
     },
     {
-      "file": "jobs/aiims-attendantmulti-tasking-staff-recruitment-2026-apply-online/index.html",
+      "file": "jobs/assam-b-ed-entrance-exam-admit-card-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-attendantmulti-tasking-staff-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/assam-b-ed-entrance-exam-admit-card-2026-quick-overview/"
     },
     {
-      "file": "jobs/aiims-bathinda-faculty-recruitment-2026-apply-online-for-55-professor-assistant/index.html",
+      "file": "jobs/assam-d-el-ed-result-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bathinda-faculty-recruitment-2026-apply-online-for-55-professor-assistant/"
+      "reason": "page on disk not in any sitemap: /jobs/assam-d-el-ed-result-2026-quick-overview/"
     },
     {
-      "file": "jobs/aiims-bathinda-palliative-care-doctor-recruitment-2026-apply-online/index.html",
+      "file": "jobs/barkatullah-university-result-2026-out/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bathinda-palliative-care-doctor-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/barkatullah-university-result-2026-out/"
     },
     {
-      "file": "jobs/aiims-bathinda-perfusionist-recruitment-2026-apply-online/index.html",
+      "file": "jobs/bau-sabour-start-up-cell-coordinator-recruitment-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bathinda-perfusionist-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/bau-sabour-start-up-cell-coordinator-recruitment-2026-apply-online/"
     },
     {
-      "file": "jobs/aiims-bathinda-project-technical-support-recruitment-2026-apply-online/index.html",
+      "file": "jobs/bbmku-dean-in-charge-recruitment-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bathinda-project-technical-support-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/bbmku-dean-in-charge-recruitment-2026-apply-online/"
     },
     {
-      "file": "jobs/aiims-bathinda-senior-resident-recruitment-2026-walkin-for-33-posts/index.html",
+      "file": "jobs/bbmku-head-in-charge-recruitment-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bathinda-senior-resident-recruitment-2026-walkin-for-33-posts/"
+      "reason": "page on disk not in any sitemap: /jobs/bbmku-head-in-charge-recruitment-2026-apply-online/"
     },
     {
-      "file": "jobs/aiims-bhopal-consultant-psychiatrist-recruitment-2026-walk-in/index.html",
+      "file": "jobs/bcece-2026-round-2-seat-allotment-result-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-consultant-psychiatrist-recruitment-2026-walk-in/"
+      "reason": "page on disk not in any sitemap: /jobs/bcece-2026-round-2-seat-allotment-result-quick-overview/"
     },
     {
-      "file": "jobs/aiims-bhopal-data-entry-operator-recruitment-2026-apply-online/index.html",
+      "file": "jobs/bdo-neturia-recruitment-2026-apply-offline-for-3-cook-helper-and-more-posts/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-data-entry-operator-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/bdo-neturia-recruitment-2026-apply-offline-for-3-cook-helper-and-more-posts/"
     },
     {
-      "file": "jobs/aiims-bhopal-junior-research-fellow-recruitment-2026-apply-online/index.html",
+      "file": "jobs/bfuhs-result-2026-baba-farid-university-of-health-sciences-b-sc-nursing-results/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-junior-research-fellow-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/bfuhs-result-2026-baba-farid-university-of-health-sciences-b-sc-nursing-results/"
     },
     {
-      "file": "jobs/aiims-bhopal-junior-resident-recruitment-2026-walkin-for-20-posts/index.html",
+      "file": "jobs/bihar-b-ed-6th-merit-list-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-junior-resident-recruitment-2026-walkin-for-20-posts/"
+      "reason": "page on disk not in any sitemap: /jobs/bihar-b-ed-6th-merit-list-2026-quick-overview/"
     },
     {
-      "file": "jobs/aiims-bhopal-multi-tasking-staff-recruitment-2026-apply-online/index.html",
+      "file": "jobs/bihar-b-ed-7th-merit-list-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-multi-tasking-staff-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/bihar-b-ed-7th-merit-list-2026-quick-overview/"
     },
     {
-      "file": "jobs/aiims-bhopal-program-support-associate-recruitment-2026-apply-online/index.html",
+      "file": "jobs/bihar-b-ed-cet-2026-8th-merit-list-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-program-support-associate-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/bihar-b-ed-cet-2026-8th-merit-list-quick-overview/"
     },
     {
-      "file": "jobs/aiims-bhopal-project-associate-ii-recruitment-2026-apply-online/index.html",
+      "file": "jobs/bihar-bpsc-prosecution-officer-recruitment-2026-answer-key/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-project-associate-ii-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/bihar-bpsc-prosecution-officer-recruitment-2026-answer-key/"
     },
     {
-      "file": "jobs/aiims-bhopal-project-research-scientist-i-recruitment-2026-apply-online/index.html",
+      "file": "jobs/bihar-d-el-ed-merit-list-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-project-research-scientist-i-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/bihar-d-el-ed-merit-list-2026-quick-overview/"
     },
     {
-      "file": "jobs/aiims-bhopal-project-research-scientist-i-recruitment-2026-walkin/index.html",
+      "file": "jobs/bihar-deled-exam-date-2026-out/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-project-research-scientist-i-recruitment-2026-walkin/"
+      "reason": "page on disk not in any sitemap: /jobs/bihar-deled-exam-date-2026-out/"
     },
     {
-      "file": "jobs/aiims-bhopal-project-research-scientist-ii-recruitment-2026-2-medical-non-medi/index.html",
+      "file": "jobs/bitsat-2026-iteration-3-result-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-project-research-scientist-ii-recruitment-2026-2-medical-non-medi/"
+      "reason": "page on disk not in any sitemap: /jobs/bitsat-2026-iteration-3-result-overview/"
     },
     {
-      "file": "jobs/aiims-bhopal-project-research-scientist-recruitment-2026-walkin/index.html",
+      "file": "jobs/bmc-senior-inspector-recruitment-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-project-research-scientist-recruitment-2026-walkin/"
+      "reason": "page on disk not in any sitemap: /jobs/bmc-senior-inspector-recruitment-2026-apply-online/"
     },
     {
-      "file": "jobs/aiims-bhopal-project-technical-assistant-recruitment-2026-walkin/index.html",
+      "file": "jobs/bobcaps-business-development-manager-recruitment-2026-apply-online-latest-jobs/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-project-technical-assistant-recruitment-2026-walkin/"
+      "reason": "page on disk not in any sitemap: /jobs/bobcaps-business-development-manager-recruitment-2026-apply-online-latest-jobs/"
     },
     {
-      "file": "jobs/aiims-bhopal-project-technical-support-iii-recruitment-2026-apply-online/index.html",
+      "file": "jobs/bric-ils-accountant-recruitment-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-project-technical-support-iii-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/bric-ils-accountant-recruitment-2026-apply-online/"
     },
     {
-      "file": "jobs/aiims-bhopal-project-technical-support-recruitment-2026-apply-online/index.html",
+      "file": "jobs/bsnl-junior-telecom-officer-telecom-recruitment-2026-admit-card-for-100-post/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-project-technical-support-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/bsnl-junior-telecom-officer-telecom-recruitment-2026-admit-card-for-100-post/"
     },
     {
-      "file": "jobs/aiims-bhopal-recruitment-2026-apply-by-email-for-project-research-scientist-an/index.html",
+      "file": "jobs/calcutta-university-b-com-sem-1-result-2026-key-highlights/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-recruitment-2026-apply-by-email-for-project-research-scientist-an/"
+      "reason": "page on disk not in any sitemap: /jobs/calcutta-university-b-com-sem-1-result-2026-key-highlights/"
     },
     {
-      "file": "jobs/aiims-bhopal-recruitment-2026-apply-online-for-4-project-research-scientist-proj/index.html",
+      "file": "jobs/calcutta-university-ba-b-sc-semester-1-examinations-2025-overview-table/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-recruitment-2026-apply-online-for-4-project-research-scientist-proj/"
+      "reason": "page on disk not in any sitemap: /jobs/calcutta-university-ba-b-sc-semester-1-examinations-2025-overview-table/"
     },
     {
-      "file": "jobs/aiims-bhopal-recruitment-2026-apply-online-for-5-lab-technician-research-scienti/index.html",
+      "file": "jobs/calicut-university-b-ed-2nd-semester-result-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-recruitment-2026-apply-online-for-5-lab-technician-research-scienti/"
+      "reason": "page on disk not in any sitemap: /jobs/calicut-university-b-ed-2nd-semester-result-2026-quick-overview/"
     },
     {
-      "file": "jobs/aiims-bhopal-recruitment-2026-apply-online-for-6-deo-multipurpose-worker-and-mor/index.html",
+      "file": "jobs/calicut-university-m-sc-2nd-semester-result-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-recruitment-2026-apply-online-for-6-deo-multipurpose-worker-and-mor/"
+      "reason": "page on disk not in any sitemap: /jobs/calicut-university-m-sc-2nd-semester-result-2026-quick-overview/"
     },
     {
-      "file": "jobs/aiims-bhopal-recruitment-2026-apply-online-for-technician-project-research-sci/index.html",
+      "file": "jobs/calicut-university-result-2026/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-recruitment-2026-apply-online-for-technician-project-research-sci/"
+      "reason": "page on disk not in any sitemap: /jobs/calicut-university-result-2026/"
     },
     {
-      "file": "jobs/aiims-bhopal-recruitment-2026-walkin-for-7-office-helper-project-technical-suppo/index.html",
+      "file": "jobs/calicut-university-revaluation-result-2026/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-recruitment-2026-walkin-for-7-office-helper-project-technical-suppo/"
+      "reason": "page on disk not in any sitemap: /jobs/calicut-university-revaluation-result-2026/"
     },
     {
-      "file": "jobs/aiims-bhopal-recruitment-2026-walkin-for-project-research-scientisti-project-t/index.html",
+      "file": "jobs/calicut-university-time-table-2026-out/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-recruitment-2026-walkin-for-project-research-scientisti-project-t/"
+      "reason": "page on disk not in any sitemap: /jobs/calicut-university-time-table-2026-out/"
     },
     {
-      "file": "jobs/aiims-bhopal-research-scientist-b-recruitment-2026-walkin/index.html",
+      "file": "jobs/categories-for-iit-m-tech-admission-without-gate-2026/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-research-scientist-b-recruitment-2026-walkin/"
+      "reason": "page on disk not in any sitemap: /jobs/categories-for-iit-m-tech-admission-without-gate-2026/"
     },
     {
-      "file": "jobs/aiims-bhopal-senior-perfusionist-recruitment-2026-apply-online/index.html",
+      "file": "jobs/cbse-re-check-photocopy-of-answer-book-and-re-evaluation-online-form-2026/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-senior-perfusionist-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/cbse-re-check-photocopy-of-answer-book-and-re-evaluation-online-form-2026/"
     },
     {
-      "file": "jobs/aiims-bhopal-senior-resident-recruitment-2026-apply-online-for-92-posts/index.html",
+      "file": "jobs/ccrh-cmprh-recruitment-2026-walkin-for-3-junior-research-fellow-field-assistant/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-senior-resident-recruitment-2026-apply-online-for-92-posts/"
+      "reason": "page on disk not in any sitemap: /jobs/ccrh-cmprh-recruitment-2026-walkin-for-3-junior-research-fellow-field-assistant/"
     },
     {
-      "file": "jobs/aiims-bhopal-technical-coordinator-recruitment-2026-walkin/index.html",
+      "file": "jobs/cec-assistant-professor-chemistry-recruitment-2026-walkin/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhopal-technical-coordinator-recruitment-2026-walkin/"
+      "reason": "page on disk not in any sitemap: /jobs/cec-assistant-professor-chemistry-recruitment-2026-walkin/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-faculty-recruitment-2026-apply-online-for-82-professor-associa/index.html",
+      "file": "jobs/cec-pta-office-staff-recruitment-2026-walkin/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-faculty-recruitment-2026-apply-online-for-82-professor-associa/"
+      "reason": "page on disk not in any sitemap: /jobs/cec-pta-office-staff-recruitment-2026-walkin/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-laboratory-technician-iii-recruitment-2026-apply-online/index.html",
+      "file": "jobs/central-university-of-haryana-recruitment-2026-apply-online-for-junior-research/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-laboratory-technician-iii-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/central-university-of-haryana-recruitment-2026-apply-online-for-junior-research/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-project-associate-i-recruitment-2026-apply-online/index.html",
+      "file": "jobs/cestat-member-recruitment-2026-apply-offline/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-project-associate-i-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/cestat-member-recruitment-2026-apply-offline/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-project-research-scientist-i-recruitment-2026-apply-online/index.html",
+      "file": "jobs/cg-vyapam-b-sc-nursing-2026-admit-card-out-today/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-project-research-scientist-i-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/cg-vyapam-b-sc-nursing-2026-admit-card-out-today/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-project-research-scientist-ii-recruitment-2026-walkin/index.html",
+      "file": "jobs/cg-vyapam-pre-b-ed-admit-card-2026-key-details/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-project-research-scientist-ii-recruitment-2026-walkin/"
+      "reason": "page on disk not in any sitemap: /jobs/cg-vyapam-pre-b-ed-admit-card-2026-key-details/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-project-technical-assistant-recruitment-2026-walkin/index.html",
+      "file": "jobs/cg-vyapam-pre-d-el-ed-answer-key-2026-download-link-objection-process-marking-sc/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-project-technical-assistant-recruitment-2026-walkin/"
+      "reason": "page on disk not in any sitemap: /jobs/cg-vyapam-pre-d-el-ed-answer-key-2026-download-link-objection-process-marking-sc/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-project-technical-support-i-recruitment-2026-apply-online/index.html",
+      "file": "jobs/civil-court-muzaffarpur-recruitment-2026-apply-offline-for-3-stenographer-clerk/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-project-technical-support-i-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/civil-court-muzaffarpur-recruitment-2026-apply-offline-for-3-stenographer-clerk/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-project-technical-support-ii-pathology-recruitment-2026-apply/index.html",
+      "file": "jobs/clat-common-law-admission-test-2027-apply-online-form-2026/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-project-technical-support-ii-pathology-recruitment-2026-apply/"
+      "reason": "page on disk not in any sitemap: /jobs/clat-common-law-admission-test-2027-apply-online-form-2026/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-project-technical-support-ii-recruitment-2026-apply-online/index.html",
+      "file": "jobs/cmd-recruitment-2026-apply-online-for-3-management-trainee-project-trainee-posts/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-project-technical-support-ii-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/cmd-recruitment-2026-apply-online-for-3-management-trainee-project-trainee-posts/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-project-technical-support-iii-recruitment-2026-apply-online/index.html",
+      "file": "jobs/cmo-hamirpur-recruitment-2026-walkin-for-10-medical-officer-emo-and-more-posts/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-project-technical-support-iii-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/cmo-hamirpur-recruitment-2026-walkin-for-10-medical-officer-emo-and-more-posts/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-recruitment-2026-apply-offline-for-61-group-a-b-and-c-posts/index.html",
+      "file": "jobs/collector-office-amravati-legal-officer-recruitment-2026-apply-offline/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-recruitment-2026-apply-offline-for-61-group-a-b-and-c-posts/"
+      "reason": "page on disk not in any sitemap: /jobs/collector-office-amravati-legal-officer-recruitment-2026-apply-offline/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-recruitment-2026-apply-online-for-2-project-research-scientist/index.html",
+      "file": "jobs/collector-office-wcd-mungeli-recruitment-2026-apply-offline-for-2-it-assistant-a/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-recruitment-2026-apply-online-for-2-project-research-scientist/"
+      "reason": "page on disk not in any sitemap: /jobs/collector-office-wcd-mungeli-recruitment-2026-apply-offline-for-2-it-assistant-a/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-recruitment-2026-apply-online-for-guest-faculty-guest-counse/index.html",
+      "file": "jobs/college-of-education-morigaon-b-ed-merit-list-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-recruitment-2026-apply-online-for-guest-faculty-guest-counse/"
+      "reason": "page on disk not in any sitemap: /jobs/college-of-education-morigaon-b-ed-merit-list-2026-quick-overview/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-recruitment-2026-apply-online-for-project-research-scientist-p/index.html",
+      "file": "jobs/conservator-of-forest-plantation-research-evaluation-jharkhand-senior-research-f/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-recruitment-2026-apply-online-for-project-research-scientist-p/"
+      "reason": "page on disk not in any sitemap: /jobs/conservator-of-forest-plantation-research-evaluation-jharkhand-senior-research-f/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-recruitment-2026-apply-online-for-project-research-scientist/index.html",
+      "file": "jobs/crsu-jind-teaching-recruitment-2026-out-apply-online-for-68-professor-associat/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-recruitment-2026-apply-online-for-project-research-scientist/"
+      "reason": "page on disk not in any sitemap: /jobs/crsu-jind-teaching-recruitment-2026-out-apply-online-for-68-professor-associat/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-recruitment-2026-walkin-for-2-junior-consultant-research-offic/index.html",
+      "file": "jobs/csb-sericulture-assistant-sa-recruitment-2026-apply-online-for-2-posts/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-recruitment-2026-walkin-for-2-junior-consultant-research-offic/"
+      "reason": "page on disk not in any sitemap: /jobs/csb-sericulture-assistant-sa-recruitment-2026-apply-online-for-2-posts/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-recruitment-2026-walkin-for-2-project-research-scientist-mts-p/index.html",
+      "file": "jobs/csir-nml-engineering-graduate-diploma-engineering-recruitment-2026-walkin-for-18/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-recruitment-2026-walkin-for-2-project-research-scientist-mts-p/"
+      "reason": "page on disk not in any sitemap: /jobs/csir-nml-engineering-graduate-diploma-engineering-recruitment-2026-walkin-for-18/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-recruitment-2026-walkin-for-project-nurse-project-technical/index.html",
+      "file": "jobs/csir-nml-recruitment-2026-walkin-for-18-graduate-technician-apprentice-posts/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-recruitment-2026-walkin-for-project-nurse-project-technical/"
+      "reason": "page on disk not in any sitemap: /jobs/csir-nml-recruitment-2026-walkin-for-18-graduate-technician-apprentice-posts/"
     },
     {
-      "file": "jobs/aiims-bhubaneswar-recruitment-2026-walkin-for-senior-research-fellow-consultan/index.html",
+      "file": "jobs/cspgcl-apprentice-recruitment-2026-apply-online-for-66-graduate-diploma-apprenti/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bhubaneswar-recruitment-2026-walkin-for-senior-research-fellow-consultan/"
+      "reason": "page on disk not in any sitemap: /jobs/cspgcl-apprentice-recruitment-2026-apply-online-for-66-graduate-diploma-apprenti/"
     },
     {
-      "file": "jobs/aiims-bibinagar-consultant-recruitment-2026-apply-offline/index.html",
+      "file": "jobs/cupb-consultancy-project-fellow-recruitment-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bibinagar-consultant-recruitment-2026-apply-offline/"
+      "reason": "page on disk not in any sitemap: /jobs/cupb-consultancy-project-fellow-recruitment-2026-apply-online/"
     },
     {
-      "file": "jobs/aiims-bibinagar-guest-faculty-recruitment-2026-apply-offline/index.html",
+      "file": "jobs/cupb-junior-research-fellow-human-genetics-molecular-medicine-recruitment-2026-a/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bibinagar-guest-faculty-recruitment-2026-apply-offline/"
+      "reason": "page on disk not in any sitemap: /jobs/cupb-junior-research-fellow-human-genetics-molecular-medicine-recruitment-2026-a/"
     },
     {
-      "file": "jobs/aiims-bibinagar-project-technical-support-ii-recruitment-2026-walkin/index.html",
+      "file": "jobs/dcece-2026-round-2-seat-allotment-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bibinagar-project-technical-support-ii-recruitment-2026-walkin/"
+      "reason": "page on disk not in any sitemap: /jobs/dcece-2026-round-2-seat-allotment-quick-overview/"
     },
     {
-      "file": "jobs/aiims-bibinagar-project-technical-support-recruitment-2026-apply-online/index.html",
+      "file": "jobs/ddu-hospital-recruitment-2026-walk-in-for-2-senior-resident-adhoc-posts/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bibinagar-project-technical-support-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/ddu-hospital-recruitment-2026-walk-in-for-2-senior-resident-adhoc-posts/"
     },
     {
-      "file": "jobs/aiims-bibinagar-recruitment-2026-apply-offline-for-16-udc-superintending-engin/index.html",
+      "file": "jobs/deendayal-research-institute-stenographer-program-assistant-and-more/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bibinagar-recruitment-2026-apply-offline-for-16-udc-superintending-engin/"
+      "reason": "page on disk not in any sitemap: /jobs/deendayal-research-institute-stenographer-program-assistant-and-more/"
     },
     {
-      "file": "jobs/aiims-bibinagar-senior-project-assistant-project-technical-support-ii-recruitmen/index.html",
+      "file": "jobs/delhi-higher-judicial-services-hjs-recruitment-2026-admit-card/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bibinagar-senior-project-assistant-project-technical-support-ii-recruitmen/"
+      "reason": "page on disk not in any sitemap: /jobs/delhi-higher-judicial-services-hjs-recruitment-2026-admit-card/"
     },
     {
-      "file": "jobs/aiims-bibinagar-senior-resident-recruitment-2026-apply-online-for-32-posts/index.html",
+      "file": "jobs/delhi-higher-judicial-services-hjs-recruitment-2026-answer-key/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bibinagar-senior-resident-recruitment-2026-apply-online-for-32-posts/"
+      "reason": "page on disk not in any sitemap: /jobs/delhi-higher-judicial-services-hjs-recruitment-2026-answer-key/"
     },
     {
-      "file": "jobs/aiims-bibinagar-senior-resident-recruitment-2026-apply-online/index.html",
+      "file": "jobs/delhi-university-recruitment-2026-apply-online-for-7-project-interns-field-inves/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bibinagar-senior-resident-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/delhi-university-recruitment-2026-apply-online-for-7-project-interns-field-inves/"
     },
     {
-      "file": "jobs/aiims-bilaspur-project-technical-support-iii-recruitment-2026-apply-online/index.html",
+      "file": "jobs/dhanamanjuri-university-result-2026-m-sc-4th-semester-results-out/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bilaspur-project-technical-support-iii-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/dhanamanjuri-university-result-2026-m-sc-4th-semester-results-out/"
     },
     {
-      "file": "jobs/aiims-bilaspur-recruitment-2026-apply-online-for-16-project-nurse-iii-project-te/index.html",
+      "file": "jobs/dhfws-mysuru-audiologist-recruitment-2026-apply-offline/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bilaspur-recruitment-2026-apply-online-for-16-project-nurse-iii-project-te/"
+      "reason": "page on disk not in any sitemap: /jobs/dhfws-mysuru-audiologist-recruitment-2026-apply-offline/"
     },
     {
-      "file": "jobs/aiims-bilaspur-registrar-recruitment-2026-apply-offline/index.html",
+      "file": "jobs/dhfws-south-24-parganas-recruitment-2026-apply-online-for-153-staff-nurse-commun/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-bilaspur-registrar-recruitment-2026-apply-offline/"
+      "reason": "page on disk not in any sitemap: /jobs/dhfws-south-24-parganas-recruitment-2026-apply-online-for-153-staff-nurse-commun/"
     },
     {
-      "file": "jobs/aiims-clinical-research-coordinator-recruitment-2026-apply-online/index.html",
+      "file": "jobs/dibrugarh-university-b-com-4th-semester-result-2026-key-details/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-clinical-research-coordinator-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/dibrugarh-university-b-com-4th-semester-result-2026-key-details/"
     },
     {
-      "file": "jobs/aiims-delhi-administrative-assistant-recruitment-2026-apply-online/index.html",
+      "file": "jobs/dibrugarh-university-ba-b-com-2nd-semester-backlog-result-2026-key-details/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-administrative-assistant-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/dibrugarh-university-ba-b-com-2nd-semester-backlog-result-2026-key-details/"
     },
     {
-      "file": "jobs/aiims-delhi-clinical-research-coordinator-recruitment-2026-apply-online/index.html",
+      "file": "jobs/district-child-protection-unit-madurai-case-worker-recruitment-2026-apply-offlin/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-clinical-research-coordinator-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/district-child-protection-unit-madurai-case-worker-recruitment-2026-apply-offlin/"
     },
     {
-      "file": "jobs/aiims-delhi-early-stage-researcher-recruitment-2026-apply-online/index.html",
+      "file": "jobs/district-climate-change-mission-technical-assistant-recruitment-2026-apply-onlin/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-early-stage-researcher-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/district-climate-change-mission-technical-assistant-recruitment-2026-apply-onlin/"
     },
     {
-      "file": "jobs/aiims-delhi-field-investigatordata-collector-recruitment-2026-apply-online/index.html",
+      "file": "jobs/district-health-and-family-welfare-society-mysuru-audiologist-recruitment-2026-a/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-field-investigatordata-collector-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/district-health-and-family-welfare-society-mysuru-audiologist-recruitment-2026-a/"
     },
     {
-      "file": "jobs/aiims-delhi-junior-resident-recruitment-2026-apply-offline-for-62-posts/index.html",
+      "file": "jobs/district-programme-officer-jhansi-anganwadi-sahayika-recruitment-2026-apply-onli/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-junior-resident-recruitment-2026-apply-offline-for-62-posts/"
+      "reason": "page on disk not in any sitemap: /jobs/district-programme-officer-jhansi-anganwadi-sahayika-recruitment-2026-apply-onli/"
     },
     {
-      "file": "jobs/aiims-delhi-laboratory-technician-recruitment-2026-apply-online/index.html",
+      "file": "jobs/district-tb-centre-erode-radiographer-recruitment-2026-apply-offline/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-laboratory-technician-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/district-tb-centre-erode-radiographer-recruitment-2026-apply-offline/"
     },
     {
-      "file": "jobs/aiims-delhi-nursing-officerproject-technical-support-recruitment-2026-apply-on/index.html",
+      "file": "jobs/dme-tripura-recruitment-2026-apply-offline-for-11-senior-resident-junior-residen/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-nursing-officerproject-technical-support-recruitment-2026-apply-on/"
+      "reason": "page on disk not in any sitemap: /jobs/dme-tripura-recruitment-2026-apply-offline-for-11-senior-resident-junior-residen/"
     },
     {
-      "file": "jobs/aiims-delhi-project-assistant-recruitment-2026-apply-online/index.html",
+      "file": "jobs/dpa-chief-engineer-recruitment-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-project-assistant-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/dpa-chief-engineer-recruitment-2026-apply-online/"
     },
     {
-      "file": "jobs/aiims-delhi-project-associate-ii-recruitment-2026-apply-online/index.html",
+      "file": "jobs/dpar-puducherry-upper-division-clerk-recruitment-2026-apply-offline-for-12-posts/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-project-associate-ii-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/dpar-puducherry-upper-division-clerk-recruitment-2026-apply-offline-for-12-posts/"
     },
     {
-      "file": "jobs/aiims-delhi-project-nurse-ii-recruitment-2026-apply-online/index.html",
+      "file": "jobs/dpo-mirzapur-anganwadi-sahayika-recruitment-2026-apply-online-for-167-posts/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-delhi-project-nurse-ii-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/dpo-mirzapur-anganwadi-sahayika-recruitment-2026-apply-online-for-167-posts/"
+    },
+    {
+      "file": "jobs/dr-mgr-medical-university-b-sc-nursing-3rd-semester-result-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/dr-mgr-medical-university-b-sc-nursing-3rd-semester-result-2026-overview/"
+    },
+    {
+      "file": "jobs/drdo-lrde-apprentice-recruitment-2026-walkin-for-105-graduate-technician-and-tra/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/drdo-lrde-apprentice-recruitment-2026-walkin-for-105-graduate-technician-and-tra/"
+    },
+    {
+      "file": "jobs/drdo-pxe-recruitment-2026-apply-offline-for-6-research-associate-junior-research/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/drdo-pxe-recruitment-2026-apply-offline-for-6-research-associate-junior-research/"
+    },
+    {
+      "file": "jobs/dshm-medical-officer-pharmacist-mphw-recruitment-2026-apply-online-form-for-800/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/dshm-medical-officer-pharmacist-mphw-recruitment-2026-apply-online-form-for-800/"
+    },
+    {
+      "file": "jobs/dshm-recruitment-2026-notification-out-apply-online-for-800-medical-officer-mphw/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/dshm-recruitment-2026-notification-out-apply-online-for-800-medical-officer-mphw/"
+    },
+    {
+      "file": "jobs/dsssb-result-exam-calendar-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/dsssb-result-exam-calendar-2026/"
+    },
+    {
+      "file": "jobs/echs-recruitment-2026-apply-offline-for-9-deoclerk-driver-and-more-posts/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/echs-recruitment-2026-apply-offline-for-9-deoclerk-driver-and-more-posts/"
+    },
+    {
+      "file": "jobs/esic-sanathnagar-faculty-recruitment-2026-walkin-for-5-professor-associate-assis/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/esic-sanathnagar-faculty-recruitment-2026-walkin-for-5-professor-associate-assis/"
+    },
+    {
+      "file": "jobs/esic-tirunelveli-recruitment-2026-walkin-for-30-specialist-senior-resident-and-m/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/esic-tirunelveli-recruitment-2026-walkin-for-30-specialist-senior-resident-and-m/"
+    },
+    {
+      "file": "jobs/esis-hospital-solapur-recruitment-2026-walkin-for-12-medical-officer-specialist/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/esis-hospital-solapur-recruitment-2026-walkin-for-12-medical-officer-specialist/"
+    },
+    {
+      "file": "jobs/fact-barge-master-recruitment-2026-apply-offline/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/fact-barge-master-recruitment-2026-apply-offline/"
+    },
+    {
+      "file": "jobs/gad-driver-recruitment-2026-apply-offline-for-10-posts/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/gad-driver-recruitment-2026-apply-offline-for-10-posts/"
+    },
+    {
+      "file": "jobs/gbpuat-project-assistant-recruitment-2026-apply-offline/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/gbpuat-project-assistant-recruitment-2026-apply-offline/"
+    },
+    {
+      "file": "jobs/gec-wayanad-trade-instructor-recruitment-2026-walkin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/gec-wayanad-trade-instructor-recruitment-2026-walkin/"
+    },
+    {
+      "file": "jobs/gem-senior-assistant-director-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/gem-senior-assistant-director-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/gic-re-appointed-actuary-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/gic-re-appointed-actuary-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/gmrc-deputy-general-manager-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/gmrc-deputy-general-manager-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/goa-university-result-2025/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/goa-university-result-2025/"
+    },
+    {
+      "file": "jobs/gri-hostel-supervisor-recruitment-2026-walkin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/gri-hostel-supervisor-recruitment-2026-walkin/"
+    },
+    {
+      "file": "jobs/gtu-result-2026-out/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/gtu-result-2026-out/"
+    },
+    {
+      "file": "jobs/gujarat-police-bharti-2026-apply-online-for-3000-constable-and-technical-posts/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/gujarat-police-bharti-2026-apply-online-for-3000-constable-and-technical-posts/"
+    },
+    {
+      "file": "jobs/gujarat-police-lrd-recruitment-2026-notification-out-for-13152-constable-psi-and/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/gujarat-police-lrd-recruitment-2026-notification-out-for-13152-constable-psi-and/"
+    },
+    {
+      "file": "jobs/gujarat-police-recruitment-2026-online-form-for-13152-posts/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/gujarat-police-recruitment-2026-online-form-for-13152-posts/"
+    },
+    {
+      "file": "jobs/gujarat-police-recruitment-2026-online-form-for-3000-posts/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/gujarat-police-recruitment-2026-online-form-for-3000-posts/"
+    },
+    {
+      "file": "jobs/gujarat-vidyapith-science-communicator-recruitment-2026-walkin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/gujarat-vidyapith-science-communicator-recruitment-2026-walkin/"
+    },
+    {
+      "file": "jobs/gurugram-university-result-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/gurugram-university-result-2026/"
+    },
+    {
+      "file": "jobs/haryana-anganwadi-supervisor-recruitment-2026-check-full-details/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/haryana-anganwadi-supervisor-recruitment-2026-check-full-details/"
+    },
+    {
+      "file": "jobs/haryana-crop-diversification-yojana-2026-3600/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/haryana-crop-diversification-yojana-2026-3600/"
+    },
+    {
+      "file": "jobs/haryana-teacher-eligibility-test-htet-result-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/haryana-teacher-eligibility-test-htet-result-2026/"
+    },
+    {
+      "file": "jobs/hcl-junior-manager-recruitment-2026-walkin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/hcl-junior-manager-recruitment-2026-walkin/"
+    },
+    {
+      "file": "jobs/hpbose-deled-result-2026-himachal-pradesh-board-of-school-education-d-el-ed-resu/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/hpbose-deled-result-2026-himachal-pradesh-board-of-school-education-d-el-ed-resu/"
+    },
+    {
+      "file": "jobs/hpcet-2026-registration-open-apply-now-for-b-tech-bpharmacy-mba-more/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/hpcet-2026-registration-open-apply-now-for-b-tech-bpharmacy-mba-more/"
+    },
+    {
+      "file": "jobs/hptu-date-sheet-2026-out/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/hptu-date-sheet-2026-out/"
+    },
+    {
+      "file": "jobs/hpu-date-sheet-2025-download-himachal-pradesh-university-b-tech-exam-schedule-pd/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/hpu-date-sheet-2025-download-himachal-pradesh-university-b-tech-exam-schedule-pd/"
+    },
+    {
+      "file": "jobs/hssc-cet-group-d-syllabus-2026-download-pdf/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/hssc-cet-group-d-syllabus-2026-download-pdf/"
+    },
+    {
+      "file": "jobs/htet-exam-2026-new-exam-date-out/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/htet-exam-2026-new-exam-date-out/"
+    },
+    {
+      "file": "jobs/icar-ciae-recruitment-2026-walkin-for-15-young-professional-senior-research-fell/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/icar-ciae-recruitment-2026-walkin-for-15-young-professional-senior-research-fell/"
+    },
+    {
+      "file": "jobs/icar-cift-young-professional-i-recruitment-2026-walkin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/icar-cift-young-professional-i-recruitment-2026-walkin/"
+    },
+    {
+      "file": "jobs/icar-cssri-karnal-recruitment-2026-check-posts-and-walk-in-details-now/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/icar-cssri-karnal-recruitment-2026-check-posts-and-walk-in-details-now/"
+    },
+    {
+      "file": "jobs/icar-iiss-young-professional-ii-recruitment-2026-walkin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/icar-iiss-young-professional-ii-recruitment-2026-walkin/"
+    },
+    {
+      "file": "jobs/icds-batwara-anganwadi-worker-recruitment-2026-apply-offline/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/icds-batwara-anganwadi-worker-recruitment-2026-apply-offline/"
+    },
+    {
+      "file": "jobs/igkv-cars-kurud-guest-teacher-recruitment-2026-apply-offline/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/igkv-cars-kurud-guest-teacher-recruitment-2026-apply-offline/"
+    },
+    {
+      "file": "jobs/ignou-b-ed-entrance-exam-admit-card-2025-released-ignouacin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ignou-b-ed-entrance-exam-admit-card-2025-released-ignouacin/"
+    },
+    {
+      "file": "jobs/iih-consultant-recruitment-2026-walkin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iih-consultant-recruitment-2026-walkin/"
+    },
+    {
+      "file": "jobs/iiser-bhopal-project-technical-support-ii-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iiser-bhopal-project-technical-support-ii-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/iiser-mohali-library-professional-recruitment-2026-check-eligibility-ffa638515d/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iiser-mohali-library-professional-recruitment-2026-check-eligibility-ffa638515d/"
+    },
+    {
+      "file": "jobs/iit-bhu-junior-research-fellow-civil-engineering-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-bhu-junior-research-fellow-civil-engineering-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/iit-gandhinagar-project-associate-i-mechanical-engineering-recruitment-2026-appl/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-gandhinagar-project-associate-i-mechanical-engineering-recruitment-2026-appl/"
+    },
+    {
+      "file": "jobs/iit-gandhinagar-research-associate-i-bse-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-gandhinagar-research-associate-i-bse-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/iit-gate-2027-exam-apply-online-form-subject-wise-exam-date/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-gate-2027-exam-apply-online-form-subject-wise-exam-date/"
+    },
+    {
+      "file": "jobs/iit-guwahati-project-officer-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-guwahati-project-officer-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/iit-hyderabad-principal-project-associate-recruitment-2026-walkin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-hyderabad-principal-project-associate-recruitment-2026-walkin/"
+    },
+    {
+      "file": "jobs/iit-indore-field-worker-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-indore-field-worker-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/iit-indore-junior-research-fellow-daase-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-indore-junior-research-fellow-daase-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/iit-indore-research-associate-daase-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-indore-research-associate-daase-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/iit-ism-dhanbad-project-assistant-recruitment-2026-walkin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-ism-dhanbad-project-assistant-recruitment-2026-walkin/"
+    },
+    {
+      "file": "jobs/iit-kanpur-project-associateii-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-kanpur-project-associateii-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/iit-kanpur-research-associate-i-biological-sciences-and-bioengineering-recruitme/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-kanpur-research-associate-i-biological-sciences-and-bioengineering-recruitme/"
+    },
+    {
+      "file": "jobs/iit-kharagpur-hall-supervisor-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-hall-supervisor-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/iit-kharagpur-jam-admission-2027-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-jam-admission-2027-apply-online/"
+    },
+    {
+      "file": "jobs/iit-kharagpur-junior-project-executive-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-junior-project-executive-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/iit-kharagpur-junior-research-fellow-jrf-research-recruitment-2026-apply-onlin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-junior-research-fellow-jrf-research-recruitment-2026-apply-onlin/"
+    },
+    {
+      "file": "jobs/iit-kharagpur-junior-research-fellow-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-junior-research-fellow-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/iit-kharagpur-legal-associate-grade-i-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-legal-associate-grade-i-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/iit-kharagpur-project-assistant-recruitment-2026-apply-online-for-8-posts/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-project-assistant-recruitment-2026-apply-online-for-8-posts/"
+    },
+    {
+      "file": "jobs/iit-kharagpur-project-executive-grade-i-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-project-executive-grade-i-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/iit-kharagpur-project-multi-tasking-staff-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-project-multi-tasking-staff-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/iit-kharagpur-recruitment-2026-apply-online-for-sric-logistics-manager-facilitie/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-recruitment-2026-apply-online-for-sric-logistics-manager-facilitie/"
+    },
+    {
+      "file": "jobs/iit-kharagpur-software-developer-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-software-developer-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/iit-kharagpur-sric-coordination-team-secretariat-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-sric-coordination-team-secretariat-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/indian-airforce-afcat-022026-batch-recruitment-2026-answer-key/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/indian-airforce-afcat-022026-batch-recruitment-2026-answer-key/"
+    },
+    {
+      "file": "jobs/ipa-recruitment-2026-apply-online-for-11-joint-director-dy-director-and-more-pos/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ipa-recruitment-2026-apply-online-for-11-joint-director-dy-director-and-more-pos/"
+    },
+    {
+      "file": "jobs/ircon-chief-general-manager-recruitment-2026-apply-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ircon-chief-general-manager-recruitment-2026-apply-online/"
+    },
+    {
+      "file": "jobs/itpo-recruitment-2026-apply-online-for-46-junior-steno-assistant-and-more-posts/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/itpo-recruitment-2026-apply-online-for-46-junior-steno-assistant-and-more-posts/"
+    },
+    {
+      "file": "jobs/jaiib-exam-date-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/jaiib-exam-date-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/jceceb-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/jceceb-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/jenpas-ug-counselling-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/jenpas-ug-counselling-2026-quick-overview/"
     }
   ],
   "critical_unfixable": 0,
   "seo_clean": true,
   "notes": [
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
-    "build_sitemaps:   sitemap-pages.xml               214 urls [ok]"
+    "build_sitemaps:   sitemap-pages.xml               213 urls [ok]"
   ],
-  "duration_sec": 706.5
+  "duration_sec": 923.8
 }
