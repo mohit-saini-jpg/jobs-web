@@ -19,6 +19,10 @@ TITLE_TAG_RE = re.compile(r"<title>([^<]*)</title>")
 SHARED_RE = re.compile(r'(<meta\s+property="og:url"\s+content="|<link[^>]*\bhreflang="[^"]*"[^>]*\bhref=")[^"]*(")')
 
 
+def path_of(url):
+    return url[len(BASE):]
+
+
 def url_of(path):
     return BASE + "/" + path.replace("\\", "/")[:-len("index.html")]
 
@@ -53,13 +57,29 @@ def main():
     def same_place(a, b):
         return not a or not b or a in b or b in a
 
-    split = collections.defaultdict(list)
+    split = {}
     for key, members in groups.items():
+        places = []  # (place, members) inside this key only: fast even with 20k pages
         for m in members:
-            place = next((k for k in split if k[0] == key and same_place(k[1], m[3])), (key, m[3]))
-            split[place].append(m[:3])
+            box = next((b for pl, b in places if same_place(pl, m[3])), None)
+            if box is None:
+                box = []
+                places.append((m[3], box))
+            box.append(m[:3])
+        for i, (_, box) in enumerate(places):
+            split[(key, i)] = box
     groups = split
 
+    # Owner decision 2026-12-17: duplicates are MERGED (301 copy -> original), not only
+    # canonical. The file stays in the repo; clean_pages.hide_redirected_pages() keeps it
+    # out of the deployment, seo_crawl/clean_pages repoint links to the original.
+    sources, targets = set(), set()
+    for line in read("_redirects").splitlines():
+        bits = line.split()
+        if len(bits) >= 2 and not line.startswith("#"):
+            sources.add(bits[0])
+            targets.add(bits[1])
+    merges = []
     changed = copies = 0
     for members in groups.values():
         urls = {url_of(p) for p, _, _ in members}
@@ -69,9 +89,17 @@ def main():
             continue
         # A thin copy is never the original. Then a stable choice: /jobs/ before /state/, the shortest address.
         full = max(n for _, _, n in own) * 0.7
-        original = min((url_of(p) for p, _, n in own if n >= full), key=lambda u: ("/jobs/" not in u, len(u), u))
+        # Never a page that already redirects; keep an existing redirect target (no chains).
+        cands = [url_of(p) for p, _, n in own if n >= full and path_of(url_of(p)) not in sources]
+        if not cands:
+            continue
+        original = min(cands, key=lambda u: (path_of(u) not in targets, "/jobs/" not in u, len(u), u))
         for path, canon, _ in own:
             copies += url_of(path) != original
+            src = path_of(url_of(path))
+            if url_of(path) != original and src not in sources:
+                merges.append("%s  %s  301" % (src, path_of(original)))
+                sources.add(src)
             if canon == original:
                 continue
             page = CANON_RE.sub(lambda m: m.group(1) + original + m.group(3), read(path), count=1)
@@ -81,6 +109,16 @@ def main():
                 with open(path, "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
                     f.write(page)
     print("Duplicate job pages: %d copies point to an original (%d updated now)" % (copies, changed))
+    print("Duplicate job pages: %d new 301 merges" % len(merges))
+    if merges and "--dry-run" not in sys.argv:
+        with open("_redirects", "a", encoding="utf-8", newline="\n") as f:
+            f.write("\n# == Duplicate merge (dedupe_canonical.py) ==\n" + "\n".join(merges) + "\n")
+        # This step runs after build_redirect_map/build_gone_map in CI: rebuild them now.
+        import subprocess
+        for script in ("build_redirect_map.py", "build_gone_map.py"):
+            subprocess.run([sys.executable, script], check=False)
+    elif "--show" in sys.argv:
+        print("\n".join(merges[::max(1, len(merges) // 15)]))
 
 
 if __name__ == "__main__":

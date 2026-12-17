@@ -40,3 +40,5 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 - 2026-12-16: GSC 404 cleanup — middleware junk-tail 301 rule, 3 naye 301 + 8 naye 410; GSC Request indexing (/ , /category/), Rich Results 2 job pages pass.
 
 - 2026-12-16: Ranking fixes — dedupe_canonical wider grouping (dup titles 721->324 local), dup title last-date fallback, broken-link fixer one-target-per-source, seo_crawl orphan self-heal.
+
+- 2026-12-17: Duplicate pages 301 merge (dedupe_canonical), fast location split. Vercel "Account is blocked" = doosra Vercel account bhi repo se juda (site deploy theek).

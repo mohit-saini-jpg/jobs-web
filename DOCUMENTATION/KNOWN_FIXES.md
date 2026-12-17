@@ -159,3 +159,9 @@ Template:
 ## SEO gate fail: `_redirects` source with 2+ targets (2026-12-16)
 - Root cause: `.github/workflows/check_broken_links.py` poora rule text match karta tha; prefix-match ka target run-run badla to usi source ka doosra rule juda.
 - Fix: source pe pehle se rule ho to naya nahi jodta. Orphan 1 (page job index ke baad badla): `seo_crawl.py --fix` orphan mile to `build_job_index.py` dobara chalata hai.
+
+## Duplicate pages: canonical se 301 merge (owner faisla 2026-12-17)
+- Owner: duplicate page alag na rahe, original me merge ho. `scripts/dedupe_canonical.py` ab har copy ke liye `_redirects` me `copy -> original 301` jodta hai (pehli baar ~2,310), phir `build_redirect_map.py` + `build_gone_map.py` khud chalata hai (CI me ye step map ke baad aata hai).
+- Chain nahi: jo page pehle se redirect ka source hai woh original nahi banta; jo pehle se target hai wahi original rehta hai.
+- File repo me rehti hai; `clean_pages.hide_redirected_pages()` use deploy se bahar rakhta hai; links `clean_pages`/`seo_crawl --fix` original par modte hain.
+- Speed: location split ab har key ke andar (pehle O(n^2), >10 min) -> ~4 min local.
