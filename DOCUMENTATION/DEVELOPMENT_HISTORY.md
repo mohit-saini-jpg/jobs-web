@@ -71,3 +71,5 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
 - 2026-12-17: Social auto-post me Bluesky + Mastodon; RSS feed.xml (scripts/build_rss.py) CI me; homepage par RSS link.
 
 - 2026-12-17: Yandex Webmaster verification file (yandex_b25f0e47d8c973d6.html) + sitemap; Bluesky profile + BLUESKY_HANDLE secret.
+
+- 2026-12-17: build_job_index redirected (merged) pages skip karta hai (SEO gate link_301 fix).

@@ -165,3 +165,7 @@ Template:
 - Chain nahi: jo page pehle se redirect ka source hai woh original nahi banta; jo pehle se target hai wahi original rehta hai.
 - File repo me rehti hai; `clean_pages.hide_redirected_pages()` use deploy se bahar rakhta hai; links `clean_pages`/`seo_crawl --fix` original par modte hain.
 - Speed: location split ab har key ke andar (pehle O(n^2), >10 min) -> ~4 min local.
+
+## SEO gate: 34 link_301 /all-jobs/ me (2026-12-17)
+- Root cause: duplicate merge (301) ke baad bhi `build_job_index.py` copy pages list karta tha.
+- Fix: `build_job_index.py` `seo_pages.moved()` wale URL list nahi karta.

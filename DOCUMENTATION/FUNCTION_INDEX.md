@@ -2197,7 +2197,7 @@ safe-to-modify: careful. tests: py_compile + scripts/validate.py.
 | `write_other` | scripts/build_job_index.py:82 | - | `() -> None` | 14 lines, 1 if | join, makedirs, open, other_pages, render, replace +1 / main | writes disk, writes file | - | careful | py_compile + scripts/validate.py |
 | `write_llms_full` | scripts/build_job_index.py:98 | llms.txt plus the newest open jobs, for AI search assistants. | `(listed) -> None` | 7 lines | join, open, read, rstrip, unescape, write / main | reads file, writes file | - | careful | py_compile + scripts/validate.py |
 | `add_link` | scripts/build_job_index.py:107 | - | `(rel, before) -> None` | 8 lines, 1 if | join, open, read, replace, write / main | reads file, writes disk, writes file | - | careful | py_compile + scripts/validate.py |
-| `main` | scripts/build_job_index.py:117 | - | `() -> None` | 35 lines, 2 loop, 2 if | SystemExit, add_link, dump, int, isdigit, isoformat +20 / buildAssertion, readJobUrlsSample, save, timeLeftMs +1 | prints, writes disk, writes file | raises SystemExit | careful | py_compile + scripts/validate.py |
+| `main` | scripts/build_job_index.py:117 | - | `() -> None` | 39 lines, 2 loop, 2 if | SystemExit, add_link, dump, int, isdigit, isoformat +21 / buildAssertion, readJobUrlsSample, save, timeLeftMs +1 | prints, writes disk, writes file | raises SystemExit | careful | py_compile + scripts/validate.py |
 
 ## scripts/build_rss.py
 
@@ -2609,7 +2609,7 @@ safe-to-modify: CRITICAL. tests: py_compile + scripts/validate.py.
 | `closing_tags` | scripts/seo_pages.py:567 | What must stay when a FAQ item is removed: closing tags that belong to its parents. | `(item) -> value` | 4 lines | count, max / ai_text, drop_made_up_salary | - | - | CRITICAL | py_compile + scripts/validate.py |
 | `load_redirects` | scripts/seo_pages.py:573 | - | `() -> value` | 15 lines, 2 loop, 2 if | get, len, load, open, split, startswith / main | reads disk, reads file | catches OSError | CRITICAL | py_compile + scripts/validate.py |
 | `exists` | scripts/seo_pages.py:594 | - | `(path) -> value` | 6 lines, 1 if | isfile, join, lstrip / _create_backup, _disk_h1, _is_real_file, _load_existing +45 | - | - | CRITICAL | py_compile + scripts/validate.py |
-| `moved` | scripts/seo_pages.py:602 | Final address of a redirected path, or None. | `(path) -> value` | 9 lines, 1 loop, 1 if | endswith, get, rstrip / check, fix_links, link, summarize | - | - | CRITICAL | py_compile + scripts/validate.py |
+| `moved` | scripts/seo_pages.py:602 | Final address of a redirected path, or None. | `(path) -> value` | 9 lines, 1 loop, 1 if | endswith, get, rstrip / check, fix_links, link, main +1 | - | - | CRITICAL | py_compile + scripts/validate.py |
 | `fix_links` | scripts/seo_pages.py:613 | - | `(page) -> value` | 13 lines, 2 if | exists, group, groups, moved, rstrip, split +2 / fix, main | - | - | CRITICAL | py_compile + scripts/validate.py |
 | `fix_links.link` | scripts/seo_pages.py:614 | - | `(m) -> value` | 10 lines, 2 if | exists, group, groups, moved, rstrip, split +2 / renderSection | - | - | CRITICAL | py_compile + scripts/validate.py |
 | `shorten` | scripts/seo_pages.py:628 | - | `(text, limit) -> value` | 5 lines, 1 if | len, rsplit, rstrip, sub / fit_title, fix_description, fix_dup_titles, fix_title +2 | - | - | CRITICAL | py_compile + scripts/validate.py |

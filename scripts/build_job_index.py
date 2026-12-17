@@ -116,6 +116,10 @@ def add_link(rel, before):
 
 def main():
     live = sm.urls_from_dir("jobs", exclude_expired=True)
+    # A page that now redirects (e.g. a duplicate merged by dedupe_canonical.py) is not listed:
+    # the list would link through a 301 (SEO gate link_301, 2026-12-17).
+    from seo_pages import moved
+    live = [u for u in live if not moved(u[len(sm.BASE):] if u.startswith(sm.BASE) else u)]
     # thin pages bhi list: sitemap se bahar hain par orphan nahi rehne chahiye (SEO audit B)
     listed, skipped = sm.quality_job_urls(live, keep_thin=True)
     if len(listed) < 100:
