@@ -77,3 +77,5 @@ sirf jinka page maujood ho. stdout/stderr UTF-8 (Windows cp1252 crash fix).
 ## `category_pages.py`
 
 `/category/<slug>/` (55) + `/category/` hub: `CATEGORIES` (slug, naam, regex, SEO text), `classify()` (title/org/post se), `build_category_pages()` (generate_all.py bulata hai; khaali category par bhi guide text, job aate hi list bharti hai). `HOME_BAR` home category bar ki ginti. Hub links (`_hub_links_html`, `clean_pages.add_hub_links`) bhi `classify()` use karte hain.
+
+Walk-through (upar se neeche, header-wise): `DOCUMENTATION/GENERATE_ALL_WALKTHROUGH.md`.

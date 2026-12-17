@@ -56,3 +56,4 @@ phir `DOCUMENTATION/CODEBASE_INDEX.md`. 3) `DOCUMENTATION/CHANGELOG.md` + `DEVEL
 
 - `script.js`, `smart-search.js`, `seo-engine.js` badlo to `.min.js` bhi. `tools/tool-ui.*` badlo to `?v=` badhao.
 - Bot din me kai commit `main` par karta hai. Push se pehle `origin/main` merge.
+- Social profile URL (schema `sameAs`): sirf `data/social-profiles.json`, phir `python scripts/sync_social_profiles.py`.

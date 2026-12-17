@@ -75,6 +75,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-17: SEO warnings: title latakta ant / `&amp;` length, dup title tail (`seo_crawl.tail_titles`), thin job noindex,follow (`seo_crawl.fix_thin`); homepage JS se "Latest Jobs New" card hataya; `sameAs` ek jagah `data/social-profiles.json` (+Bluesky); `DOCUMENTATION/GENERATE_ALL_WALKTHROUGH.md`.
 - 2026-12-17: Yandex Webmaster verified (`yandex_b25f0e47d8c973d6.html` root, mat hatao) + sitemap-index. Bluesky profile `topsarkarijobs.bsky.social`, secret `BLUESKY_HANDLE` set.
 - 2026-12-17: Auto-share: Bluesky + Mastodon (secrets ke baad), RSS `feed.xml` roz. Bing Webmaster me site + sitemap-index pehle se OK.
 - 2026-12-17: Duplicate job pages ab 301 se original me merge (`dedupe_canonical.py`), sirf canonical nahi.
@@ -106,15 +107,13 @@ Poori list: `DOCUMENTATION/PENDING_TASKS.md`. Agli chat: `DOCUMENTATION/NEXT_CHA
 - `docs/SEO_REPORT.md` ke warnings (dup titles, thin pages) dekhte rehna.
 - Detail page human text: `DOCUMENTATION/NEXT_CHAT_PROMPTS.md` Prompt 2 naye chat me (Prompt 1 layout ho gaya).
 - claude-mem plugin owner khud install kare (setup choices). 1-2 hafte baad `/cco audit` se token bachat naapo.
-- `scripts/validate.py` ka slug check theek karna.
-- `generate_all.py` ka hand-written walk-through (docs).
+- Owner: LinkedIn/Pinterest/Quora/Medium/Mastodon profile URL bhejo -> `data/social-profiles.json` me jodna (Chrome extension connect nahi tha, profiles check baaki).
 
 ## 9. Known bugs (top)
 
 - `scripts/inject_dynamic_headings.py` ~24 min leta hai (local); `clean_pages.py` ~20 min.
 Poori list: `DOCUMENTATION/KNOWN_ISSUES.md`.
 - `patch_ai_html.py` khaali AI marker jodta rehta hai (cleaner hata deta hai; jad abhi baaki).
-- `scripts/validate.py` ka pehla slug check khali chalta hai.
 - `scripts/fix_seo.py` toota (SyntaxError): mat chalao.
 - Kai file copies alag-alag (`.github/workflows/` vs root): sahi copy badlo.
 - Scraper lamba chalta hai (150 min limit).

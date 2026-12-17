@@ -17,7 +17,7 @@ Function ki line: [FUNCTION_INDEX.md](FUNCTION_INDEX.md). Purana file-by-file na
 | root browser JS (`script.js`, `tsj-*.js`, `sw.js`, ...) | [frontend-js](MODULES/frontend-js.md) |
 | `tools/`, `tools-*.js` | [tools](MODULES/tools.md) |
 | `vle/`, `supabase/` | [vle-supabase](MODULES/vle-supabase.md) |
-| `social_autopost.py`, `run_social_autopost.py`, `tsj-push.js` | [social-notifications](MODULES/social-notifications.md) |
+| `social_autopost.py`, `run_social_autopost.py`, `tsj-push.js`, `scripts/sync_social_profiles.py` (+ `data/social-profiles.json`) | [social-notifications](MODULES/social-notifications.md) |
 | purane generators, copies, one-time scripts | [legacy-unused](MODULES/legacy-unused.md) |
 | `scripts/gen_function_index.py`, `scripts/validate_docs.py`, `scripts/check_docs_sync.py` | [docs-tooling](MODULES/docs-tooling.md) |
 

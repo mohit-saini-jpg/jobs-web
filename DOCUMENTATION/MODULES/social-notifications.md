@@ -6,6 +6,7 @@
 |---|---|---|---|
 | `run_social_autopost.py` | entry point (generator import nahi karta) | social-autopost (har 3 ghante) | careful |
 | `social_autopost.py` | Telegram post; `posted_jobs.txt` se dohra post rokna | `run_social_autopost.py` | careful: dohra post |
+| `scripts/sync_social_profiles.py` | `data/social-profiles.json` ke profile URL static pages ke Organization `sameAs` me (generate_all.py wahi JSON padhta hai); `--check` | haath se, profile badle tab | yes |
 | `.github/workflows/send-fcm.js` | Firebase push bhejna | send-push-notification | careful |
 | `tsj-push.js` | browser me push permission, local rotation | kuch pages | careful |
 | `send-notification.js` | purana FCM sender | koi nahi | unused |
