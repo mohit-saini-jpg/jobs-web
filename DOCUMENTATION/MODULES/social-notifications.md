@@ -31,5 +31,5 @@ Secrets (sirf naam): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHANNEL_USERNAME`, `FIREBAS
 ## Official profiles (2026-12-17 check)
 
 Ek bio sab jagah: "Daily Sarkari Naukri, Result, Admit Card, Answer Key & Yojana updates from official notices. Not a govt site." + https://www.topsarkarijobs.com.
-Facebook (personal profile, naam "TopSarkari JobsCom" nahi badla: personal profile ka naam brand par badalna FB policy risk), Instagram, YouTube (@Topsarkarijobs, banner `brand/`), X, LinkedIn (`/in/topsarkarijobs`, personal profile: logo photo nahi, LinkedIn real photo maangta hai), Pinterest, Quora, Medium, Bluesky. Mastodon: account/login nahi mila.
+Facebook brand Page `profile.php?id=61597633293253` (site isi ko link karta hai; personal profile "TopSarkari JobsCom" ka naam nahi badla). Page username `topsarkarijobs` available hai, owner password se save kare, Instagram, YouTube (@Topsarkarijobs, banner `brand/`), X, LinkedIn (`/in/topsarkarijobs`, personal profile: logo photo nahi, LinkedIn real photo maangta hai), Pinterest, Quora, Medium, Bluesky. Mastodon (mstdn.social): username "reserved" = pehla signup email-confirm baaki; confirmation link dobara bheja.
 URL list: `data/social-profiles.json`.

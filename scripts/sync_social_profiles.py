@@ -1,6 +1,6 @@
 """sync_social_profiles.py -- data/social-profiles.json ki list static pages ke Organization `sameAs` me likhta hai.
 
-Sirf woh `"sameAs": [...]` badalta hai jisme hamara Facebook profile id hai (hamara Organization,
+Sirf woh `"sameAs": [...]` badalta hai jisme hamara Facebook Page/profile id hai (hamara Organization,
 employer ka nahi). generate_all.py wahi JSON khud padhta hai (job/listing pages).
 Run: python scripts/sync_social_profiles.py          (--check: sirf batao, kuch mat likho; exit 1 agar purana)
 """
@@ -8,7 +8,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-MARK = '61587033757932'  # hamara Facebook profile id
+MARKS = ('61597633293253', '61587033757932')  # hamara Facebook Page id (naya), purana personal profile id
 FILES = ['index.html', 'footer.html', 'category.html', 'govt-services.html', 'helpdesk.html', 'redirect.html',
          'tools/about.html'] + [f'{d}/index.html' for d in (
              'about', 'apply-request', 'contact', 'correction-policy', 'data', 'disclaimer', 'editorial-policy',
@@ -25,7 +25,7 @@ def main():
         page = open(f, encoding='utf-8', newline='').read()
 
         def repl(m):
-            if MARK not in m.group(2):
+            if not any(k in m.group(2) for k in MARKS):
                 return m.group(0)
             body = m.group(2)
             ind = re.search(r'\n([ \t]*)"', body)
