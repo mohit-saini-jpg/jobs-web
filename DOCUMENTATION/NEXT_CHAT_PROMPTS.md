@@ -101,3 +101,28 @@ Ho chuka: Vercel me GROQ_API_KEY daal di. Bluesky + Telegram auto-post chal raha
 
 Main khud: blocked Vercel account (har commit par "Account is blocked.") me login karke uska jobs-web project Settings -> Git -> Disconnect ya Delete.
 ```
+
+## Common header (Prompt 4-7 ke upar lagao)
+
+Repo: C:\Users\Best\Documents\GitHub\jobs-web-live (live: mohit-saini-jpg/jobs-web). Pehle CLAUDE.md, AI_HANDOVER.md (Latest update + Pending), phir sirf relevant DOCUMENTATION/MODULES doc.
+Rule: sirf generator/source script badlo, bana HTML haath se nahi. Nakli data nahi. Purane URL na todo (badle to 301). data/slug-registry.json mat chhedo. Token kam.
+Test: validate.py --fail 0 errors, seo_crawl 0 critical, py_compile, node --check, validate_docs 0. Docs sync. Commit, origin/main merge, push (gh auth switch -u mohit-saini-jpg -> push -> gh auth switch -u labnearmecom-ux).
+
+## Prompt 4 — Upcoming jobs: sarkarinetwork hatao, apna filter (2026-12-18)
+
+1) `scraper_sarkari.py` se sarkarinetwork.com ka UPCOMING_JOBS scrape hatao (doc: MODULES/scraper-sarkari.md, `sn_scrape_listing(SN_UPCOMING_URL...)`). Jo upcoming HTML pages ban chuke hain wo waise hi rahein (jaise OFFLINE_FORM ke saath kiya tha: page/URL zinda, sirf naya scrape band).
+2) Upcoming section (homepage card + /section/upcoming-jobs/ page) ab saari jobs se filter ho: jo job abhi start nahi hui (apply start date future me / "coming soon" / notification aane wali). Sirf real date/data se, andaza nahi. Jinki apply date aa gayi wo upcoming se nikal kar normal list me.
+3) Offline form ki tarah: agar upcoming job ka data adhura hai to bhi card/page par dikhe (jo hai wo), khaali na rahe.
+
+## Prompt 5 — Homepage manual sections: fast live + admin panel (2026-12-18)
+
+Homepage ke section card "Govt Scheme & Yojna", "Today Updates", "Important CSC PDF", "Important CSC Link" owner `dailyupdates.json` me haath se bharta hai. Dikkat: JSON edit mushkil, live hone me der (poora build/deploy).
+Banao: aisa system jisme owner form se item jode/hataye aur site par turant (bina rebuild) dikhe. Pehle se admin panel hai: https://www.topsarkarijobs.com/vle/admin/ (`vle/vle-admin.js`, Supabase Auth + `admin_users` allow-list, `site_settings` table). Usi me naya tab/page jodo (Supabase table, RLS: sirf admin likhe, sab padhein). Homepage JS ye sections Supabase se padhe; fallback `dailyupdates.json` (SEO/no-JS ke liye build me bhi). Owner ko batao admin kaise bane (SQL). Secrets/keys file me nahi.
+
+## Prompt 6 — /state/ aur /education/ list design (2026-12-18)
+
+https://www.topsarkarijobs.com/state/ aur /education/ par abhi lambi list hai ("Andhra Pradesh Government Jobs 2026", "50 Posts"). Proper card grid banao: state ka naam bada, saaf lage ki andar list hai (jaise "55 jobs", "Dekho ->"), mobile par 2 column, desktop 3-4. Education me "Posts" ki jagah sahi shabd (updates) aur naam "<State> Education Updates" saaf. "Other All India ..." alag group me. Generator (`generate_all.py` listing page ka function, grep) badlo, HTML nahi. SEO: H1, links, schema same rahein.
+
+## Prompt 7 — /category/study/ qualification cards (2026-12-18)
+
+https://www.topsarkarijobs.com/category/study/ par har qualification group (Below 10th, 10th & 12th, ITI/Diploma, Graduate...) ka card theek karo: qualification chips ek size, saaf count badge, wrap sahi, mobile par toota na lage. Group ka lamba description text user ko na dikhe par Google padh sake: visually-hidden (sr-only class, `display:none` nahi) ya `<details>` collapsed. Source: generator / `Qualification_Wise_Jobs.json` banane wala code (generate_all.py ~9832, grep) aur page ka template/CSS.
