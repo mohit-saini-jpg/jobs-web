@@ -1,129 +1,114 @@
-# AIOS prompt: topsarkarijobs social + blog department (2026-12-18)
+# AIOS prompt: topsarkarijobs blog department (2026-12-18)
 
-Doosre PC par AIOS (Claude Code) me bhejna hai. Part A ek baar AIOS ke `CLAUDE.md` me jodo. Part B task prompt hai:
-har phase ke liye nayi chat, ya ek chat me ek phase, phir `/clear`.
+Doosre PC par AIOS (Claude Code) me bhejna hai. AIOS social media par pehle se post karta hai; ye prompt
+**sirf blog** ke liye hai. Part A ek baar AIOS ke `CLAUDE.md` me jodo. Part B task prompt hai: ek chat me
+ek phase, phase ke baad `/clear`.
 
 ## Site facts (AIOS ke liye, yahi sach hai)
 
 - Site static hai: GitHub repo mohit-saini-jpg/jobs-web -> Python generator `generate_all.py` -> Vercel.
-  **WordPress nahi hai.** Koi blog section abhi nahi hai.
-- Public data (read-only, sirf ye use karo):
+  **WordPress nahi hai.** Blog section abhi nahi hai: banana hai.
+- Public data (read-only):
   - `https://www.topsarkarijobs.com/sections-index.json`: har section ki list (slug, name, date, dl).
   - Job page: `https://www.topsarkarijobs.com/jobs/<slug>/` (JobPosting schema, official links).
   - `https://www.topsarkarijobs.com/sitemap-index.xml`.
-  - `Complete_Jobs_Full_Data.json` bahut bada hai. Roz mat kheencho; ETag/If-Modified-Since cache ke saath hi.
-- Pehle se chal raha hai (GitHub Actions, inhe dobara mat banao):
-  - Telegram + Bluesky + Mastodon auto-post (`social_autopost.py`, `posted_jobs.txt`).
-  - IndexNow ping (`INDEXNOW_KEY`), Google Indexing (JobPosting pages), GSC index-status check, sitemaps.
-- Brand: naam "Top Sarkari Jobs", site https://www.topsarkarijobs.com, logo/banners repo ke `brand/` folder me.
-  Profiles: repo `data/social-profiles.json`.
+  - `Complete_Jobs_Full_Data.json` bahut bada hai: sirf ETag/If-Modified-Since cache ke saath.
+- Pehle se chal raha hai, dobara mat banao: social auto-post (AIOS + repo ka `social_autopost.py`),
+  IndexNow (`INDEXNOW_KEY`), Google Indexing (sirf JobPosting pages), GSC index-status, sitemaps.
+- Brand: "Top Sarkari Jobs", https://www.topsarkarijobs.com, logo repo ke `brand/` folder me.
 
 ## A) AIOS CLAUDE.md me jodo (ek baar)
 
 ```
-TSJ Social + Blog Department – standing rules
-- Autonomy: full permission. Code, files, DB migrations, deps, tests, scheduler, refactor, docs bina poochhe.
-  Sirf owner-only step par ruko (OAuth consent, app password, platform app review, 2FA/OTP):
-  `BLOCKED: owner action` + exact steps likho, baaki kaam chalta rahe.
-- Safety: har destructive change se pehle snapshot. Migrations reversible. Secrets sirf env/encrypted store;
-  log/commit/output/prompt me kabhi nahi. `KILL_SWITCH` + `DRY_RUN` flags (default DRY_RUN=1 jab tak
-  owner live na bole). Live posts bulk edit/delete sirf rollback ke saath.
-- Reuse: pehle existing AIOS (DB, scheduler, agents, publishers, dashboard, LLM wrapper) padho. Naya infra nahi.
-- Site repo mohit-saini-jpg/jobs-web ke rules uske `CLAUDE.md` me hain: us repo me kaam karo to wahi maano
-  (generator/source badlo, bana HTML haath se nahi; `data/slug-registry.json` mat chhedo; push se pehle
-  `origin/main` merge; bot din me kai commit karta hai).
-- Tokens: grep/offset se padho, file dobara mat padho, output `head`/`tail`. Bulk reading Explore subagent me.
-  Phase ke baad `/clear`, handover file se resume. Routine kaam (drafting, captions, classify) sasta model
-  (Haiku/Sonnet); planning/fact-verify bada model sirf jahan zaroori.
+TSJ Blog Department – standing rules
+- Autonomy: full permission. Code, files, DB, deps, tests, scheduler, docs bina poochhe. Sirf owner-only
+  step par ruko (GSC access, GitHub token): `BLOCKED: owner action` + exact steps, baaki kaam chalta rahe.
+- Safety: destructive change se pehle snapshot. Secrets sirf env/encrypted store; log/commit/output me
+  kabhi nahi. `KILL_SWITCH` + `DRY_RUN` (default DRY_RUN=1 jab tak owner "live" na bole).
+  Live blog posts bulk edit/delete sirf rollback ke saath.
+- Reuse: existing AIOS (DB, scheduler, agents, LLM wrapper, dashboard) pehle padho. Naya infra nahi.
+- jobs-web repo me kaam karo to uska `CLAUDE.md` maano: generator/source badlo, bana HTML haath se nahi;
+  `data/slug-registry.json` mat chhedo; purane URL mat todo; push se pehle `origin/main` merge
+  (bot din me kai commit karta hai).
+- Tokens: grep/offset se padho, file dobara mat padho, output `head`/`tail`. Drafting/classify sasta model
+  (Haiku/Sonnet); fact-verify + planning bada model sirf jahan zaroori. Phase ke baad `/clear`.
 - Flow: plan (<=15 lines) -> test pehle -> chhota change -> run + evidence -> next. Phase ke baad 3 lines:
   done / evidence / next.
-- Truth: date, vacancy, salary, fee, link, search volume kabhi invent nahi. Site data ya official source se;
+- Truth: date, vacancy, salary, fee, link, search volume kabhi invent nahi. Site data ya official source;
   na mile to "unknown" ya section skip. Mock ko verified mat bolo.
-- Done = real evidence (log, URL, screenshot path). Handover + docs update.
 ```
 
 ## B) Task prompt
 
 ```
-Mission: topsarkarijobs.com ke liye AIOS me self-running "Social + Blog Department". Loop:
-Site data -> GSC/Trends -> Topic score -> Write (text/image/video) -> Fact-verify -> Quality gate ->
-Publish (social + site blog) -> Index -> Learn -> Refresh. Daily 9:30 IST + breaking fast-lane.
-Dashboard band ho tab bhi chale (existing scheduler). Site facts: is prompt ke upar wala section.
+Mission: topsarkarijobs.com ke liye AIOS me self-running Blog Department. Loop:
+Site data + GSC + trends -> Topic score -> Write -> Fact-verify -> Quality gate -> jobs-web me publish
+-> IndexNow -> Learn -> Refresh. Daily 9:30 IST + breaking fast-lane, existing scheduler se.
+Site facts is prompt ke upar likhe hain. Social posting mat chhedo: wo pehle se chal rahi hai.
 
-Phase 0 – Inspect (code se pehle, 10-line map): DB schema, scheduler, publishers, agents, dashboard,
-secret store, LLM wrapper. Reuse vs naya. Phir bina poochhe Phase 1.
+Phase 0 – Inspect (10-line map, code se pehle): AIOS DB, scheduler, LLM wrapper, dashboard, secret store;
+jobs-web repo me `generate_all.py` ka sitemap + listing function grep se (poora mat padho).
 
-Phase 1 – Site data layer
-- Adapter: sections-index.json + job pages se structured items (title, slug, URL, category, dates,
-  official link). ETag/hash cache; sirf naye/badle items process.
-- Dedupe key = site slug. `posted_jobs.txt` (repo) padho: Telegram/Bluesky/Mastodon par jo jaa chuka,
-  AIOS un platforms par dobara post na kare.
+Phase 1 – Site renderer (jobs-web repo, ek baar)
+- `content/blog/<slug>.md` (front-matter: title, meta, date, updated, sources[], schema, image, tags,
+  related_jobs[]) -> naya script `scripts/build_blog.py`: `/blog/<slug>/`, `/blog/` index (newest
+  first, pagination), category pages, `sitemap-blog.xml` (sitemap-index me jodo).
+- Site ka header/footer/CSS reuse. Schema: Article (news ke liye NewsArticle) + FAQPage + BreadcrumbList.
+  JobPosting nahi. canonical, og tags, "last updated", source links.
+- `auto-update-jobs.yml` me generate ke baad `build_blog.py` hook. Test + `scripts/validate.py --fail`
+  0 errors, `scripts/seo_crawl.py` 0 critical. jobs-web docs sync (uska CLAUDE.md).
 
-Phase 2 – GSC + trends
-- GSC: sabse aasaan raasta service account: repo ka Google service account (owner se email lo) ko GSC
-  property me "Restricted user" jodo (owner step), scope webmasters.readonly. Warna OAuth2 + encrypted
-  refresh token. Property: sc-domain:topsarkarijobs.com ya https://www.topsarkarijobs.com/ (auto-detect).
-- query/page/country/device/date x clicks/impr/CTR/position; daily snapshot; 7/28/90 delta;
-  retry/backoff, quota, 2-3 din data delay handle; sync_status + missing_data log.
+Phase 2 – Data + GSC + trends
+- Site adapter: sections-index.json + job pages -> items (title, slug, URL, category, dates, official
+  link). Hash cache; sirf naya/badla.
+- GSC: repo ke Google service account ko GSC property me "Restricted user" jodo (owner step), scope
+  webmasters.readonly; warna OAuth2 + encrypted refresh token. query/page x clicks/impr/CTR/position,
+  daily snapshot, 7/28/90 delta, 2-3 din data delay, retry/backoff, sync_status log.
 - Signals: rising queries, high-impr low-CTR, position 8-20, decaying pages, cannibalization.
-- Trends: Google Trends RSS (India), official sites RSS/PDF hash diff (SSC, UPSC, RRB, IBPS, NTA,
-  state PSC, universities). Har adapter ka health score; ek fail ho to baaki chalein.
+- Trends: Google Trends RSS (India) + official sites (SSC, UPSC, RRB, IBPS, NTA, state PSC) RSS/hash
+  diff. Har source ka health score; ek fail ho to baaki chalein.
 
 Phase 3 – Topic engine
-- Score = GSC opportunity + trend growth + freshness + intent fit + source-verified
-  + low cannibalization + past performance. Volume/difficulty invent nahi.
-- Types: (a) job/result/admit card quick post (har naya item), (b) explainer blog: "X Recruitment 2026
-  kaise apply karein", "X Result kaise dekhein", syllabus/eligibility/state-wise/qualification-wise
-  roundups, last-date-this-week list. Pillar + supporting clusters; internal links site ke job/section
-  pages par (jo URL sach me hai, 200 check).
-- Fast-lane: naya result/admit card/notification turant (daily cap ke andar). Default 3 blog/din.
+- Score = GSC opportunity + trend + freshness + intent fit + source verified + low cannibalization
+  + past performance. Volume invent nahi.
+- Blog types (job page ki copy nahi, us se aage ka value):
+  "X Recruitment 2026: kaise apply karein (step by step)", "X Result/Admit Card kaise download karein",
+  syllabus + exam pattern, eligibility/age/fee explainer, "is hafte last date wali jobs",
+  state-wise / qualification-wise roundup (10th, 12th, graduate), exam calendar, documents checklist.
+- Cluster: pillar + supporting; har blog site ke job/section pages ko link kare (sirf jo URL 200 de).
+- Cannibalization: site ke job page ka title/keyword blog na churaye; blog "kaise/kya/kab" intent le.
+- Fast-lane: bada naya result/notification turant. Default 3 blog/din (config).
 
-Phase 4 – Content engine (Hindi/Hinglish, user intent ke hisaab se)
-- Blog: answer-first box (last date, vacancy, fee), H2/H3, eligibility, fee, selection, how to apply,
-  official links, FAQ, related site links, "last updated" + source. Tables/checklists/documents-required;
-  har intro original, template-spam nahi.
-- Image: branded card (logo + title + key dates), 1080x1350 (IG/FB), 1000x1500 (Pinterest),
-  1200x630 (OG). Alt text. Copyrighted image nahi.
-- Video: 15-30s vertical 1080x1920 (Shorts/Reels): 3-5 slides (title, last date, eligibility, apply
-  link), ffmpeg se, optional TTS Hindi voice-over, captions burned-in, royalty-free/no music.
-- Fact-verify agent: har claim site data/official source se match; mismatch = section hatao ya hold.
-- Quality gate: factual, uniqueness vs purane posts, readability, keyword stuffing, links 200,
-  title <=60, meta 120-155 chars. Fail = 2 auto-fix retry, phir needs_review (publish nahi).
+Phase 4 – Writing + quality
+- Hindi/Hinglish (query ki bhasha ke hisaab se). Answer-first box (last date, vacancy, fee, official
+  link), H2/H3, table, steps, documents, common mistakes, FAQ (4-6, asli sawal: GSC queries se),
+  related site links, sources. Har intro original; template-spam nahi; 900-1800 words, padding nahi.
+- Featured image: branded 1200x630 (logo + title + key date), alt text. Copyrighted image nahi.
+- Fact-verify: har number/date/link site data ya official source se match; mismatch = hatao ya hold.
+- Quality gate: factual, uniqueness vs purane blog + job pages, readability, keyword stuffing, links 200,
+  title <=60, meta 120-155. Fail = 2 auto-fix, phir needs_review (publish nahi).
 
 Phase 5 – Publish
-- Site blog (WordPress nahi): jobs-web repo me `content/blog/<slug>.md` (front-matter: title, meta,
-  date, updated, sources, schema type, image) + ek renderer script jo /blog/<slug>/ + /blog/ index +
-  sitemap-blog.xml banaye (Article/NewsArticle + FAQPage + BreadcrumbList; JobPosting nahi). Renderer
-  jobs-web ke CLAUDE.md rules se, auto-update workflow me hook. Fine-grained GitHub token, sirf us repo
-  par contents:write (owner banayega). Publish ke baad IndexNow ping (existing key).
-- Social (sirf jo pehle se auto nahi): Facebook Page + Instagram (Meta Graph API, Page token),
-  YouTube Shorts (YouTube Data API upload), X (API keys, free tier limit dhyaan), LinkedIn
-  (w_member_social), Pinterest (board, API), Threads. Har platform adapter config se on/off, rate limit,
-  per-platform format (caption length, hashtags 3-5, link placement). UTM:
-  ?utm_source=<platform>&utm_medium=social&utm_campaign=aios.
-- Duplicate/same-intent check pehle; behtar ho to purana post update.
+- Fine-grained GitHub token (sirf jobs-web, contents:write; owner banayega, secret store me).
+  `content/blog/<slug>.md` + image commit, `git fetch` + rebase/merge `origin/main`, push.
+  Duplicate/same-intent blog ho to naya mat banao, purana update karo.
+- Deploy ke baad URL 200 check, phir IndexNow ping (existing key file).
 
 Phase 6 – Learn + refresh
-- Blog 7/28/90 din clicks/impr/CTR/position (GSC); social reach/clicks (platform insights jahan free).
-- CTR optimizer: low-CTR high-impr blog ke title/meta variants, winner rakho.
-- Refresh: last date nikli / result / admit card aaya -> blog auto-update + status badge.
-- Learned weights topic score me. Ranking/traffic ka claim nahi.
+- Har blog ka 7/28/90 din clicks/impr/CTR/position (GSC).
+- Low-CTR high-impr blog: title/meta variant, 14 din baad winner rakho.
+- Refresh: last date nikli / result / admit card aaya -> blog update + "Updated" badge + `updated` date.
+- Learned weights topic score me. Ranking/traffic ka vaada nahi.
 
-Phase 7 – Reliability
-- Idempotent runs, retry/backoff, dead-letter queue, failure alert (dashboard + Telegram owner chat).
-- Daily LLM token/cost budget + usage log; fetch cache; kill switch; DRY_RUN; last batch rollback.
+Phase 7 – Reliability + dashboard
+- Idempotent runs, retry, dead-letter, failure alert (dashboard + Telegram owner chat), daily token/cost
+  budget + usage log, kill switch, DRY_RUN, last batch rollback (git revert).
+- Dashboard (existing UI): GSC sync, topics, drafted, published, needs_review, failures, source health,
+  token/cost, per-blog performance, refresh queue, Run Now (dry/live).
 
-Phase 8 – Dashboard (existing UI)
-GSC status/last sync, topics, generated, published (per platform), needs_review, failures, source
-health, token/cost, per-post performance, refresh queue, cannibalization, Sync Now, Run Now
-(dry/live), kill switch.
-
-Tests: har phase ke unit tests (external APIs mocked) + 1 integration test (DRY_RUN end-to-end).
-
-Definition of Done (real evidence):
-1. Site data adapter real data laya. 2. GSC real data (ya BLOCKED + steps). 3. 9:30 IST scheduled run
-sach me chala. 4. Ek blog draft -> quality gate -> jobs-web me DRY_RUN render (live sirf owner "live"
-bole). 5. Ek image + ek video bana (file path). 6. Kam se kam ek social platform par test post
-(ya BLOCKED + exact token steps).
-Final report: phase table (status / evidence / blocked), max 25 lines. Owner ke kaam alag list me.
+Tests: har phase unit tests (APIs mocked) + 1 DRY_RUN end-to-end.
+Definition of Done (real evidence): 1. Renderer se ek test blog local build me bana, validate pass.
+2. GSC real data (ya BLOCKED + steps). 3. 9:30 IST run sach me chala. 4. Ek real topic: draft ->
+fact-verify -> quality gate pass. 5. Owner "live" bole tab pehla blog live URL 200 + IndexNow.
+Final report: phase table (status / evidence / blocked), max 20 lines; owner ke kaam alag list.
 ```
