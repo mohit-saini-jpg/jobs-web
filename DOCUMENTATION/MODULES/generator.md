@@ -84,6 +84,7 @@ Walk-through (upar se neeche, header-wise): `DOCUMENTATION/GENERATE_ALL_WALKTHRO
 - Homepage "Upcoming Jobs" card + `/section/upcoming-jobs/`: `_upcoming_pool()` (generate_all.py, SARK_CAT_MAP loop se pehle).
 - Source: purane upcoming records (`data/upcoming-jobs.json`, SARK `UPCOMING_JOBS`), SARK `SR_Latest_Jobs`, FJA `freejobalert_unified`. Sirf disk par bane pages.
 - Niyam `upcoming_filter.classify()`: apply start date aaj ke baad, ya start field me "Coming Soon"/"To Be Announced" (date nahi), ya start field nahi aur last date/title "Coming Soon". Koi last date nikal gayi = bahar. Apply start aa gaya = bahar; purana upcoming record `/section/latest-jobs/` me jata hai.
+- Duplicate: ek job alag sources/titles me ek group (`upcoming_filter.group_same_jobs`: post ginti barabar + khaas shabd jaise rrc/hprca). Group se ek card (sabse zyada asli data wala). Purane SN records update nahi hote: group me SR/FJA ho to faisla unki date se. Group me koi apply-shuru kehta hai to poora group upcoming se bahar.
 - Card par jo asli hai wahi: Start date/text, last date, posts. Kuch nahi gadha jata. Test: `scripts/test_upcoming_filter.py` (`python scripts/test_upcoming_filter.py --data`).
 - `auto-update-jobs.yml` (sections-index step) aur `update_sections_index.py` ye list overwrite nahi karte (`UPCOMING_JOBS`, `OFFLINE_FORM` generate_all ke rakhe jaate hain).
 

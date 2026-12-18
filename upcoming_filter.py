@@ -157,3 +157,62 @@ def sort_key(job, today=None):
     starts, _ = start_last(job)
     ds = [d for v in starts for d in all_dates(v)[:1]]
     return (0, min(ds).toordinal()) if ds else (1, 0)
+
+
+# ── Duplicate pehchaan (2026-12-18) ────────────────────────────────────────
+# Ek hi job alag sources (sarkarinetwork / freejobalert / SR) se alag title me
+# aati hai: "RRC ER 3304 Apprentice Vacancy Online Form" aur "RRC Eastern
+# Railway Apprentices Recruitment 2026-27 – Apply Online for 3304 Posts".
+# Same job tab: post ginti barabar (aur 0 nahi) + koi khaas shabd dono me
+# (jaise rrc/hprca/ukmssb: jo poore pool me kam titles me aata hai). Ginti na
+# ho to: 2+ khaas shabd common aur title shabd 50%+ same.
+_STOP = set('''recruitment apply online offline form forms vacancy vacancies post posts for and the of in to
+notification out various new advt advertisement short notice job jobs bharti exam more with walkin walk
+application last date latest update result admit card various'''.split())
+
+
+def title_tokens(title):
+    return {w for w in re.findall(r'[a-z0-9]+', str(title or '').lower())
+            if len(w) >= 2 and w not in _STOP and not w.isdigit()}
+
+
+def posts_count(total, title=''):
+    """Asli post ginti (int) ya 0. Pehle vacancy field, phir title ka 'N Posts'."""
+    m = re.search(r'\d[\d,]*', str(total or ''))
+    if m:
+        n = int(m.group(0).replace(',', ''))
+        if 0 < n <= 500000 and not (1900 <= n <= 2100): return n
+    m = re.search(r'(\d[\d,]*)\+?\s*(?:posts?|vacanc|seats?)', str(title or ''), re.I)
+    if m:
+        n = int(m.group(1).replace(',', ''))
+        if 0 < n <= 500000 and not (1900 <= n <= 2100): return n
+    return 0
+
+
+def group_same_jobs(items):
+    """items: list of (title, posts_int). Return: har item ka group number (list).
+    Pool ke andar hi shabd kitne aam hain wo ginta hai (df)."""
+    toks = [title_tokens(t) for t, _ in items]
+    df = {}
+    for ts in toks:
+        for w in ts: df[w] = df.get(w, 0) + 1
+    rare_max = max(3, int(len(items) * 0.02))
+    parent = list(range(len(items)))
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]; i = parent[i]
+        return i
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            shared = toks[i] & toks[j]
+            if not shared: continue
+            rare = {w for w in shared if df[w] <= rare_max and len(w) >= 3}
+            pi, pj = items[i][1], items[j][1]
+            if pi and pj:
+                same = pi == pj and bool(rare)
+            else:
+                union = toks[i] | toks[j]
+                same = len(rare) >= 2 and len(shared) / max(1, len(union)) >= 0.5
+            if same:
+                parent[find(i)] = find(j)
+    return [find(i) for i in range(len(items))]

@@ -10064,7 +10064,8 @@ def _upcoming_pool():
             'important_links': dict(job.get('important_links') or {}) if isinstance(job.get('important_links'), dict) else {},
             'useful_links': {}, 'status': '', '_sort': _upf.sort_key(job),
         }
-    def _take(job, title, old_upcoming=False):
+    _cands = []   # (job, title, slug, cls, src): upcoming + open, sab sources
+    def _take(job, title, src):
         title = safe(title)
         if not title: return
         _sl = get_canonical_slug(job)
@@ -10072,24 +10073,50 @@ def _upcoming_pool():
         if not _sl or _sl in _seen_s or _tk in _seen_t: return
         if not _page_exists_on_disk(_sl): return
         _c = _upf.classify(job)
-        if _c == 'upcoming':
-            _up.append(_shape(job, title, _sl))
-        elif _c == 'open' and old_upcoming:
-            _s = _shape(job, title, _sl); _s['category'] = 'SR_Latest_Jobs'
-            _started.append(_s)
-        else:
-            return
+        if _c not in ('upcoming', 'open'): return
+        _cands.append((job, title, _sl, _c, src))
         _seen_s.add(_sl); _seen_t.add(_tk)
     for _j in _read_jobs_file(str(ROOT/'data'/'upcoming-jobs.json')) + [j for j in SARK if j.get('category') == 'UPCOMING_JOBS']:
-        _take(_j, _j.get('title', '') or _j.get('name', ''), old_upcoming=True)
+        _take(_j, _j.get('title', '') or _j.get('name', ''), 'old')
     for _j in SARK:
         if _j.get('category') in ('SR_Latest_Jobs', 'LATEST_JOBS NEW'):
-            _take(_j, _j.get('title', ''))
+            _take(_j, _j.get('title', ''), 'sr')
     for _j in ((CJ.get('freejobalert_unified') or {}).get('deduped_jobs') or []):
-        _take(_j, (_j.get('basic_details') or {}).get('job_title', ''))
+        _take(_j, (_j.get('basic_details') or {}).get('job_title', ''), 'fja')
+    # DUPLICATE (2026-12-18): ek job alag sources/titles me -> ek group
+    # (upcoming_filter.group_same_jobs: post ginti + khaas shabd). Group me koi
+    # record kehta hai apply shuru ho gaya -> poora group upcoming se bahar.
+    # Upcoming group se sirf ek card: jiske paas sabse zyada asli data hai.
+    def _posts(job, title):
+        _bd = job.get('basic_details') or {}
+        return _upf.posts_count(_bd.get('total_vacancies', '') or job.get('total_post', '') or job.get('total_vacancy', ''), title)
+    _gid = _upf.group_same_jobs([(t, _posts(j, t)) for j, t, _, _, _ in _cands])
+    _groups = {}
+    for _i, _g in enumerate(_gid): _groups.setdefault(_g, []).append(_cands[_i])
+    _dup_dropped = 0
+    for _mem in _groups.values():
+        # Purane SN upcoming records ab update nahi hote: group me taaza source
+        # (SR/FJA) ho to faisla usi ki date se; purana record sirf akela ho tab.
+        _basis = [m for m in _mem if m[4] != 'old'] or _mem
+        if any(m[3] == 'open' for m in _basis):
+            # purana upcoming record latest-jobs me, agar group ka SR record wahan pehle se nahi
+            if not any(src == 'sr' for _, _, _, _, src in _mem):
+                for _j, _t, _sl, _c, _src in _mem:
+                    if _src == 'old' and _c == 'open':
+                        _s = _shape(_j, _t, _sl); _s['category'] = 'SR_Latest_Jobs'
+                        _started.append(_s); break
+            _dup_dropped += len(_mem) - 1
+            continue
+        def _score(m):
+            _j, _t = m[0], m[1]
+            return (1 if _upf.all_dates(_upf.start_value(_j)) else 0) * 4 + (2 if _posts(_j, _t) else 0) + (1 if _upf.last_value(_j) else 0)
+        _best = max(_basis, key=_score)
+        _up.append(_shape(_best[0], _best[1], _best[2]))
+        _dup_dropped += len(_mem) - 1
     _up.sort(key=lambda x: x['_sort'])
     _UPC_POOL = (_up, _started)
-    print(f"  [UPCOMING] {len(_up)} upcoming (date/text se), {len(_started)} purane upcoming ab open")
+    print(f"  [UPCOMING] {len(_up)} upcoming (date/text se), {len(_started)} purane upcoming ab open, "
+          f"{_dup_dropped} duplicate/conflict record hataye")
     return _UPC_POOL
 
 for cat_key, url_slug in SARK_CAT_MAP.items():
