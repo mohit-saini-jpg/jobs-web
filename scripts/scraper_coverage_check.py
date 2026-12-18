@@ -2,7 +2,7 @@
 parsers ko saved HTML samples par chalata hai (network nahi) aur batata hai
 page ka kitna data JSON me pahuncha. Source site ka layout badle to ise chalao.
 
-  python scripts/scraper_coverage_check.py sr|sn|shine [limit]
+  python scripts/scraper_coverage_check.py sr|shine [limit]
   env SCRAPER_PY  = scraper_sarkari.py ka path (default: Desktop/New folder/scraper)
   env SAMPLES_DIR = samples folder (default: Documents/GitHub/html scrap site)
 Har sample ki report OUT_DIR me (default ~/scraper_coverage_out, repo ke bahar).
@@ -14,7 +14,7 @@ SCR = os.environ.get("SCRAPER_PY", os.path.expanduser("~/Desktop/New folder/scra
 SAMPLES = os.environ.get("SAMPLES_DIR", os.path.expanduser("~/Documents/GitHub/html scrap site"))
 OUT = os.environ.get("OUT_DIR", os.path.join(os.path.expanduser("~"), "scraper_coverage_out"))
 os.makedirs(OUT, exist_ok=True)
-FOLDER = {"sr": "sarkariresult", "sn": "inetwork", "shine": "sarkariresultshine"}
+FOLDER = {"sr": "sarkariresult", "shine": "sarkariresultshine"}
 
 site = sys.argv[1]; limit = int(sys.argv[2]) if len(sys.argv) > 2 else 999
 folder = os.path.join(SAMPLES, FOLDER[site])
@@ -39,8 +39,6 @@ def soup_of(url):
     h = local_html(url)
     return BeautifulSoup(h, "html.parser") if h else None
 scr.sr_load_page = soup_of
-scr.sn_new_get_soup = soup_of
-scr.sn_get_soup = soup_of
 scr.shine_get_html = local_html
 scr.time.sleep = lambda *a, **k: None
 
@@ -48,8 +46,6 @@ def run(url):
     with contextlib.redirect_stdout(_Q()):
         if site == "sr":
             return scr.sr_scrape_detail("Latest Jobs", url)
-        if site == "sn":
-            return scr.sn_new_scrape_detail(url, "Upcoming Jobs")
         return scr.shine_scrape_latest_job(url)
 
 NORM = lambda s: re.sub(r"[^a-z0-9]+", "", s.lower())

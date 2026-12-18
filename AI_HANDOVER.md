@@ -75,6 +75,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-18: Admission ab sarkarinetwork se nahi. `scraper_sarkari.py` ka poora sn_* scraper hata diya (Upcoming + Admission dono band; purane UPCOMING_JOBS/ADMISSIONS items carry forward, bane pages zinda). Admission card + `/section/admissions/` ab FJA education data se title-keyword filter (`education_filter.py`: admission/counselling/registration/application form). `/education/` par category groups + naye pages `/education/category/<slug>/` (0 item wali page nahi banti). Purane `/education/<state>/` same. Test: `scripts/test_education_filter.py`.
 - 2026-12-18: dup_title 239 -> listing alias pages ka canonical main page par (generator `_listing_canonical`), `dedupe_canonical.py` placeholder + purana template. Baaki: NTPC 3 pages (h1 alag, title kat kar same). /category/study/ qualification cards theek (Prompt 7). Prompt 6 + 7 merge karke push (2026-12-18).
 - 2026-12-18: `/state/` + `/education/` landing ab card grid (2/3/4 column), bada naam, "55 jobs"/"50 updates", "Dekho ->"; education me All India alag group. `build_listing_page(hub_grid=True)`. Doc: MODULES/generator.md.
 - 2026-12-18: Password reset theek (Supabase Site URL localhost tha); `/vle/reset-password/` + admin "Password bhool gaye?". KNOWN_FIXES me entry.

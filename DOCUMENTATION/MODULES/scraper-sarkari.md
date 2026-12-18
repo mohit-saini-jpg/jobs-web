@@ -5,7 +5,7 @@ Run: `python scraper_sarkari.py` -> `merged_sarkari_data.json` (+ sr_cache.json 
 (`scraper/merge_sr_upload.py`) -> `Complete_Jobs_Full_Data.json`. Poora flow: [scrapers](scrapers.md).
 Line numbers: `DOCUMENTATION/FUNCTION_INDEX.md` me `scraper_sarkari.py` grep karo. Poori file mat padho.
 
-Entry: `sarkari_main()`. Teen parser, har ek ka apna prefix:
+Entry: `sarkari_main()`. Do parser, har ek ka apna prefix:
 
 ## 1. `shine_*`: sarkariresultshine.com
 
@@ -29,15 +29,12 @@ Entry: `sarkari_main()`. Teen parser, har ek ka apna prefix:
 | Cache | site fail ho to sr_cache.json (PC par) ka pichhla data use hota hai (khaali output nahi) |
 | Category | `sr_resolve_category()`: hamesha 5 valid SR categories me se ek |
 
-## 3. `sn_*`: sarkarinetwork.com
+## 3. sarkarinetwork.com: scrape BAND (2026-12-18)
 
-| Kya | Detail |
-|---|---|
-| Config | `SN_UPCOMING_URL`, `SN_ADMISSION_URL` (`SN_STATE_JOB_URL`, `SN_CENTRAL_JOB_URL` retired), `SN_FIELD_MAP`, `SN_LINK_LABEL_MAP`, `SN_NEW_BLOCK_DOMAINS` |
-| Listing | `sn_scrape_listing(page_url, category, limit, existing_items)`: limit 50, incremental. Ab sirf Admissions ke liye chalta hai |
-| Detail | `sn_new_scrape_detail()` (chalu); `sn_scrape_job()` purana, ab kahin se call nahi hota; table: `sn_parse_vacancy_table()` |
-| Output category | `ADMISSIONS` (fetch); `UPCOMING_JOBS` sirf carry forward |
-| Upcoming (2026-12-18) | `SN_UPCOMING_URL` scrape band. Pichhli `merged_sarkari_data.json` ke `UPCOMING_JOBS` items bina fetch aage jaate hain, taaki bane pages/URL zinda rahein. Upcoming section `generate_all.py` + `upcoming_filter.py` banata hai |
+`sn_*` scraper poora hata diya. `sarkari_main()` ab sarkarinetwork se kuch fetch nahi karta. Pichhli `merged_sarkari_data.json` ke
+`UPCOMING_JOBS` aur `ADMISSIONS` items bina fetch aage jaate hain, taaki bane `/jobs/<slug>/` pages zinda rahein. Upcoming section:
+`generate_all.py` + `upcoming_filter.py`. Admission section: `generate_all.py` + `education_filter.py` (FJA education data).
+`scripts/scraper_coverage_check.py` ab sirf `sr|shine`.
 
 ## Output order
 

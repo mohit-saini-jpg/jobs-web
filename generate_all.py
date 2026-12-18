@@ -9776,8 +9776,61 @@ for sec in EDU_SEC:
 
 print(f"  Education pages: {e_count}")
 
+# 4a. EDUCATION CATEGORY POOL (2026-12-18): FJA education data -> title keywords
+# (education_filter.py). Ek item = ek best category. Admission section bhi yahin se.
+import education_filter as _edf
+_DISK_JOB_SLUGS = None   # taaki upar likhe naye /jobs/ pages bhi dikhein
+_EDU_CAT_ITEMS = {}      # category slug -> [job dict] (sirf wo jinka /jobs/ page disk par hai)
+_edu_seen_slugs = set()
+for _sec in EDU_SEC:
+    _sec_t = safe(_sec.get('title', '') or _sec.get('id', ''))
+    for _it in _sec.get('items', []):
+        _nm = safe(_it.get('name') or _it.get('examName', ''))
+        if not _nm: continue
+        _ej = {'basic_details': {'job_title': _nm, 'organization_name': _sec_t, 'application_mode': 'Online',
+                                 'job_location': _sec_t, 'last_updated': safe(_it.get('postDate') or _it.get('date', ''))},
+               'important_dates': {'notification_date': safe(_it.get('date') or _it.get('postDate', ''))},
+               'important_links': (_it.get('detail') or {}).get('important_links') or {},
+               'category': _sec_t}
+        _es = get_canonical_slug(_ej)
+        if not _es or _es in _edu_seen_slugs or not _page_exists_on_disk(_es): continue
+        _edu_seen_slugs.add(_es)
+        _EDU_CAT_ITEMS.setdefault(_edf.classify(_nm), []).append(_ej)
+print(f"  [EDU CATEGORY] {sum(len(v) for v in _EDU_CAT_ITEMS.values())} items -> "
+      + ', '.join(f"{k}:{len(v)}" for k, v in sorted(_EDU_CAT_ITEMS.items())))
+
+def _admission_pool():
+    """SARK-shaped ADMISSIONS list: education items jinki category admission/counselling/
+    registration/application-form hai (education_filter.ADMISSION_SLUGS)."""
+    out = []
+    for _c in _edf.ADMISSION_SLUGS:
+        for _ej in _EDU_CAT_ITEMS.get(_c, []):
+            _bd = _ej['basic_details']
+            out.append({'category': 'ADMISSIONS', 'title': _bd['job_title'], 'slug': get_canonical_slug(_ej),
+                        'organization': _bd['organization_name'], 'total_post': '', 'apply_mode': '',
+                        'important_dates': {k: v for k, v in (('notification_date', _ej['important_dates'].get('notification_date', '')),) if v},
+                        'important_links': dict(_ej['important_links']) if isinstance(_ej['important_links'], dict) else {},
+                        'useful_links': {}, 'status': ''})
+    return out
+
+for _cslug, _cjobs in _EDU_CAT_ITEMS.items():
+    if not _cjobs: continue   # 0 item: thin page nahi
+    _cname = _edf.CATEGORY_INFO[_cslug][0]
+    write(str(ROOT/'education'/'category'/_cslug/'index.html'), build_listing_page(
+        f"{_cname} Education Updates", _cjobs, f"{BASE_URL}/education/category/{_cslug}/",
+        [('Education', '/education/')], list_noun='Updates'))
+
 # 4b. /education/ LANDING INDEX — links to every /education/{id}/ page
 _edu_landing_jobs = []
+for _g, _cl in _edf.ordered_categories():
+    for _cs, _cn in _cl:
+        _n = len(_EDU_CAT_ITEMS.get(_cs, []))
+        if not _n: continue
+        _edu_landing_jobs.append({
+            'basic_details': {'job_title': f"{_cn} Education Updates {YEAR}",
+                              'organization_name': f"{_cn} : {_g}", 'total_vacancies': str(_n)},
+            '_listing_url': f"/education/category/{_cs}/",
+            '_hub_name': _cn, '_hub_count': _n, '_hub_unit': 'update', '_hub_group': _g})
 for sec in EDU_SEC:
     _eid   = safe(sec.get('id','') or sec.get('title',''))
     _etit  = safe(sec.get('title','') or _eid)
@@ -9796,13 +9849,13 @@ for sec in EDU_SEC:
                        else 'State Wise Education Updates')})
 if _edu_landing_jobs:
     write(str(ROOT/'education'/'index.html'), build_listing_page(
-        f"State Wise Education Updates {YEAR}",
+        f"Education Updates {YEAR}: Category & State Wise",
         _edu_landing_jobs,
         f"{BASE_URL}/education/",
         [('Home','/'),('Education','/education/')],
         f"State-wise education updates {YEAR}: board exam results, entrance exams, admit cards, counselling and admission notifications : updated daily. These are education updates (exams/results/admissions), not job vacancies.",
         list_noun='Updates', hub_grid=True))
-    print(f"  /education/ landing: {len(_edu_landing_jobs)} states")
+    print(f"  /education/ landing: {len(_edu_landing_jobs)} hub cards (categories + states)")
 
 # 5. CATEGORY/STUDY PAGES
 print("Generating /category/study/ pages...")
@@ -10225,6 +10278,8 @@ for cat_key, url_slug in SARK_CAT_MAP.items():
         _lt = {re.sub(r'[^a-z0-9]+', ' ', safe(j.get('title', '')).lower()).strip() for j in sark_jobs}
         sark_jobs = sark_jobs + [s for s in _upcoming_pool()[1]
                                  if re.sub(r'[^a-z0-9]+', ' ', s['title'].lower()).strip() not in _lt]
+    if cat_key == 'ADMISSIONS':
+        sark_jobs = _admission_pool()   # FJA education + keyword filter (2026-12-18)
     if cat_key == 'OFFLINE_FORM':
         sark_jobs = [{   # FJA Offline jobs only (see note above), SARK-shaped
             'category': 'OFFLINE_FORM',
@@ -10242,7 +10297,7 @@ for cat_key, url_slug in SARK_CAT_MAP.items():
     # SARK mein ye categories empty hain (SR block). Data 2 sources se lo:
     # 1. merged_sarkari_data.json (already scraped on PC)
     # 2. freejobalert_unified (offline title wale jobs)
-    if not sark_jobs and cat_key in ('OFFLINE_FORM','LATEST_JOBS NEW','ADMISSIONS'):   # UPCOMING: sirf filter (upar)
+    if not sark_jobs and cat_key in ('OFFLINE_FORM','LATEST_JOBS NEW'):   # UPCOMING + ADMISSIONS: sirf filter (upar)
         # Source 1: merged_sarkari_data
         _msd_path = str(ROOT.parent/'scraper'/'merged_sarkari_data.json')
         if not os.path.exists(_msd_path):
@@ -10540,7 +10595,7 @@ SARK_CAT_MAP = {
 sec_count2 = 0
 # Sarkari sections
 for cat_key, url_slug in SARK_CAT_MAP.items():
-    if cat_key == 'UPCOMING_JOBS': continue   # upar date filter (_upcoming_pool) se ban chuka
+    if cat_key in ('UPCOMING_JOBS', 'ADMISSIONS'): continue   # upar filter (_upcoming_pool / _admission_pool) se ban chuka
     jobs_in_cat = [j for j in SARK if j.get('category') == cat_key]
     if not jobs_in_cat: continue
     if cat_key == 'SR_Latest_Jobs':   # purane upcoming jinki apply shuru ho gayi
@@ -10955,29 +11010,12 @@ _up_items = [_si_item(_u['slug'], _u['title'], _u, 'upcoming', _u['important_dat
 sections_index['UPCOMING_JOBS'] = _up_items[:10]
 print(f"  [UPCOMING_JOBS] {len(_up_items[:10])} items loaded (date filter)")
 
-# ADMISSIONS
+# ADMISSIONS (2026-12-18): FJA education data + education_filter (title keywords)
 _adm_items = []
-for _sj in _read_jobs_file(_adm_path):
-    _st = safe(_sj.get('title','') or _sj.get('name',''))
-    if not _st: continue
-    _sl = get_canonical_slug(_sj)
-    _ld = safe(_sj.get('last_date','') or
-               (_sj.get('important_dates') or {}).get('last_date_apply_online','') or
-               (_sj.get('important_dates') or {}).get('last_date_to_apply','') or
-               (_sj.get('important_dates') or {}).get('last_date',''))
-    _adm_items.append(_si_item(_sl, _st, _sj, 'admission', _ld))
-if not _adm_items:
-    for _sj in SARK:
-        if _sj.get('category') != 'ADMISSIONS': continue
-        _st = safe(_sj.get('title',''))
-        if not _st: continue
-        _sl = get_canonical_slug(_sj)
-        _imp = _sj.get('important_dates') or {}
-        _ld = safe(_imp.get('last_date_apply_online','') or _imp.get('last_date_to_apply','') or _imp.get('last_date',''))
-        _adm_items.append(_si_item(_sl, _st, _sj, 'admission', _ld))
-if _adm_items:
-    sections_index['ADMISSIONS'] = _adm_items[:10]
-    print(f"  [ADMISSIONS] {len(_adm_items[:10])} items loaded")
+for _sj in _admission_pool():
+    _adm_items.append(_si_item(_sj['slug'], _sj['title'], _sj, 'admission', ''))
+if _adm_items: sections_index['ADMISSIONS'] = _adm_items[:10]
+print(f"  [ADMISSIONS] {len(_adm_items[:10])} items loaded (education filter)")
 
 # ── OFFLINE_FORM: FALLBACK ONLY when SARK hasn't already populated it above
 # (lines ~8847-8864 build this from SARK's own 'OFFLINE_FORM' category, which
