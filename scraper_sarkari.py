@@ -10526,10 +10526,15 @@ def sarkari_main():
         else:
             print(f"  [SR CACHE] No {SR_CACHE_FILE} found — SR data will be empty "
                   f"this run. Apne PC pe scrape_sr_only.py chalakar cache banao.")
-    print("\n[SOURCE 3] sarkarinetwork.com — Upcoming Jobs (top 50)")
+    # ── Source 3: sarkarinetwork.com Upcoming — SCRAPE BAND (2026-12-18) ──
+    # Upcoming section ab generate_all.py me SAARI jobs se date ke hisaab se
+    # banta hai (upcoming_filter.py). Naya fetch nahi hota. Pichhli
+    # merged_sarkari_data.json ke UPCOMING_JOBS items waise hi aage jaate hain,
+    # taaki unke bane hue /jobs/<slug>/ pages aur URL zinda rahein.
+    print("\n[SOURCE 3] sarkarinetwork.com — Upcoming Jobs: SCRAPE BAND (purane items carry forward)")
     print("-" * 60)
-    sn_jobs = sn_scrape_listing(SN_UPCOMING_URL, "UPCOMING_JOBS", limit=50, existing_items=_existing_by_cat.get("UPCOMING_JOBS", []))
-    print(f"\nSARKARINETWORK UPCOMING JOBS: {len(sn_jobs)}")
+    sn_jobs = list(_existing_by_cat.get("UPCOMING_JOBS", []))
+    print(f"\nUPCOMING JOBS (carry forward, no fetch): {len(sn_jobs)}")
     for i, j in enumerate(sn_jobs, 1):
         print(f"  [{i:03d}] {j.get('last_date','')}  {j.get('title','')[:70]}")
 

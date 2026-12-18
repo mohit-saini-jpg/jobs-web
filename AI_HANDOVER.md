@@ -75,6 +75,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-18: sarkarinetwork Upcoming scrape band (purane UPCOMING_JOBS carry forward, pages/URL zinda). Upcoming card + `/section/upcoming-jobs/` ab saari jobs se date filter (`upcoming_filter.py`, `_upcoming_pool()`): apply start future / "Coming Soon" wali; start aa gaya to bahar (purane upcoming -> latest-jobs). Adhura data bhi card par (jo hai). Workflow + `update_sections_index.py` ab UPCOMING_JOBS/OFFLINE_FORM overwrite nahi karte. Test `scripts/test_upcoming_filter.py`.
 - 2026-12-17: Pending safai: 24 legacy + 2 bekaar patch files mitayi (tag `pre-legacy-cleanup-2026-12-17`), Qualification JSON ab commit, pre-commit hook, claude-mem install, scraper-sarkari doc.
 - 2026-12-17: Facebook brand Page bana (id 61597633293253), site footer/sameAs usi par.
 - 2026-12-17: Social profiles sab check/fix (naam "Top Sarkari Jobs", ek bio, website, banner `brand/`); sameAs 11 profiles + footer icons (LinkedIn/Pinterest/Quora/Medium).

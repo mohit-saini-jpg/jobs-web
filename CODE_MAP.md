@@ -103,6 +103,7 @@ Dhyaan: `scripts/validate.py` 13 Dec 2026 se roz ki pipeline me `verify_seo.py` 
 | `.github/workflows/patch_generator.py` | purani NameError ka patch | `generate_all.py` -> wahi | auto-update, full regen | generator source badal sakta hai |
 | `.github/workflows/generate_version.js` | cache version | -> `version.json`, `sw.js` | auto-update, full regen, rebuild-section | users ko purana cache |
 | `update_sections_index.py` | homepage list dobara | main data -> `sections-index.json`, `index.html` | auto-update | homepage lists |
+| `upcoming_filter.py` | upcoming job pehchaan (apply start future / Coming Soon) | job record -> upcoming/open/expired | `generate_all.py` (`_upcoming_pool`) | Upcoming card + `/section/upcoming-jobs/` |
 | `scripts/build_job_index.py` | `/all-jobs/` pages | job pages -> `all-jobs/`, `data/seo-quality-report.json` | auto-update | internal linking |
 | `scripts/build_chat_index.py` | chat search index | data -> `chat-search-index.json` | auto-update | chat widget |
 | `build_search_index.py` | homepage search index | `jobs-index.json` -> `search-index.json` | auto-update, regen | search |

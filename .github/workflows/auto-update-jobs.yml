@@ -352,7 +352,10 @@ jobs:
           # the blind overwrite below would silently drop the DU sections that
           # generate_all.py just correctly wrote moments earlier (including its
           # Hindi-title slug handling) -> homepage cards + section pages 404.
-          _DU_SECTION_KEYS = ('Govt Scheme & Yojna', 'ImportantCSC PDF', 'ImportantCSC link', 'Today Updates')
+          # UPCOMING_JOBS / OFFLINE_FORM bhi generate_all.py ke filter se bante hain
+          # (upcoming = date filter, offline = FJA offline jobs): unhe bhi rakho.
+          _DU_SECTION_KEYS = ('Govt Scheme & Yojna', 'ImportantCSC PDF', 'ImportantCSC link', 'Today Updates',
+                              'UPCOMING_JOBS', 'OFFLINE_FORM')
           if os.path.exists('sections-index.json'):
               try:
                   with open('sections-index.json', encoding='utf-8') as f:
