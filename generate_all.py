@@ -7123,7 +7123,35 @@ def _si_item(slug, name, job, cat, ld=''):
         _dl = 'Last Date' if _dv else ''
     return {'slug': slug, 'name': name, 'date': _dv, 'dl': _dl}
 
+# Same list published at two listing URLs gave 117 duplicate <title> groups (seo_crawl 2026-12-18):
+# /qualification/<q>/ = /category/study/<q>/ (same FJA jobs), latest-* aliases, state/CSC alias slugs.
+# Both URLs stay live (no 301, nothing deleted); the copy names the main page as canonical.
+_LISTING_CANON_ALIAS = {
+    '/section/latest-jobs-new/': '/section/latest-jobs/',
+    '/section/latest-govt-jobs/': '/section/latest-jobs/',
+    '/section/latest-notifications/': '/section/latest-jobs/',
+    '/category/study/latest-jobs/': '/section/latest-jobs/',
+    '/qualification/latest-jobs/': '/section/latest-jobs/',
+    '/section/important-csc-link/': '/section/importantcsc-link/',
+    '/section/important-csc-pdf/': '/section/importantcsc-pdf/',
+    '/state-jobs/jk/': '/state-jobs/jammu-and-kashmir/',
+    '/state-jobs/daman-diu/': '/state-jobs/daman-and-diu/',
+}
+
+
+def _listing_canonical(canon_url):
+    """Main URL for a listing page that repeats another one; else canon_url unchanged."""
+    path = canon_url[len(BASE_URL):] if canon_url.startswith(BASE_URL) else canon_url
+    target = _LISTING_CANON_ALIAS.get(path)
+    if not target and path.startswith('/qualification/'):
+        _study = '/category/study/' + path[len('/qualification/'):]
+        if os.path.isfile(str(ROOT / _study.strip('/') / 'index.html')):
+            target = _study
+    return BASE_URL + target if target else canon_url
+
+
 def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html='', list_noun='Jobs', render_cards=True):
+    _main_url = _listing_canonical(canon_url)  # canonical/og:url/schema only; page logic keeps its own URL
     # _DISK_JOB_SLUGS freezes on its first-ever call (often triggered early,
     # mid-way through the detail-page write loop, by the "Related Jobs" widget).
     # Force a fresh glob here so every listing page sees ALL detail pages
@@ -7178,7 +7206,7 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
     bc_schema  = {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':
         [{'@type':'ListItem','position':1,'name':'Home','item':BASE_URL+'/'}] +
         [{'@type':'ListItem','position':i+2,'name':b[0],'item':BASE_URL+b[1]} for i,b in enumerate(breadcrumbs)] +
-        [{'@type':'ListItem','position':len(breadcrumbs)+2,'name':title,'item':canon_url}]}
+        [{'@type':'ListItem','position':len(breadcrumbs)+2,'name':title,'item':_main_url}]}
 
     # ItemList schema for top 10 jobs (rich results)
     # Uses get_canonical_slug() so schema URLs match the actual pages on disk.
@@ -7197,7 +7225,7 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
     _schemas_list = [_ORG_SCHEMA_SHARED, _SITE_SCHEMA_SHARED, bc_schema]
     if _il_elements:
         _schemas_list.append({'@context':'https://schema.org','@type':'ItemList',
-            'name':title_tag,'description':meta_desc,'url':canon_url,
+            'name':title_tag,'description':meta_desc,'url':_main_url,
             'numberOfItems':len(jobs),'itemListElement':_il_elements})
     schemas_tag = '\n'.join(
         f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>'
@@ -7578,12 +7606,12 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
 <meta name="geo.region" content="IN"/>
 <meta name="language" content="en-IN"/>
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"/>
-<link rel="canonical" href="{e(canon_url)}"/>
+<link rel="canonical" href="{e(_main_url)}"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Top Sarkari Jobs"/>
 <meta property="og:title" content="{e(title_tag)}"/>
 <meta property="og:description" content="{e(meta_desc)}"/>
-<meta property="og:url" content="{e(canon_url)}"/>
+<meta property="og:url" content="{e(_main_url)}"/>
 <meta property="og:image" content="{_og_img}"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
@@ -9935,11 +9963,12 @@ for _gi, (_gname, _gkeys, _gdesc) in enumerate(QUAL_GROUPS):
     for _gk in _gkeys:
         if _gk not in _qkey_to_slugcount: continue
         _gslug, _glabel, _gcount = _qkey_to_slugcount[_gk]
-        _badge = (f'<span style="background:{_glightbg};color:{_gcolor};border-radius:10px;padding:1px 7px;'
-                  f'font-size:.66rem;font-weight:800;margin-left:5px">{_gcount}</span>') if _gcount else ''
+        # Prompt 7 (2026-12-18): one chip size, count in a fixed pill on the right; 0 jobs = no pill.
+        _badge = (f'<span class="qg-count" style="background:{_gcolor}" '
+                  f'aria-label="{_gcount} jobs">{_gcount}</span>') if _gcount else ''
         _chips.append(
             f'<a href="/category/study/{e(_gslug)}/" class="qg-chip" style="border-color:{_gcolor}40">'
-            f'{e(_glabel)}{_badge}</a>'
+            f'<span class="qg-name">{e(_glabel)}</span>{_badge}</a>'
         )
     if not _chips: continue
     _study_group_sections.append(
@@ -9949,7 +9978,8 @@ for _gi, (_gname, _gkeys, _gdesc) in enumerate(QUAL_GROUPS):
         f'<div><h2 class="qg-title">{e(_gname)}</h2>'
         f'<p class="qg-sub">{len(_chips)} qualification{"s" if len(_chips) != 1 else ""}</p></div>'
         f'</div>'
-        f'<p class="qg-desc">{e(_gdesc)}</p>'
+        # Long group text: hidden from view (sr-only, not display:none) so crawlers and screen readers keep it.
+        f'<p class="qg-desc sr-only">{e(_gdesc)}</p>'
         f'<div class="qg-chips">{"".join(_chips)}</div>'
         f'</section>'
     )
@@ -9965,11 +9995,20 @@ _study_groups_html = (
     'font-size:1.25rem;flex-shrink:0}'
     '.qg-title{font-size:1rem;font-weight:800;color:#0d2257;margin:0;line-height:1.3}'
     '.qg-sub{font-size:.68rem;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin:2px 0 0}'
-    '.qg-desc{font-size:.8rem;color:#64748b;line-height:1.55;margin:0 0 12px}'
-    '.qg-chips{display:flex;flex-wrap:wrap;gap:7px}'
-    '.qg-chip{display:inline-flex;align-items:center;background:#f8fafc;border:1.5px solid #e2e8f0;color:#0d2257;'
-    'padding:6px 12px;border-radius:20px;font-size:.78rem;font-weight:700;text-decoration:none;transition:all .15s}'
-    '.qg-chip:hover{background:#fff;transform:translateY(-1px);box-shadow:0 2px 8px rgba(13,34,87,.12)}'
+    '.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;'
+    'clip:rect(0,0,0,0);white-space:nowrap;border:0}'
+    '.qg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}'
+    '.qg-chip{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;box-sizing:border-box;'
+    'min-height:34px;max-width:100%;background:#f8fafc;border:1.5px solid #e2e8f0;color:#0d2257;'
+    'padding:5px 12px;border-radius:18px;font-size:.78rem;font-weight:700;line-height:1.25;'
+    'text-decoration:none;transition:background .15s,box-shadow .15s}'
+    '.qg-name{overflow-wrap:anywhere}'
+    '.qg-count{flex-shrink:0;margin-right:-6px;min-width:24px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:11px;'
+    'display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:800;'
+    'font-variant-numeric:tabular-nums}'
+    '.qg-chip:hover{background:#fff;box-shadow:0 2px 8px rgba(13,34,87,.12)}'
+    '@media (max-width:480px){.qg-wrap{margin:0 6px 18px;gap:12px}.qg-card{padding:14px}'
+    '.qg-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.qg-chip{width:100%}}'
     '</style>'
     f'<div class="qg-wrap">{"".join(_study_group_sections)}</div>'
 )

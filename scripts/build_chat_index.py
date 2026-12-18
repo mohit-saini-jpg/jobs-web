@@ -113,8 +113,8 @@ SECTIONS = [
     ('Jobs with Last Date Reminder', 'last-date-reminder', 'Government jobs closing soon'),
     ('Syllabus & Study Material', 'syllabus', 'Exam syllabus and study material'),
     ('Government Scheme & Yojana', 'govt-scheme-yojna', 'Latest central/state government schemes'),
-    ('Important CSC Links', 'important-csc-link', 'Useful official links (Aadhaar, PAN, Passport, etc.)'),
-    ('Important CSC PDF Downloads', 'important-csc-pdf', 'Useful downloadable government PDFs/certificates'),
+    ('Important CSC Links', 'importantcsc-link', 'Useful official links (Aadhaar, PAN, Passport, etc.)'),
+    ('Important CSC PDF Downloads', 'importantcsc-pdf', 'Useful downloadable government PDFs/certificates'),
     ('Today Updates', 'today-updates', 'Today\'s Sarkari Naukri updates'),
     ('Top 20 Jobs', 'top-20-jobs', 'Most important current government job openings'),
 ]

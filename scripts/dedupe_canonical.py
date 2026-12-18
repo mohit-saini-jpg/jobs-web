@@ -19,6 +19,16 @@ TITLE_TAG_RE = re.compile(r"<title>([^<]*)</title>")
 SHARED_RE = re.compile(r'(<meta\s+property="og:url"\s+content="|<link[^>]*\bhreflang="[^"]*"[^>]*\bhref=")[^"]*(")')
 
 
+# "Not specified" on one copy and an empty box on the other is the same unknown value
+# (2026-12-18: BOBCAPS BDM copies were not merged).
+UNKNOWN = {"not specified", "not mentioned", "n/a", "na", "notify later", "notify soon", "not available"}
+
+
+def vstat(page, label):
+    value = stat(page, label)
+    return "" if value.strip(" .").lower() in UNKNOWN else value
+
+
 def path_of(url):
     return url[len(BASE):]
 
@@ -40,17 +50,20 @@ def main():
         page = read(path)
         h1 = H1_RE.search(page)
         canon = CANON_RE.search(page)
-        if not h1 or not canon or 'class="detail-h1"' not in page or 'content="noindex' in page:
+        if not h1 or not canon or 'content="noindex' in page:
             continue
         heading = squash(plain(h1.group(1)))
-        if len(heading) < 20:  # too short alone to prove two pages are the same job:
+        old_tpl = 'class="detail-h1"' not in page
+        if old_tpl and (not path.replace("\\", "/").startswith("jobs/") or len(heading) < 30):
+            continue  # older job template (no stat boxes): only long headings, matched with the title below
+        if len(heading) < 20 or old_tpl:  # too short alone to prove two pages are the same job:
             title = TITLE_TAG_RE.search(page)  # add the <title> (2026-12-16: "AKNU Result 2026" copies)
             if not title:
                 continue
             heading += " | " + squash(plain(title.group(1)))
         # Location is not in the key: one copy says "Delhi", the other "New Delhi" (2026-12-16,
         # 177 same-job groups missed). Clearly different places are split again below.
-        key = (heading, stat(page, "Last Date"), stat(page, "Vacancies"))
+        key = (heading, vstat(page, "Last Date"), vstat(page, "Vacancies"))
         content = len(plain(" ".join(CARD_HTML.findall(page) + TABLE_RE.findall(page))))
         groups[key].append((path, canon.group(2), content, squash(stat(page, "Location") or "").lower()))
 

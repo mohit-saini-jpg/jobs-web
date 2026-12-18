@@ -102,7 +102,7 @@ for (const key in QUERY_REDIRECTS) {
   if (m) VIEW_SECTIONS[sectionKey(m[1])] = QUERY_REDIRECTS[key];
 }
 Object.assign(VIEW_SECTIONS, {
-  importantcsclink: '/section/important-csc-link/',
+  importantcsclink: '/section/importantcsc-link/',
   top10jobs: '/section/top-20-jobs/',
   '12thpass': '/section/12th-pass-jobs/',
   itidiplomajobs: '/section/iti-jobs/',

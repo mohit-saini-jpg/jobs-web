@@ -51,7 +51,7 @@
 /jobs/graduation-jobs/  /section/graduation-jobs/  301
 /jobs/bank-jobs/  /section/bank-jobs/  301
 /jobs/top-20-jobs/  /section/top-20-jobs/  301
-/jobs/important-csc-link/  /section/important-csc-link/  301
+/jobs/important-csc-link/  /section/importantcsc-link/  301
 /jobs/jnu-non-teaching-recruitment-2026-notification-out-apply-online-for-267-mts-sten/  /jobs/jnu-non-teaching-recruitment-2026-notification-out-apply-online-for-267-mts-st/  301
 /jobs/deendayal-port-authority-traffic-executive-recruitment-2026-apply-offline-for/  /jobs/deendayal-port-authority-traffic-executive-recruitment-2026-apply-offline-for-16/  301
 /jobs/aiims-cre-5-recruitment-2026-apply-online-for-1484-group-b-and-group-c-posts-305/  /jobs/aiims-cre-5-recruitment-2026-apply-online-for-1484-group-b-c-posts-across-28-cen/  301
@@ -273,9 +273,9 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /view.html?section=Govt+Scheme+Yojna  /section/govt-scheme-yojna/  301
 /view.html?section=Govt%20Scheme%20Yojna  /section/govt-scheme-yojna/  301
 /view.html?section=govt-scheme-yojna  /section/govt-scheme-yojna/  301
-/view.html?section=Important+CSC+PDF  /section/important-csc-pdf/  301
-/view.html?section=Important%20CSC%20PDF  /section/important-csc-pdf/  301
-/view.html?section=important-csc-pdf  /section/important-csc-pdf/  301
+/view.html?section=Important+CSC+PDF  /section/importantcsc-pdf/  301
+/view.html?section=Important%20CSC%20PDF  /section/importantcsc-pdf/  301
+/view.html?section=important-csc-pdf  /section/importantcsc-pdf/  301
 /view.html?section=Top+20+Jobs  /section/top-20-jobs/  301
 /view.html?section=Top%2020%20Jobs  /section/top-20-jobs/  301
 /view.html?section=top-20-jobs  /section/top-20-jobs/  301
@@ -7288,3 +7288,7 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/jharkhand-polytechnic-result-2026-quick-overview/  /jobs/jharkhand-polytechnic-result-2026/  301
 /jobs/buhs-1st-year-bds-exam-2026-quick-overview/  /jobs/buhs-1st-year-bds-exam-2026/  301
 /jobs/ycmou-result-2026/  /jobs/ycmou-result-2026-quick-overview/  301
+
+# == Duplicate listing merge 2026-12-18 (same page, old slug) ==
+/section/important-csc-link/  /section/importantcsc-link/  301
+/section/important-csc-pdf/  /section/importantcsc-pdf/  301

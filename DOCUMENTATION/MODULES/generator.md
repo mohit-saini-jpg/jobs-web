@@ -88,3 +88,12 @@ Walk-through (upar se neeche, header-wise): `DOCUMENTATION/GENERATE_ALL_WALKTHRO
 - Card par jo asli hai wahi: Start date/text, last date, posts. Kuch nahi gadha jata. Test: `scripts/test_upcoming_filter.py` (`python scripts/test_upcoming_filter.py --data`).
 - `auto-update-jobs.yml` (sections-index step) aur `update_sections_index.py` ye list overwrite nahi karte (`UPCOMING_JOBS`, `OFFLINE_FORM` generate_all ke rakhe jaate hain).
 
+
+## Listing canonical alias (2026-12-18)
+- `_LISTING_CANON_ALIAS` + `_listing_canonical()` (upar `build_listing_page`): ek hi list do listing URL par thi (seo_crawl `dup_title` 239 me se ~220).
+  `/qualification/<q>/` -> `/category/study/<q>/` (study page disk par ho tab), `latest-jobs-new|latest-govt-jobs|latest-notifications`, `/category/study/latest-jobs/`, `/qualification/latest-jobs/` -> `/section/latest-jobs/`, `important-csc-*` -> `importantcsc-*`, `/state-jobs/jk|daman-diu/` -> poora naam.
+- Sirf `<link rel=canonical>`, `og:url`, schema `url`/breadcrumb badalte hain; dono URL live (301 nahi, kuch delete nahi), page ka baaki logic apna URL use karta hai.
+
+## /category/study/ qualification cards (2026-12-18, Prompt 7)
+- `QUAL_GROUPS` loop (~line 9950): chip = `.qg-chip` (min-height 34px, ek size) > `.qg-name` + `.qg-count` (rangeen pill, 0 jobs par nahi).
+  Mobile (<=480px) chips 2-column grid. Group ka lamba text `.qg-desc.sr-only` (dikhta nahi, `display:none` nahi: Google/screen reader padhte hain).
