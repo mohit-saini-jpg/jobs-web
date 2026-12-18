@@ -30,7 +30,7 @@ Isme `main()` nahi hai: code file ke top level par chalta hai.
 | `_dp_links_first()` / `_dp_strip_th_icons()` | result/admit/answer key/education me Important Links card upar; table label icons hatao | html -> html | heading ka ' : ' ke baad wala hissa match | / `build_detail_page()` | - | - | careful | sample page |
 | `build_all_sections()` | job ke saare section cards | job -> html | `render_*` functions | `render_dates()`, `render_fee()`, `render_links()` / `build_detail_page()` | - | - | careful | sample page |
 | `build_schemas()` | JSON-LD (JobPosting, Breadcrumb, FAQ) | job, url, ... -> html | `parse_salary()` aadi | / `build_detail_page()` | - | - | CRITICAL (Google) | `checks/jsonld_valid.py` |
-| `build_listing_page()` | list pages (state, category, ...) | title, jobs, url -> html | cards + `_seo_listing_content()` | / main code | - | - | careful | sample page |
+| `build_listing_page()` | list pages (state, category, ...) | title, jobs, url, ..., hub_grid -> html | cards + `_seo_listing_content()`; `hub_grid=True` = region card grid | / main code | - | - | careful | sample page |
 | `write()` | HTML file likhna, AI block bachana | path, html -> None | purana HTML ho to `_preserve_ai_blocks()` | / sab builders | **disk likhta hai** | - | careful | - |
 | `prune_duplicate_pages()` | dohre pages hatana | () -> None | slug groups | / main code | **files mitata hai** | - | CRITICAL | validate |
 | `validate_and_heal_redirects()` | `_redirects` ke tootey rule theek | () -> None | disk vs rules | / main code | `_redirects` likhta hai | - | CRITICAL | `build_redirect_map.py` |
@@ -88,3 +88,13 @@ Walk-through (upar se neeche, header-wise): `DOCUMENTATION/GENERATE_ALL_WALKTHRO
 - Card par jo asli hai wahi: Start date/text, last date, posts. Kuch nahi gadha jata. Test: `scripts/test_upcoming_filter.py` (`python scripts/test_upcoming_filter.py --data`).
 - `auto-update-jobs.yml` (sections-index step) aur `update_sections_index.py` ye list overwrite nahi karte (`UPCOMING_JOBS`, `OFFLINE_FORM` generate_all ke rakhe jaate hain).
 
+
+## State / Education landing grid (2026-12-18)
+
+- `/state/` aur `/education/` landing: `build_listing_page(..., hub_grid=True)`. Har row ek region hub: card grid
+  (mobile 2, >=700px 3, >=1000px 4 column), CSS page ke andar `<style>` me (sirf in 2 pages par).
+- Row keys: `_hub_name` (bada naam; title ka baaki hissa chhota, link text poora title hi rehta hai), `_hub_count`
+  (asli `len(items)`), `_hub_unit` (`job`/`update`), `_hub_group` (education: "Other All India ..." ->
+  "All India Exams & Entrance" alag heading). Group sirf render me; `jobs` order aur ItemList schema same.
+- Card class `job-card hub-card`: `clean_pages.CARD_RE` (`class="job-card"` exact) ise nahi chhedta. Search box
+  `.job-card` filter se kaam karta hai.

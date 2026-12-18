@@ -7123,7 +7123,14 @@ def _si_item(slug, name, job, cat, ld=''):
         _dl = 'Last Date' if _dv else ''
     return {'slug': slug, 'name': name, 'date': _dv, 'dl': _dl}
 
-def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html='', list_noun='Jobs', render_cards=True):
+def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html='', list_noun='Jobs', render_cards=True, hub_grid=False):
+    # hub_grid=True (2026-12-18, /state/ + /education/ landing): every row is a
+    # region hub, not a job. Rendered as a card grid (2 col mobile, 3-4 desktop):
+    # big region name, real item count ("55 jobs" / "50 updates") and "Dekho ->".
+    # Optional row keys: _hub_name (big text; rest of the title shown small, so
+    # the link text stays the full title), _hub_count (int), _hub_unit ('job' /
+    # 'update'), _hub_group (rows with the same group share one heading + grid).
+    # H1, links, schema stay exactly as in the list view.
     # _DISK_JOB_SLUGS freezes on its first-ever call (often triggered early,
     # mid-way through the detail-page write loop, by the "Related Jobs" widget).
     # Force a fresh glob here so every listing page sees ALL detail pages
@@ -7247,6 +7254,7 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
     _card_hint = 'Apply Now' if _show_job_info else 'Get Details'
 
     cards_html = ''
+    _hub_groups = {}  # hub_grid: group label -> [card html], first-seen order
     _idx = 0  # FIX: sequential display number for RENDERED cards only (skipped jobs must not eat a number)
     for job in jobs:
         bd    = job.get('basic_details',{}) or {}
@@ -7285,6 +7293,27 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
         # instead of /jobs/{slug}/) via the optional _listing_url field.
         _idx += 1  # FIX: only count jobs that survive all skip-checks above → true continuous 1,2,3...
         _row_url = safe(job.get('_listing_url','')) or f"/jobs/{e(jslug)}/"
+        if hub_grid:
+            _hn = safe(job.get('_hub_name', ''))
+            if not (_hn and jtitle.startswith(_hn)):
+                _hn = jtitle
+            _hsub = jtitle[len(_hn):].strip()
+            try:
+                _hc = int(job.get('_hub_count') or 0)
+            except (TypeError, ValueError):
+                _hc = 0
+            _hu = safe(job.get('_hub_unit', '')) or 'item'
+            _hcount = (f'<span class="hub-count"><b>{_hc}</b> {e(_hu if _hc == 1 else _hu + "s")}</span>'
+                       if _hc > 0 else '')
+            _hsub_html = f' <span class="hub-sub">{e(_hsub)}</span>' if _hsub else ''
+            _hcard = (f'<article class="job-card hub-card" data-title="{e(jtitle.lower())}" '
+                      f'data-org="{e(safe(bd.get("organization_name", "")).lower())}" data-qual="" data-post="" '
+                      f'onclick="if(!getSelection().toString()){{location.href=\'{_row_url}\'}}">'
+                      f'<h2 class="hub-name"><a href="{_row_url}">{e(_hn)}{_hsub_html}</a></h2>'
+                      f'<div class="hub-foot">{_hcount}<span class="hub-go">Dekho &rarr;</span></div>'
+                      f'</article>')
+            _hub_groups.setdefault(safe(job.get('_hub_group', '')), []).append(_hcard)
+            continue
         jorg   = safe(bd.get('organization_name','') or 'Government')
         jvac   = safe(bd.get('total_vacancies','') or job.get('total_post',''))
         jld    = safe(dates.get('last_date_to_apply','') or dates.get('last_date_apply_online','') or dates.get('last_date','') or job.get('last_date',''))
@@ -7405,6 +7434,30 @@ def build_listing_page(title, jobs, canon_url, breadcrumbs, desc='', top_html=''
   <div class="job-card-title"><span class="jc-sn">{_idx}</span><h2><a href="{_row_url}">{e(jtitle)}</a></h2></div>
   {f'<div class="jc-meta">{_meta}</div>' if _meta else ''}
 </article>'''
+
+    if hub_grid and _hub_groups:
+        _hub_css = ('<style>'
+            '.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}'
+            '@media(min-width:700px){.hub-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}'
+            '@media(min-width:1000px){.hub-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}'
+            '.job-card.hub-card{margin:0;display:flex;flex-direction:column;justify-content:space-between;'
+            'gap:10px;padding:14px 12px;border-top:3px solid #1e3a8a;min-height:104px}'
+            '.hub-name{margin:0;font-size:1.05rem;font-weight:800;line-height:1.25;color:#0f172a;word-break:break-word}'
+            '.hub-name a{color:inherit;text-decoration:none}'
+            '.hub-sub{display:block;margin-top:4px;font-size:.72rem;font-weight:600;color:#64748b}'
+            '.hub-foot{display:flex;flex-direction:column;align-items:flex-start;gap:6px}'
+            '@media(min-width:700px){.hub-foot{flex-direction:row;align-items:center;justify-content:space-between}}'
+            '.hub-count{background:#eef2ff;color:#1e3a8a;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px}'
+            '.hub-go{color:#1d4ed8;font-size:.8rem;font-weight:700;white-space:nowrap}'
+            '.hub-card:hover .hub-go{text-decoration:underline}'
+            '.hub-group-h{font-size:1rem;font-weight:800;color:#0d2257;margin:4px 0 10px}'
+            '</style>')
+        _multi = len(_hub_groups) > 1
+        cards_html = _hub_css + ''.join(
+            (f'<section class="hub-group"><h2 class="hub-group-h">{e(_g)}</h2>' if (_multi and _g) else '')
+            + f'<div class="hub-grid">{"".join(_cs)}</div>'
+            + ('</section>' if (_multi and _g) else '')
+            for _g, _cs in _hub_groups.items())
 
     if not cards_html:
         cards_html = '<div style="padding:30px;text-align:center;color:#94a3b8"><i class="fa-solid fa-inbox" style="font-size:1.5rem;display:block;margin-bottom:8px"></i>No records found.</div>'
@@ -9373,7 +9426,8 @@ _state_landing_jobs = [
                        'organization_name': n,
                        'total_vacancies': str(c) if c else ''},
      'source_url': f"/state-jobs/{s}/",
-     '_listing_url': f"/state-jobs/{s}/"}
+     '_listing_url': f"/state-jobs/{s}/",
+     '_hub_name': n, '_hub_count': c, '_hub_unit': 'job'}
     for (n, s, c) in sorted(_state_landing_items)
 ]
 write(str(ROOT/'state'/'index.html'), build_listing_page(
@@ -9381,7 +9435,8 @@ write(str(ROOT/'state'/'index.html'), build_listing_page(
     _state_landing_jobs,
     f"{BASE_URL}/state/",
     [('Home','/'),('State Jobs','/state/')],
-    f"Browse latest state government jobs {YEAR}. Select your state for all current sarkari naukri openings."))
+    f"Browse latest state government jobs {YEAR}. Select your state for all current sarkari naukri openings.",
+    hub_grid=True))
 print(f"  /state/ landing: {len(_state_landing_jobs)} states")
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -9706,7 +9761,11 @@ for sec in EDU_SEC:
         'basic_details': {'job_title': _edu_jt,
                           'organization_name': f"{_etit} Education Board & Departments",
                           'total_vacancies': str(len(sec.get('items', []))) if sec.get('items') else ''},
-        '_listing_url': f"/education/{_eid}/"})
+        '_listing_url': f"/education/{_eid}/",
+        '_hub_name': _etit, '_hub_count': len(sec.get('items') or []), '_hub_unit': 'update',
+        # "Other All India Entrance/Exams" are not states: own group below the states.
+        '_hub_group': ('All India Exams & Entrance' if _eid.lower().startswith('other-all-india')
+                       else 'State Wise Education Updates')})
 if _edu_landing_jobs:
     write(str(ROOT/'education'/'index.html'), build_listing_page(
         f"State Wise Education Updates {YEAR}",
@@ -9714,7 +9773,7 @@ if _edu_landing_jobs:
         f"{BASE_URL}/education/",
         [('Home','/'),('Education','/education/')],
         f"State-wise education updates {YEAR}: board exam results, entrance exams, admit cards, counselling and admission notifications : updated daily. These are education updates (exams/results/admissions), not job vacancies.",
-        list_noun='Updates'))
+        list_noun='Updates', hub_grid=True))
     print(f"  /education/ landing: {len(_edu_landing_jobs)} states")
 
 # 5. CATEGORY/STUDY PAGES

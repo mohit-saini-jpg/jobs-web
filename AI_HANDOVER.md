@@ -75,6 +75,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-18: `/state/` + `/education/` landing ab card grid (2/3/4 column), bada naam, "55 jobs"/"50 updates", "Dekho ->"; education me All India alag group. `build_listing_page(hub_grid=True)`. Doc: MODULES/generator.md.
 - 2026-12-18: Password reset theek (Supabase Site URL localhost tha); `/vle/reset-password/` + admin "Password bhool gaye?". KNOWN_FIXES me entry.
 - 2026-12-18: Homepage 4 manual sections ab `/vle/admin/` "Homepage Sections" form se, bina rebuild live (Supabase `daily_updates`, `daily-updates-live.js`, pipeline `scripts/sync_daily_updates.py`). Doc: MODULES/vle-supabase.md. Migration Supabase me chal chuki (2026-12-18).
 - 2026-12-18: Upcoming duplicate fix: ek job jo SN/FJA/SR me alag title se aati thi (RRC ER 3304, KPTCL 1375, UKMSSB 30, HPRCA 232, JKSSB 178, SECR 46, CGSSB 215) ab ek card. `upcoming_filter.group_same_jobs()` + `posts_count()`; group me taaza source (SR/FJA) ki date purane SN record se upar. Test `scripts/test_upcoming_filter.py` (group 5 cases).
