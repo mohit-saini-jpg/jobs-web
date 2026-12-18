@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-18T09:24:39.557116+00:00",
+  "timestamp": "2026-12-18T10:57:11.362014+00:00",
   "mode": "changed-only",
   "dry_run": false,
-  "files_scanned": 21461,
+  "files_scanned": 21462,
   "issues_found_by_check": {
     "job_facts": 9157,
     "seo_policy": 20040,
@@ -2806,19 +2806,7 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-old-age-pension-yojana-online-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
       "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-copy-apply-online-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-self-marriage-yojana-online-form/index.html"
     },
     {
       "file": "",
@@ -2836,73 +2824,13 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-samajik-surksha-yojana-form/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-saksham-yojana-online-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-family-pension-yojana-online-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-deen-dayal-lado-lakshmi-yojana-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-home-loan-yojana-online-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-tour-fund-yojana-online-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-silai-machine-yojana-online-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-accidental-treatment-yojana-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/ex-sainik-children-widow-education-yojana-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-cycle-fund-yojana-online-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-matrushakti-udyamita-yojana-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/indira-gandhi-national-disability-pension-form/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkariresultshine.com', 'sarkariresultshine']: jobs/update-birth-certificate-haryana/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-unregistered-death-fund-yojana/index.html"
     },
     {
       "file": "",
@@ -2920,13 +2848,85 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-kanyadan-yojana-online-form/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['https://sarkariresultshine.com', 'sarkariresultshine']: jobs/dhbvn-new-connection-form-haryana/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-divyang-pension-yojana-online-form/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-bus-and-train-kiraya-online-form/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/pm-rashtriya-bal-puraskar-yojana-online-form/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-divyang-help-fund-yojana-form/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
       "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-antyodaya-parivar-utthan-yojana-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [WARN]  2 page(s): JobPosting employer is the default \"Government of India\", e.g. jobs/latest-himachal-pradesh-government-jobs-apply-online/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/youth-hostel-yojana-online-application-form/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-accidental-treatment-yojana-form/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/indira-gandhi-national-disability-pension-form/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-mahila-samman-yojana-form/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/ex-sainik-children-widow-education-yojana-form/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-silai-machine-yojana-online-form/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [WARN]  2 page(s): JobPosting employer is the default \"Government of India\", e.g. jobs/uttar-pradesh-atal-awasiya-vidyalaya-samiti-prayagraj-admission-offline-form-202/index.html"
     },
     {
       "file": "",
@@ -3793,5 +3793,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               210 urls [ok]"
   ],
-  "duration_sec": 543.5
+  "duration_sec": 626.2
 }
