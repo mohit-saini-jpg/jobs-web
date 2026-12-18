@@ -38,6 +38,34 @@
     <div class="vle-msg" id="jfwToggleMsg"></div>
   </div>
 
+  <div class="vle-card" id="duCard">
+    <h2><i class="fa-solid fa-house"></i> Homepage Sections (turant live)</h2>
+    <p class="sub" style="font-size:.82rem;color:#64748b;margin:0 0 12px">Govt Scheme, Today Updates, CSC PDF, CSC Link. Jodo ya hatao: homepage par turant dikhega. Item ka apna page agle auto-update me banega.</p>
+    <form id="duForm" autocomplete="off">
+      <div class="vle-field">
+        <label for="duSection">Section</label>
+        <select id="duSection">
+          <option value="Govt Scheme &amp; Yojna">Govt Scheme &amp; Yojna</option>
+          <option value="Today Updates">Today Updates</option>
+          <option value="ImportantCSC PDF">Important CSC PDF</option>
+          <option value="ImportantCSC link">Important CSC Link</option>
+        </select>
+      </div>
+      <div class="vle-field">
+        <label for="duName">Naam (title)</label>
+        <input type="text" id="duName" required minlength="3" maxlength="200" placeholder="jaise: PM Kisan 22th Kist Status Check">
+      </div>
+      <div class="vle-field">
+        <label for="duUrl">Link (https://...)</label>
+        <input type="url" id="duUrl" required maxlength="1000" placeholder="https://pmkisan.gov.in/">
+      </div>
+      <button type="submit" class="vle-btn vle-btn-primary" id="duAddBtn"><i class="fa-solid fa-plus"></i> Jodo</button>
+      <div class="vle-msg" id="duMsg"></div>
+    </form>
+    <h3 style="font-size:.9rem;margin:16px 0 8px">Is section ke items (<span id="duCount">0</span>)</h3>
+    <div id="duList"><div class="vle-empty">Loading…</div></div>
+  </div>
+
   <div class="vle-card">
     <h2><i class="fa-solid fa-user-clock"></i> Pending VLEs (<span id="vlePendingCount">0</span>)</h2>
     <div id="vlePendingList"><div class="vle-empty">Loading…</div></div>

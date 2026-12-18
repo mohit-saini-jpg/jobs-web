@@ -20,6 +20,9 @@ Table detail: `DOCUMENTATION/DATABASE_DOCUMENTATION.md`.
 | `supabase/vle_add_slot_migration.sql` | slot column | ek baar |
 | `supabase/job_form_requests.sql` | `job_form_requests` table (leads) | ek baar |
 | `supabase/site_settings_migration.sql` | `site_settings` (widget switch) | ek baar |
+| `supabase/daily_updates_migration.sql` | `daily_updates` (homepage manual sections) | ek baar |
+| `daily-updates-live.js` | homepage: 4 manual cards Supabase REST (anon) + `dailyupdates.json` se dobara banata hai; fail = static card | careful |
+| `scripts/sync_daily_updates.py` | pipeline: `daily_updates` -> `dailyupdates.json` (naya item upar, inactive = `hidden: true`; kuch mitata nahi) | careful |
 
 ## Key functions
 
@@ -30,3 +33,14 @@ Table detail: `DOCUMENTATION/DATABASE_DOCUMENTATION.md`.
 | `deletePost()` | `vle/vle-dashboard.js` | post + media mitana | id -> None | Supabase delete, phir media API | / UI | **data mitata hai** | showMsg | careful | - |
 | `renderFeed()` | `vle/vle-district.js` | public posts dikhana | posts -> None | `postCard()` | / `init()` | DOM | - | careful | - |
 | `loadPending()` | `vle/vle-admin.js` | approval queue | () -> None | Supabase select | `renderPending()` / boot | network | - | careful | - |
+
+## Homepage manual sections (2026-12-18)
+
+Sections: "Govt Scheme & Yojna", "ImportantCSC PDF", "ImportantCSC link", "Today Updates".
+Owner `/vle/admin/` -> "Homepage Sections" card me naam + link jodta ya "hatao" dabata hai.
+- Row = `dailyupdates.json` par override. Key: section + url (lowercase, aakhri `/` bina). JS aur Python dono same.
+- Active row (JSON me nahi) -> homepage card me sabse upar (NEW, bahar ka link). Inactive -> item chhupta hai.
+- "Hatao" row delete nahi karta (`is_active=false`), warna JSON me aa chuka item wapas dikh jata.
+- Agle auto-update me `scripts/sync_daily_updates.py` item ko JSON me jodta hai -> `/jobs/<slug>/` page banta hai.
+  Hidden item: `"hidden": true`; generate_all homepage card + `/section/...` list se skip karta hai, page URL zinda.
+- Admin banne ka SQL: `supabase/daily_updates_migration.sql` ke upar comment.

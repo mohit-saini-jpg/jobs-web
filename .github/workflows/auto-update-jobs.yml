@@ -127,6 +127,11 @@ jobs:
           echo "Output dirs ready (old pages preserved for SEO)"
 
 
+      # /vle/admin/ homepage edits (Supabase daily_updates) -> dailyupdates.json.
+      # Never fails the run: network/table error = file untouched.
+      - name: Sync admin daily updates (Supabase -> dailyupdates.json)
+        run: python3 scripts/sync_daily_updates.py
+
       - name: UNIFIED generator - generate_all.py (one item = one URL = one layout)
         run: python3 generate_all.py
 
@@ -441,6 +446,7 @@ jobs:
           git add -u '*.html' 2>/dev/null || true
           git add all-jobs/ 2>/dev/null || true
           git add llms-full.txt 2>/dev/null || true
+          git add dailyupdates.json 2>/dev/null || true   # admin items + slugs (sync_daily_updates.py)
           # new hub pages go into the sitemap, so they must be committed too (else 404)
           git add qualification/ 2>/dev/null || true
           git add section/ 2>/dev/null || true

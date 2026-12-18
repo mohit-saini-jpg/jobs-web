@@ -40,5 +40,6 @@ SQL files `supabase/` me; Supabase dashboard me haath se ek baar chalaye gaye.
 | `admin_users` | `supabase/vle_schema.sql` | admin list | haath se |
 | `job_form_requests` | `supabase/job_form_requests.sql` | form filling leads | `api/submit-lead.js`, `api/submit-custom-request.js` |
 | `site_settings` | `supabase/site_settings_migration.sql` | widget on/off | `vle/vle-admin.js`, padhta `api/jfw-status.js` |
+| `daily_updates` | `supabase/daily_updates_migration.sql` | homepage 4 manual sections: naya item (active) / hide (inactive), key = section + url | `vle/vle-admin.js`; padhte `daily-updates-live.js`, `scripts/sync_daily_updates.py` |
 
 Access: browser anon key + Row Level Security (SQL files me policies). Service key repo me nahi.

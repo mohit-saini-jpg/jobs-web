@@ -14,6 +14,7 @@ import os, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.executable
 STEPS = [
+    ('scripts/sync_daily_updates.py',),
     ('generate_all.py',),
     ('fix_education_schema.py',),
     ('fix_schema_dates.py',),

@@ -10469,6 +10469,7 @@ for sec in DU_SECS:
     if not url_slug or not items: continue
     norm = []
     for it in items:
+        if it.get('hidden'): continue   # hidden from /vle/admin/ (sync_daily_updates.py); page stays
         nm = it.get('name','') or it.get('title','')
         if not nm: continue
         it_url = (it.get('url') or '').strip()
@@ -10905,7 +10906,7 @@ for _du_si_sec in DU_SECS:
     if not _du_si_title:
         continue
     _du_si_items = []
-    for _du_si_item in _du_si_sec.get('items', [])[:10]:
+    for _du_si_item in [_x for _x in _du_si_sec.get('items', []) if not _x.get('hidden')][:10]:
         _name = (_du_si_item.get('name') or '').strip()
         _slug = (_du_si_item.get('slug') or '').strip()
         _url  = (_du_si_item.get('url') or '').strip()

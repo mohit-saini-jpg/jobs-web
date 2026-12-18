@@ -282,7 +282,8 @@ aapke PC se chalana is jaanch me nahi dikhta. **Mitane se pehle poochhein.**
 ## 5. Dikhi hui baatein (abhi theek nahi ki)
 
 - (hal 2026-12-17) `Qualification_Wise_Jobs.json` ab auto-update me stage hota hai. `dailyupdates.json`
-  manual input hai, koi script nahi likhta.
+  manual input hai; 2026-12-18 se `/vle/admin/` (Supabase `daily_updates`) ke items
+  `scripts/sync_daily_updates.py` (generate_all se pehle) isme jodta/hide karta hai, aur auto-update ise commit karta hai.
 - `vle/` noindex wala badlaav sirf `seo-audit` branch par hai; `origin/main` me nahi.
 - `vle/` me slot number wale folder hain. Maujooda generator sirf district wali file likhta hai
   (andaza: purani files).
