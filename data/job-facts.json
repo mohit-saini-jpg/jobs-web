@@ -1624,8 +1624,8 @@
 "address": {
 "city": "New Delhi",
 "pin": "110075",
-"state": "Delhi",
-"street": "Sector‑2 , Phase‑I, Dwarka"
+"state": "INDIA",
+"street": "Sector-2 , Phase-I, Dwarka"
 },
 "checked": "2026-12-18",
 "pdf": "https://www.du.ac.in/uploads/new-web/17122026_Guest_PhyEd_BCAS.pdf",
@@ -2147,14 +2147,10 @@
 "city": "New Delhi",
 "pin": "110077",
 "state": "Delhi",
-"street": "Central Board of Secondary Education, Integrated Office, Dwarka"
+"street": "Integrated Office, Dwarka"
 },
 "checked": "2026-12-18",
 "pdf": "https://www.cbse.gov.in/cbsenew/documents/Detailed_Notification_17122026.pdf",
-"salary": [
-37400,
-67000
-],
 "v": 2
 },
 "cci-recruitment-2026-apply-offline-for-12-pps-office-manager-and-more-posts": {
@@ -2993,7 +2989,7 @@
 "address": {
 "city": "Lucknow",
 "pin": "226031",
-"street": "CSIR-Central Drug Research Institute, Sector 10, Jankipuram Extension, Sitapur Road"
+"street": "Sector 10, Jankipuram Extension, Sitapur Road"
 },
 "checked": "2026-12-18",
 "pdf": "https://cdri.res.in/pdf/recruitment/ADVT_13-2026_ResearchIntern.pdf",
@@ -3214,10 +3210,6 @@
 },
 "checked": "2026-12-18",
 "pdf": "https://csjmu.ac.in/wp-content/uploads/docs/2026/12/DBT-Recruitment-Notice_CSJMU.pdf",
-"salary": [
-25000,
-25000
-],
 "v": 2
 },
 "cskhpkv-junior-research-fellow-entomology-recruitment-2026-apply-offline": {
@@ -3425,6 +3417,11 @@
 "v": 2
 },
 "dapcu-recruitment-2026-apply-offline-for-2-medical-officer-ictc-lab-tech-posts": {
+"address": {
+"city": "Gadchiroli",
+"pin": "442605",
+"street": "General Hospital Gadchiroli"
+},
 "checked": "2026-12-18",
 "pdf": "https://cdn.s3waas.gov.in/s35e388103a391daabe3de1d76a6739ccd/uploads/2026/12/17975060604848.pdf",
 "v": 2
@@ -3472,7 +3469,7 @@
 "address": {
 "city": "செங்ைல்பட்டு",
 "pin": "603111",
-"street": "F- Block, புதிய மாவட்ட ஆட்சியரை வளாைம்"
+"street": "F- Block, புதிய மாவட்ட ஆட்சியரை வளாைம், செங்ைல்பட்டு"
 },
 "checked": "2026-12-18",
 "pdf": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17975017974943.pdf",
@@ -4070,7 +4067,7 @@
 "address": {
 "city": "சேலம்",
 "pin": "636001",
-"street": "நிர்வாக செயலாளர்/ மாவட்ட சுகாதார அலுவலகம், மாவட்ட நலவாழ்வு சங்கம், (District Health Society) பழைய நாட்டாண்மை கட்டிட வளாகம்"
+"street": "பழைய நாட்டாண்மை கட்டிட வளாகம்"
 },
 "checked": "2026-12-18",
 "pdf": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/12/17975090581025.pdf",
@@ -4394,28 +4391,16 @@
 "doon-university-assistant-professor-recruitment-2026-apply-online": {
 "checked": "2026-12-18",
 "pdf": "https://doonuniversity.ac.in/files/upload/docs/assistant-professor-20261217162904-tlDP.pdf",
-"salary": [
-57700,
-182400
-],
 "v": 2
 },
 "doon-university-associate-professor-recruitment-2026-apply-online": {
 "checked": "2026-12-18",
 "pdf": "https://doonuniversity.ac.in/files/upload/docs/associate-professors-20261217162904-sQkd.pdf",
-"salary": [
-131400,
-217100
-],
 "v": 2
 },
 "doon-university-professor-recruitment-2026-apply-online": {
 "checked": "2026-12-18",
 "pdf": "https://doonuniversity.ac.in/files/upload/docs/urban-development-management-20261217162904-96Fl.pdf",
-"salary": [
-144200,
-218200
-],
 "v": 2
 },
 "doon-university-recruitment-2026-apply-online-for-10-consultant-research-officer": {
@@ -4509,7 +4494,7 @@
 "city": "Delhi",
 "pin": "110085",
 "state": "Delhi",
-"street": "Office of Medical Director, Dr. BSA Hospital, Sector–VI"
+"street": "Sector–VI,Rohini"
 },
 "checked": "2026-12-18",
 "pdf": "https://health.delhi.gov.in/sites/default/files/Health/circulars-orders/wbsah_27.pdf",
@@ -5204,6 +5189,10 @@
 "gbu-junior-research-fellow-jrf-recruitment-2026-apply-online-for-2-posts": {
 "checked": "2026-12-18",
 "pdf": "https://gbu.edu.in/wp-content/uploads/2026/12/JRF-advertisement-17122026.pdf",
+"salary": [
+36000,
+36000
+],
 "v": 2
 },
 "gbu-junior-research-fellow-microbial-bioengineering-and-biomaterials-laboratory": {
@@ -5310,6 +5299,10 @@
 "gipmer-recruitment-2026-apply-offline-for-9-junior-resident-posts": {
 "checked": "2026-12-18",
 "pdf": "https://gbpant.delhi.gov.in/sites/default/files/gbpant/circulars-orders/interview_jr.pdf",
+"salary": [
+56100,
+177500
+],
 "v": 2
 },
 "gipmer-senior-resident-neurosurgery-recruitment-2026-apply-offline": {
@@ -5752,12 +5745,6 @@
 "v": 2
 },
 "icar-cifri-young-professional-ii-world-fish-collaborative-project-recruitment-20": {
-"address": {
-"city": "Kolkata",
-"pin": "700120",
-"state": "West Benaal",
-"street": "ICAR -ICAR-CENTRAL INLAND FISHERIES RESEARCH INSTITUTE"
-},
 "checked": "2026-12-18",
 "pdf": "https://cifri.res.in/walkin/interview/2026/Dec/Scan613.pdf",
 "salary": [
@@ -6447,7 +6434,7 @@
 "city": "Pala",
 "pin": "686635",
 "state": "Kerala",
-"street": "IIIT Campus, Karoor, Valavoor (P.O.)"
+"street": "IIIT Campus, Karoor, Valavoor (P.O.), Pala, Kottayam (Dist.), Kerala"
 },
 "checked": "2026-12-18",
 "pdf": "https://www.iiitkottayam.ac.in/data/pdf/Advertisement_-SRF-JRF-ISRO.pdf",
@@ -6783,7 +6770,7 @@
 "address": {
 "city": "Mumbai",
 "pin": "400087",
-"street": "Vihar Lake Road. Powai"
+"street": "Vihar Lake Road."
 },
 "checked": "2026-12-18",
 "pdf": "https://iimmumbai.ac.in/storage/uploads/careers/2431/179749114554.pdf",
@@ -6984,6 +6971,10 @@
 },
 "checked": "2026-12-18",
 "pdf": "https://www.iiserb.ac.in/assets_external/vacancy/r&d/1c052aab69cea33525dce7fc1ff3d09a.pdf",
+"salary": [
+75000,
+75000
+],
 "v": 2
 },
 "iiser-bhopal-project-associate-ii-recruitment-2026-apply-online": {
@@ -7005,7 +6996,7 @@
 "address": {
 "city": "Bhopal",
 "pin": "462066",
-"street": "Bhopal By-pass Road, Bhauri"
+"street": "Bhopal By-pass Road, Bhauri, Bhopal"
 },
 "checked": "2026-12-18",
 "pdf": "https://www.iiserb.ac.in/assets_external/vacancy/r&d/91615391e2c1150944b139078d89446b.pdf",
@@ -7289,7 +7280,6 @@
 "address": {
 "city": "New Delhi",
 "pin": "110016",
-"state": "Delhi",
 "street": "Hauz Khas."
 },
 "checked": "2026-12-18",
@@ -10734,10 +10724,6 @@
 },
 "checked": "2026-12-18",
 "pdf": "https://beta.nfsu.ac.in/data/pdfs/Contarctual_Recruitment/NFSUB_JSO_LA_SSA_Advertisement.pdf",
-"salary": [
-34200,
-60200
-],
 "v": 2
 },
 "ngt-consultant-recruitment-2026-apply-offline": {
@@ -11063,18 +11049,17 @@
 "address": {
 "city": "Chennai",
 "pin": "600100",
-"street": "NIOT Campus, Major Mukund Varadarajan Road, Pallikaranai"
+"street": "Major Mukund Varadarajan Road"
 },
 "checked": "2026-12-18",
 "pdf": "https://www.niot.res.in/media/Recruitment/Technical%20Consultant20261217164301.pdf",
+"salary": [
+75000,
+75000
+],
 "v": 2
 },
 "niot-recruitment-2026-apply-online-for-19-project-engineer-technical-associate-p": {
-"address": {
-"city": "Chennai",
-"pin": "600100",
-"street": "NIOT CAMPUS, MAJOR MUKUND VARADARAJAN ROAD"
-},
 "checked": "2026-12-18",
 "pdf": "https://www.niot.res.in/media/Recruitment/CSR_Advertisement_No_07_202620261217170139.pdf",
 "v": 2
@@ -11335,7 +11320,7 @@
 "city": "Jamshedpur",
 "pin": "831014",
 "state": "Jharkhand",
-"street": "P.O.- NIT Jamshedpur, Adityapur, Distt- Saraikela Kharsawan"
+"street": "P.O.- NIT Jamshedpur"
 },
 "checked": "2026-12-18",
 "pdf": "https://nitjsr.ac.in/backend/uploads/recruitments/27819c77-edc1-4887-b001-243fa3d433be-Walk-in-Interview_for_the_post_of_Consultant__Internal_Auditor___on_Contract.pdf",
@@ -11355,7 +11340,7 @@
 "city": "Kurukshetra",
 "pin": "136119",
 "state": "Haryana",
-"street": "The Registrar, National Institute of Technology"
+"street": "The Registrar, National Institute of Technology, Kurukshetra"
 },
 "checked": "2026-12-18",
 "pdf": "https://nitkkr.ac.in/wp-content/uploads/2026/12/Detailed-Information-Sheet-Advt.45-2026.pdf",
@@ -12001,7 +11986,7 @@
 "address": {
 "city": "Pondicherry",
 "pin": "605014",
-"street": "Department of Philosophy, Pondicherry University Main Campus, RV Nagar, Kalapet"
+"street": "RV Nagar, Kalapet"
 },
 "checked": "2026-12-18",
 "pdf": "https://www.pondiuni.edu.in/wp-content/uploads/2026/12/GFRecruitmentReadvertisement-Philosophy.pdf",
@@ -12276,10 +12261,10 @@
 },
 "rajanna-sircilla-district-district-road-safety-coordinator-recruitment-2026-appl": {
 "address": {
-"city": "Rajanna-Sircilla District",
+"city": "Rajanna-Sircilla",
 "pin": "505301",
 "state": "Telangana",
-"street": "Office of the District R&B (Roads and Buildings) Officer, 2nd Floor, Integrated District Offices Complex (IDOC)"
+"street": "2nd Floor, Integrated District Offices Complex (IDOC),"
 },
 "checked": "2026-12-18",
 "pdf": "https://cdn.s3waas.gov.in/s38f14e45fceea167a5a36dedd4bea2543/uploads/2026/12/17973123071735.pdf",
@@ -12338,7 +12323,7 @@
 "address": {
 "city": "Kolkata",
 "pin": "700050",
-"street": "56A, B.T.Road"
+"street": "56 A, B.T.Road"
 },
 "checked": "2026-12-18",
 "pdf": "https://www.rbu.ac.in/upload/4e48ef566b1c9e05b80ed4c40a0e186b.pdf",
@@ -12438,6 +12423,12 @@
 "v": 2
 },
 "rgnul-vice-chancellor-recruitment-2026-apply-online": {
+"address": {
+"city": "Patiala",
+"pin": "147006",
+"state": "Punjab",
+"street": "Sidhuwal, Bhadson Road"
+},
 "checked": "2026-12-18",
 "pdf": "https://www.rgnul.ac.in/PDF/4591199b-975f-4c8f-84c2-78b91c55b19f.pdf",
 "v": 2
@@ -14926,7 +14917,7 @@
 "city": "Salem",
 "pin": "636308",
 "state": "Tamilnadu",
-"street": "Sankari Main Road (NH-47), Ariyanoor,"
+"street": "Sankari Main Road (NH-47), Ariyanoor"
 },
 "checked": "2026-12-18",
 "pdf": "https://www.vmrfdu.edu.in/adminpanel/news/49cb27fec78a074442a1b055caaf7080.pdf",
