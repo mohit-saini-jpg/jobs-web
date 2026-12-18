@@ -176,3 +176,8 @@ Template:
 - dup_title: h1 alag par farq aakhri shabdon me, 70 par kat jata -> `seo_crawl.tail_titles()`.
 - thin_job: `seo_crawl.fix_thin()` noindex,follow marker ke saath (content badhe to hat jata hai).
 - jp_no_validthrough: data me pakki last date nahi (375 FJA jobs me se listing tables se sirf 3 match) -> validThrough nahi banate.
+
+## Supabase mail link localhost:3000 par jaata hai (ERR_CONNECTION_REFUSED) (2026-12-18)
+- Jad: Supabase Auth -> URL Configuration me Site URL default `http://localhost:3000` tha; site par reset page bhi nahi tha.
+- Fix: Site URL `https://www.topsarkarijobs.com`, Redirect URLs `https://www.topsarkarijobs.com/**`; page `/vle/reset-password/` (`vle/vle-reset.js`).
+- Guard: reset/confirm ke liye code me hamesha `redirectTo: location.origin + '/vle/...'`; naya path ho to allow-list me hona chahiye.

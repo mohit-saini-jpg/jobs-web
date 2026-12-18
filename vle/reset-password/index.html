@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Naya Password | VLE / Admin | Top Sarkari Jobs</title>
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="referrer" content="no-referrer"/>
+<link rel="icon" href="/image.ico"/>
+<link rel="preload" href="/fonts/fa/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link rel="stylesheet" href="/fonts/fa/all.min.css"/></noscript>
+<link rel="stylesheet" href="/vle/vle.css"/>
+</head>
+<body>
+<!-- Password reset: Supabase recovery email link lands here
+     (redirectTo = /vle/reset-password/, Auth -> URL Configuration me allowed).
+     supabase-js URL ke #access_token se session bana leta hai; phir updateUser. -->
+<div class="vle-center">
+  <div class="vle-auth-card">
+    <div class="vle-auth-head">
+      <span class="badge">PASSWORD RESET</span>
+      <h1>Naya Password</h1>
+      <p id="rpInfo">Link check ho raha hai…</p>
+    </div>
+    <form id="rpForm" style="display:none" autocomplete="off">
+      <div class="vle-field">
+        <label for="rpPass">Naya password (kam se kam 8 akshar)</label>
+        <input type="password" id="rpPass" required minlength="8" autocomplete="new-password">
+      </div>
+      <div class="vle-field">
+        <label for="rpPass2">Dobara likho</label>
+        <input type="password" id="rpPass2" required minlength="8" autocomplete="new-password">
+      </div>
+      <button type="submit" class="vle-btn vle-btn-primary" id="rpBtn"><i class="fa-solid fa-key"></i> Password save karo</button>
+    </form>
+    <div class="vle-msg" id="rpMsg"></div>
+  </div>
+</div>
+<script src="/vle/vle-auth.js"></script>
+<script src="/vle/vle-reset.js"></script>
+</body>
+</html>

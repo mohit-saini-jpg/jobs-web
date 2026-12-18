@@ -13,7 +13,8 @@ Table detail: `DOCUMENTATION/DATABASE_DOCUMENTATION.md`.
 | `vle/vle-signup.js` | profile fields form (state/district/centre) | careful |
 | `vle/vle-dashboard.js` | post banana/badalna/mitana, image compress, upload | careful |
 | `vle/vle-district.js` | public district page par ek VLE ka profile + posts | careful |
-| `vle/vle-admin.js` | admin: pending VLE approve, form widget switch | careful |
+| `vle/vle-admin.js` | admin: pending VLE approve, form widget switch, homepage sections, "Password bhool gaye?" | careful |
+| `vle/vle-reset.js` + `vle/reset-password/index.html` | recovery mail link se naya password (`updateUser`), phir sab sessions logout | careful |
 | `supabase/vle_schema.sql` | VLE tables (`vle_profiles`, `vle_posts`, `admin_users`) | haath se Supabase me ek baar |
 | `supabase/vle_signup_approval_migration.sql` | signup approval | ek baar |
 | `supabase/vle_add_state_migration.sql` | state column | ek baar |
@@ -44,3 +45,9 @@ Owner `/vle/admin/` -> "Homepage Sections" card me naam + link jodta ya "hatao" 
 - Agle auto-update me `scripts/sync_daily_updates.py` item ko JSON me jodta hai -> `/jobs/<slug>/` page banta hai.
   Hidden item: `"hidden": true`; generate_all homepage card + `/section/...` list se skip karta hai, page URL zinda.
 - Admin banne ka SQL: `supabase/daily_updates_migration.sql` ke upar comment.
+
+## Password reset (2026-12-18)
+
+Supabase Auth -> URL Configuration: Site URL `https://www.topsarkarijobs.com`, Redirect URLs `https://www.topsarkarijobs.com/**`.
+Admin login par "Password bhool gaye?" -> `resetPasswordForEmail(redirectTo /vle/reset-password/)` -> mail link -> naya password.
+Dashboard ka "Send password recovery" bhi Site URL par aata hai; us link me `#access_token` hota hai, kisi ko mat bhejo.

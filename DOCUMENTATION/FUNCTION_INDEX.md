@@ -2698,7 +2698,7 @@ safe-to-modify: careful. tests: node --check.
 | `setStatus` | vle/vle-admin.js:191 | - | `(itemEl, approve) -> None` | ~9 lines (regex) | confirm, eq, from, getAttribute, loadPending, update / renderPending | - | - | careful | node --check |
 | `checkAdmin` | vle/vle-admin.js:200 | - | `(session) -> value` | ~5 lines (regex) | eq, from, maybeSingle, select / boot | - | - | careful | node --check |
 | `showApp` | vle/vle-admin.js:205 | - | `() -> None` | ~9 lines (regex) | loadDailyUpdates, loadJfwToggle, loadPending / boot | - | - | careful | node --check |
-| `boot` | vle/vle-admin.js:214 | - | `() -> None` | ~39 lines (regex) | addEventListener, boot, checkAdmin, ensureClient, getElementById, getSession +7 / - | changes DOM | - | careful | node --check |
+| `boot` | vle/vle-admin.js:214 | - | `() -> None` | ~54 lines (regex) | Gmail, addEventListener, boot, checkAdmin, ensureClient, getElementById +9 / - | changes DOM | - | careful | node --check |
 
 ## vle/vle-auth.js
 
