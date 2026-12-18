@@ -10039,8 +10039,67 @@ def _fja_offline_jobs(limit=None):
         if limit and len(_out) >= limit: break
     return _out
 
+# Upcoming Jobs (2026-12-18): sarkarinetwork ka upcoming scrape band hai.
+# Upcoming card + /section/upcoming-jobs/ ab SAARI jobs (FJA unified, SR Latest,
+# purane upcoming records) se bante hain: sirf wo jinki record ki apni date/text
+# kehti hai ki apply abhi shuru nahi hua (upcoming_filter.classify). Apply start
+# aa gaya to job upcoming se bahar; purane upcoming record /section/latest-jobs/
+# me chale jaate hain. Adhura record bhi dikhta hai (jo date/post hai wahi).
+import upcoming_filter as _upf
+_UPC_POOL = None
+def _upcoming_pool():
+    """(upcoming, started_old): dono SARK-shaped list, sirf disk par bane pages."""
+    global _UPC_POOL
+    if _UPC_POOL is not None: return _UPC_POOL
+    _up, _started, _seen_s, _seen_t = [], [], set(), set()
+    def _shape(job, title, slug):
+        _bd = job.get('basic_details') or {}
+        return {
+            'category': 'UPCOMING_JOBS', 'title': title, 'slug': slug,
+            'organization': safe(_bd.get('organization_name', '') or job.get('organization', '') or job.get('department', '')),
+            'total_post': safe(_bd.get('total_vacancies', '') or job.get('total_post', '') or job.get('total_vacancy', '')),
+            'apply_mode': safe(_bd.get('application_mode', '') or job.get('apply_mode', '') or job.get('application_mode', '')),
+            'important_dates': {k: v for k, v in (('application_start', safe(_upf.start_value(job))),
+                                                  ('last_date', safe(_upf.last_value(job)))) if v},
+            'important_links': dict(job.get('important_links') or {}) if isinstance(job.get('important_links'), dict) else {},
+            'useful_links': {}, 'status': '', '_sort': _upf.sort_key(job),
+        }
+    def _take(job, title, old_upcoming=False):
+        title = safe(title)
+        if not title: return
+        _sl = get_canonical_slug(job)
+        _tk = re.sub(r'[^a-z0-9]+', ' ', title.lower()).strip()
+        if not _sl or _sl in _seen_s or _tk in _seen_t: return
+        if not _page_exists_on_disk(_sl): return
+        _c = _upf.classify(job)
+        if _c == 'upcoming':
+            _up.append(_shape(job, title, _sl))
+        elif _c == 'open' and old_upcoming:
+            _s = _shape(job, title, _sl); _s['category'] = 'SR_Latest_Jobs'
+            _started.append(_s)
+        else:
+            return
+        _seen_s.add(_sl); _seen_t.add(_tk)
+    for _j in _read_jobs_file(str(ROOT/'data'/'upcoming-jobs.json')) + [j for j in SARK if j.get('category') == 'UPCOMING_JOBS']:
+        _take(_j, _j.get('title', '') or _j.get('name', ''), old_upcoming=True)
+    for _j in SARK:
+        if _j.get('category') in ('SR_Latest_Jobs', 'LATEST_JOBS NEW'):
+            _take(_j, _j.get('title', ''))
+    for _j in ((CJ.get('freejobalert_unified') or {}).get('deduped_jobs') or []):
+        _take(_j, (_j.get('basic_details') or {}).get('job_title', ''))
+    _up.sort(key=lambda x: x['_sort'])
+    _UPC_POOL = (_up, _started)
+    print(f"  [UPCOMING] {len(_up)} upcoming (date/text se), {len(_started)} purane upcoming ab open")
+    return _UPC_POOL
+
 for cat_key, url_slug in SARK_CAT_MAP.items():
     sark_jobs = [j for j in SARK if j.get('category') == cat_key]
+    if cat_key == 'UPCOMING_JOBS':
+        sark_jobs = list(_upcoming_pool()[0])
+    elif url_slug == 'latest-jobs' and sark_jobs:
+        _lt = {re.sub(r'[^a-z0-9]+', ' ', safe(j.get('title', '')).lower()).strip() for j in sark_jobs}
+        sark_jobs = sark_jobs + [s for s in _upcoming_pool()[1]
+                                 if re.sub(r'[^a-z0-9]+', ' ', s['title'].lower()).strip() not in _lt]
     if cat_key == 'OFFLINE_FORM':
         sark_jobs = [{   # FJA Offline jobs only (see note above), SARK-shaped
             'category': 'OFFLINE_FORM',
@@ -10058,7 +10117,7 @@ for cat_key, url_slug in SARK_CAT_MAP.items():
     # SARK mein ye categories empty hain (SR block). Data 2 sources se lo:
     # 1. merged_sarkari_data.json (already scraped on PC)
     # 2. freejobalert_unified (offline title wale jobs)
-    if not sark_jobs and cat_key in ('OFFLINE_FORM','LATEST_JOBS NEW','UPCOMING_JOBS','ADMISSIONS'):
+    if not sark_jobs and cat_key in ('OFFLINE_FORM','LATEST_JOBS NEW','ADMISSIONS'):   # UPCOMING: sirf filter (upar)
         # Source 1: merged_sarkari_data
         _msd_path = str(ROOT.parent/'scraper'/'merged_sarkari_data.json')
         if not os.path.exists(_msd_path):
@@ -10098,7 +10157,7 @@ for cat_key, url_slug in SARK_CAT_MAP.items():
                     'status': '',
                 })
 
-    if not sark_jobs: continue
+    if not sark_jobs and cat_key != 'UPCOMING_JOBS': continue   # upcoming khaali ho to bhi purani list na rahe
     norm = []
     for j in sark_jobs:
         if not j.get('title'): continue
@@ -10356,8 +10415,13 @@ SARK_CAT_MAP = {
 sec_count2 = 0
 # Sarkari sections
 for cat_key, url_slug in SARK_CAT_MAP.items():
+    if cat_key == 'UPCOMING_JOBS': continue   # upar date filter (_upcoming_pool) se ban chuka
     jobs_in_cat = [j for j in SARK if j.get('category') == cat_key]
     if not jobs_in_cat: continue
+    if cat_key == 'SR_Latest_Jobs':   # purane upcoming jinki apply shuru ho gayi
+        _lt2 = {re.sub(r'[^a-z0-9]+', ' ', safe(j.get('title', '')).lower()).strip() for j in jobs_in_cat}
+        jobs_in_cat = jobs_in_cat + [x for x in _upcoming_pool()[1]
+                                     if re.sub(r'[^a-z0-9]+', ' ', x['title'].lower()).strip() not in _lt2]
     lbl = SECTION_META.get('important_links',('Important Links','',''))[0]
     lbl = {'SR_Latest_Jobs':'Latest Jobs','SR_Result':'Results','SR_Admit_Card':'Admit Cards',
            'SR_Admission':'Admissions','SR_Answer_Key':'Answer Keys','OFFLINE_FORM':'Offline Forms',
@@ -10759,30 +10823,12 @@ def _read_jobs_file(_path):
     except Exception: pass
     return []
 
-# UPCOMING_JOBS
-_up_items = []
-for _sj in _read_jobs_file(_up_path):
-    _st = safe(_sj.get('title','') or _sj.get('name',''))
-    if not _st: continue
-    _sl = get_canonical_slug(_sj)
-    _ld = safe(_sj.get('last_date','') or
-               (_sj.get('important_dates') or {}).get('last_date_apply_online','') or
-               (_sj.get('important_dates') or {}).get('last_date_to_apply','') or
-               (_sj.get('important_dates') or {}).get('last_date',''))
-    _up_items.append(_si_item(_sl, _st, _sj, 'upcoming', _ld))
-# Fallback: SARK from current JSON
-if not _up_items:
-    for _sj in SARK:
-        if _sj.get('category') != 'UPCOMING_JOBS': continue
-        _st = safe(_sj.get('title',''))
-        if not _st: continue
-        _sl = get_canonical_slug(_sj)
-        _imp = _sj.get('important_dates') or {}
-        _ld = safe(_imp.get('last_date_apply_online','') or _imp.get('last_date_to_apply','') or _imp.get('last_date',''))
-        _up_items.append(_si_item(_sl, _st, _sj, 'upcoming', _ld))
-if _up_items:
-    sections_index['UPCOMING_JOBS'] = _up_items[:10]
-    print(f"  [UPCOMING_JOBS] {len(_up_items[:10])} items loaded")
+# UPCOMING_JOBS (2026-12-18): saari jobs se date-filter (_upcoming_pool, upar).
+# Khaali ho to bhi purani (SN scrape wali) list nahi rehti.
+_up_items = [_si_item(_u['slug'], _u['title'], _u, 'upcoming', _u['important_dates'].get('last_date', ''))
+             for _u in _upcoming_pool()[0]]
+sections_index['UPCOMING_JOBS'] = _up_items[:10]
+print(f"  [UPCOMING_JOBS] {len(_up_items[:10])} items loaded (date filter)")
 
 # ADMISSIONS
 _adm_items = []

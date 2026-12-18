@@ -34,9 +34,10 @@ Entry: `sarkari_main()`. Teen parser, har ek ka apna prefix:
 | Kya | Detail |
 |---|---|
 | Config | `SN_UPCOMING_URL`, `SN_ADMISSION_URL` (`SN_STATE_JOB_URL`, `SN_CENTRAL_JOB_URL` retired), `SN_FIELD_MAP`, `SN_LINK_LABEL_MAP`, `SN_NEW_BLOCK_DOMAINS` |
-| Listing | `sn_scrape_listing(page_url, category, limit, existing_items)`: limit 50, incremental |
+| Listing | `sn_scrape_listing(page_url, category, limit, existing_items)`: limit 50, incremental. Ab sirf Admissions ke liye chalta hai |
 | Detail | `sn_new_scrape_detail()` (chalu); `sn_scrape_job()` purana, ab kahin se call nahi hota; table: `sn_parse_vacancy_table()` |
-| Output category | `UPCOMING_JOBS`, `ADMISSIONS` |
+| Output category | `ADMISSIONS` (fetch); `UPCOMING_JOBS` sirf carry forward |
+| Upcoming (2026-12-18) | `SN_UPCOMING_URL` scrape band. Pichhli `merged_sarkari_data.json` ke `UPCOMING_JOBS` items bina fetch aage jaate hain, taaki bane pages/URL zinda rahein. Upcoming section `generate_all.py` + `upcoming_filter.py` banata hai |
 
 ## Output order
 

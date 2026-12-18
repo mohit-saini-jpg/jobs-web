@@ -78,3 +78,12 @@ sirf jinka page maujood ho. stdout/stderr UTF-8 (Windows cp1252 crash fix).
 `/category/<slug>/` (55) + `/category/` hub: `CATEGORIES` (slug, naam, regex, SEO text), `classify()` (title/org/post se), `build_category_pages()` (generate_all.py bulata hai; khaali category par bhi guide text, job aate hi list bharti hai). `HOME_BAR` home category bar ki ginti. Hub links (`_hub_links_html`, `clean_pages.add_hub_links`) bhi `classify()` use karte hain.
 
 Walk-through (upar se neeche, header-wise): `DOCUMENTATION/GENERATE_ALL_WALKTHROUGH.md`.
+
+## Upcoming section (2026-12-18)
+
+- Homepage "Upcoming Jobs" card + `/section/upcoming-jobs/`: `_upcoming_pool()` (generate_all.py, SARK_CAT_MAP loop se pehle).
+- Source: purane upcoming records (`data/upcoming-jobs.json`, SARK `UPCOMING_JOBS`), SARK `SR_Latest_Jobs`, FJA `freejobalert_unified`. Sirf disk par bane pages.
+- Niyam `upcoming_filter.classify()`: apply start date aaj ke baad, ya start field me "Coming Soon"/"To Be Announced" (date nahi), ya start field nahi aur last date/title "Coming Soon". Koi last date nikal gayi = bahar. Apply start aa gaya = bahar; purana upcoming record `/section/latest-jobs/` me jata hai.
+- Card par jo asli hai wahi: Start date/text, last date, posts. Kuch nahi gadha jata. Test: `scripts/test_upcoming_filter.py` (`python scripts/test_upcoming_filter.py --data`).
+- `auto-update-jobs.yml` (sections-index step) aur `update_sections_index.py` ye list overwrite nahi karte (`UPCOMING_JOBS`, `OFFLINE_FORM` generate_all ke rakhe jaate hain).
+

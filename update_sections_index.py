@@ -108,6 +108,9 @@ for j in sark_jobs:
     ld = (imp.get('last_date','') or imp.get('last_date_to_apply','')).strip()
     new_sark[cat].append({'slug': slug, 'name': title, 'date': ld})
 
+# UPCOMING_JOBS generate_all.py ka date filter banata hai (upcoming_filter.py):
+# purane scraped UPCOMING records se overwrite mat karo.
+new_sark.pop('UPCOMING_JOBS', None)
 for cat, items in new_sark.items():
     si[cat] = items
     fixed += 1
