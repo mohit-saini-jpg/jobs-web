@@ -75,6 +75,8 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-18: Password reset theek (Supabase Site URL localhost tha); `/vle/reset-password/` + admin "Password bhool gaye?". KNOWN_FIXES me entry.
+- 2026-12-18: Homepage 4 manual sections ab `/vle/admin/` "Homepage Sections" form se, bina rebuild live (Supabase `daily_updates`, `daily-updates-live.js`, pipeline `scripts/sync_daily_updates.py`). Doc: MODULES/vle-supabase.md. Migration Supabase me chal chuki (2026-12-18).
 - 2026-12-18: Upcoming duplicate fix: ek job jo SN/FJA/SR me alag title se aati thi (RRC ER 3304, KPTCL 1375, UKMSSB 30, HPRCA 232, JKSSB 178, SECR 46, CGSSB 215) ab ek card. `upcoming_filter.group_same_jobs()` + `posts_count()`; group me taaza source (SR/FJA) ki date purane SN record se upar. Test `scripts/test_upcoming_filter.py` (group 5 cases).
 - 2026-12-18: Homepage 4 manual sections ab `/vle/admin/` "Homepage Sections" form se, bina rebuild live (Supabase `daily_updates`, `daily-updates-live.js`, pipeline `scripts/sync_daily_updates.py`). Doc: MODULES/vle-supabase.md.
 - 2026-12-18: sarkarinetwork Upcoming scrape band (purane UPCOMING_JOBS carry forward, pages/URL zinda). Upcoming card + `/section/upcoming-jobs/` ab saari jobs se date filter (`upcoming_filter.py`, `_upcoming_pool()`): apply start future / "Coming Soon" wali; start aa gaya to bahar (purane upcoming -> latest-jobs). Adhura data bhi card par (jo hai). Workflow + `update_sections_index.py` ab UPCOMING_JOBS/OFFLINE_FORM overwrite nahi karte. Test `scripts/test_upcoming_filter.py`.
@@ -114,7 +116,6 @@ Poori list: `DOCUMENTATION/PENDING_TASKS.md`. Agli chat: `DOCUMENTATION/NEXT_CHA
 - claude-mem install ho gaya (2026-12-17, worker port 37737). 1-2 hafte baad `/cco audit` se token bachat naapo.
 - Mastodon (mstdn.social): account bana, staff approval pending. Secret `MASTODON_INSTANCE` daal diya (2026-12-17). Approval mail ke baad: profile setup, app token -> owner secret `MASTODON_TOKEN` daale, URL `data/social-profiles.json`.
 
-- Owner: Supabase SQL Editor me `supabase/daily_updates_migration.sql` ek baar chalao (tab tak homepage purane JSON se chalta hai). Admin na ho to usi file ke upar wala SQL.
 - Owner (optional): LinkedIn Company Page (abhi personal profile).
 
 ## 9. Known bugs (top)

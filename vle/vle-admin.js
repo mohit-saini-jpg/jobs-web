@@ -244,6 +244,21 @@
     location.href = '/vle/admin/';
   });
 
+  // Recovery email -> /vle/reset-password/ (must be in Supabase Auth -> URL
+  // Configuration -> Redirect URLs). Same message whether or not the email
+  // exists, so this can't be used to probe accounts.
+  $('vleAdminForgot').addEventListener('click', async function (e) {
+    e.preventDefault();
+    var email = $('vleAdminEmail').value.trim();
+    var msg = $('vleAdminLoginMsg');
+    if (!email) { showMsg(msg, 'Pehle upar email likho.', false); return; }
+    var c = await window.TsjVleAuth.ensureClient();
+    if (!c) { showMsg(msg, 'Auth service unavailable.', false); return; }
+    var res = await c.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/vle/reset-password/' });
+    if (res.error) { showMsg(msg, res.error.message, false); return; }
+    showMsg(msg, 'Agar ye email registered hai to reset link bhej diya. Gmail (Spam bhi) dekho.', true);
+  });
+
   $('jfwToggle').addEventListener('change', onJfwToggleChange);
   $('duForm').addEventListener('submit', onDuSubmit);
   $('duSection').addEventListener('change', function () { if (duJson) renderDailyUpdates(); });
