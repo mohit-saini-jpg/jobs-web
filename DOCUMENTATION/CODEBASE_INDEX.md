@@ -16,7 +16,7 @@ Function ki line: [FUNCTION_INDEX.md](FUNCTION_INDEX.md). Purana file-by-file na
 | `middleware.js`, `vercel.json`, `vercel-ignore.js`, `api/` | [vercel-server](MODULES/vercel-server.md) |
 | root browser JS (`script.js`, `tsj-*.js`, `sw.js`, ...) | [frontend-js](MODULES/frontend-js.md) |
 | `tools/`, `tools-*.js` | [tools](MODULES/tools.md) |
-| `vle/`, `supabase/` | [vle-supabase](MODULES/vle-supabase.md) |
+| `vle/`, `supabase/`, `daily-updates-live.js`, `scripts/sync_daily_updates.py` | [vle-supabase](MODULES/vle-supabase.md) |
 | `social_autopost.py`, `run_social_autopost.py`, `tsj-push.js`, `scripts/sync_social_profiles.py` (+ `data/social-profiles.json`), `scripts/make_social_banners.py` (`brand/`) | [social-notifications](MODULES/social-notifications.md) |
 | purane generators, copies, one-time scripts | [legacy-unused](MODULES/legacy-unused.md) |
 | `scripts/gen_function_index.py`, `scripts/validate_docs.py`, `scripts/check_docs_sync.py` | [docs-tooling](MODULES/docs-tooling.md) |
