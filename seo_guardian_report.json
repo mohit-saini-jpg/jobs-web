@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-12-18T10:57:11.362014+00:00",
+  "timestamp": "2026-12-18T13:49:15.426458+00:00",
   "mode": "changed-only",
   "dry_run": false,
-  "files_scanned": 21462,
+  "files_scanned": 21466,
   "issues_found_by_check": {
     "job_facts": 9157,
     "seo_policy": 20040,
     "jobposting_schema": 269,
-    "slug_validate": 22,
-    "sitemap_sync": 143
+    "slug_validate": 23,
+    "sitemap_sync": 144
   },
-  "issues_auto_fixed": 29002,
+  "issues_auto_fixed": 29005,
   "unfixable": [
     {
       "file": "jobs/1-2026-5/index.html",
@@ -239,12 +239,6 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Jammu & Kashmir/180001 [L3]) — manual review"
-    },
-    {
-      "file": "jobs/aiims-nagpur-nuclear-medicine-recruitment-2026-apply-online-for-6-technologist-t/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Nagpur/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/aiish-recruitment-2026-apply-offline-for-2-stores-and-purchase-officer-assistant/index.html",
@@ -1333,12 +1327,6 @@
       "reason": "region differs on weak/bad signal (IIT Guwahati/ -> Assam/781001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/iit-ism-dhanbad-institute-post-doctoral-fellowship-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Dhanbad/ -> Jharkhand/834001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/iit-jam-exam-day-instructions-2026-reporting-time-entry-rules/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -1973,12 +1961,6 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Panchkula/ -> Haryana/122001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/niot-consultant-recruitment-2026-apply-offline/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Chennai/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/nit-jamshedpur-project-intern-recruitment-2026-apply-online/index.html",
@@ -2932,6 +2914,12 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
+      "reason": "validate [WARN]  3 link(s) go through a 301, point them at the final URL, e.g. header.html: /section/important-csc-pdf/"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
       "reason": "validate [WARN]  seo crawl report missing ([Errno 2] No such file or directory: 'reports/seo_crawl.json'); run: python scripts/seo_crawl.py --fix --report"
     },
     {
@@ -3173,12 +3161,6 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/bitsat-2026-iteration-3-result-overview/"
-    },
-    {
-      "file": "jobs/bobcaps-business-development-manager-recruitment-2026-apply-online-latest-jobs/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/bobcaps-business-development-manager-recruitment-2026-apply-online-latest-jobs/"
     },
     {
       "file": "jobs/calcutta-university-b-com-sem-1-result-2026-key-highlights/index.html",
@@ -3757,6 +3739,18 @@
       "reason": "page on disk not in any sitemap: /section/btech-be-jobs/"
     },
     {
+      "file": "section/important-csc-link/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /section/important-csc-link/"
+    },
+    {
+      "file": "section/important-csc-pdf/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /section/important-csc-pdf/"
+    },
+    {
       "file": "section/medical-hospital-jobs/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -3791,7 +3785,7 @@
   "seo_clean": true,
   "notes": [
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
-    "build_sitemaps:   sitemap-pages.xml               210 urls [ok]"
+    "build_sitemaps:   sitemap-pages.xml               104 urls [ok]"
   ],
-  "duration_sec": 626.2
+  "duration_sec": 620.9
 }

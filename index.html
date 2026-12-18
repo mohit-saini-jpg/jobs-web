@@ -101,7 +101,7 @@ body{font-family:'Noto Sans','Noto Sans Devanagari',-apple-system,BlinkMacSystem
   <!-- dailyupdates.json is fetched with an hourly cache-bust in the cards script,
        so a static preload would just cache a stale copy — intentionally removed. -->
   <!-- PERF: sections-index.json — 16KB lightweight index for instant card rendering (instead of 18MB Complete_Jobs_Full_Data.json) -->
-  <link rel="preload" href="sections-index.json?v=202612181046" as="fetch" crossorigin="anonymous"/>
+  <link rel="preload" href="sections-index.json?v=202612181338" as="fetch" crossorigin="anonymous"/>
   <!-- PERF: Complete_Jobs_Full_Data.json fetched once — powers all SR cards + ticker -->
   <script>
   // Complete_Jobs_Full_Data.json is the single source of truth
@@ -126,7 +126,7 @@ body{font-family:'Noto Sans','Noto Sans Devanagari',-apple-system,BlinkMacSystem
     else { setTimeout(loadNow, 3500); }
   });
   // PERF: sections-index.json — fetch starts immediately at page load (16KB vs 18MB)
-  window.__sectionsIndexPromise = fetch('sections-index.json?v=202612181046')
+  window.__sectionsIndexPromise = fetch('sections-index.json?v=202612181338')
     .then(function(r){ return r.ok ? r.json() : null; })
     .catch(function(){ return null; });
   // PERF: dailyupdates.json — single shared fetch. The section-cards script and the
@@ -290,7 +290,7 @@ body{font-family:'Noto Sans','Noto Sans Devanagari',-apple-system,BlinkMacSystem
   </script>
   <noscript><link rel="stylesheet" href="/fonts/fa/all.min.css?v=20260705fix"></noscript>
 
-  <link rel="preload" href="/homepage.css?v=20261218160033" as="style"/><link rel="stylesheet" href="/homepage.css?v=20261218160033"/>
+  <link rel="preload" href="/homepage.css?v=20261218185253" as="style"/><link rel="stylesheet" href="/homepage.css?v=20261218185253"/>
 
 
   <!-- ══ PWA INSTALL SYSTEM v4.0 ══════════════════════════════════ -->
@@ -325,7 +325,7 @@ body{font-family:'Noto Sans','Noto Sans Devanagari',-apple-system,BlinkMacSystem
   <link rel="apple-touch-startup-image" media="(device-width:768px)and(device-height:1024px)and(-webkit-device-pixel-ratio:2)" href="/splash/splash-1536x2048.png"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/image.png"/>
   <link rel="icon" type="image/png" sizes="192x192" href="/image.png"/>
-  <script src="/tsj-menu.js?v=20261218160033" defer></script>
+  <script src="/tsj-menu.js?v=ec54dcc5" defer></script>
   <script src="/pwa-install.js?v=6.0" defer></script>
   <!-- ══ END PWA ════════════════════════════════════════════════════ -->
 
@@ -879,7 +879,7 @@ body{font-family:'Noto Sans','Noto Sans Devanagari',-apple-system,BlinkMacSystem
         if (cached && (Date.now() - cached.ts) < CACHE_TTL) return Promise.resolve(cached.data);
       } catch(e) {}
 
-      return (window.__sectionsIndexPromise || fetch('/sections-index.json?v=202612181046').then(function(r){return r.ok?r.json():null;}))
+      return (window.__sectionsIndexPromise || fetch('/sections-index.json?v=202612181338').then(function(r){return r.ok?r.json():null;}))
         .then(function(json) {
           try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: json })); } catch(e) {}
           return json;
@@ -1100,7 +1100,7 @@ body{font-family:'Noto Sans','Noto Sans Devanagari',-apple-system,BlinkMacSystem
           // Both reuse the shared preloaded promises (no duplicate network request).
           function fetchAndRender(){
             Promise.all([
-              window.__sectionsIndexPromise || gj('/sections-index.json?v=202612181046'),
+              window.__sectionsIndexPromise || gj('/sections-index.json?v=202612181338'),
               (window.__getDU ? window.__getDU() : gj('/dailyupdates.json?v='+Math.floor(Date.now()/3600000)))
             ]).then(function(r){
               var si=r[0],dl=r[1];
@@ -1144,9 +1144,9 @@ body{font-family:'Noto Sans','Noto Sans Devanagari',-apple-system,BlinkMacSystem
           <div class="tools-grid">
             <a href="/tools/" class="tool-btn"><i class="fa-solid fa-image" style="color:var(--blue);"></i><span>Image Tool</span><small style="font-size:.6rem;color:var(--muted);">Compress, Convert</small></a>
             <a href="/tools/" class="tool-btn"><i class="fa-solid fa-file-pdf" style="color:var(--red);"></i><span>PDF Tools</span><small style="font-size:.6rem;color:var(--muted);">Merge, Split, Lock</small></a>
-            <a href="/section/important-csc-pdf/" class="tool-btn"><i class="fa-solid fa-id-badge" style="color:var(--green);"></i><span>CSC Services</span><small style="font-size:.6rem;color:var(--muted);">VLE, CSC, Digi Pay</small></a>
+            <a href="/section/importantcsc-pdf/" class="tool-btn"><i class="fa-solid fa-id-badge" style="color:var(--green);"></i><span>CSC Services</span><small style="font-size:.6rem;color:var(--muted);">VLE, CSC, Digi Pay</small></a>
             <a href="/resume-maker/" class="tool-btn"><i class="fa-solid fa-file-lines" style="color:var(--purple);"></i><span>Resume Maker</span><small style="font-size:.6rem;color:var(--muted);">Create Resume</small></a>
-            <a href="/section/important-csc-pdf/" class="tool-btn"><i class="fa-solid fa-link" style="color:var(--accent);"></i><span>Important CSC Link</span><small style="font-size:.6rem;color:var(--muted);">Govt Services</small></a>
+            <a href="/section/importantcsc-pdf/" class="tool-btn"><i class="fa-solid fa-link" style="color:var(--accent);"></i><span>Important CSC Link</span><small style="font-size:.6rem;color:var(--muted);">Govt Services</small></a>
             <a href="/helpdesk/" class="tool-btn"><i class="fa-solid fa-headset" style="color:var(--teal);"></i><span>Helpdesk</span><small style="font-size:.6rem;color:var(--muted);">Support & Help</small></a>
           </div>
         </div>
@@ -1376,7 +1376,7 @@ body{font-family:'Noto Sans','Noto Sans Devanagari',-apple-system,BlinkMacSystem
       <a href="/education/"><span class="menu-icon-pill" style="background:#ede9fe;color:#6d28d9;"><i class="fa-solid fa-map-location-dot"></i></span>Education State Wise</a>
       <div class="offcanvas-section">Govt Schemes &amp; Services</div>
       <a href="/section/govt-scheme-yojna/"><span class="menu-icon-pill" style="background:#dcfce7;color:#15803d;"><i class="fa-solid fa-hand-holding-heart"></i></span>Govt Schemes / Yojna<span class="menu-badge menu-badge-green">Hot</span></a>
-      <a href="/section/important-csc-pdf/"><span class="menu-icon-pill" style="background:#fee2e2;color:#b91c1c;"><i class="fa-solid fa-file-pdf"></i></span>CSC Services &amp; PDFs</a>
+      <a href="/section/importantcsc-pdf/"><span class="menu-icon-pill" style="background:#fee2e2;color:#b91c1c;"><i class="fa-solid fa-file-pdf"></i></span>CSC Services &amp; PDFs</a>
       <a href="/section/importantcsc-link/"><span class="menu-icon-pill" style="background:#fee2e2;color:#b91c1c;"><i class="fa-solid fa-link"></i></span>Important CSC Link</a>
       <div class="offcanvas-section">Tools</div>
       <a href="/tools/"><span class="menu-icon-pill" style="background:#dbeafe;color:#1d4ed8;"><i class="fa-solid fa-screwdriver-wrench"></i></span>Free Tools<span class="menu-badge menu-badge-blue">Free</span></a>
@@ -1629,7 +1629,7 @@ body{font-family:'Noto Sans','Noto Sans Devanagari',-apple-system,BlinkMacSystem
     setTimeout(loadPush,10000);
   })();
 </script>
-<script src="/tsj-version.js?v=20261218160033" defer></script>
+<script src="/tsj-version.js?v=20261218185253" defer></script>
 
 <script>
 /* Auto lazy-load all images not already marked */
