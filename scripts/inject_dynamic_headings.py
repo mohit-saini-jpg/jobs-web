@@ -41,33 +41,52 @@ def migrate(html, path):
     return new_html, int(new_html != html)
 
 # ── Main ─────────────────────────────────────────────────────────────────────
-pages = sorted(glob.glob(str(ROOT / 'jobs' / '*' / 'index.html')))
-print(f"{'[DRY RUN] ' if not APPLY else ''}Scanning {len(pages)} job pages…")
-
-for fpath in pages:
-    stats['scanned'] += 1
+def work(fpath):
+    """One page. Returns (status, message). Runs in a worker process."""
     try:
         original = open(fpath, encoding='utf-8', errors='replace').read()
     except Exception as ex:
-        print(f'  ERROR reading {fpath}: {ex}'); stats['errors'] += 1; continue
+        return 'error', f'  ERROR reading {fpath}: {ex}'
     try:
         new_html, n = migrate(original, fpath)
     except Exception as ex:
-        print(f'  ERROR cleaning {fpath}: {ex}'); stats['errors'] += 1; continue
+        return 'error', f'  ERROR cleaning {fpath}: {ex}'
     if n == 0:
-        stats['already'] += 1
-        continue
-    stats['migrated'] += 1
+        return 'already', ''
+    msg = ''
     if VERBOSE or not APPLY:
         slug = fpath.split(os.sep)[-2]
-        print(f"  {'WOULD FIX' if not APPLY else 'FIXED'} [{slug[:55]}]")
+        msg = f"  {'WOULD FIX' if not APPLY else 'FIXED'} [{slug[:55]}]"
     if APPLY:
         try:
             tmp = Path(fpath).with_suffix('.tmp')
             tmp.write_text(new_html, encoding='utf-8')
             tmp.replace(fpath)
         except Exception as ex:
-            print(f'  ERROR writing {fpath}: {ex}'); stats['errors'] += 1
+            return 'error', f'  ERROR writing {fpath}: {ex}'
+    return 'migrated', msg
+
+
+pages = sorted(glob.glob(str(ROOT / 'jobs' / '*' / 'index.html')))
+print(f"{'[DRY RUN] ' if not APPLY else ''}Scanning {len(pages)} job pages…")
+stats['scanned'] = len(pages)
+
+# Pages are independent: use all CPU cores (this step took 24 min on one core in CI).
+workers = int(os.environ.get('HEADINGS_WORKERS', '0')) or (os.cpu_count() or 1)
+if workers > 1 and len(pages) > 200 and hasattr(os, 'fork'):
+    import multiprocessing as mp
+    with mp.get_context('fork').Pool(workers) as pool:
+        results = pool.imap_unordered(work, pages, chunksize=64)
+        for status, msg in results:
+            stats[status] += 1
+            if msg:
+                print(msg)
+else:
+    for fpath in pages:
+        status, msg = work(fpath)
+        stats[status] += 1
+        if msg:
+            print(msg)
 
 print()
 print('=' * 60)

@@ -9795,6 +9795,7 @@ for _sec in EDU_SEC:
         _es = get_canonical_slug(_ej)
         if not _es or _es in _edu_seen_slugs or not _page_exists_on_disk(_es): continue
         _edu_seen_slugs.add(_es)
+        _ej['_rank'] = len(_edu_seen_slugs)   # FJA education page ka asli position (source order)
         _EDU_CAT_ITEMS.setdefault(_edf.classify(_nm), []).append(_ej)
 print(f"  [EDU CATEGORY] {sum(len(v) for v in _EDU_CAT_ITEMS.values())} items -> "
       + ', '.join(f"{k}:{len(v)}" for k, v in sorted(_EDU_CAT_ITEMS.items())))
@@ -9803,8 +9804,10 @@ def _admission_pool():
     """SARK-shaped ADMISSIONS list: education items jinki category admission/counselling/
     registration/application-form hai (education_filter.ADMISSION_SLUGS)."""
     out = []
-    for _c in _edf.ADMISSION_SLUGS:
-        for _ej in _EDU_CAT_ITEMS.get(_c, []):
+    # Source (FJA education) order: category se group nahi, asli _rank se (2026-12-19).
+    _adm = [_ej for _c in _edf.ADMISSION_SLUGS for _ej in _EDU_CAT_ITEMS.get(_c, [])]
+    for _ej in sorted(_adm, key=lambda e: e.get('_rank', 0)):
+        if True:
             _bd = _ej['basic_details']
             out.append({'category': 'ADMISSIONS', 'title': _bd['job_title'], 'slug': get_canonical_slug(_ej),
                         'organization': _bd['organization_name'], 'total_post': '', 'apply_mode': '',

@@ -68,3 +68,5 @@ Roz: `clean_pages.py` -> `build_sitemaps.py` -> `seo_crawl.py --fix --report` ->
 - `tail_titles()`: duplicate title jinke h1 sirf aakhir me alag ("... Pre Exam Date"/"... Postponed"): shared hissa chhota, ant rakha.
 - `fix_thin()`: thin job page (< 250 shabd) par `noindex,follow` + `<!--TSJ_THIN-->`; page bada ho to marker meta wapas hat jata hai.
 - `jp_no_validthrough`: jin pages par notice me pakki last date nahi ("within 30 days") unpar validThrough nahi banta (nakli data nahi); warning info hai.
+
+- 2026-12-19: `seo_guardian.py` per-file loop ab `_check_one()` + fork Pool (env `GUARDIAN_WORKERS`, 1 = single core); global checks pehle jaise ek process me.

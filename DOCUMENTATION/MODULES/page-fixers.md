@@ -60,3 +60,5 @@ paida hota hai.
 `clean_pages.py`: `OLD_CLOSED_NOINDEX_DAYS = 0` (expired job turant noindex,follow; date badhe to wapas index).
 `clean_pages.add_hub_links()`: purane job pages (jo generator dobara nahi banata) par bhi category/state hub links (h1 se), `</body>` se pehle.
 `fit_title()` ab chhote title ka bhi latakta ant hatata hai (`_trim_dangling`: "... Declared on", "... 2026,"); `fix_title()` toote akshar (U+FFFD) ya latakte ant wale title ko h1 se banata hai, detail-h1 na ho tab bhi (2026-12-17).
+
+- 2026-12-19: `clean_pages.py` + `inject_dynamic_headings.py` multi-core (fork Pool; env `CLEAN_WORKERS`/`HEADINGS_WORKERS`, 1 = single core). Per-page kaam alag hai, isliye safe.

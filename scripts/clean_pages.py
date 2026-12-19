@@ -425,19 +425,35 @@ def clean(page, folder, link):
 LINK_PAGES = ("sitemap.html", "latest-jobs-section.html")
 
 
+_LINK = None
+
+
+def _work(path):
+    """One page: read, clean, write if changed. Returns 1 when changed (runs in a worker)."""
+    folder = path.replace("\\", "/").split("/")[0]
+    with open(path, encoding="utf-8", errors="surrogateescape", newline="") as f:
+        page = f.read()
+    new = clean(page, folder, _LINK)
+    if new != page:
+        with open(path, "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
+            f.write(new)
+        return 1
+    return 0
+
+
 def main():
+    global _LINK
     paths = sys.argv[1:] or [p for f in FOLDERS for p in glob.glob(f + "/**/*.html", recursive=True)]
-    link = design_link()
-    changed = 0
-    for path in paths:
-        folder = path.replace("\\", "/").split("/")[0]
-        with open(path, encoding="utf-8", errors="surrogateescape", newline="") as f:
-            page = f.read()
-        new = clean(page, folder, link)
-        if new != page:
-            with open(path, "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
-                f.write(new)
-            changed += 1
+    _LINK = design_link()
+    # Pages are independent: spread them over all CPU cores (CI timed out at 60 min
+    # when this ran on one core). Workers are forked, so they inherit _LINK.
+    workers = int(os.environ.get("CLEAN_WORKERS", "0")) or (os.cpu_count() or 1)
+    if workers > 1 and len(paths) > 200 and hasattr(os, "fork"):
+        import multiprocessing as mp
+        with mp.get_context("fork").Pool(workers) as pool:
+            changed = sum(pool.imap_unordered(_work, paths, chunksize=64))
+    else:
+        changed = sum(_work(p) for p in paths)
     for path in () if sys.argv[1:] else LINK_PAGES:
         if not os.path.isfile(path):
             continue

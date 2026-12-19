@@ -75,6 +75,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-19: CI 60 min timeout fix: `clean_pages.py`, `inject_dynamic_headings.py`, `seo_guardian.py` ab multi-core Pool (KNOWN_FIXES). Admission ab FJA education ke asli source order me (`_rank` in generate_all `_EDU_CAT_ITEMS`, pehle category-wise group). Baaki sections ka order scraper JSON order se pehle se source jaisa (education scraper date-sort hata chuka, FJA recency = source, SR list order).
 - 2026-12-18: Admission ab sarkarinetwork se nahi. `scraper_sarkari.py` ka poora sn_* scraper hata diya (Upcoming + Admission dono band; purane UPCOMING_JOBS/ADMISSIONS items carry forward, bane pages zinda). Admission card + `/section/admissions/` ab FJA education data se title-keyword filter (`education_filter.py`: admission/counselling/registration/application form). `/education/` par category groups + naye pages `/education/category/<slug>/` (0 item wali page nahi banti). Purane `/education/<state>/` same. Test: `scripts/test_education_filter.py`.
 - 2026-12-18: dup_title 239 -> listing alias pages ka canonical main page par (generator `_listing_canonical`), `dedupe_canonical.py` placeholder + purana template. Baaki: NTPC 3 pages (h1 alag, title kat kar same). /category/study/ qualification cards theek (Prompt 7). Prompt 6 + 7 merge karke push (2026-12-18).
 - 2026-12-18: `/state/` + `/education/` landing ab card grid (2/3/4 column), bada naam, "55 jobs"/"50 updates", "Dekho ->"; education me All India alag group. `build_listing_page(hub_grid=True)`. Doc: MODULES/generator.md.

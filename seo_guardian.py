@@ -163,6 +163,37 @@ def heal_file(perfile_mods, by_id, path, html):
 
 
 # ── driver ───────────────────────────────────────────────────────────────────
+_G = None
+
+
+def _check_one(path):
+    """Check (and heal) one file. Returns (Counter, auto_fixed, unfixable list)."""
+    perfile_mods, by_id, dry_run = _G
+    found, fixed, unfix = Counter(), 0, []
+    try:
+        html = open(path, encoding="utf-8", errors="ignore").read()
+    except Exception as ex:
+        print(f"  [guardian] read failed {os.path.relpath(path, ROOT)}: {ex}")
+        return found, fixed, unfix
+    initial = detect_all(perfile_mods, path, html)
+    for i in initial:
+        found[i.check] += 1
+    if not initial:
+        return found, fixed, unfix
+    if dry_run:
+        unfix.extend(i for i in initial if not i.fixable)  # projected
+        return found, fixed, unfix
+    new_html, _ch = heal_file(perfile_mods, by_id, path, html)
+    try:
+        final_html = open(path, encoding="utf-8", errors="ignore").read()
+    except Exception:
+        final_html = new_html
+    remaining = detect_all(perfile_mods, path, final_html)
+    fixed += max(0, len(initial) - len(remaining))
+    unfix.extend(remaining)
+    return found, fixed, unfix
+
+
 def main():
     t0 = time.time()
     args = sys.argv[1:]
@@ -199,29 +230,21 @@ def main():
     auto_fixed = 0
     unfixable = []   # list[Issue]
 
-    # per-file
-    for path in files:
-        try:
-            html = open(path, encoding="utf-8", errors="ignore").read()
-        except Exception as ex:
-            print(f"  [guardian] read failed {os.path.relpath(path, ROOT)}: {ex}")
-            continue
-        initial = detect_all(perfile_mods, path, html)
-        for i in initial:
-            found[i.check] += 1
-        if not initial:
-            continue
-        if dry_run:
-            unfixable.extend(i for i in initial if not i.fixable)  # projected
-            continue
-        new_html, _ch = heal_file(perfile_mods, by_id, path, html)
-        try:
-            final_html = open(path, encoding="utf-8", errors="ignore").read()
-        except Exception:
-            final_html = new_html
-        remaining = detect_all(perfile_mods, path, final_html)
-        auto_fixed += max(0, len(initial) - len(remaining))
-        unfixable.extend(remaining)
+    # per-file: pages are independent, so spread them over all CPU cores
+    # (single core took 16 min in CI; whole pipeline hit the 60-min limit).
+    global _G
+    _G = (perfile_mods, by_id, dry_run)
+    workers = int(os.environ.get("GUARDIAN_WORKERS", "0")) or (os.cpu_count() or 1)
+    if workers > 1 and len(files) > 200 and hasattr(os, "fork"):
+        import multiprocessing as mp
+        with mp.get_context("fork").Pool(workers) as pool:
+            results = list(pool.imap_unordered(_check_one, files, chunksize=64))
+    else:
+        results = [_check_one(p) for p in files]
+    for r_found, r_fixed, r_unfix in results:
+        found.update(r_found)
+        auto_fixed += r_fixed
+        unfixable.extend(r_unfix)
 
     # global
     ctx = {"root": ROOT, "files": files, "dry_run": dry_run, "_notes": []}

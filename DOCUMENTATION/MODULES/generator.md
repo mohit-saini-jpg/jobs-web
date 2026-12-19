@@ -107,3 +107,5 @@ Walk-through (upar se neeche, header-wise): `DOCUMENTATION/GENERATE_ALL_WALKTHRO
   "All India Exams & Entrance" alag heading). Group sirf render me; `jobs` order aur ItemList schema same.
 - Card class `job-card hub-card`: `clean_pages.CARD_RE` (`class="job-card"` exact) ise nahi chhedta. Search box
   `.job-card` filter se kaam karta hai.
+
+- 2026-12-19: Admission pool (`_admission_pool`) FJA education ke asli order me: `_EDU_CAT_ITEMS` items par `_rank` (source position), pool `_rank` se sort. Education category/state pages section order = source order.

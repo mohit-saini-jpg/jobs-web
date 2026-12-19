@@ -181,3 +181,9 @@ Template:
 - Jad: Supabase Auth -> URL Configuration me Site URL default `http://localhost:3000` tha; site par reset page bhi nahi tha.
 - Fix: Site URL `https://www.topsarkarijobs.com`, Redirect URLs `https://www.topsarkarijobs.com/**`; page `/vle/reset-password/` (`vle/vle-reset.js`).
 - Guard: reset/confirm ke liye code me hamesha `redirectTo: location.origin + '/vle/...'`; naya path ho to allow-list me hona chahiye.
+
+## CI "Auto Update Jobs" 60 min par cancel (2026-12-19)
+- Symptom: runs 50432208595 / 50440495905 "operation was canceled" step "Clean pages and apply reading layout" par; job timeout 60 min. Pichli success 54 min thi (limit ke bahut paas).
+- Jad: 3 steps har baar saari ~21.7k pages ek CPU core par scan karte the: `inject_dynamic_headings.py` 17->24 min, `seo_guardian.py --changed-only` 14->16 min (generator sab pages likhta hai to "changed" = sab), `clean_pages.py` 12->15+ min. /education/category/ pages se site badi hui, 3 min aur badhe, limit paar.
+- Fix: teeno ab `multiprocessing` fork Pool (saare CPU core) use karte hain; har page alag hai. Env `CLEAN_WORKERS` / `HEADINGS_WORKERS` / `GUARDIAN_WORKERS=1` se purana single-core. Windows (no fork) par apne aap single-core.
+- Guard: naya step jo saari pages par chale to Pool use karo; step ka time CI log (`gh run view --job <id> --log`, `##[group]Run` timestamps) me dekho. 45 min se upar jaye to naya optimisation.
