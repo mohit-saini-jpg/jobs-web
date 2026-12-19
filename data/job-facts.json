@@ -1082,6 +1082,7 @@
 "address": {
 "city": "New Delhi",
 "pin": "110019",
+"state": "Delhi",
 "street": "Govindpuri, Kalkaji"
 },
 "checked": "2026-12-19",
@@ -1592,7 +1593,7 @@
 "city": "Silchar",
 "pin": "788011",
 "state": "Assam",
-"street": "Department of Linguistics, Assam University, Silchar"
+"street": "Department of Linguistics, Assam University"
 },
 "checked": "2026-12-19",
 "pdf": "https://www.aus.ac.in/wp-content/uploads/2026/12/Internship-Announcement_Jan-March-2027.pdf",
@@ -1898,12 +1899,14 @@
 "v": 2
 },
 "bis-recruitment-2026-apply-offline-for-41-intern-posts": {
+"address": {
+"city": "Pantnagar",
+"pin": "263145",
+"state": "Uttarakhand",
+"street": "Department of Mathematics, Statistics and Computer Science, CBSH, G. B. PANT University of Agriculture and Technology"
+},
 "checked": "2026-12-19",
 "pdf": "https://gbpuat.ac.in/BIS/BIS%20NOTICE%20for%20Internship%20Application%20for%20April-September%202027%20(18-12-2026)%20GBPUATBIS75.pdf",
-"salary": [
-25000,
-25000
-],
 "v": 2
 },
 "bits-pilani-hyderabad-research-associate-recruitment-2026-apply-online": {
@@ -2726,7 +2729,7 @@
 "civil-hospital-raigad-alibag-recruitment-2026-apply-offline-for-2-counsellor-ict": {
 "address": {
 "pin": "402201",
-"street": "Room no. 203, DAPCU Office, 2nd Floor New Administrative Buitding, Civit HospitaLAtibag Dist. Raigad"
+"street": "Room no. 203, DAPCU Office, 2nd Floor New Administrative Buitding"
 },
 "checked": "2026-12-19",
 "pdf": "https://cdn.s3waas.gov.in/s344c4c17332cace2124a1a836d9fc4b6f/uploads/2026/12/17975833233473.pdf",
@@ -4221,9 +4224,9 @@
 },
 "district-commissioner-kokrajhar-recruitment-2026-apply-offline-for-25-accountant": {
 "address": {
-"city": "KOKRAJHAR",
+"city": "Kokrajhar",
 "pin": "783370",
-"state": "ASSAM",
+"state": "Assam",
 "street": "GOVERMENT OF ASSAM OFFICE OF THE DISTRICT CHILD PROTECTION OFFICER DEPARTMENT OF WOMEN & CHILD DEVELOPMENT COURT PARA, W/NO – 10, (NEAR DC OFFICE)"
 },
 "checked": "2026-12-19",
@@ -5100,11 +5103,15 @@
 "address": {
 "city": "Mathura",
 "pin": "281001",
-"state": "Uttar Pradesh",
+"state": "U.P.",
 "street": "Uttar Pradesh Pandit Deen Dayal Upadhyaya Pashu Chikitisa Vigyan Vishwavidyalaya Evam Go Anusandhan Sansthan"
 },
 "checked": "2026-12-19",
 "pdf": "https://upvetuniv.edu.in/wp-content/uploads/2026/11/Ad-No.-05_2026-Date-30.11.2026.pdf",
+"salary": [
+144200,
+218200
+],
 "v": 2
 },
 "duvasu-mathura-assistant-professor-recruitment-2026-apply-offline-for-25-posts": {
@@ -5112,22 +5119,18 @@
 "city": "Mathura",
 "pin": "281001",
 "state": "Uttar Pradesh",
-"street": "Uttar Pradesh Pandit Deen Dayal Upadhyaya Pashu Chikitsa Vigyan Vishwavidyalaya Evam Go Anusandhan Sansthan,"
+"street": "Uttar Pradesh Pandit Deen Dayal Upadhyaya Pashu Chikitsa Vigyan Vishwavidhyalaya Evam Go Anusandhan Sansthan"
 },
 "checked": "2026-12-19",
 "pdf": "https://upvetuniv.edu.in/wp-content/uploads/2026/11/Ad-No.-07_2026-Date-30.11.2026.pdf",
-"salary": [
-57700,
-182400
-],
 "v": 2
 },
 "duvasu-mathura-recruitment-2026-apply-offline-for-22-professor-associate-profess": {
 "address": {
 "city": "Mathura",
 "pin": "281001",
-"state": "Uttar Pradesh",
-"street": "Uttar Pradesh Pandit Deen Dayal Upadhyaya Pashu Chikitsa Vigyan Vishwavidyalaya Evam Go Anusandhan Sansthan,"
+"state": "U.P.",
+"street": "Uttar Pradesh Pandit Deen Dayal Upadhyaya Pashu ChikitsaVigyan Vishwavidhyalaya Evam Go Anusandhan Sansthan"
 },
 "checked": "2026-12-19",
 "pdf": "https://upvetuniv.edu.in/wp-content/uploads/2026/11/Ad-No.-06_2026-Date-30.11.2026.pdf",
@@ -5633,12 +5636,14 @@
 "v": 2
 },
 "gims-scientist-c-recruitment-2026-walkin": {
+"address": {
+"city": "Greater Noida",
+"pin": "201310",
+"state": "U.P.",
+"street": "GOVERNMENT INSTITUTE OF MEDICAL SCIENCES (An Autonomous Institute under Govt. of UP)"
+},
 "checked": "2026-12-19",
 "pdf": "https://gims.ac.in/assets/pdf/Notices/GIMS_Scientist_C_Recruitment_2026.pdf",
-"salary": [
-67700,
-67700
-],
 "v": 2
 },
 "gipe-research-associate-recruitment-2026-apply-online": {
@@ -5881,6 +5886,11 @@
 "v": 2
 },
 "hju-recruitment-2026-apply-offline-for-14-guest-faculty-posts": {
+"address": {
+"city": "Ajmer",
+"pin": "303007",
+"street": "Village Dahmi Kalan"
+},
 "checked": "2026-12-19",
 "pdf": "https://hju.ac.in/announcements/communique/Notification%20of%20Vidya%20Sambal%202026-27.pdf",
 "v": 2
@@ -6168,6 +6178,12 @@
 "v": 2
 },
 "icar-iari-recruitment-2026-apply-online-for-4-young-professional-ii-young-profes": {
+"address": {
+"city": "New Delhi",
+"pin": "110012",
+"state": "Delhi",
+"street": "Division of Genetics, ICAR-Indian Agricultural Research Institute"
+},
 "checked": "2026-12-19",
 "pdf": "https://iari.res.in/files/jobs/Kumar_durgesh_18122026.pdf",
 "salary": [
@@ -6271,7 +6287,7 @@
 "address": {
 "city": "Hyderabad",
 "pin": "500030",
-"street": "ICAR– Indian Institute of Millets Research (Shree Anna)"
+"street": "ICAR – INDIAN INSTITUTE OF MILLETS RESEARCH Global Centre of Excellence on Millets (Shree Anna)"
 },
 "checked": "2026-12-19",
 "pdf": "https://millets.res.in/ad/Notification-CCF-NPP.pdf",
@@ -6570,6 +6586,7 @@
 "address": {
 "city": "NEW DELHI",
 "pin": "110016",
+"state": "Delhi",
 "street": "F-4, HAUZ KHAS ENCLAVE"
 },
 "checked": "2026-12-19",
@@ -7172,10 +7189,6 @@
 },
 "checked": "2026-12-19",
 "pdf": "https://www.iiml.ac.in/sites/default/files/upload/jobs/443873791Recruitment_Advertisement_ConProject_%20(Prof.%20Arunabha%20M).pdf",
-"salary": [
-40000,
-50000
-],
 "v": 2
 },
 "iim-lucknow-yoga-instructor-part-time-recruitment-2026-apply-online": {
@@ -7544,6 +7557,10 @@
 "iiser-kolkata-recruitment-2026-walkin-for-2-software-engineer-project-associate": {
 "checked": "2026-12-19",
 "pdf": "https://www.iiserkol.ac.in/web/assets/advertisements/1797608466_adv_pbhadury_se_pa_dec_18_2026.pdf",
+"salary": [
+85000,
+85000
+],
 "v": 2
 },
 "iiser-kolkata-research-associate-ii-centre-for-climate-and-environmental-studies": {
@@ -8156,6 +8173,10 @@
 },
 "checked": "2026-12-19",
 "pdf": "https://www.iiti.ac.in/uploads/career/2026/Dec/3fc69f6357b825194f013ccfa8acd54a.pdf",
+"salary": [
+25000,
+50000
+],
 "v": 2
 },
 "iit-indore-research-associate-daase-recruitment-2026-apply-online": {
@@ -12440,7 +12461,7 @@
 "address": {
 "city": "Coimbatore",
 "pin": "641018",
-"street": "District Social Welfare Officer, District Collectorate Campus, Old building, Ground floor,"
+"street": "District Social Welfare Officer, District Collectorate Campus, Old building, Ground floor"
 },
 "checked": "2026-12-19",
 "pdf": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17975855155041.pdf",
@@ -13162,6 +13183,9 @@
 "street": "Jhansi-Gwalior Road"
 },
 "checked": "2026-12-19",
+"lines": {
+"selection": "Only the candidates short listed by the screening committee will be called for interview by determining the ratio between the number of vacancies and number of candidates."
+},
 "pdf": "https://rlbcau.ac.in/wp-content/uploads/2026/11/Advt_09_26.pdf",
 "v": 2
 },
@@ -14035,9 +14059,9 @@
 },
 "svnit-assistant-manager-recruitment-2026-apply-online": {
 "address": {
-"city": "SURAT",
+"city": "Surat",
 "pin": "395007",
-"street": "SARDAR VALLABHBHAI NATIONAL INSTITUTE OF TECHNOLOGY,"
+"street": "SARDAR VALLABHBHAI NATIONAL INSTITUTE OF TECHNOLOGY"
 },
 "checked": "2026-12-19",
 "pdf": "https://www.svnit.ac.in/Data/jobs/2026/December/Advertisement_One%20Assistant%20Managers_CDC_Revised%20-%2018.12.2026.pdf",
@@ -14097,7 +14121,7 @@
 },
 "svnit-placement-executive-recruitment-2026-apply-online": {
 "address": {
-"city": "SURAT",
+"city": "Surat",
 "pin": "395007",
 "street": "SARDAR VALLABHBHAI NATIONAL INSTITUTE OF TECHNOLOGY"
 },
@@ -15400,11 +15424,6 @@
 "v": 2
 },
 "uoh-junior-research-fellow-chemistry-recruitment-2026-apply-online": {
-"address": {
-"city": "Hyderabad",
-"pin": "500046",
-"street": "School of Chemistry"
-},
 "checked": "2026-12-19",
 "pdf": "https://uohyd.ac.in/careers-uoh/files/postings/12053.pdf",
 "salary": [
@@ -15495,12 +15514,6 @@
 "v": 2
 },
 "uoh-recruitment-2026-apply-online-for-2-research-associate-project-associate-pos": {
-"address": {
-"city": "Hyderabad",
-"pin": "500046",
-"state": "India",
-"street": "School of Chemistry University of Hyderabad"
-},
 "checked": "2026-12-19",
 "pdf": "https://uohyd.ac.in/careers-uoh/files/postings/12052.pdf",
 "v": 2
