@@ -1,22 +1,58 @@
 {
-  "timestamp": "2026-12-19T06:57:58.914001+00:00",
+  "timestamp": "2026-12-19T07:24:41.163787+00:00",
   "mode": "changed-only",
   "dry_run": false,
   "files_scanned": 21674,
   "issues_found_by_check": {
-    "job_facts": 9277,
+    "job_facts": 9280,
     "seo_policy": 20228,
     "jobposting_schema": 274,
     "slug_validate": 23,
-    "sitemap_sync": 200
+    "sitemap_sync": 144
   },
-  "issues_auto_fixed": 29307,
+  "issues_auto_fixed": 29311,
   "unfixable": [
     {
       "file": "jobs/1-2026-5/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
+    },
+    {
+      "file": "jobs/acpc-gujarat-b-tech-mock-allotment-result-2026-to-be-released-on-june-17-at-guja/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/acpc-gujarat-btech-mock-allotment-result-2026-to-be-released-on-june-17-at-gujac/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/acpc-gujcet-merit-list-2026-out-download-home-state-and-all-india-ranks-at-gujac/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/aepc-manager-recruitment-2026-apply-offline/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Kolkata/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/aft-jaipur-recruitment-2026-apply-offline-for-14-stenographer-deo-and-more-posts/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Jaipur/ -> Rajasthan/302001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/aft-recruitment-2026-apply-offline-for-17-stenographer-deo-and-more-posts/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Chennai/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/1218-new-haryana-govt-jobs-2026-apply-online/index.html",
@@ -235,42 +271,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/acpc-gujarat-b-tech-mock-allotment-result-2026-to-be-released-on-june-17-at-guja/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/acpc-gujarat-btech-mock-allotment-result-2026-to-be-released-on-june-17-at-gujac/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/acpc-gujcet-merit-list-2026-out-download-home-state-and-all-india-ranks-at-gujac/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/aepc-manager-recruitment-2026-apply-offline/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Kolkata/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/aft-jaipur-recruitment-2026-apply-offline-for-14-stenographer-deo-and-more-posts/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Jaipur/ -> Rajasthan/302001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/aft-recruitment-2026-apply-offline-for-17-stenographer-deo-and-more-posts/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Chennai/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/aiims-jammu-non-faculty-recruitment-2026-29-technician-posts-apply-online-by-25/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -397,6 +397,18 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/army-station-canteen-kanpur-cantt-bharti-2026-apply-ofline/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/arya-college-jind-recruitment-2026-free-application-form-and-apply/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/army-canteen-dehradun-recruitment-2026-accountant-sales-person-clerk-store-helpe/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -422,18 +434,6 @@
     },
     {
       "file": "jobs/army-porter-bharti-assam-2026-direct-rally-for-600-posts/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/army-station-canteen-kanpur-cantt-bharti-2026-apply-ofline/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/arya-college-jind-recruitment-2026-free-application-form-and-apply/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -523,6 +523,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/br-college-of-education-recruitment-2026-apply-for-teaching-non-teaching-vacancy/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/bobcaps-business-development-manager-recruitment-2026-apply-online-latest-jobs/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -535,7 +541,13 @@
       "reason": "region differs on weak/bad signal (Mumbai (6 days a week)/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/br-college-of-education-recruitment-2026-apply-for-teaching-non-teaching-vacancy/index.html",
+      "file": "jobs/calicut-university-fyugp-second-allotment-2026-expected-date-fee-payment-how-to/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/calicut-university-trial-allotment-2026-edit-window-dates/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -554,18 +566,6 @@
     },
     {
       "file": "jobs/bssa-recruitment-2026-apply-online-for-17-doctor-yoga-instructor-and-more-posts/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/calicut-university-fyugp-second-allotment-2026-expected-date-fee-payment-how-to/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/calicut-university-trial-allotment-2026-edit-window-dates/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -721,18 +721,6 @@
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/coe-iks-iit-bhu-dkitar-heritage-chair-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Varanasi/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/coep-tech-research-associate-i-recruitment-2026-apply-offline/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Pune/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/collectorate-khagaria-pds-dealer-recruitment-2026-apply-offline-for-83-posts/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -749,6 +737,18 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Kochi/ -> Kerala/695001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/coe-iks-iit-bhu-dkitar-heritage-chair-recruitment-2026-apply-online/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Varanasi/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/coep-tech-research-associate-i-recruitment-2026-apply-offline/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Pune/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/cseet-june-2026-result-key-dates/index.html",
@@ -919,18 +919,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/esic-model-hospital-chandigarh-recruitment-2026-check-eligibility-how-to-apply/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/etawah-district-court-driver-recruitment-2026-apply-offline/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Etawah/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/family-id-dob-verification-update-2026-id/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -947,6 +935,18 @@
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
+    },
+    {
+      "file": "jobs/esic-model-hospital-chandigarh-recruitment-2026-check-eligibility-how-to-apply/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/etawah-district-court-driver-recruitment-2026-apply-offline/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Etawah/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/gail-executive-trainee-recruitment-2026-apply-online/index.html",
@@ -1075,48 +1075,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/haryana-electric-tractor-subsidy-scheme-2026-5/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/haryana-family-id-income-verification-update-2026-ppp/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/haryana-govt-hospital-recruitment-2026-1000-vacancies-can-be-filled-through-hkrn/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/haryana-group-d-promotion-portal-2026/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/haryana-health-department-dbc-vacancy-2026-790-posts-notification-che-c7f03d5f33/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/haryana-health-department-dbc-vacancy-2026-790-posts-notification-check-for-dist/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/haryana-hssc-group-c-recruitment-2026-apply-online-for-1238-warder-assistant-sup/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/haryana-lado-sakhi-yojana-2026-anm-1000/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -1166,6 +1124,48 @@
     },
     {
       "file": "jobs/haryana-roadways-group-d-vacancy-2026-chowkidar-helper-other-460-posts/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-electric-tractor-subsidy-scheme-2026-5/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-family-id-income-verification-update-2026-ppp/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-govt-hospital-recruitment-2026-1000-vacancies-can-be-filled-through-hkrn/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-group-d-promotion-portal-2026/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-health-department-dbc-vacancy-2026-790-posts-notification-che-c7f03d5f33/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-health-department-dbc-vacancy-2026-790-posts-notification-check-for-dist/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-hssc-group-c-recruitment-2026-apply-online-for-1238-warder-assistant-sup/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1237,18 +1237,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/hprca-recruitment-2026-all-updates/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/hpsc-recruitment-2026-45/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/hrce-district-trustee-committee-member-recruitment-2027-apply-offline/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -1262,6 +1250,18 @@
     },
     {
       "file": "jobs/hssc-exam-calendar-2026/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/hprca-recruitment-2026-all-updates/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/hpsc-recruitment-2026-45/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1633,6 +1633,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/karnataka-police-ksp-armed-police-constable-recruitment-2026-notification-out-ap/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/kanya-gurukul-mahavidyalaya-yamuna-nagar-recruitment-2026-apply-now/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -1646,12 +1652,6 @@
     },
     {
       "file": "jobs/karnataka-government-jobs-2026-latest-notifications-for-govt-jobs-in-karnataka/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/karnataka-police-ksp-armed-police-constable-recruitment-2026-notification-out-ap/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1681,6 +1681,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/krishi-yantra-subsidy-yojana-2026-50/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/korea-district-nhm-recruitment-2026-notification-out-100-vacancies-apply-offline/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -1705,12 +1711,6 @@
       "reason": "region differs on weak/bad signal (Belapur / Madgaon / Verna / Ratnagiri/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/krishi-yantra-subsidy-yojana-2026-50/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/kurukshetra-health-department-recruitment-2026-apply-offline/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -1724,6 +1724,12 @@
     },
     {
       "file": "jobs/kurukshetra-tubewell-operator-vacancy-2026-apply-offline-now/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/lnmu-pg-merit-list-2026-overview/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1862,12 +1868,6 @@
     },
     {
       "file": "jobs/latest-sikkim-government-jobs/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/lnmu-pg-merit-list-2026-overview/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2377,12 +2377,6 @@
       "reason": "region differs on weak/bad signal (Dist. Vizianagaram (A.P)/ -> Andhra Pradesh/520001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/samagra-shiksha-panchkula-recruitment-2026-check-eligibility-how-to-apply/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/sams-odisha-plus-3-second-selection-merit-list-2026-postponed-revised-schedule-a/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2390,6 +2384,12 @@
     },
     {
       "file": "jobs/saraswati-college-panipat-vacancy-2026-apply-for-clerk-lab-assistant-computer-op/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/samagra-shiksha-panchkula-recruitment-2026-check-eligibility-how-to-apply/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2437,16 +2437,16 @@
       "reason": "region differs on weak/bad signal (Kochi/ -> Kerala/695001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/sheikhpura-district-court-recruitment-2026-apply-offline-for-2-stenographer-peon/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Sheikhpura Judgeship/ -> Bihar/800001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/sirsa-health-department-volunteer-vacancy-2026-free-application-form-apply-now/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
+    },
+    {
+      "file": "jobs/sheikhpura-district-court-recruitment-2026-apply-offline-for-2-stenographer-peon/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Sheikhpura Judgeship/ -> Bihar/800001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/smp-kolkata-recruitment-2026-apply-offline-for-3-fire-safety-warden-fire-safety/index.html",
@@ -2635,6 +2635,12 @@
       "reason": "region differs on weak/bad signal (Prayagraj/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
     },
     {
+      "file": "jobs/up-gnm-entrance-exam-2026-upget-result-link-exam-date-eligibility-complete-guide/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/up-anganwadi-recruitment-2026-apply-online-for-263-anganwadi-worker-helper-pos/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2648,12 +2654,6 @@
     },
     {
       "file": "jobs/up-board-compartment-exam-2026-upmsp-class-10-12-exam-date-time-table-guidelines/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/up-gnm-entrance-exam-2026-upget-result-link-exam-date-eligibility-complete-guide/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2974,7 +2974,7 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [WARN]  3 page(s): job closed more than 90 days ago is still indexable, e.g. jobs/bsf-water-wing-group-b-group-c-constable-hc-si-group-b-c-various-post-recruitmen/index.html"
+      "reason": "validate [WARN]  1 page(s): year twice in title, e.g. jobs/railway-rrb-section-controller-cen-03-2026-recruitment-2026/index.html"
     },
     {
       "file": "",
@@ -3121,70 +3121,10 @@
       "reason": "page on disk not in any sitemap: /category/study/pgp/"
     },
     {
-      "file": "jobs/1304-new-haryana-govt-jobs-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/1304-new-haryana-govt-jobs-2026-apply-online/"
-    },
-    {
-      "file": "jobs/14-new-tripura-govt-jobs-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/14-new-tripura-govt-jobs-2026-apply-online/"
-    },
-    {
-      "file": "jobs/2771-new-uttarakhand-govt-jobs-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/2771-new-uttarakhand-govt-jobs-2026-apply-online/"
-    },
-    {
-      "file": "jobs/2800-new-uttarakhand-govt-jobs-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/2800-new-uttarakhand-govt-jobs-2026-apply-online/"
-    },
-    {
-      "file": "jobs/491-new-telangana-govt-jobs-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/491-new-telangana-govt-jobs-2026-apply-online/"
-    },
-    {
-      "file": "jobs/560-new-gujarat-govt-jobs-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/560-new-gujarat-govt-jobs-2026-apply-online/"
-    },
-    {
-      "file": "jobs/644-new-kerala-govt-jobs-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/644-new-kerala-govt-jobs-2026-apply-online/"
-    },
-    {
-      "file": "jobs/711-new-kerala-govt-jobs-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/711-new-kerala-govt-jobs-2026-apply-online/"
-    },
-    {
-      "file": "jobs/77-new-chandigarh-govt-jobs-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/77-new-chandigarh-govt-jobs-2026-apply-online/"
-    },
-    {
       "file": "jobs/acpc-gujarat-b-tech-mock-allotment-result-2026-to-be-released-on-june-17-at-guja/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/acpc-gujarat-b-tech-mock-allotment-result-2026-to-be-released-on-june-17-at-guja/"
-    },
-    {
-      "file": "jobs/afcat-012027-last-date-extended-apply-online-for-284-indian-air-force-officer/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/afcat-012027-last-date-extended-apply-online-for-284-indian-air-force-officer/"
     },
     {
       "file": "jobs/afms-bsc-nursing-admission-online-form/index.html",
@@ -3205,54 +3145,6 @@
       "reason": "page on disk not in any sitemap: /jobs/aiapget-notification-2026-overview/"
     },
     {
-      "file": "jobs/aiesl-recruitment-2026-apply-online-for-60-junior-aviation-technician-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiesl-recruitment-2026-apply-online-for-60-junior-aviation-technician-posts/"
-    },
-    {
-      "file": "jobs/aiims-deoghar-recruitment-2026-apply-offline-for-4-security-officer-biomedical-e/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-deoghar-recruitment-2026-apply-offline-for-4-security-officer-biomedical-e/"
-    },
-    {
-      "file": "jobs/aiims-deoghar-scientist-b-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-deoghar-scientist-b-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/aiims-gorakhpur-project-scientist-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-gorakhpur-project-scientist-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/aiims-new-delhi-data-entry-operator-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-new-delhi-data-entry-operator-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/aiims-new-delhi-project-technical-officerproject-officerpersonnel-assistant-recr/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-new-delhi-project-technical-officerproject-officerpersonnel-assistant-recr/"
-    },
-    {
-      "file": "jobs/aiims-new-delhi-recruitment-2026-apply-online-for-3-project-technical-support-pr/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aiims-new-delhi-recruitment-2026-apply-online-for-3-project-technical-support-pr/"
-    },
-    {
-      "file": "jobs/aims-mohali-recruitment-2026-apply-offline-for-8-project-technical-support-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aims-mohali-recruitment-2026-apply-offline-for-8-project-technical-support-posts/"
-    },
-    {
       "file": "jobs/air-force-station-recruitment-chandigarh-2026-check-eligibility-detai-ffa638515d/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -3263,36 +3155,6 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/andhra-university-exam-result-2026-out/"
-    },
-    {
-      "file": "jobs/angrau-it-cell-recruitment-2026-walkin-for-3-research-associate-young-profession/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/angrau-it-cell-recruitment-2026-walkin-for-3-research-associate-young-profession/"
-    },
-    {
-      "file": "jobs/angrau-teaching-associate-agribusiness-management-recruitment-2026-walk-in/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/angrau-teaching-associate-agribusiness-management-recruitment-2026-walk-in/"
-    },
-    {
-      "file": "jobs/anna-university-project-associate-i-centre-for-wireless-system-design-recruitmen/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/anna-university-project-associate-i-centre-for-wireless-system-design-recruitmen/"
-    },
-    {
-      "file": "jobs/anna-university-project-associate-i-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/anna-university-project-associate-i-recruitment-2026-apply-offline/"
-    },
-    {
-      "file": "jobs/aps-gwalior-tgt-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/aps-gwalior-tgt-recruitment-2026-walkin/"
     },
     {
       "file": "jobs/assam-b-ed-cet-exam-date-2026-out-schedule-admit-card-exam-pattern/index.html",
@@ -3325,28 +3187,10 @@
       "reason": "page on disk not in any sitemap: /jobs/bcece-2026-round-2-seat-allotment-result-quick-overview/"
     },
     {
-      "file": "jobs/becil-recruitment-2026-apply-online-for-14-driver-radiotherapy-technician-and-mo/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/becil-recruitment-2026-apply-online-for-14-driver-radiotherapy-technician-and-mo/"
-    },
-    {
-      "file": "jobs/bel-recruitment-2026-walkin-for-2-graduate-apprentices-optional-trade-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/bel-recruitment-2026-walkin-for-2-graduate-apprentices-optional-trade-posts/"
-    },
-    {
       "file": "jobs/bfuhs-result-2026-baba-farid-university-of-health-sciences-b-sc-nursing-results/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/bfuhs-result-2026-baba-farid-university-of-health-sciences-b-sc-nursing-results/"
-    },
-    {
-      "file": "jobs/bhadradri-kothagudem-district-recruitment-2026-apply-offline-for-41-cook-watchma/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/bhadradri-kothagudem-district-recruitment-2026-apply-offline-for-41-cook-watchma/"
     },
     {
       "file": "jobs/bihar-b-ed-6th-merit-list-2026-quick-overview/index.html",
@@ -3383,24 +3227,6 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/bitsat-2026-iteration-3-result-overview/"
-    },
-    {
-      "file": "jobs/bmh-recruitment-2026-walkin-for-7-senior-resident-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/bmh-recruitment-2026-walkin-for-7-senior-resident-posts/"
-    },
-    {
-      "file": "jobs/bsf-water-wing-group-b-group-c-constable-hc-si-group-b-c-various-post-recruitmen/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/bsf-water-wing-group-b-group-c-constable-hc-si-group-b-c-various-post-recruitmen/"
-    },
-    {
-      "file": "jobs/c-met-recruitment-2026-walkin-for-11-project-scientist-pa-i-and-more-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/c-met-recruitment-2026-walkin-for-11-project-scientist-pa-i-and-more-posts/"
     },
     {
       "file": "jobs/calcutta-university-b-com-sem-1-result-2026-key-highlights/index.html",
@@ -3451,30 +3277,6 @@
       "reason": "page on disk not in any sitemap: /jobs/categories-for-iit-m-tech-admission-without-gate-2026/"
     },
     {
-      "file": "jobs/ccrum-administrative-officer-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/ccrum-administrative-officer-recruitment-2026-apply-offline/"
-    },
-    {
-      "file": "jobs/cec-matron-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/cec-matron-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/cepi-assistant-custodian-of-enemy-property-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/cepi-assistant-custodian-of-enemy-property-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/cepi-upper-division-clerk-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/cepi-upper-division-clerk-recruitment-2026-apply-offline/"
-    },
-    {
       "file": "jobs/cg-vyapam-b-sc-nursing-2026-admit-card-out-today/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -3493,18 +3295,6 @@
       "reason": "page on disk not in any sitemap: /jobs/cg-vyapam-pre-d-el-ed-answer-key-2026-download-link-objection-process-marking-sc/"
     },
     {
-      "file": "jobs/chpa-superintending-engineer-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/chpa-superintending-engineer-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/cmaml-chief-operating-officer-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/cmaml-chief-operating-officer-recruitment-2026-apply-online/"
-    },
-    {
       "file": "jobs/coconut-development-board-recruitment-2026-apply-online-for-35-group-a-b-and-c-p/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -3517,58 +3307,10 @@
       "reason": "page on disk not in any sitemap: /jobs/college-of-education-morigaon-b-ed-merit-list-2026-quick-overview/"
     },
     {
-      "file": "jobs/csir-csmcri-project-associate-i-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/csir-csmcri-project-associate-i-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/csir-ihbt-recruitment-2026-walkin-for-11-project-associate-pat-senior-pat-and-mo/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/csir-ihbt-recruitment-2026-walkin-for-11-project-associate-pat-senior-pat-and-mo/"
-    },
-    {
-      "file": "jobs/cskhpkv-junior-research-fellow-entomology-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/cskhpkv-junior-research-fellow-entomology-recruitment-2026-apply-offline/"
-    },
-    {
-      "file": "jobs/csrti-project-assistant-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/csrti-project-assistant-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/cuhp-faculty-recruitment-2026-apply-online-for-17-professor-associate-professor/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/cuhp-faculty-recruitment-2026-apply-online-for-17-professor-associate-professor/"
-    },
-    {
-      "file": "jobs/cusb-jrf-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/cusb-jrf-recruitment-2026-apply-offline/"
-    },
-    {
-      "file": "jobs/dbt-technician-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dbt-technician-recruitment-2026-apply-online/"
-    },
-    {
       "file": "jobs/dcece-2026-round-2-seat-allotment-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/dcece-2026-round-2-seat-allotment-quick-overview/"
-    },
-    {
-      "file": "jobs/dcpu-support-persons-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dcpu-support-persons-recruitment-2026-apply-offline/"
     },
     {
       "file": "jobs/delhi-higher-judicial-services-hjs-recruitment-2026-admit-card/index.html",
@@ -3577,46 +3319,10 @@
       "reason": "page on disk not in any sitemap: /jobs/delhi-higher-judicial-services-hjs-recruitment-2026-admit-card/"
     },
     {
-      "file": "jobs/deputy-commissioner-office-bellary-technical-programmer-recruitment-2026-apply-o/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/deputy-commissioner-office-bellary-technical-programmer-recruitment-2026-apply-o/"
-    },
-    {
-      "file": "jobs/des-consultant-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/des-consultant-recruitment-2026-apply-offline/"
-    },
-    {
       "file": "jobs/dhanamanjuri-university-result-2026-m-sc-4th-semester-results-out/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/dhanamanjuri-university-result-2026-m-sc-4th-semester-results-out/"
-    },
-    {
-      "file": "jobs/dharmapuri-rural-development-village-panchayat-secretary-recruitment-2026-apply/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dharmapuri-rural-development-village-panchayat-secretary-recruitment-2026-apply/"
-    },
-    {
-      "file": "jobs/dhs-erode-recruitment-2026-apply-offline-for-8-male-therapeutic-assistant-therap/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dhs-erode-recruitment-2026-apply-offline-for-8-male-therapeutic-assistant-therap/"
-    },
-    {
-      "file": "jobs/dhs-mayiladuthurai-block-account-assistant-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dhs-mayiladuthurai-block-account-assistant-recruitment-2026-apply-offline/"
-    },
-    {
-      "file": "jobs/dhs-theni-recruitment-2026-apply-offline-for-3-consultant-and-nursing-therapist/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dhs-theni-recruitment-2026-apply-offline-for-3-consultant-and-nursing-therapist/"
     },
     {
       "file": "jobs/dibrugarh-university-b-com-4th-semester-result-2026-key-details/index.html",
@@ -3631,18 +3337,6 @@
       "reason": "page on disk not in any sitemap: /jobs/dibrugarh-university-ba-b-com-2nd-semester-backlog-result-2026-key-details/"
     },
     {
-      "file": "jobs/district-programme-officer-sambhal-anganwadi-worker-recruitment-2026-apply-onlin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/district-programme-officer-sambhal-anganwadi-worker-recruitment-2026-apply-onlin/"
-    },
-    {
-      "file": "jobs/dr-bsa-hospital-senior-resident-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dr-bsa-hospital-senior-resident-recruitment-2026-walkin/"
-    },
-    {
       "file": "jobs/dr-mgr-medical-university-b-sc-nursing-3rd-semester-result-2026-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -3655,94 +3349,10 @@
       "reason": "page on disk not in any sitemap: /jobs/dsssb-result-exam-calendar-2026/"
     },
     {
-      "file": "jobs/duk-recruitment-2026-apply-online-for-2-placement-officer-admissions-and-outreac/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/duk-recruitment-2026-apply-online-for-2-placement-officer-admissions-and-outreac/"
-    },
-    {
-      "file": "jobs/dwcw-recruitment-2026-apply-offline-for-12-assistant-cum-deo-anm-and-more-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dwcw-recruitment-2026-apply-offline-for-12-assistant-cum-deo-anm-and-more-posts/"
-    },
-    {
-      "file": "jobs/fmu-recruitment-2026-walkin-for-9-assistant-professor-associate-professor-and-mo/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/fmu-recruitment-2026-walkin-for-9-assistant-professor-associate-professor-and-mo/"
-    },
-    {
-      "file": "jobs/gandhigram-rural-institute-recruitment-2026-walkin-for-2-guest-faculty-teaching/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/gandhigram-rural-institute-recruitment-2026-walkin-for-2-guest-faculty-teaching/"
-    },
-    {
-      "file": "jobs/gbpuat-research-fellow-agronomy-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/gbpuat-research-fellow-agronomy-recruitment-2026-apply-offline/"
-    },
-    {
-      "file": "jobs/gem-chief-manager-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/gem-chief-manager-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/ggsmch-project-technical-support-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/ggsmch-project-technical-support-recruitment-2026-apply-offline/"
-    },
-    {
-      "file": "jobs/gmc-akola-group-d-recruitment-2026-apply-online-for-101-peon-watchman-and-more-p/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/gmc-akola-group-d-recruitment-2026-apply-online-for-101-peon-watchman-and-more-p/"
-    },
-    {
-      "file": "jobs/gmc-senior-resident-recruitment-2026-apply-online-for-49-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/gmc-senior-resident-recruitment-2026-apply-online-for-49-posts/"
-    },
-    {
-      "file": "jobs/gmc-thiruvananthapuram-project-research-scientist-i-senior-software-engineer-r/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/gmc-thiruvananthapuram-project-research-scientist-i-senior-software-engineer-r/"
-    },
-    {
-      "file": "jobs/gmc-thiruvananthapuram-project-research-scientist-ii-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/gmc-thiruvananthapuram-project-research-scientist-ii-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/gmch-chandigarh-child-psychologist-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/gmch-chandigarh-child-psychologist-recruitment-2026-apply-offline/"
-    },
-    {
-      "file": "jobs/gmdwsb-iec-assistant-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/gmdwsb-iec-assistant-recruitment-2026-apply-online/"
-    },
-    {
       "file": "jobs/goa-university-result-2025/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/goa-university-result-2025/"
-    },
-    {
-      "file": "jobs/gsvm-medical-college-recruitment-2026-walkin-for-132-professor-associate-profess/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/gsvm-medical-college-recruitment-2026-walkin-for-132-professor-associate-profess/"
     },
     {
       "file": "jobs/gtu-result-2026-out/index.html",
@@ -3761,24 +3371,6 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/haryana-health-department-dbc-vacancy-2026-790-posts-notification-check-for-dist/"
-    },
-    {
-      "file": "jobs/hbchrc-one-year-fellow-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/hbchrc-one-year-fellow-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/hbchrc-recruitment-2026-walkin-for-2-engineer-clerk-cum-document-controller-post/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/hbchrc-recruitment-2026-walkin-for-2-engineer-clerk-cum-document-controller-post/"
-    },
-    {
-      "file": "jobs/hindustan-urvarak-and-rasayan-limited-various-post-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/hindustan-urvarak-and-rasayan-limited-various-post-recruitment-2026-apply-online/"
     },
     {
       "file": "jobs/hpbose-deled-result-2026-himachal-pradesh-board-of-school-education-d-el-ed-resu/index.html",
@@ -3805,28 +3397,10 @@
       "reason": "page on disk not in any sitemap: /jobs/hpu-date-sheet-2025-download-himachal-pradesh-university-b-tech-exam-schedule-pd/"
     },
     {
-      "file": "jobs/hsacs-lab-technician-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/hsacs-lab-technician-recruitment-2026-apply-offline/"
-    },
-    {
       "file": "jobs/hssc-cet-group-d-syllabus-2026-download-pdf/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/hssc-cet-group-d-syllabus-2026-download-pdf/"
-    },
-    {
-      "file": "jobs/hurl-recruitment-2026-apply-online-for-executive-non-executive-ftc-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/hurl-recruitment-2026-apply-online-for-executive-non-executive-ftc-posts/"
-    },
-    {
-      "file": "jobs/iasst-associate-professor-ii-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iasst-associate-professor-ii-recruitment-2026-apply-online/"
     },
     {
       "file": "jobs/icar-cssri-karnal-recruitment-2026-check-posts-and-walk-in-details-now/index.html",
@@ -3835,208 +3409,16 @@
       "reason": "page on disk not in any sitemap: /jobs/icar-cssri-karnal-recruitment-2026-check-posts-and-walk-in-details-now/"
     },
     {
-      "file": "jobs/icar-ctcri-young-professional-ii-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/icar-ctcri-young-professional-ii-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/icar-iior-young-professional-i-recruitment-2026-walk-in/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/icar-iior-young-professional-i-recruitment-2026-walk-in/"
-    },
-    {
-      "file": "jobs/icmr-young-professional-ii-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/icmr-young-professional-ii-recruitment-2026-walkin/"
-    },
-    {
       "file": "jobs/ignou-b-ed-entrance-exam-admit-card-2025-released-ignouacin/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/ignou-b-ed-entrance-exam-admit-card-2025-released-ignouacin/"
     },
     {
-      "file": "jobs/iica-consultant-assistant-hostel-warden-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iica-consultant-assistant-hostel-warden-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/iica-consultant-assistant-librarian-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iica-consultant-assistant-librarian-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/iiest-shibpur-field-worker-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iiest-shibpur-field-worker-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/iim-lucknow-manager-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iim-lucknow-manager-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/iiser-bhopal-project-technical-support-staff-iii-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iiser-bhopal-project-technical-support-staff-iii-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/iiser-bhopal-senior-project-associate-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iiser-bhopal-senior-project-associate-recruitment-2026-apply-online/"
-    },
-    {
       "file": "jobs/iiser-mohali-library-professional-recruitment-2026-check-eligibility-ffa638515d/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/iiser-mohali-library-professional-recruitment-2026-check-eligibility-ffa638515d/"
-    },
-    {
-      "file": "jobs/iit-bhilai-project-assistant-mechanical-engineering-recruitment-2026-apply-onlin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-bhilai-project-assistant-mechanical-engineering-recruitment-2026-apply-onlin/"
-    },
-    {
-      "file": "jobs/iit-bhilai-project-manager-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-bhilai-project-manager-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/iit-bhilai-project-staff-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-bhilai-project-staff-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/iit-bhu-project-research-scientist-1-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-bhu-project-research-scientist-1-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/iit-delhi-recruitment-2026-apply-online-for-2-project-research-scientist-project/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-delhi-recruitment-2026-apply-online-for-2-project-research-scientist-project/"
-    },
-    {
-      "file": "jobs/iit-gandhinagar-junior-research-fellow-civil-engineering-recruitment-2026-apply/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-gandhinagar-junior-research-fellow-civil-engineering-recruitment-2026-apply/"
-    },
-    {
-      "file": "jobs/iit-guwahati-jrf-gate-mechanical-engineering-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-guwahati-jrf-gate-mechanical-engineering-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/iit-guwahati-research-associate-energy-science-and-engineering-recruitment-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-guwahati-research-associate-energy-science-and-engineering-recruitment-2026/"
-    },
-    {
-      "file": "jobs/iit-ism-dhanbad-technical-executive-mechanical-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-ism-dhanbad-technical-executive-mechanical-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/iit-ism-dhanbad-technical-executive-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-ism-dhanbad-technical-executive-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/iit-kanpur-project-engineer-recruitment-2026-apply-online-project-engineer-role/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-kanpur-project-engineer-recruitment-2026-apply-online-project-engineer-role/"
-    },
-    {
-      "file": "jobs/iit-kanpur-project-executive-officer-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-kanpur-project-executive-officer-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/iit-kanpur-senior-project-associate-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-kanpur-senior-project-associate-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/iit-kharagpur-jam-admission-2027-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-jam-admission-2027-apply-online/"
-    },
-    {
-      "file": "jobs/iit-kharagpur-project-assistant-computer-science-and-engineering-recruitment-202/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-project-assistant-computer-science-and-engineering-recruitment-202/"
-    },
-    {
-      "file": "jobs/iit-kharagpur-project-associate-i-computer-science-and-engineering-recruitment-2/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-project-associate-i-computer-science-and-engineering-recruitment-2/"
-    },
-    {
-      "file": "jobs/iit-kharagpur-project-research-associate-computer-science-and-engineering-recrui/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-kharagpur-project-research-associate-computer-science-and-engineering-recrui/"
-    },
-    {
-      "file": "jobs/iit-ropar-scale-foundation-accounts-executive-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iit-ropar-scale-foundation-accounts-executive-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/indian-airforce-afcat-012027-batch-recruitment-2026-apply-online-for-post/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/indian-airforce-afcat-012027-batch-recruitment-2026-apply-online-for-post/"
-    },
-    {
-      "file": "jobs/iop-system-engineer-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iop-system-engineer-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/ipft-young-professional-i-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/ipft-young-professional-i-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/isro-ursc-61-technician-driver-online-form/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/isro-ursc-61-technician-driver-online-form/"
-    },
-    {
-      "file": "jobs/iti-budgam-guest-faculty-recruitment-2026-apply-offline/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iti-budgam-guest-faculty-recruitment-2026-apply-offline/"
     },
     {
       "file": "jobs/jaiib-exam-date-2026-quick-overview/index.html",
@@ -4069,36 +3451,6 @@
       "reason": "page on disk not in any sitemap: /jobs/jharkhand-iti-admission-2026/"
     },
     {
-      "file": "jobs/jipmer-project-nurse-ii-psm-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/jipmer-project-nurse-ii-psm-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/jipmer-project-technical-support-ii-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/jipmer-project-technical-support-ii-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/jnpa-deputy-conservator-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/jnpa-deputy-conservator-recruitment-2026-apply-online/"
-    },
-    {
-      "file": "jobs/jnpa-general-manager-recruitment-2026-apply-online-jawaharlal-nehru-port-authori/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/jnpa-general-manager-recruitment-2026-apply-online-jawaharlal-nehru-port-authori/"
-    },
-    {
-      "file": "jobs/jnpa-general-manager-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/jnpa-general-manager-recruitment-2026-apply-online/"
-    },
-    {
       "file": "jobs/josaa-round-3-seat-allotment-result-2026/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -4111,40 +3463,10 @@
       "reason": "page on disk not in any sitemap: /jobs/kakatiya-university-result-2026-check-pdc-llb-b-ed-bped-bpharmacy-marksheets-at/"
     },
     {
-      "file": "jobs/kannur-university-telephone-technician-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kannur-university-telephone-technician-recruitment-2026-apply-online/"
-    },
-    {
       "file": "jobs/kashmir-university-exam-result-2026/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/kashmir-university-exam-result-2026/"
-    },
-    {
-      "file": "jobs/kau-farm-assistant-recruitment-2026-walkin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kau-farm-assistant-recruitment-2026-walkin/"
-    },
-    {
-      "file": "jobs/kau-recruitment-2026-walkin-for-13-project-associate-skilled-assistant-posts/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kau-recruitment-2026-walkin-for-13-project-associate-skilled-assistant-posts/"
-    },
-    {
-      "file": "jobs/kea-ao-aao-recruitment-2026-27-apply-online-for-1082-agriculture-officer-assista/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kea-ao-aao-recruitment-2026-27-apply-online-for-1082-agriculture-officer-assista/"
-    },
-    {
-      "file": "jobs/kendujhar-wildlife-division-gis-technician-recruitment-2026-apply-online/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kendujhar-wildlife-division-gis-technician-recruitment-2026-apply-online/"
     },
     {
       "file": "jobs/kerala-university-time-table-2026-out/index.html",
@@ -4153,34 +3475,370 @@
       "reason": "page on disk not in any sitemap: /jobs/kerala-university-time-table-2026-out/"
     },
     {
-      "file": "jobs/keshav-mahavidyalaya-counsellor-recruitment-2026-apply-online/index.html",
+      "file": "jobs/knruhs-ug-results-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/keshav-mahavidyalaya-counsellor-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/knruhs-ug-results-2026-quick-overview/"
     },
     {
-      "file": "jobs/kmrl-assistantchief-assistant-recruitment-2026-apply-online/index.html",
+      "file": "jobs/kttv-ba-llb-result-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kmrl-assistantchief-assistant-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/kttv-ba-llb-result-2026-quick-overview/"
     },
     {
-      "file": "jobs/kmrl-deputy-general-manager-recruitment-2026-apply-online/index.html",
+      "file": "jobs/kurukshetra-university-date-sheet-2026-out/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kmrl-deputy-general-manager-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/kurukshetra-university-date-sheet-2026-out/"
     },
     {
-      "file": "jobs/kmrl-general-manager-e8-recruitment-2026-apply-online/index.html",
+      "file": "jobs/kurukshetra-university-result-2026/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kmrl-general-manager-e8-recruitment-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/kurukshetra-university-result-2026/"
     },
     {
-      "file": "jobs/kmrl-recruitment-2026-apply-online-for-general-manager-chief-engineer-posts/index.html",
+      "file": "jobs/kuu-exam-schedule-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kmrl-recruitment-2026-apply-online-for-general-manager-chief-engineer-posts/"
+      "reason": "page on disk not in any sitemap: /jobs/kuu-exam-schedule-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/maa-shakumbhari-university-result-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/maa-shakumbhari-university-result-2026/"
+    },
+    {
+      "file": "jobs/madras-university-time-table-2026-out/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/madras-university-time-table-2026-out/"
+    },
+    {
+      "file": "jobs/maharashtra-dse-2026-cap-round-1-seat-allotment-result-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/maharashtra-dse-2026-cap-round-1-seat-allotment-result-quick-overview/"
+    },
+    {
+      "file": "jobs/mcbu-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/mcbu-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/mckvie-admit-card-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/mckvie-admit-card-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/mkbu-result-2026-out-at-mkbhavunieduin-download-b-com-diploma-ma-and-b-sc-marksh/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/mkbu-result-2026-out-at-mkbhavunieduin-download-b-com-diploma-ma-and-b-sc-marksh/"
+    },
+    {
+      "file": "jobs/mlsu-pg-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/mlsu-pg-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/mumbai-university-result-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/mumbai-university-result-2026/"
+    },
+    {
+      "file": "jobs/munger-university-ug-semester-3-result-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/munger-university-ug-semester-3-result-quick-overview/"
+    },
+    {
+      "file": "jobs/neet-ss-notification-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/neet-ss-notification-2026/"
+    },
+    {
+      "file": "jobs/nehu-result-2025/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/nehu-result-2025/"
+    },
+    {
+      "file": "jobs/nest-result-2025/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/nest-result-2025/"
+    },
+    {
+      "file": "jobs/nielit-date-sheet-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/nielit-date-sheet-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/nmat-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/nmat-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/panjab-university-result-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/panjab-university-result-2026/"
+    },
+    {
+      "file": "jobs/panjab-university-results-2026-ba-1st-semester-m-sc-1st-and-3rd-semester-m-com-1/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/panjab-university-results-2026-ba-1st-semester-m-sc-1st-and-3rd-semester-m-com-1/"
+    },
+    {
+      "file": "jobs/pondicherry-university-result-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/pondicherry-university-result-2026/"
+    },
+    {
+      "file": "jobs/pondicherry-university-results-2026-mvsc-bvsc-ba-b-sc-bpes-ma-m-com-b-tech-decla/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/pondicherry-university-results-2026-mvsc-bvsc-ba-b-sc-bpes-ma-m-com-b-tech-decla/"
+    },
+    {
+      "file": "jobs/punjabi-university-date-sheet-2026-out/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/punjabi-university-date-sheet-2026-out/"
+    },
+    {
+      "file": "jobs/punjabi-university-patiala-date-sheet-2026-out/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/punjabi-university-patiala-date-sheet-2026-out/"
+    },
+    {
+      "file": "jobs/quick-overview-up-deled-merit-list-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/quick-overview-up-deled-merit-list-2026/"
+    },
+    {
+      "file": "jobs/rajasthan-rpsc-state-and-sub-services-combined-comp-exam-recruitment-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/rajasthan-rpsc-state-and-sub-services-combined-comp-exam-recruitment-2026/"
+    },
+    {
+      "file": "jobs/rajasthan-university-result-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/rajasthan-university-result-2026/"
+    },
+    {
+      "file": "jobs/ralvv-pg-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ralvv-pg-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/rgu-date-sheet-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/rgu-date-sheet-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/rms-cet-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/rms-cet-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/rsos-result-2026-key-details/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/rsos-result-2026-key-details/"
+    },
+    {
+      "file": "jobs/ruhs-cuet-round-1-seat-allotment-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ruhs-cuet-round-1-seat-allotment-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/rvunl-recruitment-2026-short-notice-apply-online-for-2005-junior-engineer-junior/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/rvunl-recruitment-2026-short-notice-apply-online-for-2005-junior-engineer-junior/"
+    },
+    {
+      "file": "jobs/sgbau-ug-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/sgbau-ug-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/shekhawati-university-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/shekhawati-university-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/sikkim-university-result-2025/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/sikkim-university-result-2025/"
+    },
+    {
+      "file": "jobs/sikkim-university-result-2026-sikkim-university-b-tech-bvoc-llm-bpharm-mlib-and/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/sikkim-university-result-2026-sikkim-university-b-tech-bvoc-llm-bpharm-mlib-and/"
+    },
+    {
+      "file": "jobs/ssc-junior-engineer-je-recruitment-2026-apply-online-for-1748-post-3c62607c52/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ssc-junior-engineer-je-recruitment-2026-apply-online-for-1748-post-3c62607c52/"
+    },
+    {
+      "file": "jobs/ssuhs-b-sc-nursing-exam-date-2026-out/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ssuhs-b-sc-nursing-exam-date-2026-out/"
+    },
+    {
+      "file": "jobs/tripura-university-result-2025-tripura-university-ba-b-com-and-b-sc-results-out/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/tripura-university-result-2025-tripura-university-ba-b-com-and-b-sc-results-out/"
+    },
+    {
+      "file": "jobs/tripura-university-result-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/tripura-university-result-2026/"
+    },
+    {
+      "file": "jobs/ugc-net-answer-key-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ugc-net-answer-key-2026/"
+    },
+    {
+      "file": "jobs/ugc-net-december-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ugc-net-december-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/uniraj-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/uniraj-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/uptac-2026-round-1-seat-allotment-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/uptac-2026-round-1-seat-allotment-quick-overview/"
+    },
+    {
+      "file": "jobs/upums-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/upums-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/vciwu-results-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/vciwu-results-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/wbuhs-mbbs-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/wbuhs-mbbs-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/wbuhs-ug-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/wbuhs-ug-result-2026-quick-overview/"
+    },
+    {
+      "file": "section/8th-pass-jobs/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /section/8th-pass-jobs/"
+    },
+    {
+      "file": "section/any-graduate-jobs/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /section/any-graduate-jobs/"
+    },
+    {
+      "file": "section/bcom-jobs/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /section/bcom-jobs/"
+    },
+    {
+      "file": "section/btech-be-jobs/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /section/btech-be-jobs/"
+    },
+    {
+      "file": "section/important-csc-link/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /section/important-csc-link/"
+    },
+    {
+      "file": "section/important-csc-pdf/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /section/important-csc-pdf/"
+    },
+    {
+      "file": "section/medical-hospital-jobs/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /section/medical-hospital-jobs/"
+    },
+    {
+      "file": "section/police-defence-jobs/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /section/police-defence-jobs/"
+    },
+    {
+      "file": "section/post-graduate-jobs/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /section/post-graduate-jobs/"
+    },
+    {
+      "file": "section/syllabus/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /section/syllabus/"
+    },
+    {
+      "file": "section/teaching-faculty-jobs/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /section/teaching-faculty-jobs/"
     }
   ],
   "critical_unfixable": 0,
@@ -4189,5 +3847,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               103 urls [ok]"
   ],
-  "duration_sec": 513.1
+  "duration_sec": 298.1
 }
