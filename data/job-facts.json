@@ -425,6 +425,13 @@
 "tries": 3,
 "v": 2
 },
+"aiims-bibinagar-recruitment-2026-apply-online-for-63-senior-resident-and-senior": {
+"checked": "2026-12-19",
+"error": "HTTPSConnectionPool(host='aiimsbibinagar.edu.in', port=443): Max retries exceeded with url: /pdf/SR%2063%20posts%20detai",
+"pdf": "https://aiimsbibinagar.edu.in/pdf/SR%2063%20posts%20detailed%20Advt_%20Dec%202026_05122026.pdf",
+"tries": 1,
+"v": 2
+},
 "aiims-bibinagar-senior-resident-recruitment-2026-apply-online-for-10-posts": {
 "checked": "2026-12-13",
 "error": "HTTPSConnectionPool(host='aiimsbibinagar.edu.in', port=443): Max retries exceeded with url: /pdf/SR%2089%20Dec%2026%20De",
@@ -5058,6 +5065,16 @@
 "pdf": "https://www.du.ac.in/uploads/new-web/02122026-4Advt.%20328%20Scheme%20of%20Examination.pdf",
 "v": 2
 },
+"du-project-associate-i-genetics-recruitment-2026-apply-online": {
+"address": {
+"city": "New Delhi",
+"pin": "110021",
+"street": "Benito Juarez Road, Dhaula Kuan"
+},
+"checked": "2026-12-19",
+"pdf": "https://www.du.ac.in/uploads/new-web/18122026_Genetics_advertisement.pdf",
+"v": 2
+},
 "du-project-associate-i-recruitment-2026-apply-online": {
 "checked": "2026-12-08",
 "error": "403 Client Error: Forbidden for url: https://www.du.ac.in/uploads/new-web/04122026-Advt-Project%20Associate-I-Geology%20",
@@ -7795,6 +7812,16 @@
 "pdf": "https://ird.iitd.ac.in/api/uploadsProjectPositions/project_position_1797491242308_l2fqz6c-6351f537.pdf",
 "v": 2
 },
+"iit-delhi-recruitment-2026-apply-online-for-5-project-engineer-project-scientist": {
+"address": {
+"city": "New Delhi",
+"pin": "110016",
+"street": "Hauz Khas"
+},
+"checked": "2026-12-19",
+"pdf": "https://ird.iitd.ac.in/api/uploadsProjectPositions/project_position_1797506722857_oq21k1o-aaadc9ce.pdf",
+"v": 2
+},
 "iit-delhi-recruitment-2026-apply-online-for-6-project-assistant-project-consulta": {
 "address": {
 "city": "New Delhi",
@@ -8067,6 +8094,15 @@
 "salary": [
 56000,
 56000
+],
+"v": 2
+},
+"iit-hyderabad-project-research-scientist-ii-recruitment-2026-apply-online": {
+"checked": "2026-12-19",
+"pdf": "https://iith.ac.in/assets/files/careers/staff/Project_Research_Scientist-II_NonMedical_BT_ICMR-Dec2026.pdf",
+"salary": [
+67000,
+67000
 ],
 "v": 2
 },
@@ -8587,10 +8623,10 @@
 "v": 2
 },
 "indian-navy-102-btech-cadet-entry-recruitment-2026-27-apply-online-for-60-post": {
-"checked": "2026-12-18",
+"checked": "2026-12-19",
 "error": "HTTPSConnectionPool(host='www.joinindiannavy.gov.in', port=443): Max retries exceeded with url: /files/10+2_B.Tech_Jul_2",
 "pdf": "https://www.joinindiannavy.gov.in/files/10+2_B.Tech_Jul_27_Notification.pdf",
-"tries": 1,
+"tries": 2,
 "v": 2
 },
 "insbpcl-recruitment-2026-apply-offline-for-2-chief-executive-officer-accountant": {
@@ -9196,10 +9232,10 @@
 "v": 2
 },
 "jipmer-recruitment-2026-apply-online-for-6-technical-assistant-research-assistan": {
-"checked": "2026-12-18",
+"checked": "2026-12-19",
 "error": "HTTPSConnectionPool(host='jipmer.edu.in', port=443): Max retries exceeded with url: /sites/default/files/Advertisement%2",
 "pdf": "https://jipmer.edu.in/sites/default/files/Advertisement%20(2)_6.pdf",
-"tries": 1,
+"tries": 2,
 "v": 2
 },
 "jipmer-recruitment-2026-walkin-for-8-project-research-scientist-project-technica": {
@@ -9210,10 +9246,10 @@
 "v": 2
 },
 "jipmer-senior-project-assistant-recruitment-2026-apply-online": {
-"checked": "2026-12-18",
+"checked": "2026-12-19",
 "error": "HTTPSConnectionPool(host='jipmer.edu.in', port=443): Max retries exceeded with url: /sites/default/files/Advt.ICMR%20NCT",
 "pdf": "https://jipmer.edu.in/sites/default/files/Advt.ICMR%20NCTB%20MUDRA%20Toolbox_0.pdf",
-"tries": 2,
+"tries": 3,
 "v": 2
 },
 "jjm-project-manager-recruitment-2026-apply-offline": {
@@ -9596,10 +9632,10 @@
 "v": 2
 },
 "kea-textile-inspector-recruitment-2026-apply-online-for-22-posts": {
-"checked": "2026-12-16",
+"checked": "2026-12-19",
 "error": "HTTPSConnectionPool(host='cetonline.karnataka.gov.in', port=443): Max retries exceeded with url: /keawebentry456/teharpc",
 "pdf": "https://cetonline.karnataka.gov.in/keawebentry456/teharpc2026/TEXTILES_HANDLOOM_DEPARTMENT_NOTIFICATION_RPCkannada.pdf",
-"tries": 1,
+"tries": 2,
 "v": 2
 },
 "keltron-engineer-trainee-recruitment-2026-apply-online-for-11-posts": {
@@ -14034,6 +14070,17 @@
 "svbp-hospital-senior-resident-recruitment-2026-walkin": {
 "checked": "2026-12-13",
 "pdf": "https://health.delhi.gov.in/sites/default/files/Health/circulars-orders/wsvbp_58.pdf",
+"v": 2
+},
+"svc-research-assistant-recruitment-2026-apply-online": {
+"address": {
+"city": "New Delhi",
+"pin": "110021",
+"state": "Delhi",
+"street": "Benito Juarez Road, Dhaula Kuan"
+},
+"checked": "2026-12-19",
+"pdf": "https://www.du.ac.in/uploads/new-web/18122026-svc-RA-Advertisement%20ICSSR.pdf",
 "v": 2
 },
 "svc-software-programmer-recruitment-2026-apply-online": {
