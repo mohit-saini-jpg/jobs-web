@@ -76,6 +76,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-20: FJA education page ka "New Edu Updates" box ab scrape hota hai (`parse_new_updates`, section `new-edu-updates`; `/education/` par sabse upar, listings me pehle). Har state ki top 50 ke baad bhi 180 din tak ki admission/counselling/registration/form rows (admission items 158 -> 585). `/section/admissions/`: jinki last date baaki (`education_filter.last_apply_date`) wo upar, card par Last Date. Footer/menu me Blog link. Test: `scripts/test_education_box.py`.
 - 2026-12-20: Blog live: `scripts/build_blog.py` (`content/blog/<slug>.md` -> `/blog/`, `sitemap-blog.xml`), naya `build-blog.yml` (content/blog push par pages bana kar commit), `auto-update-jobs.yml`/`generate-static-pages.yml`/`local_pipeline.py` me step, `seo_crawl.py` `/blog/` bhi jaanchta hai. Pehli 3 posts: BPSC AEDO, CAPF SI LDCE, DLSA Narnaul PLV. Posts AIOS likhta hai.
 - 2026-12-19: CI 60 min timeout fix: `clean_pages.py`, `inject_dynamic_headings.py`, `seo_guardian.py` ab multi-core Pool (KNOWN_FIXES). Admission ab FJA education ke asli source order me (`_rank` in generate_all `_EDU_CAT_ITEMS`, pehle category-wise group). Baaki sections ka order scraper JSON order se pehle se source jaisa (education scraper date-sort hata chuka, FJA recency = source, SR list order).
 - 2026-12-18: Admission ab sarkarinetwork se nahi. `scraper_sarkari.py` ka poora sn_* scraper hata diya (Upcoming + Admission dono band; purane UPCOMING_JOBS/ADMISSIONS items carry forward, bane pages zinda). Admission card + `/section/admissions/` ab FJA education data se title-keyword filter (`education_filter.py`: admission/counselling/registration/application form). `/education/` par category groups + naye pages `/education/category/<slug>/` (0 item wali page nahi banti). Purane `/education/<state>/` same. Test: `scripts/test_education_filter.py`.
@@ -115,6 +116,7 @@ python -m py_compile <file> ; node --check <file>
 ## 8. Pending (top)
 
 Poori list: `DOCUMENTATION/PENDING_TASKS.md`. Agli chat: `DOCUMENTATION/NEXT_CHAT_PROMPTS.md` Prompt 3.
+- Owner: Search Console me `/blog/` aur 4 posts par "Request indexing" dabao.
 - Owner: doosra Vercel account (har commit par "Account is blocked." status) me login karke uske `jobs-web` project ka Git disconnect/delete.
 - GSC 404 report me 'Validate fix' ek baar aur dabao jab naya deploy live ho.
 - `docs/SEO_REPORT.md` ke warnings (dup titles, thin pages) dekhte rehna.

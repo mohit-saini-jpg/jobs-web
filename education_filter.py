@@ -9,6 +9,7 @@ neeche padhi jaati hai, jo pehle match ho (sabse khaas shabd) wahi jeetta hai.
 classify(title) -> category slug ('other' agar kuch match na ho)
 Ye module generate_all.py ko import nahi karta. Test: python scripts/test_education_filter.py
 """
+import datetime
 import re
 
 # (slug, naam, group, regex). ORDER = priority (khaas pehle).
@@ -87,6 +88,49 @@ def classify(title):
 
 def is_admission(title):
     return classify(title) in ADMISSION_SLUGS
+
+
+# Admission ki aakhri tareekh (2026-12-20): detail tables ki "Last Date" rows se.
+_LD_LABEL = re.compile(r'last\s*date|closing\s*date|end\s*date|apply\s*(?:by|till|before)|'
+                       r'(?:registration|application)s?\s*(?:ends?|closes?|closing)\b', re.I)
+_LD_SKIP = re.compile(r'report|join|correction|edit|objection|choice|result|rank|upload|document|'
+                      r'fee\s*payment\s*last|with\s+late|start|open', re.I)
+_MONTHS = {m: i for i, m in enumerate(
+    ('jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'), 1)}
+_DMY = re.compile(r'\b(\d{1,2})[-/.](\d{1,2})[-/.](20\d\d)\b')
+_DMONY = re.compile(r'\b(\d{1,2})(?:st|nd|rd|th)?[\s-]+([A-Za-z]{3,9})\.?,?[\s-]+(20\d\d)\b')
+_MONDY = re.compile(r'\b([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d)\b')
+
+
+def _dates_in(text):
+    found = [(int(y), int(m), int(d)) for d, m, y in _DMY.findall(text)]
+    found += [(int(y), _MONTHS.get(m[:3].lower()), int(d)) for d, m, y in _DMONY.findall(text)]
+    found += [(int(y), _MONTHS.get(m[:3].lower()), int(d)) for m, d, y in _MONDY.findall(text)]
+    for y, m, d in found:
+        try:
+            yield datetime.date(y, m, d)
+        except (TypeError, ValueError):
+            pass
+
+
+def last_apply_date(detail):
+    """Scraped detail -> sabse aage ki application/registration last date, ya None.
+    Sirf table ki "Last Date" jaisi row; tareekh na mile to andaza nahi lagate."""
+    best = None
+    for sec in (detail or {}).get('sections') or []:
+        for block in sec.get('content') or []:
+            if block.get('type') != 'table':
+                continue
+            for row in [block.get('headers') or []] + (block.get('rows') or []):
+                if len(row) < 2:
+                    continue
+                label = str(row[0])
+                if not _LD_LABEL.search(label) or _LD_SKIP.search(label):
+                    continue
+                for dt in _dates_in(' '.join(str(c) for c in row[1:])):
+                    if best is None or dt > best:
+                        best = dt
+    return best
 
 
 def ordered_categories():

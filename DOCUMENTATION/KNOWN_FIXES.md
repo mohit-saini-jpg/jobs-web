@@ -187,3 +187,9 @@ Template:
 - Jad: 3 steps har baar saari ~21.7k pages ek CPU core par scan karte the: `inject_dynamic_headings.py` 17->24 min, `seo_guardian.py --changed-only` 14->16 min (generator sab pages likhta hai to "changed" = sab), `clean_pages.py` 12->15+ min. /education/category/ pages se site badi hui, 3 min aur badhe, limit paar.
 - Fix: teeno ab `multiprocessing` fork Pool (saare CPU core) use karte hain; har page alag hai. Env `CLEAN_WORKERS` / `HEADINGS_WORKERS` / `GUARDIAN_WORKERS=1` se purana single-core. Windows (no fork) par apne aap single-core.
 - Guard: naya step jo saari pages par chale to Pool use karo; step ka time CI log (`gh run view --job <id> --log`, `##[group]Run` timestamps) me dekho. 45 min se upar jaye to naya optimisation.
+
+## Admission list adhoori, New Edu Updates box gayab (2026-12-20)
+- Symptom: `/section/admissions/` me source se bahut kam admission; page ke upar wala box site par nahi.
+- Jad: `scraper_education.py` har state table se sirf `TOP_N_ROWS=50` leta tha; box `table.nutbl` container `lsntsdiv` ke bahar hai.
+- Fix: 50 ke baad haal ki (180 din) admission rows bhi; box alag section `new-edu-updates`.
+- Guard: `scripts/test_education_box.py`; scraper log me `New Edu Updates box: N items` (0 = source markup badla).

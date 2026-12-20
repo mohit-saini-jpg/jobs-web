@@ -63,3 +63,8 @@ Columns: naam | file | purpose | params -> return | logic | calls / called-by | 
 - SR lossless guard: `scraper_sarkari.py` ka `sr_lossless_kv()` Dates/Age/Fee ki har "Label : value" line output me rakhta hai (2026-12-15).
 - FJA dedup: `merge_url_maps` ab title-slug se merge nahi karta; `title_dedup_merge` me `_facts_conflict()` alag job pehchaanta hai,
   `_disambiguate_title()` nayi job ko apna title/slug deta hai (2026-12-15).
+
+## Education scraper: box aur admission (2026-12-20)
+- `parse_new_updates()` + `build_new_updates()`: page ke upar wala "New Edu Updates" box, source order, section `new-edu-updates` (`boxTitle` = box ka title).
+- `keep_extra_admission_row()`: top 50 ke baad 180 din tak ki admission rows.
+- `education_filter.last_apply_date()`: detail table ki "Last Date" row; `/section/admissions/` me active upar.

@@ -16,10 +16,13 @@ sys.stdout.reconfigure(encoding="utf-8")
 # SOURCE 3: EDUCATION JOBS (EDUCATION.py)
 # ================================================================
 
+import datetime
 import requests
 from bs4 import BeautifulSoup
 import os
 import json, re, sys
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import education_filter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 
@@ -30,6 +33,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 EDUCATION_URL = "https://www.freejobalert.com/education/"
 EDU_OUTPUT_FILE = "Education_Jobs.json"
 TOP_N_ROWS    = 50
+# TOP_N_ROWS ke baad bhi admission/counselling/registration/form rows lo (2026-12-20),
+# agar post date itne din ke andar ho.
+ADMISSION_MAX_AGE_DAYS = 180
+NEW_UPDATES_TITLE = "New Edu Updates"
 EDU_MAX_WORKERS = 30
 
 HEADERS = {
@@ -108,6 +115,54 @@ def edu_is_valid_link(href):
         return False
     hl = href.lower()
     return not any(d in hl for d in BLOCKED_DOMAINS)
+
+def keep_extra_admission_row(post_date, title, today=None):
+    """TOP_N_ROWS ke baad wali row: haal ki admission row ho to rakho."""
+    if not education_filter.is_admission(title):
+        return False
+    try:
+        posted = datetime.datetime.strptime(post_date.strip(), "%d/%m/%Y").date()
+    except ValueError:
+        return False
+    return ((today or datetime.date.today()) - posted).days <= ADMISSION_MAX_AGE_DAYS
+
+
+def parse_new_updates(soup):
+    """Page ke upar wala "New Edu Updates" box -> [(title, url)] source ke order me."""
+    out, seen = [], set()
+    box = soup.find("table", class_="nutbl")
+    for a in (box.select("li a[href]") if box else []):
+        title, href = edu_clean_text(a.get_text()), a["href"].strip()
+        if title and href not in seen:
+            seen.add(href)
+            out.append((title, href))
+    return out
+
+
+def build_new_updates(links, known_by_url, fetch=None):
+    """Box ke items. Table me pehle se ho to wahi record (same naam/URL, duplicate page nahi),
+    warna detail page scrape. boxTitle = box par likha title."""
+    fetch = fetch or scrape_detail
+    items = []
+    for title, url in links:
+        item = known_by_url.get(url)
+        if not item:
+            detail = fetch(url)
+            if not detail:
+                continue
+            item = {
+                "name":          detail.get("title") or title,
+                "url":           detail.pop("_official_url", "") or "",
+                "_scraped_from": url,
+                "date":          "",
+                "postDate":      "",
+                "examName":      title,
+                "category":      f"EDUCATION - {NEW_UPDATES_TITLE}",
+                "detail":        detail,
+            }
+        items.append(dict(item, boxTitle=title))
+    return items
+
 
 def is_skip_div(tag):
     return bool(set(tag.get("class", [])) & SKIP_DIV_CLASSES)
@@ -543,10 +598,11 @@ def scrape_education():
         for row in table.find_all("tr"):
             cols = row.find_all("td")
             if len(cols) == 3 and cols[2].find("a", href=True):
-                all_rows.append((category, cols))
                 count += 1
-                if count >= TOP_N_ROWS:
-                    break
+                if count > TOP_N_ROWS and not keep_extra_admission_row(
+                        edu_clean_text(cols[0].get_text()), edu_clean_text(cols[1].get_text())):
+                    continue
+                all_rows.append((category, cols))
 
     print(f"  Total rows collected: {len(all_rows)}")
 
@@ -661,11 +717,31 @@ def scrape_education():
             "items":    items,
         })
 
+    # "New Edu Updates" box (2026-12-20): alag section, source order. Aakhir me rakhte
+    # hain; generate_all ise listing me sabse upar lagata hai.
+    known = {}
+    for items in list(_existing_items_by_cat.values()) + list(category_items.values()):
+        known.update({it["_scraped_from"]: it for it in items if it.get("_scraped_from")})
+    box_items = build_new_updates(parse_new_updates(soup), known)
+    if not box_items:   # box na mile to pichhla rakho
+        box_items = _existing_items_by_cat.get(NEW_UPDATES_TITLE, [])
+    print(f"  New Edu Updates box: {len(box_items)} items")
+    final_json["sections"] = [s for s in final_json["sections"] if s["title"] != NEW_UPDATES_TITLE]
+
     # SAFETY: never write an empty sections file over good existing data.
     if not final_json["sections"]:
         print("\n[ABORT] Parsed 0 education sections — keeping EXISTING JSON "
               "(no stale-overwrite).")
         return None
+
+    if box_items:
+        final_json["sections"].append({
+            "id":       edu_create_id(NEW_UPDATES_TITLE),
+            "title":    NEW_UPDATES_TITLE,
+            "category": f"EDUCATION - {NEW_UPDATES_TITLE}",
+            "type":     "education",
+            "items":    box_items,
+        })
 
     with open(EDU_OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(final_json, f, indent=4, ensure_ascii=False)

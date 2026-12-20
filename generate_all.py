@@ -98,6 +98,7 @@ _LIGHT_HEADER_NAV = (
     '<a href="/state/">State Jobs</a>'
     '<a href="/category/study/">Qualification Wise Jobs</a>'
     '<a href="/resume-maker/">Resume / CV Maker</a>'
+    '<a href="/blog/">Blog</a>'
     '<a href="/helpdesk/">Contact Us</a>'
     '</nav>'
 )
@@ -9769,6 +9770,8 @@ for sec in EDU_SEC:
             write(str(ROOT/'jobs'/item_slug/'index.html'), jobs_html, skip_if_exists=True)
         e_count += 1
 
+    if sec_id == 'new-edu-updates': continue   # box: alag state page nahi (/education/ par dikhta hai)
+
     # Listing page
     edu_jobs = [{'basic_details':{'job_title':safe(it.get('name') or it.get('examName','')),'organization_name':sec_title,'application_mode':'Online','job_location':sec_title,'last_updated':safe(it.get('postDate') or it.get('date',''))},'important_dates':{'notification_date':safe(it.get('date') or it.get('postDate',''))},'important_links':(it.get('detail') or {}).get('important_links') or {},'category':sec_title} for it in sec.get('items',[]) if it.get('name') or it.get('examName')]
     if edu_jobs:
@@ -9782,7 +9785,9 @@ import education_filter as _edf
 _DISK_JOB_SLUGS = None   # taaki upar likhe naye /jobs/ pages bhi dikhein
 _EDU_CAT_ITEMS = {}      # category slug -> [job dict] (sirf wo jinka /jobs/ page disk par hai)
 _edu_seen_slugs = set()
-for _sec in EDU_SEC:
+_edu_box = []            # "New Edu Updates" box, source order
+# Box wala section pehle: uske items har listing me sabse upar.
+for _sec in sorted(EDU_SEC, key=lambda s: s.get('id') != 'new-edu-updates'):
     _sec_t = safe(_sec.get('title', '') or _sec.get('id', ''))
     for _it in _sec.get('items', []):
         _nm = safe(_it.get('name') or _it.get('examName', ''))
@@ -9796,6 +9801,11 @@ for _sec in EDU_SEC:
         if not _es or _es in _edu_seen_slugs or not _page_exists_on_disk(_es): continue
         _edu_seen_slugs.add(_es)
         _ej['_rank'] = len(_edu_seen_slugs)   # FJA education page ka asli position (source order)
+        _ej['_last'] = _edf.last_apply_date(_it.get('detail'))
+        _ej['_canonical_slug'] = _es          # title badalne par bhi URL wahi
+        if _it.get('boxTitle'):
+            _ej['basic_details']['job_title'] = safe(_it['boxTitle'])
+            _edu_box.append(_ej)
         _EDU_CAT_ITEMS.setdefault(_edf.classify(_nm), []).append(_ej)
 print(f"  [EDU CATEGORY] {sum(len(v) for v in _EDU_CAT_ITEMS.values())} items -> "
       + ', '.join(f"{k}:{len(v)}" for k, v in sorted(_EDU_CAT_ITEMS.items())))
@@ -9804,16 +9814,19 @@ def _admission_pool():
     """SARK-shaped ADMISSIONS list: education items jinki category admission/counselling/
     registration/application-form hai (education_filter.ADMISSION_SLUGS)."""
     out = []
-    # Source (FJA education) order: category se group nahi, asli _rank se (2026-12-19).
+    # Jinki last date baaki hai wo upar (2026-12-20); dono hisson me source order (_rank).
     _adm = [_ej for _c in _edf.ADMISSION_SLUGS for _ej in _EDU_CAT_ITEMS.get(_c, [])]
-    for _ej in sorted(_adm, key=lambda e: e.get('_rank', 0)):
-        if True:
-            _bd = _ej['basic_details']
-            out.append({'category': 'ADMISSIONS', 'title': _bd['job_title'], 'slug': get_canonical_slug(_ej),
-                        'organization': _bd['organization_name'], 'total_post': '', 'apply_mode': '',
-                        'important_dates': {k: v for k, v in (('notification_date', _ej['important_dates'].get('notification_date', '')),) if v},
-                        'important_links': dict(_ej['important_links']) if isinstance(_ej['important_links'], dict) else {},
-                        'useful_links': {}, 'status': ''})
+    _now = date.today()
+    for _ej in sorted(_adm, key=lambda e: (not (e.get('_last') and e['_last'] >= _now), e.get('_rank', 0))):
+        _bd = _ej['basic_details']
+        _dates = {'notification_date': _ej['important_dates'].get('notification_date', ''),
+                  'last_date': _ej['_last'].strftime('%d/%m/%Y') if _ej.get('_last') else ''}
+        _slug = get_canonical_slug(_ej)
+        out.append({'category': 'ADMISSIONS', 'title': _bd['job_title'], 'slug': _slug, '_canonical_slug': _slug,
+                    'organization': _bd['organization_name'], 'total_post': '', 'apply_mode': '',
+                    'important_dates': {k: v for k, v in _dates.items() if v},
+                    'important_links': dict(_ej['important_links']) if isinstance(_ej['important_links'], dict) else {},
+                    'useful_links': {}, 'status': ''})
     return out
 
 for _cslug, _cjobs in _EDU_CAT_ITEMS.items():
@@ -9824,7 +9837,11 @@ for _cslug, _cjobs in _EDU_CAT_ITEMS.items():
         [('Education', '/education/')], list_noun='Updates'))
 
 # 4b. /education/ LANDING INDEX — links to every /education/{id}/ page
-_edu_landing_jobs = []
+_edu_landing_jobs = [
+    {'basic_details': {'job_title': _b['basic_details']['job_title'], 'organization_name': 'New Edu Updates'},
+     '_canonical_slug': _b['_canonical_slug'], '_listing_url': f"/jobs/{_b['_canonical_slug']}/",
+     '_hub_name': _b['basic_details']['job_title'], '_hub_group': 'New Edu Updates'}
+    for _b in _edu_box]
 for _g, _cl in _edf.ordered_categories():
     for _cs, _cn in _cl:
         _n = len(_EDU_CAT_ITEMS.get(_cs, []))
@@ -9837,7 +9854,7 @@ for _g, _cl in _edf.ordered_categories():
 for sec in EDU_SEC:
     _eid   = safe(sec.get('id','') or sec.get('title',''))
     _etit  = safe(sec.get('title','') or _eid)
-    if not _eid:
+    if not _eid or _eid == 'new-edu-updates':
         continue
     _edu_jt = (f"{_etit} Updates {YEAR}" if 'education' in _etit.lower()
                else f"{_etit} Education Updates {YEAR}")
