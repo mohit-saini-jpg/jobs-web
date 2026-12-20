@@ -673,6 +673,10 @@ def stamp(meta, key, day):
     return value if re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+05:30", value) else day.isoformat() + "T00:00:00+05:30"
 
 
+# owner 2026-12-20: every blog post carries a bold link to the home page
+HOME_LINK = '<p><strong>{}: <a href="/">Top Sarkari Jobs</a></strong></p>'
+
+
 def guide_page(post, site, content_dir, parts):
     """A job guide (front matter has h1): Hindi page, days left, what changed, contents, buttons."""
     meta = post["meta_raw"]
@@ -710,6 +714,7 @@ def guide_page(post, site, content_dir, parts):
     if image:
         alt = text_field(meta, "image_alt", 300) or h1
         main.append(f'<p><img src="{esc(image[0])}" alt="{esc(alt)}" width="1200" height="630" fetchpriority="high"></p>')
+    main.append(HOME_LINK.format("सभी नई सरकारी नौकरियां यहां देखें"))
     main.append(toc)
     tools = meta.get("tools") if isinstance(meta.get("tools"), dict) else {}
     boxes, inside = tool_boxes(tools), ""
@@ -795,6 +800,7 @@ def post_page(post, site, content_dir, parts):
         main.append("<h2>Sources</h2><ul>" + "".join(
             f'<li><a href="{esc(u)}" target="_blank" rel="{site.rel(u)}">{esc(t)}</a></li>'
             for t, u in sources) + "</ul>")
+    main.append(HOME_LINK.format("See all new government jobs"))
     main.append("</article>")
     return shell(parts, title=page_title(title), desc=desc, path=path, og_type="article",
                  og_image=image[1] if image else BASE + "/image.webp",
