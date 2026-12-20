@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T14:59:01.282618+00:00",
+  "timestamp": "2026-12-20T16:22:54.649812+00:00",
   "mode": "changed-only",
   "dry_run": false,
   "files_scanned": 22053,
@@ -949,13 +949,13 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/du-b-tech-first-allotment-list-2026-key-highlights-at-a-glance/index.html",
+      "file": "jobs/drdo-lrde-paid-internship-2026-27-75-seats-bebtechmemtechmsc-apply-by-1-july/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
     },
     {
-      "file": "jobs/drdo-lrde-paid-internship-2026-27-75-seats-bebtechmemtechmsc-apply-by-1-july/index.html",
+      "file": "jobs/du-b-tech-first-allotment-list-2026-key-highlights-at-a-glance/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1051,18 +1051,6 @@
       "reason": "region differs on weak/bad signal (Greater Noida/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/goa-govt-jobs-2026-government-jobs-in-goa/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/goa-university-pg-admission-2026/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/govt-hospital-karnal-recruitment-2026-apply-offline/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -1076,6 +1064,18 @@
     },
     {
       "file": "jobs/gps-model-town-sonepat-helper-vacancy-2026-check-eligibility-how-to-apply/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/goa-govt-jobs-2026-government-jobs-in-goa/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/goa-university-pg-admission-2026/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2017,6 +2017,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/mbpa-senior-deputy-traffic-manager-recruitment-2026-apply-online/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Mumbai/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
+    },
+    {
       "file": "jobs/manipur-govt-jobs-2026-government-jobs-in-manipur/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2027,12 +2033,6 @@
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
-    },
-    {
-      "file": "jobs/mbpa-senior-deputy-traffic-manager-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Mumbai/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/mcnl-3-5th-semester-admit-card-2026-out/index.html",
@@ -2257,24 +2257,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/osmania-university-time-table-2026-for-bhmct-bctca-cbcs-main-backlog-examination/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/osmania-university-time-table-2026-key-highlights/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/osssc-recruitment-2026-all-updates/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/panchkula-health-department-volunteer-vacancy-2026-free-application-form-apply-n/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2294,6 +2276,24 @@
     },
     {
       "file": "jobs/panipat-tubewell-operator-vacancy-2026-apply-now/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/osmania-university-time-table-2026-for-bhmct-bctca-cbcs-main-backlog-examination/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/osmania-university-time-table-2026-key-highlights/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/osssc-recruitment-2026-all-updates/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2617,12 +2617,6 @@
       "reason": "region differs on weak/bad signal (Kochi/ -> Kerala/695001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/ssc-jsa-ldc-ldce-2025-notification-out-apply-online-for-149-group-c-posts-in-12/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/ssc-mts-result-2026-7-948/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2630,6 +2624,12 @@
     },
     {
       "file": "jobs/state-bank-of-india-sbi-apprentices-recruitment-2026-result-for-7150-post/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/ssc-jsa-ldc-ldce-2025-notification-out-apply-online-for-149-group-c-posts-in-12/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2695,22 +2695,16 @@
       "reason": "region differs on weak/bad signal (Thrissur district/ -> Kerala/695001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/tiss-senior-accounts-executive-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/tims-sanath-nagar-recruitment-2026-apply-offline-for-122-technician-and-administ/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
     },
     {
-      "file": "jobs/tnea-rank-list-2026-overview/index.html",
-      "check": "job_facts",
+      "file": "jobs/tiss-senior-accounts-executive-recruitment-2026-apply-online/index.html",
+      "check": "jobposting_schema",
       "severity": "non_critical",
-      "reason": "no official link"
+      "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/tmc-kolkata-fellowship-recruitment-2026-apply-online/index.html",
@@ -2723,6 +2717,12 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Mumbai/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/tnea-rank-list-2026-overview/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
     },
     {
       "file": "jobs/ts-inter-1st-year-supplementary-results-2026-out-today-tgbie-ipase-marks-memo-at/index.html",
@@ -2863,6 +2863,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/uttar-pradesh-govt-jobs-vacancy-2026-apply-online-for-latest-up-govt-jobs-noti/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/uttar-pradesh-up-bed-admissions-2026-result-online-counselling-choice-filling-sc/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2870,12 +2876,6 @@
     },
     {
       "file": "jobs/uttarakhand-govt-jobs-2026-government-jobs-in-uttarakhand/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/uttar-pradesh-govt-jobs-vacancy-2026-apply-online-for-latest-up-govt-jobs-noti/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -4345,5 +4345,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               103 urls [ok]"
   ],
-  "duration_sec": 289.4
+  "duration_sec": 383.8
 }
