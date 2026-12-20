@@ -17,6 +17,7 @@ python scripts/og_images.py build --url <URL> --force            # ek page, loca
 python scripts/og_images.py build --force --publish --inject     # sab dobara
 python scripts/test_og_images.py                                 # tests + og-out/contact.jpg
 ```
+Test file: `scripts/test_og_images.py`; owner ke 12 URL mapping: `scripts/og_owner_urls.tsv`.
 Design badlo to `TEMPLATE_VERSION` badhao. Image naam me content hash hai: data/design/presenter/logo badle to naya naam, deleted page ki image agle publish me hat jaati hai (badli hui image ek run tak rehti hai).
 Presenters: `assets/og/presenters/` (+ manifest), font `assets/og/fonts/`. Blog post ka haath se bana cover waisa hi rehta hai.
 
