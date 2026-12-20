@@ -3,6 +3,10 @@
   "ignoreCommand": "node vercel-ignore.js",
   "rewrites": [
     {
+      "source": "/og/:file",
+      "destination": "https://raw.githubusercontent.com/mohit-saini-jpg/jobs-web/og-images/:file"
+    },
+    {
       "source": "/vle/:state/:district/:slot(\\d+)/",
       "destination": "/vle/:state/:district/index.html"
     },
@@ -15,6 +19,13 @@
     "api/old-url.js": { "includeFiles": "404.html" }
   },
   "headers": [
+    {
+      "source": "/og/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
+        { "key": "CDN-Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
     {
       "source": "/tools/(.*)",
       "headers": [

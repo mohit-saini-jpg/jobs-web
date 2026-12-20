@@ -437,6 +437,16 @@ jobs:
         continue-on-error: true
         run: python3 scripts/validate.py
 
+      # Share images (scripts/og_images.py): render new ones, push to branch og-images,
+      # then point the page tags at them. A failure leaves the old tags in place.
+      - name: Share images
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          pip install -q playwright==1.58.0
+          python3 -m playwright install --with-deps chromium
+          python3 scripts/og_images.py build --publish --inject --max-render 10000
+
       # ── STEP 9: ONE commit for everything ────────────────────────
       - name: 📤 Commit ALL changes (one atomic commit)
         run: |

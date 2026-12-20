@@ -21,3 +21,4 @@ Naya faisla neeche jodo: tareekh, faisla, kyun. Purana faisla badle to naya likh
 | 15 Dec 2026 | claude-mem (thedotmack, Apache-2.0) owner khud install kare | setup me provider/cloud choice owner ki; har tool call par observer model tokens khata hai |
 | 15 Dec 2026 | microsoft/TokenEconomizer abhi nahi | asli + maintained, par CCO jaisa hi kaam; ek saath do lagaye to bachat naap nahi sakte |
 | 15 Dec 2026 | `DOCUMENTATION/KNOWN_FIXES.md` + CLAUDE.md SMART WORKING MODE; AI khud push kare | owner ka nirdesh; bug dobara na aaye |
+| 20 Dec 2026 | OG images Playwright se, `og-images` branch me (main/Vercel deploy me nahi), playwright==1.58.0 (Apache-2.0) | Pillow me Hindi shaping nahi; purana edge function (api og) Hobby CPU limit par hataya tha; deploy storage bachani hai |

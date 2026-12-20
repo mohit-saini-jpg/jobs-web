@@ -1,0 +1,545 @@
+#!/usr/bin/env python3
+"""Per-page Open Graph images (1200x630 JPEG) for every public page.
+
+Facts come only from the page's own built HTML (breadcrumb, badge, H1, the
+Overview / Important Dates tables, listing cards). Images are NOT committed to
+main: they live in the single-commit branch `og-images`, served at /og/<file>
+by a rewrite in vercel.json. A page's meta tags are changed only when its image
+exists in that branch, so a failed render never leaves a broken preview.
+
+  python scripts/og_images.py inventory              # CSV only
+  python scripts/og_images.py build --publish --inject [--max-render N]   # pipeline
+  python scripts/og_images.py build --url URL        # rebuild one page (local, og-out/)
+  python scripts/og_images.py build --force --publish --inject            # rebuild all
+"""
+import argparse, asyncio, base64, csv, glob, hashlib, html, json, os, re, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
+
+from og_template import HTML, ICONS
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = "https://www.topsarkarijobs.com"
+BRANCH = "og-images"
+TEMPLATE_VERSION = "1"
+OUT = os.path.join(ROOT, "og-out")
+INVENTORY = os.path.join(OUT, "og-inventory.csv")
+ASSETS = os.path.join(ROOT, "assets", "og")
+MAX_BYTES = 300_000
+
+# type: (pill label, CTA, icon, main colour, accent colour)
+NAVY = "#0B2A6F"
+T = {
+    "job_detail": ("Latest Government Job", "VIEW JOB DETAILS", "briefcase", NAVY, "#FFE600"),
+    "offline_job_detail": ("Offline Government Job", "VIEW OFFLINE FORM", "file-text", NAVY, "#FF9F1C"),
+    "upcoming_job_detail": ("Upcoming Government Job", "VIEW UPCOMING JOB", "calendar", NAVY, "#00B3C6"),
+    "result_detail": ("Sarkari Result", "CHECK RESULT", "trophy", "#1646B8", "#F5B800"),
+    "admit_card_detail": ("Admit Card Update", "DOWNLOAD ADMIT CARD", "id-card", "#0E7A3A", "#FFE600"),
+    "answer_key_detail": ("Answer Key Update", "VIEW ANSWER KEY", "file-check", "#6B21A8", "#FFE600"),
+    "admission_detail": ("Admission Update", "VIEW ADMISSION DETAILS", "graduation-cap", "#7A1FA2", "#FFE600"),
+    "education_update_detail": ("Education Update", "VIEW UPDATE", "book-open", "#0F8B8D", "#FFE600"),
+    "notification_detail": ("Latest Notification", "READ NOTIFICATION", "bell", "#3A3FBF", "#FFE600"),
+    "government_scheme_detail": ("Government Scheme / Yojana", "VIEW SCHEME DETAILS", "landmark", "#138808", "#FF9933"),
+    "generic_update": ("Latest Update", "VIEW UPDATE", "bell", NAVY, "#FFE600"),
+}
+for _k, _label, _cta, _icon in (
+    ("latest_jobs_listing", "Latest Government Jobs", "VIEW ALL LATEST JOBS", "briefcase"),
+    ("result_listing", "Latest Sarkari Results", "VIEW ALL RESULTS", "trophy"),
+    ("admit_card_listing", "Latest Admit Cards", "VIEW ALL ADMIT CARDS", "id-card"),
+    ("answer_key_listing", "Latest Answer Keys", "VIEW ALL ANSWER KEYS", "file-check"),
+    ("admission_listing", "Latest Admissions", "VIEW ALL ADMISSIONS", "graduation-cap"),
+    ("offline_form_listing", "Offline Forms", "VIEW ALL OFFLINE FORMS", "file-text"),
+    ("upcoming_jobs_listing", "Upcoming Government Jobs", "VIEW UPCOMING JOBS", "calendar"),
+    ("latest_notifications_listing", "Latest Notifications", "VIEW NOTIFICATIONS", "bell"),
+    ("qualification_directory", "Qualification-wise Jobs", "VIEW BY QUALIFICATION", "graduation-cap"),
+    ("qualification_listing", "Jobs by Qualification", "VIEW JOBS", "graduation-cap"),
+    ("job_category_directory", "Sarkari Jobs by Category", "VIEW ALL CATEGORIES", "grid"),
+    ("job_category_listing", "Category-wise Jobs", "VIEW CATEGORY JOBS", "grid"),
+    ("state_directory", "State-wise Government Jobs", "VIEW ALL STATES", "map"),
+    ("state_jobs_listing", "State Government Jobs", "VIEW STATE JOBS", "map"),
+    ("education_directory", "Education Updates", "VIEW EDUCATION UPDATES", "book-open"),
+    ("education_category_listing", "Education Updates", "VIEW ALL UPDATES", "book-open"),
+    ("all_jobs_listing", "All Government Jobs", "VIEW ALL JOBS", "briefcase"),
+):
+    T[_k] = (_label, _cta, _icon, NAVY, "#00A3A3")
+for _k, _label, _cta, _icon in (
+    ("homepage", "Sarkari Jobs, Result, Admit Card", "OPEN WEBSITE", "briefcase"),
+    ("blog_article", "Blog", "READ ARTICLE", "book-open"),
+    ("tool_landing_page", "Free Online Tools", "OPEN TOOLS", "grid"),
+    ("tool_detail_page", "Free Online Tool", "USE TOOL", "grid"),
+    ("generic_page", "Top Sarkari Jobs", "OPEN PAGE", "file-text"),
+):
+    T[_k] = (_label, _cta, _icon, NAVY, "#FFE600")
+
+SECTION_TYPES = {
+    "latest-jobs": "latest_jobs_listing", "result": "result_listing", "results": "result_listing",
+    "admit-card": "admit_card_listing", "answer-key": "answer_key_listing",
+    "admission": "admission_listing", "admissions": "admission_listing",
+    "offline-form": "offline_form_listing", "upcoming-jobs": "upcoming_jobs_listing",
+    "latest-notifications": "latest_notifications_listing", "notifications": "latest_notifications_listing",
+}
+
+
+# ---------------------------------------------------------------- page reading
+def clean(s):
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s)).split())
+
+
+def path_of(url):
+    return url[len(BASE):].strip("/")
+
+
+def file_of(url):
+    p = url[len(BASE):].lstrip("/")
+    return os.path.join(ROOT, p + "index.html" if p == "" or p.endswith("/") else p)
+
+
+def read(url):
+    try:
+        with open(file_of(url), encoding="utf-8", errors="replace", newline="") as f:
+            return f.read()
+    except OSError:
+        return None
+
+
+def breadcrumb(page):
+    """Longest of the JSON-LD trail and the visible one (some pages carry only one)."""
+    trails = [[]]
+    for block in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', page, re.S):
+        try:
+            data = json.loads(block)
+        except ValueError:
+            continue
+        for node in data.get("@graph", [data]) if isinstance(data, dict) else data:
+            if isinstance(node, dict) and node.get("@type") == "BreadcrumbList":
+                trails.append([e.get("name", "") for e in node.get("itemListElement", [])])
+    m = re.search(r'class="(?:breadcrumb|bc)"[^>]*>(.*?)</nav>', page, re.S)
+    if m:
+        flat = re.sub(r"<[^>]+>", "|", m.group(1)).replace("&rsaquo;", "|").replace("›", "|")
+        trails.append([c for c in (clean(p) for p in flat.split("|")) if c])
+    return max(trails, key=len)
+
+
+def h1_of(page):
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
+    return clean(m.group(1)) if m else ""
+
+
+def badge_of(page):
+    m = re.search(r'class="badge badge-cat"[^>]*>(.*?)</span>', page, re.S)
+    return clean(m.group(1)) if m else ""
+
+
+def is_detail(url, page):
+    """One record per page: /jobs/<slug>/ (three layout generations) or a page with a detail header."""
+    parts = path_of(url).split("/")
+    return (parts[0] == "jobs" and len(parts) > 1) or 'class="detail-header' in page
+
+
+def classify(url, page):
+    """(type, evidence). CMS signals first (breadcrumb, badge), route last."""
+    p = path_of(url)
+    parts = p.split("/")
+    if is_detail(url, page):
+        crumbs = breadcrumb(page)
+        cat = (crumbs[1] if len(crumbs) > 2 else "").lower()
+        badge = badge_of(page).lower()
+        ev = "breadcrumb=%s; badge=%s" % (cat or "-", badge or "-")
+        by_cat = {"results": "result_detail", "result": "result_detail", "admit card": "admit_card_detail",
+                  "answer key": "answer_key_detail", "upcoming jobs": "upcoming_job_detail",
+                  "admissions": "admission_detail", "admission": "admission_detail"}
+        if cat in by_cat:
+            return by_cat[cat], ev
+        if "scheme" in badge or "yojana" in cat or "scheme" in cat:
+            return "government_scheme_detail", ev
+        if badge == "offline form" or "offline" in cat:
+            return "offline_job_detail", ev
+        if cat == "education" or badge == "education" or parts[0] == "education":
+            h = h1_of(page).lower()
+            adm = re.search(r"admission|counsell?ing", h) and not re.search(r"result|admit card|time ?table|merit", h)
+            return ("admission_detail" if adm else "education_update_detail"), ev + "; h1"
+        if badge == "update":
+            return "notification_detail", ev
+        if cat in ("latest jobs", "study wise") or badge == "govt job":
+            return "job_detail", ev
+        return "generic_update", "UNDETERMINED " + ev
+    route = {"": "homepage", "state": "state_directory", "state-jobs": "state_directory",
+             "education": "education_directory", "qualification": "qualification_directory",
+             "category": "job_category_directory", "category/study": "qualification_directory", "all-jobs": "all_jobs_listing",
+             "tools": "tool_landing_page", "blog": "generic_page", "section/all-jobs": "all_jobs_listing"}
+    if p in route:
+        return route[p], "route"
+    head = parts[0]
+    if head == "section" and len(parts) > 1:
+        return SECTION_TYPES.get(parts[1], "job_category_listing"), "route"
+    if head == "qualification" or p.startswith("category/study"):
+        return "qualification_listing", "route"
+    if head == "category":
+        return "job_category_listing", "route"
+    if head in ("district", "state", "state-jobs"):
+        return "state_jobs_listing", "route"
+    if head == "education":
+        return "education_category_listing", "route"
+    if head == "all-jobs":
+        return "all_jobs_listing", "route"
+    if head == "tools" or p.endswith(".html") and p.startswith("tools-"):
+        return "tool_detail_page", "route"
+    if head == "blog":
+        return "blog_article", "route"
+    return "generic_page", "route"
+
+
+def rows(page):
+    """Label -> value from two-cell table rows of the detail page."""
+    out = {}
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
+        cells = [clean(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)]
+        if len(cells) == 2 and cells[0] and cells[1]:
+            out.setdefault(cells[0].lower(), cells[1])
+    return out
+
+
+def pick(table, pattern, limit=34):
+    for k, v in table.items():
+        if re.search(pattern, k) and len(v) <= limit and not re.search(r"notify|soon|available|check|see ", v, re.I):
+            return v
+    return ""
+
+
+def fields(url, kind, page):
+    h1 = h1_of(page)
+    title = h1 or clean((re.search(r"<title>(.*?)</title>", page, re.S) or [0, "Top Sarkari Jobs"])[1])
+    if title.lower().startswith("loading"):
+        title = clean(re.search(r"<title[^>]*>(.*?)</title>", page, re.S).group(1)).split(" | ")[0]
+    # SEO filler at the end of a heading is noise on a share card.
+    title = re.sub(r"(?:\s*[-–—:|]\s*|\s+)(?:Quick Overview|Overview|Direct Link)\s*$", "", title, flags=re.I) or title
+    d = {"title": title, "banner": "", "chips": [], "checks": [], "items": []}
+    if is_detail(url, page):
+        t = rows(page)
+        total = re.search(r"\bfor (\d[\d,]*) (?:[A-Za-z]+ )?(?:Post|Vacanc)|\b(\d[\d,]*) (?:Posts?|Vacanc)", title)
+        total = next((g for g in total.groups() if g), "") if total else ""
+        org = pick(t, r"^organi[sz]ation", 40)
+        loc = pick(t, r"^job location|^location", 30)
+        if org == loc:  # state name stored as organisation: not an institution
+            org = ""
+        last = pick(t, r"last date (?!pay)|last date for|^last date$|closing date", 28)
+        exam = pick(t, r"^exam date", 28)
+        d["banner"] = "%s Posts" % total if total else ""
+        chips = [("briefcase", "Organization", org)]
+        if kind == "result_detail":
+            chips += [("calendar", "Result Date", pick(t, r"^result (declared )?date|^result$", 28)),
+                      ("calendar", "Exam Date", exam)]
+        elif kind == "admit_card_detail":
+            chips += [("calendar", "Exam Date", exam), ("id-card", "Admit Card", pick(t, r"^admit card", 28))]
+        elif kind == "answer_key_detail":
+            chips += [("calendar", "Exam Date", exam), ("file-check", "Answer Key", pick(t, r"^answer key", 28))]
+            if re.search(r"\bfinal\b", title, re.I):
+                d["banner"] = "Final Answer Key"
+            elif re.search(r"\bprovisional\b", title, re.I):
+                d["banner"] = "Provisional Answer Key"
+        else:
+            chips += [("calendar", "Last Date", last), ("graduation-cap", "Qualification", pick(t, r"qualification", 30)),
+                      ("map", "Location", loc)]
+        d["chips"] = [list(c) for c in chips if c[2]][:3]
+        mode = pick(t, r"application mode|^mode", 20)
+        if kind == "offline_job_detail":
+            mode = "Offline"
+        if mode and kind.endswith("job_detail"):
+            d["checks"].append("Application Mode: " + mode)
+        if loc and kind.endswith("job_detail") and not any(c[1] == "Location" for c in d["chips"]):
+            d["checks"].append("Location: " + loc)
+        return d
+    n = re.search(r'id="catCount"[^>]*>\s*([\d,]+)', page)
+    cards = [clean(c) for c in re.findall(r'class="job-card-title"[^>]*>(?:\s*<span class="jc-sn">\d+</span>)?(.*?)</div>', page, re.S)]
+    count = n.group(1) if n else (str(len(cards)) if cards else "")
+    if count and count != "0" and kind.endswith(("_listing", "_directory")):
+        d["banner"] = count + (" Updates" if kind.startswith("education") else " Records")
+    if kind.endswith(("_listing", "_directory")):
+        d["items"] = [c for c in cards if c][:3]
+    if not d["items"]:
+        m = re.search(r'<meta name="description" content="([^"]*)"', page)
+        if m and not d["banner"]:
+            first = re.split(r"(?<=[.!?|।]) ", html.unescape(m.group(1)))[0].strip(" |")
+            if len(first) <= 60:
+                d["banner"] = first
+    return d
+
+
+# ---------------------------------------------------------------- inventory
+def sha(data):
+    return hashlib.sha1(data).hexdigest()
+
+
+def assets():
+    man = json.load(open(os.path.join(ASSETS, "presenters", "manifest.json"), encoding="utf-8"))
+    pools, tmap = man["pools"], man["template_pool_map"]
+    return pools, tmap
+
+
+def presenter(url, kind, pools, tmap):
+    pool = pools[tmap.get(kind, tmap["default"])]
+    return pool[int(sha(url.encode())[:8], 16) % len(pool)]
+
+
+def file_sha(path):
+    with open(path, "rb") as f:
+        return sha(f.read())[:8]
+
+
+def sitemap_urls():
+    urls = set()
+    for f in glob.glob(os.path.join(ROOT, "sitemap*.xml")):
+        with open(f, encoding="utf-8") as fh:
+            urls |= {html.unescape(u.strip()) for u in re.findall(r"<loc>([^<]+)</loc>", fh.read())}
+    return {u for u in urls if u.startswith(BASE + "/") and not u.endswith(".xml")}
+
+
+def public(page):
+    return page and not re.search(r'name="robots"[^>]*noindex|http-equiv="refresh"', page)
+
+
+def collect(only=None):
+    """[record] for every public page: sitemap + internal links of non-detail pages."""
+    pools, tmap = assets()
+    logo = file_sha(os.path.join(ROOT, "image.webp"))
+    ver = {}
+    urls = set(only or sitemap_urls())
+
+    def one(url):
+        page = read(url)
+        if not public(page):
+            return None, ()
+        kind, ev = classify(url, page)
+        data = fields(url, kind, page)
+        who = presenter(url, kind, pools, tmap)
+        if who not in ver:
+            ver[who] = file_sha(os.path.join(ASSETS, "presenters", who + ".png"))
+        key = json.dumps([url, kind, data, TEMPLATE_VERSION, who, ver[who], logo], ensure_ascii=False, sort_keys=True)
+        slug = re.sub(r"[^a-z0-9]+", "-", path_of(url).lower()).strip("-")[:70] or "home"
+        rec = {"url": url, "type": kind, "evidence": ev, "data": data, "presenter": who,
+               "image": "%s-%s.jpg" % (slug, sha(key.encode())[:10]),
+               "current": re.findall(r'property="og:image" content="%s/og/([^"]+)"' % re.escape(BASE), page)[:1]}
+        links = ()
+        if not only and not is_detail(url, page):
+            links = {BASE + h for h in re.findall(r'href="(?:%s)?(/[a-z0-9/_-]*/)"' % re.escape(BASE), page)}
+        return rec, links
+
+    with ThreadPoolExecutor(16) as ex:
+        first = list(ex.map(one, sorted(urls)))
+        extra = set().union(*[set(l) for _, l in first]) - urls if first else set()
+        first += list(ex.map(one, sorted(extra)))
+    return [r for r, _ in first if r]
+
+
+def write_inventory(records):
+    os.makedirs(OUT, exist_ok=True)
+    with open(INVENTORY, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["url", "content_type", "template", "evidence", "title", "presenter", "image"])
+        for r in sorted(records, key=lambda r: r["url"]):
+            layout = "detail" if "_detail" in r["type"] or r["type"] == "generic_update" else (
+                "section_grid" if r["data"]["items"] else "hub_cards")
+            w.writerow([r["url"], r["type"], layout, r["evidence"], r["data"]["title"], r["presenter"], r["image"]])
+
+
+# ---------------------------------------------------------------- render
+def b64(path, mime):
+    with open(path, "rb") as f:
+        return "data:%s;base64,%s" % (mime, base64.b64encode(f.read()).decode())
+
+
+async def render(records, outdir, workers=6):
+    """Render records to outdir. Returns {image: [layout problems]}."""
+    from playwright.async_api import async_playwright
+    os.makedirs(outdir, exist_ok=True)
+    font = b64(os.path.join(ASSETS, "fonts", "NotoSansDevanagari-Bold.ttf"), "x").split(",", 1)[1]
+    base = HTML.replace("__FONT__", font).replace("<script>", "<script>const ICONS=%s;" % json.dumps(ICONS), 1)
+    logo = b64(os.path.join(ROOT, "image.webp"), "image/webp")
+    who = {}
+    problems, queue = {}, list(records)
+
+    async with async_playwright() as pw:
+        browser = await pw.chromium.launch()
+
+        async def work():
+            page = await browser.new_page(viewport={"width": 1200, "height": 630})
+            await page.set_content(base)
+            while queue:
+                r = queue.pop(0)
+                label, cta, icon, main, accent = T[r["type"]]
+                name = r["presenter"]
+                if name not in who:
+                    who[name] = b64(os.path.join(ASSETS, "presenters", name + ".png"), "image/png")
+                data = dict(r["data"], label=label, cta=cta, icon=icon, main=main, accent=accent,
+                            logo=logo, who=who[name])
+                try:
+                    bad = await page.evaluate("d=>draw(d)", data)
+                    for q in (74, 62, 50):
+                        jpg = await page.screenshot(type="jpeg", quality=q)
+                        if len(jpg) <= MAX_BYTES:
+                            break
+                    with open(os.path.join(outdir, r["image"]), "wb") as f:
+                        f.write(jpg)
+                    if bad:
+                        problems[r["image"]] = bad
+                except Exception as e:  # one bad page must not stop the run
+                    problems[r["image"]] = ["render failed: %s" % str(e)[:120]]
+
+        await asyncio.gather(*[work() for _ in range(workers)])
+        await browser.close()
+    return problems
+
+
+# ---------------------------------------------------------------- publish
+def git(*args, env=None, stdin=None, check=True):
+    p = subprocess.run(["git", "-C", ROOT] + list(args), input=stdin, capture_output=True, env=env)
+    if check and p.returncode:
+        raise RuntimeError("git %s: %s" % (args[0], p.stderr.decode(errors="replace")[:300]))
+    return p.stdout.decode().strip() if p.returncode == 0 else None
+
+
+def branch_files(remote):
+    """(tip commit, {file: blob}) of the published branch; blobs are not downloaded."""
+    if git("ls-remote", "--heads", remote, BRANCH) == "":
+        return None, {}
+    git("fetch", "-q", "--depth=1", "--filter=blob:none", remote, BRANCH)
+    tip = git("rev-parse", "FETCH_HEAD")
+    listing = git("ls-tree", tip)
+    return tip, {l.split("\t")[1]: l.split()[2] for l in listing.splitlines() if l.endswith(".jpg")}
+
+
+def publish(remote, tip, blobs, wanted, outdir):
+    """Replace the branch with one parentless commit holding exactly `wanted`."""
+    new = [n for n in wanted if n not in blobs and os.path.isfile(os.path.join(outdir, n))]
+    if new:
+        paths = "\n".join(os.path.join(outdir, n) for n in new).encode()
+        blobs = dict(blobs, **dict(zip(new, git("hash-object", "-w", "--stdin-paths", stdin=paths).split())))
+    keep = {n: blobs[n] for n in wanted if n in blobs}
+    guard = git("hash-object", "-w", "--stdin", stdin=b'{"git":{"deploymentEnabled":false},"ignoreCommand":"exit 0"}\n')
+    entries = dict(keep, **{"vercel.json": guard})
+    tree = git("mktree", "--missing", stdin="".join("100644 blob %s\t%s\n" % (entries[n], n) for n in sorted(entries)).encode())
+    if tip and tree == git("rev-parse", tip + "^{tree}"):
+        return keep
+    env = dict(os.environ, GIT_AUTHOR_NAME="og-images", GIT_AUTHOR_EMAIL="actions@github.com",
+               GIT_COMMITTER_NAME="og-images", GIT_COMMITTER_EMAIL="actions@github.com")
+    commit = git("commit-tree", tree, "-m", "OG images [skip ci]", env=env)
+    git("push", "-q", "--force-with-lease=refs/heads/%s:%s" % (BRANCH, tip or ""), remote,
+        "%s:refs/heads/%s" % (commit, BRANCH))
+    return keep
+
+
+# ---------------------------------------------------------------- meta tags
+def inject(record, page):
+    """Return page with share tags pointing at this record's image."""
+    end = page.find("</head>")
+    if end < 0:
+        return page
+    head, rest = page[:end], page[end:]
+    cur = re.search(r'<meta property="og:image" content="([^"]*)"', head)
+    # A hand-made cover (blog posts) stays as it is.
+    if record["type"] == "blog_article" and cur and "/blog/" in cur.group(1):
+        return page
+    img = "%s/og/%s" % (BASE, record["image"])
+    nl = "\r\n" if "\r\n" in head else "\n"
+
+    def found(attr, name):
+        """The whole tag, whatever its attribute order or quoting."""
+        part = r"""(?:[^>"']|"[^"]*"|'[^']*')"""
+        return re.search(r"""<meta\b%s*?\s%s\s*=\s*(["'])%s\1%s*>""" % (part, attr, re.escape(name), part), head)
+
+    def put(attr, name, value, keep=False):
+        nonlocal head
+        tag = '<meta %s="%s" content="%s"/>' % (attr, name, value)
+        m = found(attr, name)
+        if not m:
+            head += tag + nl
+        elif not keep:
+            head = head[:m.start()] + tag + head[m.end():]
+
+    title = re.search(r"<title>(.*?)</title>", head, re.S)
+    title = html.escape(clean(title.group(1)) if title else record["data"]["title"])
+    desc = found("name", "description")
+    desc = desc and re.search(r"""\scontent\s*=\s*(["'])(.*?)\1""", desc.group(0), re.S)
+    desc = desc.group(2).replace('"', "&quot;") if desc else html.escape(record["data"]["title"])
+    if 'rel="canonical"' not in head:
+        head += '<link rel="canonical" href="%s"/>%s' % (record["url"], nl)
+    for name, value in (("og:type", "website"), ("og:title", title), ("og:description", desc), ("og:url", record["url"])):
+        put("property", name, value, keep=True)
+    put("property", "og:image", img)
+    put("property", "og:image:width", "1200")
+    put("property", "og:image:height", "630")
+    put("property", "og:image:alt", html.escape(record["data"]["title"]))
+    put("name", "twitter:card", "summary_large_image")
+    put("name", "twitter:title", title, keep=True)
+    put("name", "twitter:description", desc, keep=True)
+    put("name", "twitter:image", img)
+    return head + rest
+
+
+def inject_all(records, available):
+    done = 0
+    for r in records:
+        if r["image"] not in available:
+            continue
+        page = read(r["url"])
+        new = inject(r, page)
+        if new != page:
+            with open(file_of(r["url"]), "w", encoding="utf-8", errors="replace", newline="") as f:
+                f.write(new)
+            done += 1
+    return done
+
+
+# ---------------------------------------------------------------- CLI
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("command", choices=["inventory", "build"])
+    ap.add_argument("--url", action="append", help="only these page URLs")
+    ap.add_argument("--force", action="store_true", help="re-render even if the image is published")
+    ap.add_argument("--publish", action="store_true", help="push images to the og-images branch")
+    ap.add_argument("--inject", action="store_true", help="write meta tags for published images")
+    ap.add_argument("--remote", default="origin")
+    ap.add_argument("--out", default=OUT)
+    ap.add_argument("--max-render", type=int, default=0, help="render at most N new images this run")
+    a = ap.parse_args(argv)
+    if a.url and a.publish:
+        ap.error("--url is a local rebuild; publishing needs the full page list")
+
+    records = collect(a.url)
+    if not a.url:
+        write_inventory(records)
+    kinds = {}
+    for r in records:
+        kinds[r["type"]] = kinds.get(r["type"], 0) + 1
+    print("pages %d, types %d, undetermined %d" % (len(records), len(kinds), kinds.get("generic_update", 0)))
+    if a.command == "inventory":
+        for k in sorted(kinds, key=kinds.get, reverse=True):
+            print("  %-28s %d" % (k, kinds[k]))
+        return 0
+
+    tip, blobs = branch_files(a.remote) if (a.publish or a.inject) else (None, {})
+    todo = [r for r in records if a.force or (r["image"] not in blobs and not os.path.isfile(os.path.join(a.out, r["image"])))]
+    # Listings and hubs first, then the rest: they are shared the most.
+    todo.sort(key=lambda r: "_detail" in r["type"])
+    if a.max_render:
+        todo = todo[:a.max_render]
+    problems = asyncio.run(render(todo, a.out)) if todo else {}
+    print("rendered %d, layout problems %d" % (len(todo), len(problems)))
+    for n, p in list(problems.items())[:10]:
+        print("  ", n, p)
+    failed = {n for n, p in problems.items() if p[0].startswith("render failed")}
+    # Old image stays one more run: the live HTML points at it until the next deploy.
+    wanted = [r["image"] for r in records if r["image"] not in failed]
+    wanted += [n for r in records for n in r["current"]]
+    if a.force:
+        blobs = {n: h for n, h in blobs.items() if n not in {r["image"] for r in todo}}
+    available = set(blobs)
+    if a.publish:
+        available = set(publish(a.remote, tip, blobs, wanted, a.out))
+        print("published %d images" % len(available))
+    if a.inject:
+        print("meta updated in %d pages" % inject_all(records, available))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

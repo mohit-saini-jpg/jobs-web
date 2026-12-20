@@ -349,3 +349,4 @@ root HTML pages, JSON data ka content, `.min.js`, `.claude/settings.json`, `down
 - `scripts/vercel_cleanup.py` + `.github/workflows/vercel-cleanup.yml` (har 4 ghante): purane
   Vercel deployment mitata hai, naye 3 aur live wala rakhta hai. Har deploy ~1.2 GB ka hai aur
   Hobby limit 10 GB hai. Secret `VERCEL_TOKEN` owner daalta hai; bina secret ke step chupchap skip.
+- Share image: `scripts/og_images.py` (HTML -> image + meta), `scripts/og_template.py`, test `scripts/test_og_images.py`; doc `DOCUMENTATION/MODULES/og-images.md`

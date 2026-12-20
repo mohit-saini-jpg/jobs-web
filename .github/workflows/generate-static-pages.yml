@@ -139,6 +139,16 @@ jobs:
         if: ${{ inputs.run_validate == true }}
         run: python3 scripts/validate.py --fail
 
+      # Share images (scripts/og_images.py): render new ones, push to branch og-images,
+      # then point the page tags at them. A failure leaves the old tags in place.
+      - name: Share images
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          pip install -q playwright==1.58.0
+          python3 -m playwright install --with-deps chromium
+          python3 scripts/og_images.py build --publish --inject --max-render 10000
+
       - name: Commit and Push (safe - no stale merge)
         run: |
           git config user.name "github-actions[bot]"
