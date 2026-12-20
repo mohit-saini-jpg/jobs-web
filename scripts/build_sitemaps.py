@@ -369,6 +369,9 @@ def main():
                 "sitemap-jobs.xml", "sitemap-categories.xml",
                 "sitemap-states.xml", "sitemap-education.xml",
                 "sitemap-districts.xml"]
+    # /blog/ (scripts/build_blog.py writes this file only when there is a post)
+    if os.path.isfile(os.path.join(ROOT, "sitemap-blog.xml")):
+        children.append("sitemap-blog.xml")
     write_index("sitemap-index.xml", children)
 
     print("Sitemap rebuild complete:")

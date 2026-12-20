@@ -135,6 +135,12 @@ jobs:
       - name: UNIFIED generator - generate_all.py (one item = one URL = one layout)
         run: python3 generate_all.py
 
+      # content/blog/*.md -> /blog/ + sitemap-blog.xml. No posts = no change; a bad
+      # post is skipped with a warning and never stops the site build.
+      - name: Build blog pages
+        continue-on-error: true
+        run: python3 scripts/build_blog.py
+
       - name: Education pages -> NewsArticle schema (admit card/result/answer key not JobPosting)
         run: python3 fix_education_schema.py
 
@@ -445,6 +451,8 @@ jobs:
           git add sitemap-categories.xml sitemap-states.xml sitemap-education.xml sitemap-districts.xml 2>/dev/null || true
           git add -u '*.html' 2>/dev/null || true
           git add all-jobs/ 2>/dev/null || true
+          git add blog/ 2>/dev/null || true
+          git add sitemap-blog.xml 2>/dev/null || true
           git add llms-full.txt 2>/dev/null || true
           git add dailyupdates.json 2>/dev/null || true   # admin items + slugs (sync_daily_updates.py)
           # new hub pages go into the sitemap, so they must be committed too (else 404)

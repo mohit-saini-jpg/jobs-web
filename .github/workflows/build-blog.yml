@@ -1,0 +1,47 @@
+# content/blog/*.md (AIOS likhta hai) -> /blog/ pages, sitemap-blog.xml. Sirf blog ki files commit hoti hain.
+name: Build blog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/blog/**'
+      - 'scripts/build_blog.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-blog
+  cancel-in-progress: false
+
+jobs:
+  blog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build, commit and push (rebuilt on the newest main at every try)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch --depth 1 origin main
+            git reset --hard FETCH_HEAD
+            python3 scripts/build_blog.py
+            git add blog sitemap-blog.xml sitemap-index.xml
+            if git diff --staged --quiet; then
+              echo "Blog pages already up to date"
+              exit 0
+            fi
+            git commit -m "Blog pages built"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::blog pages could not be pushed"
+          exit 1

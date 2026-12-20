@@ -92,6 +92,8 @@ jobs:
         run: |
           node .github/workflows/generate_sitemap.js 2>/dev/null || true
           python3 .github/workflows/build_sitemaps.py 2>/dev/null || true
+          # this older sitemap copy does not know the blog; build_blog.py lists it again
+          python3 scripts/build_blog.py || true
 
       - name: Rebuild minified JS from source (permanent freshness fix)
         run: |
