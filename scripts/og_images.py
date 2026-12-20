@@ -20,7 +20,7 @@ from og_template import HTML, ICONS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://www.topsarkarijobs.com"
 BRANCH = "og-images"
-TEMPLATE_VERSION = "1"
+TEMPLATE_VERSION = "2"
 OUT = os.path.join(ROOT, "og-out")
 INVENTORY = os.path.join(OUT, "og-inventory.csv")
 ASSETS = os.path.join(ROOT, "assets", "og")

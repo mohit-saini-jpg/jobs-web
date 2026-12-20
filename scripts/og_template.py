@@ -33,17 +33,17 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 #pill{right:24px;top:30px;max-width:520px;height:64px;padding:0 26px;border-radius:32px;background:var(--main);
  color:#fff;display:flex;align-items:center;gap:12px;font-size:24px;white-space:nowrap}
 #pill svg{width:30px;height:30px;color:var(--accent)}
-#title{left:24px;top:128px;width:826px;height:172px;border-radius:22px;background:var(--main);color:#fff;
+#title{left:24px;top:128px;width:766px;height:172px;border-radius:22px;background:var(--main);color:#fff;
  padding:8px 26px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 #t{line-height:1.3;overflow-wrap:anywhere}
 #t b{color:var(--yellow)}
-#banner{left:24px;top:310px;width:736px;height:82px;border-radius:18px;background:var(--accent);
+#banner{left:24px;top:310px;width:700px;height:82px;border-radius:18px;background:var(--accent);
  display:flex;align-items:center;padding:0 26px;overflow:hidden;white-space:nowrap;color:#0A1F4D;
  text-shadow:0 0 6px #fff,0 0 6px #fff}
 #banner span{line-height:1.3}
 #banner em{font-style:normal;color:#C1121A}
 .row{display:flex;gap:14px}
-#chips{left:24px;top:404px;width:826px;height:82px;justify-content:center}
+#chips{left:24px;top:404px;width:766px;height:82px;justify-content:center}
 .chip{flex:1;min-width:0;background:#fff;border:2px solid #cfdcf5;border-radius:16px;display:flex;
  align-items:center;gap:10px;padding:0 12px}
 .chip i{flex:none;width:44px;height:44px;border-radius:22px;background:var(--main);color:#fff;
@@ -52,16 +52,16 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .chip div{min-width:0}
 .chip small{display:block;font-size:17px;line-height:22px;color:#52618a}
 .chip p{line-height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#checks{left:24px;top:498px;width:400px;height:66px;border:2px dashed var(--main);border-radius:14px;
+#checks{left:24px;top:498px;width:370px;height:66px;border:2px dashed var(--main);border-radius:14px;
  padding:3px 14px;font-size:19px;line-height:28px;display:flex;flex-direction:column;justify-content:center}
 #checks div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cta{left:438px;top:498px;width:412px;height:66px;border-radius:33px;background:#D4141C;color:#fff;padding:0 20px;
+#cta{left:408px;top:498px;width:382px;height:66px;border-radius:33px;background:#D4141C;color:#fff;padding:0 20px;
  display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
-#items{left:24px;top:404px;width:826px;height:160px;display:flex;flex-direction:column;gap:8px}
+#items{left:24px;top:404px;width:766px;height:160px;display:flex;flex-direction:column;gap:8px}
 #items div{height:48px;flex:none;background:#fff;border:2px solid #cfdcf5;border-left:10px solid var(--accent);
  border-radius:12px;padding:0 16px;font-size:23px;line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#who{right:24px;bottom:56px;height:456px;max-width:300px;object-fit:contain;object-position:bottom}
-#halo{left:880px;top:200px;width:300px;height:300px;border-radius:50%;background:var(--accent);opacity:.22}
+#who{right:6px;bottom:56px;height:456px;width:390px;object-fit:contain;object-position:bottom}
+#halo{left:860px;top:200px;width:300px;height:300px;border-radius:50%;background:var(--accent);opacity:.22}
 #foot{left:0;bottom:0;width:1200px;height:56px;background:#0B2A6F;color:#fff;display:flex;align-items:center;
  justify-content:center;gap:18px;font-size:23px}
 #foot b{color:#FFE600}
@@ -110,9 +110,9 @@ window.draw=async d=>{
   $('#checks').innerHTML=d.checks.map(c=>'<div>✓ '+esc(c)+'</div>').join('');
   const cta=$('#cta');cta.textContent=d.cta+'  →';
   // Listing cards keep three item rows, so the button moves into the banner row.
-  Object.assign(cta.style,listing?{left:'480px',top:'318px',width:'370px'}
-    :d.checks.length?{left:'438px',top:'498px',width:'412px'}:{left:'231px',top:'498px',width:'412px'});
-  b.style.width=listing?'442px':'736px';
+  Object.assign(cta.style,listing?{left:'452px',top:'318px',width:'338px'}
+    :d.checks.length?{left:'408px',top:'498px',width:'382px'}:{left:'216px',top:'498px',width:'382px'});
+  b.style.width=listing?'414px':'700px';
   if(listing)fit(b,44,22,()=>b.firstChild.offsetWidth>b.clientWidth-52);
   fit(cta,28,17,()=>cta.scrollWidth>cta.clientWidth);
   await Promise.all([document.fonts.ready,$('#who').decode(),$('#logo').decode()]);
