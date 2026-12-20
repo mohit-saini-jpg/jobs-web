@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T14:30:38.949330+00:00",
+  "timestamp": "2026-12-20T14:59:01.282618+00:00",
   "mode": "changed-only",
   "dry_run": false,
   "files_scanned": 22053,
@@ -289,18 +289,6 @@
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Jammu & Kashmir/180001 [L3]) — manual review"
     },
     {
-      "file": "jobs/aiish-recruitment-2026-apply-offline-for-2-stores-and-purchase-officer-assistant/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Mysore/ -> Karnataka/560001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/aiish-recruitment-2026-apply-offline-for-3-assistant-audit-officer-assistant-adm/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Mysore/ -> Karnataka/560001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/air-force-station-amritsar-bharti-2026-apply-now/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -329,6 +317,18 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Prayagraj/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/aiish-recruitment-2026-apply-offline-for-2-stores-and-purchase-officer-assistant/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Mysore/ -> Karnataka/560001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/aiish-recruitment-2026-apply-offline-for-3-assistant-audit-officer-assistant-adm/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Mysore/ -> Karnataka/560001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/allahabad-university-junior-research-assistant-recruitment-2026-apply-online-dep/index.html",
@@ -949,13 +949,13 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/drdo-lrde-paid-internship-2026-27-75-seats-bebtechmemtechmsc-apply-by-1-july/index.html",
+      "file": "jobs/du-b-tech-first-allotment-list-2026-key-highlights-at-a-glance/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
     },
     {
-      "file": "jobs/du-b-tech-first-allotment-list-2026-key-highlights-at-a-glance/index.html",
+      "file": "jobs/drdo-lrde-paid-internship-2026-27-75-seats-bebtechmemtechmsc-apply-by-1-july/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -997,16 +997,16 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/esic-model-hospital-chandigarh-recruitment-2026-check-eligibility-how-to-apply/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/etawah-district-court-driver-recruitment-2026-apply-offline/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Etawah/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/esic-model-hospital-chandigarh-recruitment-2026-check-eligibility-how-to-apply/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
     },
     {
       "file": "jobs/gail-executive-trainee-recruitment-2026-apply-online/index.html",
@@ -1051,6 +1051,18 @@
       "reason": "region differs on weak/bad signal (Greater Noida/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
     },
     {
+      "file": "jobs/goa-govt-jobs-2026-government-jobs-in-goa/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/goa-university-pg-admission-2026/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/govt-hospital-karnal-recruitment-2026-apply-offline/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -1064,18 +1076,6 @@
     },
     {
       "file": "jobs/gps-model-town-sonepat-helper-vacancy-2026-check-eligibility-how-to-apply/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/goa-govt-jobs-2026-government-jobs-in-goa/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/goa-university-pg-admission-2026/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1735,6 +1735,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/karnataka-police-ksp-armed-police-constable-recruitment-2026-notification-out-ap/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/kannur-university-assistant-engineer-recruitment-2026-apply-offline/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -1748,12 +1754,6 @@
     },
     {
       "file": "jobs/karnataka-2nd-puc-exam-3-admit-card-2026/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/karnataka-police-ksp-armed-police-constable-recruitment-2026-notification-out-ap/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2521,6 +2521,12 @@
       "reason": "region differs on weak/bad signal (Dist. Vizianagaram (A.P)/ -> Andhra Pradesh/520001 [L_DISTRICT]) — manual review"
     },
     {
+      "file": "jobs/saraswati-college-panipat-vacancy-2026-apply-for-clerk-lab-assistant-computer-op/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/samagra-shiksha-panchkula-recruitment-2026-check-eligibility-how-to-apply/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2528,12 +2534,6 @@
     },
     {
       "file": "jobs/sams-odisha-plus-3-second-selection-merit-list-2026-postponed-revised-schedule-a/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/saraswati-college-panipat-vacancy-2026-apply-for-clerk-lab-assistant-computer-op/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -4345,5 +4345,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               103 urls [ok]"
   ],
-  "duration_sec": 279.5
+  "duration_sec": 289.4
 }
