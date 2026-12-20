@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 from seo_pages import moved, exists, shorten, plain, fit_title, TITLE_RE, TITLE_MAX, BRAND, CUT_END_RE, PHRASE_HEAD_RE  # noqa: E402  (same logic as the fixer)
 
 SITE = 'https://www.topsarkarijobs.com'
-SCOPE = ('jobs', 'education', 'category', 'section', 'qualification', 'state-jobs', 'all-jobs', 'district', 'state')
+SCOPE = ('jobs', 'education', 'category', 'section', 'qualification', 'state-jobs', 'all-jobs', 'district', 'state', 'blog')
 TODAY = datetime.date.today().isoformat()
 MIN_WORDS = 250
 CRITICAL = ('no_title', 'no_desc', 'no_canonical', 'no_h1', 'multi_h1', 'ld_invalid', 'jp_expired_indexed',
@@ -131,7 +131,7 @@ def check(rel):
             continue
         if moved(p):
             iss.append('link_301')
-        elif not exists(p) and p.startswith(('/jobs/', '/section/', '/qualification/', '/category/', '/state-jobs/', '/education/', '/all-jobs/')):
+        elif not exists(p) and p.startswith(('/jobs/', '/section/', '/qualification/', '/category/', '/state-jobs/', '/education/', '/all-jobs/', '/blog/')):
             iss.append('link_404')
     if rel.startswith('jobs/') and r['words'] < MIN_WORDS:
         iss.append('thin_job')

@@ -16,6 +16,7 @@ PY = sys.executable
 STEPS = [
     ('scripts/sync_daily_updates.py',),
     ('generate_all.py',),
+    ('scripts/build_blog.py',),
     ('fix_education_schema.py',),
     ('fix_schema_dates.py',),
     ('build_redirect_map.py',),

@@ -57,11 +57,11 @@ rebuild-section-data, fix-duplicates-onetime, google-index-manual, google-index-
 
 1. `data/Complete_Jobs_Full_Data.json` ko root par copy
 2. `.github/workflows/generate_version.js`
-3. `generate_all.py`
+3. `generate_all.py`, phir `scripts/build_blog.py` (`content/blog/*.md` -> `/blog/`)
 4. `fix_education_schema.py`, `fix_schema_dates.py`
 6. `build_redirect_map.py`, `build_gone_map.py`, `build_search_index.py`, `build_unindexed_feed.py`
 7. `scripts/repair_titles.py`, `scripts/dedupe_canonical.py`, `scripts/build_job_index.py`
-8. `scripts/build_sitemaps.py`
+8. `scripts/build_sitemaps.py` (`sitemap-blog.xml` ho to index me)
 9. `scripts/fix_ai_duplication.py --apply`, `scripts/inject_dynamic_headings.py --apply`
 10. `expire_jobs.py --fix`, `lang` hi-IN se en-IN (sed)
 11. workflow ke andar ka Python (section data), `update_sections_index.py`
