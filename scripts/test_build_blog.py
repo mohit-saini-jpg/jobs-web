@@ -125,6 +125,7 @@ class BlogTest(unittest.TestCase):
         self.assertIn("/blog/category/how-to-apply/", self.read("sitemap-blog.xml"))
         self.assertIn("/blog/ssc-test-apply/", self.read("blog/category/how-to-apply/index.html"))
         self.assertEqual(self.read("sitemap-index.xml").count("/sitemap-blog.xml<"), 1)
+        self.assertEqual(page.count('<a href="/">Top Sarkari Jobs</a></strong>'), 1)  # bold home page link
 
     def test_guide_head_schema_contents_and_days_left(self):
         front = ('h1: SSC Test 2026: आखिरी तारीख\nexam: SSC Test\nlast_date: 2999-01-15\nupdated: 2026-12-19\n'
@@ -153,6 +154,7 @@ class BlogTest(unittest.TestCase):
         self.assertEqual(found["BlogPosting"]["dateModified"], "2026-12-19T12:30:00+05:30")
         self.assertEqual(found["BlogPosting"]["headline"], "SSC Test 2026: आखिरी तारीख")
         self.assertEqual([c["name"] for c in found["BreadcrumbList"]["itemListElement"]], ["Home", "Jobs", "SSC Test"])
+        self.assertEqual(page.count('<a href="/">Top Sarkari Jobs</a></strong>'), 1)  # bold home page link
 
     def test_second_run_changes_nothing(self):
         self.md("a-post.md", post())
