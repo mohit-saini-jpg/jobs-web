@@ -82,8 +82,13 @@ def main():
         title = lambda s: re.findall(r"<title\b.*?</title>", s, re.S)
         if miss or dup or wrong or changed_body or title(new) != title(page) or og.inject(r, new) != new:
             bad.append("%s miss=%s dup=%s wrong=%s" % (r["url"], miss, dup, wrong))
-        if not og.h1_of(page).startswith(r["data"]["title"]) and "loading" not in og.h1_of(page).lower():
-            bad.append("title != H1: " + r["url"])
+        source = (og.h1_of(page) + " " + " ".join(re.findall(r'content="([^"]*)"', page[:page.find("</head>")]))).lower()
+        extra = {"result", "admit", "card", "answer", "key", "admission", "page", "-"}
+        lost = [w for w in r["data"]["title"].lower().split() if w not in source and w not in extra]
+        if lost and "loading" not in source:
+            bad.append("title word not on page %s: %s" % (lost[:3], r["url"]))
+        if 'property="og:image:type" content="image/jpeg"' not in head:
+            bad.append("image type: " + r["url"])
     check("server HTML tags, idempotent, body/title untouched", bad)
 
     # Publish: single commit, only wanted files, deleted pages' images dropped, change => new name.
@@ -108,7 +113,7 @@ def main():
     r = next(r for r in records if r["type"] == "job_detail")
     page = og.read(r["url"])
     d1 = og.fields(r["url"], r["type"], page)
-    d2 = og.fields(r["url"], r["type"], re.sub(r"<h1([^>]*)>", r"<h1\1>Updated ", page, count=1))
+    d2 = og.fields(r["url"], r["type"], re.sub(r"<h1([^>]*)>", r"<h1\1>Updated ", page.replace('property="og:title"', 'property="x"'), count=1))
     check("content change => new hash input", [] if d1 != d2 else ["fields unchanged"])
 
     cols = 4

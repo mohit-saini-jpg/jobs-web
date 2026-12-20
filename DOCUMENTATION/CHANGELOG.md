@@ -71,3 +71,5 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 - 2026-12-20: Har blog post me home page ka bold link (`HOME_LINK`, `scripts/build_blog.py`), test ke saath.
 - 2026-12-20: OG image ke 30 presenters badle (owner ki 5x6 sheet se, haath poore), layout me unke liye chaudi jagah, TEMPLATE_VERSION 2
 - 2026-12-20: OG images CI fix (ubuntu26.04 par Playwright), naya `og-images.yml`
+- 2026-12-20: OG design v3 (bada text/logo/character), TEMPLATE_VERSION 3; sample approval baaki
+- 2026-12-20: OG content type-wise (Result Declared/Admit Card Released/कुल पद/अंतिम तिथि, walk-in, syllabus, state hub, Page N) + status pages ke og/twitter title-description, og:image:type. TEMPLATE_VERSION 4. Approval baaki.

@@ -30,3 +30,5 @@ Presenters: `assets/og/presenters/` (+ manifest), font `assets/og/fonts/`. Blog 
 - X: naya post draft karke card dekho (official validator preview band hai)
 
 Local git me ye branch download nahi karni: `git config --add remote.origin.fetch '^refs/heads/og-images'`.
+- 2026-12-20: OG design v3 (local, owner approval baaki): safed header me bada logo/naam, bada title, 2 bade fact box, bada character; sirf narrow pose wale presenters (width <= 1.15*height).
+- 2026-12-20: OG content type-wise (Result Declared/Admit Card Released/कुल पद/अंतिम तिथि, walk-in, syllabus, state hub, Page N) + status pages ke og/twitter title-description, og:image:type. TEMPLATE_VERSION 4. Approval baaki.

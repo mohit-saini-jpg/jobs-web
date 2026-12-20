@@ -12,7 +12,7 @@ exists in that branch, so a failed render never leaves a broken preview.
   python scripts/og_images.py build --url URL        # rebuild one page (local, og-out/)
   python scripts/og_images.py build --force --publish --inject            # rebuild all
 """
-import argparse, asyncio, base64, csv, glob, hashlib, html, json, os, re, subprocess, sys, tempfile
+import argparse, asyncio, base64, csv, datetime, glob, hashlib, html, json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 from og_template import HTML, ICONS
@@ -20,14 +20,14 @@ from og_template import HTML, ICONS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://www.topsarkarijobs.com"
 BRANCH = "og-images"
-TEMPLATE_VERSION = "2"
+TEMPLATE_VERSION = "4"
 OUT = os.path.join(ROOT, "og-out")
 INVENTORY = os.path.join(OUT, "og-inventory.csv")
 ASSETS = os.path.join(ROOT, "assets", "og")
 MAX_BYTES = 300_000
 
 # type: (pill label, CTA, icon, main colour, accent colour)
-NAVY = "#0B2A6F"
+NAVY = "#0A37B8"
 T = {
     "job_detail": ("Latest Government Job", "VIEW JOB DETAILS", "briefcase", NAVY, "#FFE600"),
     "offline_job_detail": ("Offline Government Job", "VIEW OFFLINE FORM", "file-text", NAVY, "#FF9F1C"),
@@ -62,13 +62,21 @@ for _k, _label, _cta, _icon in (
 ):
     T[_k] = (_label, _cta, _icon, NAVY, "#00A3A3")
 for _k, _label, _cta, _icon in (
-    ("homepage", "Sarkari Jobs, Result, Admit Card", "OPEN WEBSITE", "briefcase"),
+    ("homepage", "Latest Government Jobs", "OPEN WEBSITE", "briefcase"),
     ("blog_article", "Blog", "READ ARTICLE", "book-open"),
     ("tool_landing_page", "Free Online Tools", "OPEN TOOLS", "grid"),
     ("tool_detail_page", "Free Online Tool", "USE TOOL", "grid"),
     ("generic_page", "Top Sarkari Jobs", "OPEN PAGE", "file-text"),
 ):
     T[_k] = (_label, _cta, _icon, NAVY, "#FFE600")
+
+T["walkin_detail"] = ("Walk-in Interview", "CHECK DETAILS", "calendar", NAVY, "#FF9F1C")
+T["syllabus_detail"] = ("Syllabus / Exam Pattern", "DOWNLOAD SYLLABUS", "book-open", "#3A3FBF", "#FFE600")
+T["state_hub_article"] = ("State Government Jobs", "VIEW JOBS", "map", "#0F6E70", "#FFE600")
+
+# Status word each status page must carry in its share title.
+STATUS = {"result_detail": "Result", "admit_card_detail": "Admit Card",
+          "answer_key_detail": "Answer Key", "admission_detail": "Admission"}
 
 SECTION_TYPES = {
     "latest-jobs": "latest_jobs_listing", "result": "result_listing", "results": "result_listing",
@@ -147,6 +155,13 @@ def classify(url, page):
         by_cat = {"results": "result_detail", "result": "result_detail", "admit card": "admit_card_detail",
                   "answer key": "answer_key_detail", "upcoming jobs": "upcoming_job_detail",
                   "admissions": "admission_detail", "admission": "admission_detail"}
+        h = h1_of(page).lower()
+        if re.search(r"\b(govt|government) jobs( vacancy)? 20\d\d\b", h) and not re.search(r"recruitment|\bpost", h):
+            return "state_hub_article", ev + "; h1"
+        if cat not in by_cat and re.search(r"syllabus|exam pattern", h):
+            return "syllabus_detail", ev + "; h1"
+        if cat not in by_cat and re.search(r"walk[- ]?in", h):
+            return "walkin_detail", ev + "; h1"
         if cat in by_cat:
             return by_cat[cat], ev
         if "scheme" in badge or "yojana" in cat or "scheme" in cat:
@@ -205,6 +220,42 @@ def pick(table, pattern, limit=34):
     return ""
 
 
+def as_date(value):
+    """date for a value that is exactly one calendar date, else None."""
+    v = value.strip()
+    for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%d %B %Y", "%d %b %Y", "%B %d, %Y"):
+        try:
+            return datetime.datetime.strptime(v, fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+def show_date(value):
+    d = as_date(value)
+    return d.strftime("%d-%m-%Y") if d else value  # free text stays as written
+
+
+def today():
+    return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date()
+
+
+def short_title(kind, h1, page):
+    """The site's own short share title, with year and status word kept."""
+    m = re.search(r'<meta property="og:title" content="([^"]*)"', page)
+    t = html.unescape(m.group(1)).split(" | ")[0] if m else ""
+    t = re.sub(r"\s*\(\d[\d,]* Posts?\)", "", t).strip()
+    if len(h1) <= 60 or len(t) < 15 or t.endswith(("...", "…")):
+        return h1
+    year = re.search(r"\b20\d\d(?:-\d\d)?\b", h1)
+    word = STATUS.get(kind, "")
+    if word and word.lower() not in t.lower():
+        t += " " + word
+    if year and year.group(0) not in t:
+        t += " " + year.group(0)
+    return t
+
+
 def fields(url, kind, page):
     h1 = h1_of(page)
     title = h1 or clean((re.search(r"<title>(.*?)</title>", page, re.S) or [0, "Top Sarkari Jobs"])[1])
@@ -214,45 +265,69 @@ def fields(url, kind, page):
     title = re.sub(r"(?:\s*[-–—:|]\s*|\s+)(?:Quick Overview|Overview|Direct Link)\s*$", "", title, flags=re.I) or title
     d = {"title": title, "banner": "", "chips": [], "checks": [], "items": []}
     if is_detail(url, page):
+        if kind == "state_hub_article":
+            return d
         t = rows(page)
         total = re.search(r"\bfor (\d[\d,]*) (?:[A-Za-z]+ )?(?:Post|Vacanc)|\b(\d[\d,]*) (?:Posts?|Vacanc)", title)
         total = next((g for g in total.groups() if g), "") if total else ""
+        d["title"] = short_title(kind, title, page)
         org = pick(t, r"^organi[sz]ation", 40)
         loc = pick(t, r"^job location|^location", 30)
         if org == loc:  # state name stored as organisation: not an institution
             org = ""
-        last = pick(t, r"last date (?!pay)|last date for|^last date$|closing date", 28)
-        exam = pick(t, r"^exam date", 28)
-        d["banner"] = "%s Posts" % total if total else ""
-        chips = [("briefcase", "Organization", org)]
+        qual = pick(t, r"qualification", 24)
+        if "," in qual:  # a list of alternatives, not one qualification
+            qual = ""
+        last = pick(t, r"last date (?!pay)|last date for|^last date$|closing date", 24)
+        start = pick(t, r"application (begin|start)|^start date|apply start", 24)
+        exam = pick(t, r"^exam date", 24)
+
+        def released(value):
+            return bool(as_date(value)) and as_date(value) <= today()
+
+        chips = []
         if kind == "result_detail":
-            chips += [("calendar", "Result Date", pick(t, r"^result (declared )?date|^result$", 28)),
-                      ("calendar", "Exam Date", exam)]
+            when = pick(t, r"^result (declared )?date|^result$", 24)
+            d["banner"] = "Result Declared" if released(when) else ""
+            chips = [("Result Date", when), ("Exam Date", exam), ("विभाग", org)]
         elif kind == "admit_card_detail":
-            chips += [("calendar", "Exam Date", exam), ("id-card", "Admit Card", pick(t, r"^admit card", 28))]
+            when = pick(t, r"^admit card", 24)
+            d["banner"] = "Admit Card Released" if released(when) else ""
+            chips = [("Exam Date", exam), ("Admit Card", when), ("विभाग", org)]
         elif kind == "answer_key_detail":
-            chips += [("calendar", "Exam Date", exam), ("file-check", "Answer Key", pick(t, r"^answer key", 28))]
-            if re.search(r"\bfinal\b", title, re.I):
-                d["banner"] = "Final Answer Key"
-            elif re.search(r"\bprovisional\b", title, re.I):
-                d["banner"] = "Provisional Answer Key"
+            when = pick(t, r"^answer key", 24)
+            word = "Final " if re.search(r"\bfinal\b", title, re.I) else (
+                "Provisional " if re.search(r"\bprovisional\b", title, re.I) else "")
+            d["banner"] = word + "Answer Key Released" if released(when) else (word + "Answer Key" if word else "")
+            chips = [("Exam Date", exam), ("Answer Key Date", when), ("विभाग", org)]
+        elif kind == "admission_detail":
+            d["banner"] = "Admission Open" if as_date(last) and as_date(last) >= today() else ""
+            chips = [("अंतिम तिथि", last), ("Exam Date", exam), ("संस्थान", org)]
+        elif kind == "upcoming_job_detail":
+            d["banner"] = "%s पद" % total if total else "Notification Soon"
+            chips = [("आवेदन शुरू", start), ("योग्यता", qual), ("विभाग", org)]
+        elif kind == "education_update_detail":
+            chips = [("अंतिम तिथि", last), ("Exam Date", exam), ("संस्थान", org), ("राज्य", loc)]
         else:
-            chips += [("calendar", "Last Date", last), ("graduation-cap", "Qualification", pick(t, r"qualification", 30)),
-                      ("map", "Location", loc)]
-        d["chips"] = [list(c) for c in chips if c[2]][:3]
-        mode = pick(t, r"application mode|^mode", 20)
-        if kind == "offline_job_detail":
-            mode = "Offline"
-        if mode and kind.endswith("job_detail"):
-            d["checks"].append("Application Mode: " + mode)
-        if loc and kind.endswith("job_detail") and not any(c[1] == "Location" for c in d["chips"]):
-            d["checks"].append("Location: " + loc)
+            if total:
+                d["banner"] = "कुल पद: %s" % total
+            elif kind == "walkin_detail":
+                d["banner"] = "Walk-in Interview"
+            chips = [("अंतिम तिथि", last), ("योग्यता", qual), ("विभाग", org), ("Location", loc)]
+            if kind == "offline_job_detail":
+                chips.insert(1, ("आवेदन", "Offline"))
+        d["chips"] = [["calendar", label, show_date(v)] for label, v in chips if v][:3]
         return d
+    page_no = re.search(r"/page-?(\d+)/?$", url)
+    if page_no:
+        d["title"] += " - Page " + page_no.group(1)
     n = re.search(r'id="catCount"[^>]*>\s*([\d,]+)', page)
     cards = [clean(c) for c in re.findall(r'class="job-card-title"[^>]*>(?:\s*<span class="jc-sn">\d+</span>)?(.*?)</div>', page, re.S)]
     count = n.group(1) if n else (str(len(cards)) if cards else "")
     if count and count != "0" and kind.endswith(("_listing", "_directory")):
-        d["banner"] = count + (" Updates" if kind.startswith("education") else " Records")
+        unit = "Updates" if kind.startswith("education") else ("States / UTs" if kind == "state_directory" else (
+            "Jobs" if "job" in kind or kind.startswith(("qualification", "offline")) else "Updates"))
+        d["banner"] = count + " " + unit
     if kind.endswith(("_listing", "_directory")):
         d["items"] = [c for c in cards if c][:3]
     if not d["items"]:
@@ -271,7 +346,10 @@ def sha(data):
 
 def assets():
     man = json.load(open(os.path.join(ASSETS, "presenters", "manifest.json"), encoding="utf-8"))
-    pools, tmap = man["pools"], man["template_pool_map"]
+    # Narrow poses only: wide ones (outstretched hand) look small on the card.
+    narrow = {c["id"] for c in man["characters"] if c["width"] <= c["height"] * 1.15}
+    pools = {k: [i for i in v if i in narrow] for k, v in man["pools"].items()}
+    tmap = man["template_pool_map"]
     return pools, tmap
 
 
@@ -431,6 +509,23 @@ def publish(remote, tip, blobs, wanted, outdir):
 
 
 # ---------------------------------------------------------------- meta tags
+def share_text(record):
+    """(status word, description) for status pages, from the fields on the card."""
+    kind, data = record["type"], record["data"]
+    word = STATUS.get(kind)
+    if not word:
+        return "", ""
+    facts = {c[1]: c[2] for c in data["chips"]}
+    name = re.sub(r"\s+", " ", re.sub(re.escape(word), "", data["title"], flags=re.I)).strip(" -–:,")
+    state = data["banner"]
+    text = "%s: %s." % (name, state if state else word + " update")
+    for label, shown in (("Result Date", "Result date"), ("Exam Date", "Exam date"),
+                         ("Answer Key Date", "Answer key date"), ("अंतिम तिथि", "Last date")):
+        if label in facts:
+            text += " %s %s." % (shown, facts[label])
+    return word, text + " Full details on Top Sarkari Jobs."
+
+
 def inject(record, page):
     """Return page with share tags pointing at this record's image."""
     end = page.find("</head>")
@@ -467,6 +562,20 @@ def inject(record, page):
         head += '<link rel="canonical" href="%s"/>%s' % (record["url"], nl)
     for name, value in (("og:type", "website"), ("og:title", title), ("og:description", desc), ("og:url", record["url"])):
         put("property", name, value, keep=True)
+    word, text = share_text(record)
+    if word:
+        for attr, key in (("property", "og:title"), ("name", "twitter:title")):
+            m = found(attr, key)
+            v = m and re.search(r"""\scontent\s*=\s*(["'])(.*?)\1""", m.group(0), re.S)
+            if v and word.lower() not in v.group(2).lower():
+                new = v.group(2).split(" | ", 1)
+                put(attr, key, " | ".join([new[0] + " " + word] + new[1:]).replace('"', "&quot;"))
+        put("property", "og:description", html.escape(text))
+        put("name", "twitter:description", html.escape(text))
+    if "_detail" in record["type"]:
+        put("property", "og:type", "article")
+    put("name", "twitter:site", "@topsarkarijobs")
+    put("property", "og:image:type", "image/jpeg")
     put("property", "og:image", img)
     put("property", "og:image:width", "1200")
     put("property", "og:image:height", "630")

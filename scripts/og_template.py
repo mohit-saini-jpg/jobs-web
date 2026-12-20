@@ -23,108 +23,84 @@ ICONS = {
 HTML = r"""<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:N;src:url(data:font/ttf;base64,__FONT__);font-weight:100 900}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;font-family:N,sans-serif;font-weight:700;color:#0A1F4D;
- background:linear-gradient(180deg,#EAF3FF,#fff)}
+body{width:1200px;height:630px;overflow:hidden;font-family:N,sans-serif;font-weight:700;color:#fff;
+ background:linear-gradient(135deg,var(--main),color-mix(in srgb,var(--main) 55%,#000))}
 .a{position:absolute}
 svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#logo{left:24px;top:22px;height:74px;width:74px;border-radius:14px}
-#brand{left:112px;top:22px;font-size:36px;line-height:44px;color:var(--main)}
-#site{left:112px;top:66px;font-size:21px;color:#D4141C}
-#pill{right:24px;top:30px;max-width:520px;height:64px;padding:0 26px;border-radius:32px;background:var(--main);
- color:#fff;display:flex;align-items:center;gap:12px;font-size:24px;white-space:nowrap}
-#pill svg{width:30px;height:30px;color:var(--accent)}
-#title{left:24px;top:128px;width:766px;height:172px;border-radius:22px;background:var(--main);color:#fff;
- padding:8px 26px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-#t{line-height:1.3;overflow-wrap:anywhere}
-#t b{color:var(--yellow)}
-#banner{left:24px;top:310px;width:700px;height:82px;border-radius:18px;background:var(--accent);
- display:flex;align-items:center;padding:0 26px;overflow:hidden;white-space:nowrap;color:#0A1F4D;
- text-shadow:0 0 6px #fff,0 0 6px #fff}
-#banner span{line-height:1.3}
-#banner em{font-style:normal;color:#C1121A}
-.row{display:flex;gap:14px}
-#chips{left:24px;top:404px;width:766px;height:82px;justify-content:center}
-.chip{flex:1;min-width:0;background:#fff;border:2px solid #cfdcf5;border-radius:16px;display:flex;
- align-items:center;gap:10px;padding:0 12px}
-.chip i{flex:none;width:44px;height:44px;border-radius:22px;background:var(--main);color:#fff;
- display:flex;align-items:center;justify-content:center}
-.chip svg{width:24px;height:24px}
-.chip div{min-width:0}
-.chip small{display:block;font-size:17px;line-height:22px;color:#52618a}
-.chip p{line-height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#checks{left:24px;top:498px;width:370px;height:66px;border:2px dashed var(--main);border-radius:14px;
- padding:3px 14px;font-size:19px;line-height:28px;display:flex;flex-direction:column;justify-content:center}
-#checks div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cta{left:408px;top:498px;width:382px;height:66px;border-radius:33px;background:#D4141C;color:#fff;padding:0 20px;
- display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
-#items{left:24px;top:404px;width:766px;height:160px;display:flex;flex-direction:column;gap:8px}
-#items div{height:48px;flex:none;background:#fff;border:2px solid #cfdcf5;border-left:10px solid var(--accent);
- border-radius:12px;padding:0 16px;font-size:23px;line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#who{right:6px;bottom:56px;height:456px;width:390px;object-fit:contain;object-position:bottom}
-#halo{left:860px;top:200px;width:300px;height:300px;border-radius:50%;background:var(--accent);opacity:.22}
-#foot{left:0;bottom:0;width:1200px;height:56px;background:#0B2A6F;color:#fff;display:flex;align-items:center;
- justify-content:center;gap:18px;font-size:23px}
+#head{left:0;top:0;width:1200px;height:128px;background:#fff;border-bottom:8px solid #FFD400}
+#logo{left:20px;top:8px;width:108px;height:108px;border-radius:18px}
+#brand{left:142px;top:4px;font-size:62px;line-height:78px;color:#0B2A8F;white-space:nowrap}
+#brand b{color:#E0101B}
+#site{left:144px;top:78px;font-size:31px;line-height:40px;color:#0A1F4D;white-space:nowrap}
+#halo{left:752px;top:150px;width:470px;height:470px;border-radius:50%;background:#FFD400}
+#who{right:4px;bottom:64px;height:520px;width:420px;object-fit:contain;object-position:bottom}
+#tag{left:24px;top:146px;height:64px;padding:0 24px;border-radius:12px;background:#E0101B;display:flex;
+ align-items:center;gap:14px;font-size:36px;white-space:nowrap;text-transform:uppercase;border:3px solid #fff}
+#tag svg{width:40px;height:40px}
+#title{left:24px;top:214px;width:750px;height:216px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#t{line-height:1.22;overflow-wrap:anywhere;text-shadow:0 3px 8px rgba(0,0,0,.45)}
+#t b{color:#FFE600}
+#facts{left:24px;top:434px;width:750px;height:116px;display:flex;gap:14px}
+.f{flex:1 1 0;min-width:0;background:#fff;color:#0A1F4D;border-radius:18px;padding:6px 18px;display:flex;
+ flex-direction:column;justify-content:center}
+.f small{font-size:25px;line-height:32px;color:#4A5578;white-space:nowrap;overflow:hidden}
+.f p{line-height:62px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f.hot{background:#FFE600}
+.f.hot p{color:#C1121A}
+#items{left:24px;top:390px;width:750px;display:flex;flex-direction:column;gap:6px}
+#items div{height:50px;background:#fff;color:#0A1F4D;border-radius:10px;border-left:12px solid #FFD400;
+ padding:0 14px;font-size:30px;line-height:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#foot{left:0;bottom:0;width:1200px;height:66px;background:#060F33;display:flex;align-items:center;
+ justify-content:center;gap:22px;font-size:34px}
 #foot b{color:#FFE600}
 </style>
 <div class="a" id="halo"></div>
-<img class="a" id="logo"><div class="a" id="brand">Top Sarkari Jobs</div><div class="a" id="site">www.topsarkarijobs.com</div>
-<div class="a" id="pill"></div>
+<div class="a" id="head"></div>
+<img class="a" id="logo"><div class="a" id="brand">Top <b>Sarkari</b> Jobs</div><div class="a" id="site">www.topsarkarijobs.com</div>
+<div class="a" id="tag"></div>
 <div class="a" id="title"><div id="t"></div></div>
-<div class="a" id="banner"><span></span></div>
-<div class="a row" id="chips"></div>
+<div class="a" id="facts"></div>
 <div class="a" id="items"></div>
-<div class="a" id="checks"></div>
-<div class="a" id="cta"></div>
 <img class="a" id="who">
-<div class="a" id="foot"><b>www.topsarkarijobs.com</b>|<span>सरकारी नौकरी की भरोसेमंद वेबसाइट</span></div>
+<div class="a" id="foot"><b>TopSarkariJobs.com</b>|<span>सरकारी नौकरी की भरोसेमंद वेबसाइट</span></div>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const num=s=>esc(s).replace(/(\d[\d,]*\+?)/,'<em>$1</em>');
 const svg=n=>'<svg viewBox="0 0 24 24">'+ICONS[n]+'</svg>';
 function fit(el,max,min,over){let s=max;el.style.fontSize=s+'px';while(s>min&&over()){s-=2;el.style.fontSize=s+'px';}}
 window.draw=async d=>{
-  const r=document.documentElement.style;
-  r.setProperty('--main',d.main);r.setProperty('--accent',d.accent);r.setProperty('--yellow','#FFE600');
+  document.documentElement.style.setProperty('--main',d.main);
   $('#logo').src=d.logo;$('#who').src=d.who;
-  $('#pill').innerHTML=svg(d.icon)+'<span>'+esc(d.label)+'</span>';
-  const words=d.title.split(/\s+/);const cut=Math.ceil(words.length*.55);
+  $('#tag').innerHTML=svg(d.icon)+'<span>'+esc(d.label)+'</span>';
+  const listing=d.items.length>0;
   const t=$('#t'),box=$('#title');
+  box.style.height=listing?'92px':'216px';
+  $('#facts').style.top=listing?'312px':'434px';
+  $('#facts').style.height=listing?'72px':'116px';
+  const words=d.title.split(/\s+/);
   const paint=w=>{const c=Math.ceil(w.length*.55);t.innerHTML=esc(w.slice(0,c).join(' '))+' <b>'+esc(w.slice(c).join(' '))+'</b>';};
   paint(words);
-  const tall=()=>t.offsetHeight>box.clientHeight-16;
-  fit(t,64,34,tall);
+  const tall=()=>t.offsetHeight>box.clientHeight;
+  fit(t,listing?62:80,listing?38:40,tall);
   let w=words.slice();while(tall()&&w.length>3){w.pop();paint(w.concat('…'));}
-  const b=$('#banner');b.style.display=d.banner?'flex':'none';
-  b.firstChild.innerHTML=num(d.banner||'');
-  fit(b,54,26,()=>b.firstChild.offsetWidth>b.clientWidth-52);
-  // A line that cannot fit is left out rather than cut off.
-  if(d.banner&&b.firstChild.offsetWidth>b.clientWidth-40){b.style.display='none';d.banner='';}
-  const chips=d.items.length?[]:d.chips;
-  $('#chips').innerHTML=chips.map(c=>'<div class="chip"><i>'+svg(c[0])+'</i><div><small>'+esc(c[1])+'</small><p>'+esc(c[2])+'</p></div></div>').join('');
-  document.querySelectorAll('.chip p').forEach(p=>fit(p,26,19,()=>p.scrollWidth>p.clientWidth));
+  // At most two facts, big enough to read in a chat thumbnail.
+  const facts=[];
+  if(d.banner)facts.push(['',d.banner,'hot']);
+  if(!listing)for(const c of d.chips){if(facts.length<2)facts.push([c[1],c[2],'']);}
+  $('#facts').innerHTML=facts.map(f=>'<div class="f '+f[2]+'">'+(f[0]?'<small>'+esc(f[0])+'</small>':'')+'<p>'+esc(f[1])+'</p></div>').join('');
+  document.querySelectorAll('.f p').forEach(p=>fit(p,listing?44:50,30,()=>p.scrollWidth>p.clientWidth));
   $('#items').innerHTML=d.items.map(i=>'<div>'+esc(i)+'</div>').join('');
-  $('#items').style.display=d.items.length?'flex':'none';
-  const listing=d.items.length>0;
-  $('#checks').style.display=(!listing&&d.checks.length)?'flex':'none';
-  $('#checks').innerHTML=d.checks.map(c=>'<div>✓ '+esc(c)+'</div>').join('');
-  const cta=$('#cta');cta.textContent=d.cta+'  →';
-  // Listing cards keep three item rows, so the button moves into the banner row.
-  Object.assign(cta.style,listing?{left:'452px',top:'318px',width:'338px'}
-    :d.checks.length?{left:'408px',top:'498px',width:'382px'}:{left:'216px',top:'498px',width:'382px'});
-  b.style.width=listing?'414px':'700px';
-  if(listing)fit(b,44,22,()=>b.firstChild.offsetWidth>b.clientWidth-52);
-  fit(cta,28,17,()=>cta.scrollWidth>cta.clientWidth);
+  $('#items').style.top=facts.length?'392px':'326px';
+  $('#items').style.display=listing?'flex':'none';
   await Promise.all([document.fonts.ready,$('#who').decode(),$('#logo').decode()]);
   const bad=[];
   if(tall())bad.push('title');
-  if(b.firstChild.offsetWidth>b.clientWidth-40&&d.banner)bad.push('banner');
-  if(cta.scrollWidth>cta.clientWidth)bad.push('cta');
-  const who=$('#who').getBoundingClientRect();
-  for(const s of ['#title','#banner','#chips .chip','#items div','#checks','#cta','#pill']){
+  const who=$('#who');const r=who.getBoundingClientRect();
+  const k=Math.min(r.width/who.naturalWidth,r.height/who.naturalHeight);
+  const left=r.right-r.width/2-who.naturalWidth*k/2, top=r.bottom-who.naturalHeight*k;
+  for(const s of ['#tag','#title','.f','#items div','#brand','#site']){
     for(const e of document.querySelectorAll(s)){const a=e.getBoundingClientRect();
-      if(a.width&&a.right>who.left&&a.left<who.right&&a.bottom>who.top&&a.top<who.bottom)bad.push('overlap '+s);}}
-  if($('#pill').getBoundingClientRect().left<$('#brand').getBoundingClientRect().left+340)bad.push('pill');
+      if(a.width&&a.right>left&&a.bottom>top&&a.top<r.bottom)bad.push('overlap '+s);}}
   return bad;
 };
 </script>"""
