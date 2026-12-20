@@ -144,9 +144,11 @@ jobs:
       - name: Share images
         continue-on-error: true
         timeout-minutes: 20
+        env:
+          PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: ubuntu24.04-x64   # runner is newer than Playwright knows
         run: |
           pip install -q playwright==1.58.0
-          python3 -m playwright install --with-deps chromium
+          python3 -m playwright install chromium || echo "using system Chrome"
           python3 scripts/og_images.py build --publish --inject --max-render 10000
 
       - name: Commit and Push (safe - no stale merge)

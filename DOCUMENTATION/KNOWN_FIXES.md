@@ -193,3 +193,6 @@ Template:
 - Jad: `scraper_education.py` har state table se sirf `TOP_N_ROWS=50` leta tha; box `table.nutbl` container `lsntsdiv` ke bahar hai.
 - Fix: 50 ke baad haal ki (180 din) admission rows bhi; box alag section `new-edu-updates`.
 - Guard: `scripts/test_education_box.py`; scraper log me `New Edu Updates box: N items` (0 = source markup badla).
+
+## OG images step CI me fail: "Playwright does not support chromium on ubuntu26.04-x64" (2026-12-20)
+Root cause: `ubuntu-latest` Playwright 1.58 se naya. Fix: `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64`, install fail ho to `og_images.py` system Chrome use karta hai. Step `continue-on-error` hai, isliye hara dikh kar bhi fail ho sakta hai: log dekho.

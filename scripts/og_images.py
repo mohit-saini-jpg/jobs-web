@@ -358,7 +358,10 @@ async def render(records, outdir, workers=6):
     problems, queue = {}, list(records)
 
     async with async_playwright() as pw:
-        browser = await pw.chromium.launch()
+        try:
+            browser = await pw.chromium.launch()
+        except Exception:  # runner OS newer than Playwright's builds: use the installed Chrome
+            browser = await pw.chromium.launch(channel="chrome")
 
         async def work():
             page = await browser.new_page(viewport={"width": 1200, "height": 630})

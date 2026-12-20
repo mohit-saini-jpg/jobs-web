@@ -70,3 +70,4 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 - 2026-12-20: Har page ka apna share (OG) image: `scripts/og_images.py` + `og_template.py`, branch `og-images`, `/og/` rewrite, pipeline step "Share images". Doc: MODULES/og-images.md
 - 2026-12-20: Har blog post me home page ka bold link (`HOME_LINK`, `scripts/build_blog.py`), test ke saath.
 - 2026-12-20: OG image ke 30 presenters badle (owner ki 5x6 sheet se, haath poore), layout me unke liye chaudi jagah, TEMPLATE_VERSION 2
+- 2026-12-20: OG images CI fix (ubuntu26.04 par Playwright), naya `og-images.yml`

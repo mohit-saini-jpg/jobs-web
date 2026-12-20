@@ -10,6 +10,8 @@ Pipeline step "Share images": `auto-update-jobs.yml`, `generate-static-pages.yml
 ## Type kaise tay hota hai
 Breadcrumb (JSON-LD ya dikhne wala, jo lamba ho) -> badge -> H1; listing pages route se. `/jobs/<slug>/` slug se kabhi nahi. Tay na ho to `generic_update`.
 
+Sirf images banani ho: Actions -> "OG images" (`.github/workflows/og-images.yml`).
+
 ## Commands
 ```
 python scripts/og_images.py inventory                            # og-out/og-inventory.csv

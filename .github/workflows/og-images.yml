@@ -1,0 +1,25 @@
+# Share images only (no scrape, no page build): render and push branch og-images.
+# The next pipeline run points the page tags at them.
+name: OG images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Build and publish
+        env:
+          PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: ubuntu24.04-x64
+        run: |
+          pip install -q playwright==1.58.0
+          python3 -m playwright install chromium || echo "using system Chrome"
+          python3 scripts/og_images.py build --publish
