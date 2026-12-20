@@ -66,3 +66,5 @@ yogyata checklist), .gov.in/.nic.in links `rel="noopener noreferrer"`, baaki `no
 - Header/footer/CSS: `generate_all.py` ke `_LIGHT_HEADER_NAV`/`_LIGHT_FOOTER_NAV` text se padhta hai (import nahi).
 
 Test: `python scripts/test_build_blog.py`. Local build: `python scripts/build_blog.py --content <temp folder>`.
+
+- Workflow: `.github/workflows/build-blog.yml` (content/blog push par pages bana kar commit).
