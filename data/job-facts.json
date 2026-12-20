@@ -3429,17 +3429,12 @@
 },
 "csir-ngri-principal-project-associate-recruitment-2026-walkin": {
 "address": {
-"city": "Hyderabad",
+"city": "HYDERABAD",
 "pin": "500007",
-"state": "Telangana",
-"street": "Uppal Road"
+"street": "UPPAL ROAD"
 },
 "checked": "2026-12-20",
 "pdf": "https://www.ngri.res.in/upload/uploadfiles/files/pp122026-17122026.pdf",
-"salary": [
-49000,
-49000
-],
 "v": 2
 },
 "csir-nml-recruitment-2026-apply-online-for-28-driver-cum-mechanic-fitter-and-mor": {
@@ -7188,6 +7183,10 @@
 },
 "checked": "2026-12-20",
 "pdf": "https://iiitsonepat.ac.in/uploads/e6fee15295c83b5863b4b550b79e7f48.pdf",
+"salary": [
+78800,
+209200
+],
 "v": 2
 },
 "iiit-sonepat-legal-advisor-recruitment-2026-apply-online": {
@@ -7593,6 +7592,12 @@
 "v": 2
 },
 "iiser-berhampur-post-doctoral-research-fellow-chemical-sciences-recruitment-2026": {
+"address": {
+"city": "Berhampur",
+"pin": "760003",
+"state": "Odisha",
+"street": "IISER Berhampur, At/Po: -Laudigam"
+},
 "checked": "2026-12-20",
 "pdf": "https://www.iiserbpr.ac.in/webcontrol/uploads/job/IISERBPR_BIO_OD_S&T_261125_091_PDRF%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20Advertisement%20for%20the%20position%20of%20Post-Doctoral%20Research%20Fellow%20in%20the%20Department%20of%20Chemical%20Sciences_20261219151859_6838.pdf",
 "salary": [
@@ -8600,10 +8605,6 @@
 "iit-roorkee-jrf-electronics-communication-engineering-recruitment-2026-apply-onl": {
 "checked": "2026-12-20",
 "pdf": "https://iitr.ac.in/Careers/static/Project_Jobs/ECE/2026/adv191220261.pdf",
-"salary": [
-37000,
-37000
-],
 "v": 2
 },
 "iit-roorkee-jrf-recruitment-2026-apply-online": {
@@ -9585,12 +9586,6 @@
 "pdf": "https://www.jncasr.ac.in/sites/default/files/Join_Us/Opportunities/2026-12/NCU-EMR-187.pdf"
 },
 "jncasr-summer-research-fellow-recruitment-2026-apply-online": {
-"address": {
-"city": "SAMBALPUR",
-"pin": "768001",
-"state": "ODISHA",
-"street": "AMRUTA VIHAR"
-},
 "checked": "2026-12-20",
 "pdf": "https://www.gmuniversity.ac.in/images/documents/doc_1797661874.pdf",
 "v": 2
@@ -10894,7 +10889,7 @@
 "address": {
 "city": "Allahabad",
 "pin": "211004",
-"street": "Motilal Nehru National Institute of Technology"
+"street": "Department of Computer Science and Engineering Motilal Nehru National Institute of Technology"
 },
 "checked": "2026-12-20",
 "pdf": "https://mnnit.ac.in/images/newstories/2026/Project_Project/Advetisement_R.pdf",
@@ -11846,8 +11841,7 @@
 "address": {
 "city": "Delhi",
 "pin": "110091",
-"state": "Delhi",
-"street": "920, 9h Floor, The Nextra Tower-A, Mayur Vihar, Phase-I Extension"
+"street": "920, 9h Floor, The Nextra Tower-A, Mayur Vihar, Phase-I Extension,"
 },
 "checked": "2026-12-20",
 "pdf": "https://niftem.ac.in/storage/careers/openings/ydRisz0BJ7WROURYxKUSuk27Hn1s6ACvN4tR98uH.pdf",
@@ -14557,7 +14551,9 @@
 },
 "svnit-teaching-assistant-recruitment-2026-walkin": {
 "checked": "2026-12-20",
+"error": "HTTPSConnectionPool(host='www.svnit.ac.in', port=443): Max retries exceeded with url: /Data/jobs/2026/December/TA%20Adve",
 "pdf": "https://www.svnit.ac.in/Data/jobs/2026/December/TA%20Advertisement%20Dec%202026,DoChE.pdf",
+"tries": 1,
 "v": 2
 },
 "svnit-transport-planner-recruitment-2026-walkin": {
