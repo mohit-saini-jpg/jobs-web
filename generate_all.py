@@ -105,7 +105,9 @@ _LIGHT_HEADER_NAV = (
 _LIGHT_FOOTER_NAV = (
     '<nav aria-label="Footer navigation" style="font-size:.78rem;padding:8px 10px;'
     'display:flex;flex-wrap:wrap;gap:4px 12px;background:#f8fafc;border-top:1px solid #e2e8f0">'
+    '<a href="/blog/">Blog</a>'
     '<a href="/about/">About Us</a>'
+    '<a href="/helpdesk/">Contact Us</a>'
     '<a href="/privacy/">Privacy Policy</a>'
     '<a href="/disclaimer/">Disclaimer</a>'
     '<a href="/terms/">Terms &amp; Conditions</a>'
@@ -115,6 +117,7 @@ _LIGHT_FOOTER_NAV = (
     '<a href="/section/syllabus/">Syllabus</a>'
     '<a href="/section/govt-scheme-yojna/">Govt Schemes</a>'
     '<a href="/resume-maker/">Resume Maker</a>'
+    '<a href="/app/">Download App</a>'
     '</nav>'
 )
 
@@ -5414,12 +5417,10 @@ REL_CATS_HTML = '''<details class="rel-section rel-collapsible">
       <a href="/section/army-jobs/" class="rel-btn"><i class="fa-solid fa-shield-halved"></i> Army / Navy / AF</a>
       <a href="/section/healthcare-jobs/" class="rel-btn"><i class="fa-solid fa-stethoscope"></i> Medical / Health</a>
       <a href="/section/btech-jobs/" class="rel-btn"><i class="fa-solid fa-gear"></i> Engineering Jobs</a>
-      <a href="/section/latest-jobs/" class="rel-btn"><i class="fa-solid fa-landmark"></i> Central Govt Jobs</a>
       <a href="/section/admissions/" class="rel-btn"><i class="fa-solid fa-graduation-cap"></i> Admissions</a>
       <a href="/section/govt-scheme-yojna/" class="rel-btn"><i class="fa-solid fa-hand-holding-heart"></i> Govt Schemes</a>
       <a href="/section/top-20-jobs/" class="rel-btn"><i class="fa-solid fa-medal"></i> Top 20 Jobs</a>
       <a href="/section/jobs-with-last-date/" class="rel-btn"><i class="fa-solid fa-clock"></i> Last Date Near</a>
-      <a href="/section/top-20-jobs/" class="rel-btn"><i class="fa-solid fa-star"></i> Popular Categories</a>
     </div>
   </div>
 

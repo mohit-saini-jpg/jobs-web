@@ -1,109 +1,78 @@
-<style>
-a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-
-.site-footer {
-  background: linear-gradient(135deg, #0d2257 0%, #1a3c8f 100%);
-  color: rgba(255,255,255,.8); margin-top: 20px;
+<style id="tsj-footer-css">
+/* Shared footer (all pages). "footer.site-footer" outranks styles.css / homepage.css. */
+footer.site-footer{display:block;width:100%;margin-top:20px;border:0;padding:0 0 env(safe-area-inset-bottom,0px);background:linear-gradient(135deg,#0d2257 0%,#1a3c8f 100%);color:rgba(255,255,255,.8);text-align:left}
+footer.site-footer .container{max-width:1220px;margin:0 auto;padding:0 14px}
+footer.site-footer .footer-grid{display:grid;grid-template-columns:1fr;gap:18px;padding:20px 0 16px;margin:0}
+footer.site-footer .footer-title{font-size:.95rem;font-weight:900;color:#fff;margin-bottom:8px}
+footer.site-footer .footer-sub{font-size:.76rem;opacity:.8;margin:0 0 6px;line-height:1.6}
+footer.site-footer .footer-social{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+footer.site-footer .footer-social a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:1.3rem;background:rgba(255,255,255,.92);border-radius:10px;margin-right:2px}
+footer.site-footer .footer-links-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+footer.site-footer .footer-links-list a{display:flex;align-items:center;min-height:40px;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.85);text-decoration:none}
+footer.site-footer .footer-links-list a:hover{color:#fff;text-decoration:underline}
+footer.site-footer .footer-contact p{font-size:.78rem;color:rgba(255,255,255,.85);margin:0 0 6px;overflow-wrap:anywhere}
+footer.site-footer .footer-contact p i{width:16px}
+footer.site-footer .footer-wa{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:8px;background:#25d366;color:#fff;font-size:.8rem;font-weight:800;text-decoration:none}
+footer.site-footer .dmca-badge{display:inline-block;background:#6b7280;color:#fff;font-size:.6rem;font-weight:800;padding:2px 6px;border-radius:4px}
+footer.site-footer .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:12px 0 14px;margin:0;font-size:.7rem;line-height:1.6;color:rgba(255,255,255,.75);text-align:center}
+@media (min-width:768px){
+footer.site-footer .footer-grid{grid-template-columns:2fr 1.6fr 1.2fr;gap:28px}
 }
-.footer-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
-  padding: 20px 12px 16px; max-width: 1220px; margin: 0 auto;
-}
-@media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1.5fr; } }
-@media (max-width: 480px) {
-  .footer-grid { grid-template-columns: 1fr; gap: 16px; }
-  .footer-links-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
-}
-.footer-title { font-size: .95rem; font-weight: 900; color: #fff; margin-bottom: 8px; }
-.footer-sub { font-size: .75rem; opacity: .75; margin-bottom: 10px; line-height: 1.6; }
-.footer-links-list { display: flex; flex-direction: column; gap: 5px; }
-.footer-links-list a { color: rgba(255,255,255,.75); text-decoration: none; font-size: .75rem; font-weight: 600; transition: color .12s; display: inline-flex; align-items: center; min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
-.footer-links-list a:hover { color: #fff; }
-.footer-social { display: flex; gap: 10px; margin-top: 10px; }
-.footer-social a { font-size: 1.3rem; color: rgba(255,255,255,.7); transition: color .12s; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; }
-.footer-social a:hover { color: #fff; }
-.footer-contact p { font-size: .75rem; color: rgba(255,255,255,.75); margin-bottom: 5px; }
-.footer-contact p i { width: 16px; }
-.footer-bottom-bar { background: linear-gradient(135deg, #0d2257 0%, #1a3c8f 100%); padding-bottom: env(safe-area-inset-bottom, 0px); }
-.footer-bottom {
-  border-top: 1px solid rgba(255,255,255,.1); padding: 10px 12px;
-  font-size: .7rem; color: rgba(255,255,255,.65); text-align: center;
-  max-width: 1220px; margin: 0 auto;
-}
-@media (max-width: 480px) {
-  .footer-bottom { font-size: .68rem; padding: 10px 12px 20px; }
-  .footer-sub { font-size: .72rem; }
-  .footer-title { font-size: .88rem; }
-}
-.dmca-badge { display: inline-block; background: #6b7280; color: #fff; font-size: .6rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
+/* Room below the text for the floating chat button and the mobile bottom bar. */
+@media (max-width:900px){footer.site-footer .footer-bottom{padding-bottom:140px}body{padding-bottom:max(62px,calc(62px + env(safe-area-inset-bottom,0px)))}}
 </style>
 
 <footer class="site-footer">
-  <div class="footer-grid">
-    <div>
-      <div class="footer-title">Top Sarkari Jobs</div>
-      <div class="footer-sub">Top Sarkari Jobs is India's trusted source for latest Sarkari Naukri, Results, Admit Card, Yojana and Education updates. Updated Daily.</div>
-      <div class="footer-social">
-        <a href="https://www.facebook.com/topsarkarijobs" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook" style="color:#1877f2;"><i class="fa-brands fa-facebook"></i></a>
-        <a href="https://x.com/TopSarkariJobs" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Twitter" style="color:#1da1f2;"><i class="fa-brands fa-twitter"></i></a>
-        <a href="https://www.instagram.com/topsarkarijobs" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram" style="color:#e1306c;"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.youtube.com/@Topsarkarijobs" target="_blank" rel="noopener noreferrer" aria-label="Subscribe on YouTube" style="color:#ff0000;"><i class="fa-brands fa-youtube"></i></a>
-        <a href="https://www.linkedin.com/in/topsarkarijobs" target="_blank" rel="noopener noreferrer" aria-label="Top Sarkari Jobs on LinkedIn" style="color:#0a66c2;"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="https://in.pinterest.com/topsarkarijobs/" target="_blank" rel="noopener noreferrer" aria-label="Top Sarkari Jobs on Pinterest" style="color:#e60023;"><i class="fa-brands fa-pinterest"></i></a>
-        <a href="https://www.quora.com/profile/Top-Sarkari-Jobs" target="_blank" rel="noopener noreferrer" aria-label="Top Sarkari Jobs on Quora" style="color:#b92b27;"><i class="fa-brands fa-quora"></i></a>
-        <a href="https://medium.com/@topsarkarijobs.com" target="_blank" rel="noopener noreferrer" aria-label="Top Sarkari Jobs on Medium" style="color:#000000;"><i class="fa-brands fa-medium"></i></a>
-        <a href="https://www.whatsapp.com/channel/0029Vb2rMdsHbFUyxUBfKk0T" target="_blank" rel="noopener noreferrer" aria-label="Join our WhatsApp Channel" style="color:#25d366;"><i class="fa-brands fa-whatsapp"></i></a>
-        <a href="https://www.snapchat.com/add/topsarkarijobss?share_id=accGq-qWC1g&amp;locale=en-IN" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Snapchat" style="color:#fffc00;"><i class="fa-brands fa-snapchat"></i></a>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Top Sarkari Jobs</div>
+          <div class="footer-sub">Top Sarkari Jobs is India's trusted source for latest Sarkari Naukri, Results, Admit Card, Yojana and Education updates.</div>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/topsarkarijobs" target="_blank" rel="noopener" style="color:#1877f2;" aria-label="Top Sarkari Jobs on Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://x.com/TopSarkariJobs" target="_blank" rel="noopener" style="color:#1da1f2;" aria-label="Top Sarkari Jobs on Twitter (X)"><i class="fa-brands fa-twitter"></i></a>
+            <a href="https://www.instagram.com/topsarkarijobs" target="_blank" rel="noopener" style="color:#e1306c;" aria-label="Top Sarkari Jobs on Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@Topsarkarijobs" target="_blank" rel="noopener" style="color:#ff0000;" aria-label="Top Sarkari Jobs on YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.linkedin.com/in/topsarkarijobs" target="_blank" rel="noopener noreferrer" aria-label="Top Sarkari Jobs on LinkedIn" style="color:#0a66c2;"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://in.pinterest.com/topsarkarijobs/" target="_blank" rel="noopener noreferrer" aria-label="Top Sarkari Jobs on Pinterest" style="color:#e60023;"><i class="fa-brands fa-pinterest"></i></a>
+            <a href="https://www.quora.com/profile/Top-Sarkari-Jobs" target="_blank" rel="noopener noreferrer" aria-label="Top Sarkari Jobs on Quora" style="color:#b92b27;"><i class="fa-brands fa-quora"></i></a>
+            <a href="https://medium.com/@topsarkarijobs.com" target="_blank" rel="noopener noreferrer" aria-label="Top Sarkari Jobs on Medium" style="color:#000000;"><i class="fa-brands fa-medium"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">Useful Links</div>
+          <div class="footer-links-list">
+            <a href="/blog/">Blog</a>
+            <a href="/about/">About Us</a>
+            <a href="/helpdesk/">Contact Us</a>
+            <a href="/editorial-policy/">Editorial Policy</a>
+            <a href="/correction-policy/">Correction Policy</a>
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/disclaimer/">Disclaimer</a>
+            <a href="/terms/">Terms & Conditions</a>
+            <a href="/sitemap/">Sitemap</a>
+            <a href="/app/">📱 Download App</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">Contact Us</div>
+          <div class="footer-contact">
+            <p><i class="fa-solid fa-envelope"></i> Topsarkarijobs.com@gmail.com</p>
+            <p><i class="fa-solid fa-location-dot"></i> Location: India</p>
+          </div>
+          <div style="margin-top:10px;">
+            <a class="footer-wa" href="https://www.whatsapp.com/channel/0029Vb2rMdsHbFUyxUBfKk0T" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Join WhatsApp Channel</a>
+          </div>
+          <div style="margin-top:10px;">
+            <span class="dmca-badge">DMCA PROTECTED</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Top Sarkari Jobs. All rights reserved. | Not a Government Website – Verify all info on Official Portals.
       </div>
     </div>
-    <div>
-      <div class="footer-title">Useful Links</div>
-      <div class="footer-links-list">
-        <a href="/about/">About Us</a>
-        <a href="/helpdesk/">Contact Us</a>
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/disclaimer/">Disclaimer</a>
-        <a href="/terms/">Terms &amp; Conditions</a>
-        <a href="/editorial-policy/">Editorial Policy</a>
-        <a href="/correction-policy/">Correction Policy</a>
-        <a href="/sitemap/">Sitemap</a>
-      </div>
-    </div>
-    <div>
-      <div class="footer-title">Important Links</div>
-      <div class="footer-links-list">
-        <a href="/section/latest-jobs/">Latest Jobs</a>
-        <a href="/section/admit-card/">Admit Card</a>
-        <a href="/section/results/">Results</a>
-        <a href="/section/answer-key/">Answer Key</a>
-        <a href="/section/syllabus/">Syllabus</a>
-        <a href="/section/govt-scheme-yojna/">Govt Schemes</a>
-        <a href="/resume-maker/">Resume Maker</a>
-        <a href="/app/">📱 Download App</a>
-      </div>
-    </div>
-    <div>
-      <div class="footer-title">Contact Us</div>
-      <div class="footer-contact">
-        <p><i class="fa-solid fa-envelope"></i> Topsarkarijobs.com@gmail.com</p>
-        <p><i class="fa-solid fa-location-dot"></i> India</p>
-      </div>
-      <div style="margin-top:12px;">
-        <a href="https://www.whatsapp.com/channel/0029Vb2rMdsHbFUyxUBfKk0T" target="_blank" rel="noopener"
-          style="display:inline-flex;align-items:center;gap:7px;background:#25d366;color:#fff;padding:8px 14px;border-radius:8px;font-size:.78rem;font-weight:800;text-decoration:none;">
-          <i class="fa-brands fa-whatsapp"></i> Join WhatsApp Channel
-        </a>
-      </div>
-      <div style="margin-top:10px;"><span class="dmca-badge">DMCA PROTECTED</span></div>
-    </div>
-  </div>
-  <div class="footer-bottom-bar">
-    <div class="footer-bottom">
-      &copy; 2026 Top Sarkari Jobs. All rights reserved. | Not a Government Website &ndash; Verify all info on Official Portals.
-      <br><small>Sarkari Jobs | Sarkari Result | Admit Card | Government Jobs 2026 | Job Information Portal</small>
-    </div>
-  </div>
-</footer>
+  </footer>
 <script>
 /* FAQ Accordion v4 — conflict-proof, shows answer for either toggle class */
 (function(){

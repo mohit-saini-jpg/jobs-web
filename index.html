@@ -420,10 +420,10 @@ body{font-family:'Noto Sans','Noto Sans Devanagari',-apple-system,BlinkMacSystem
   ============================================================ -->
   <header class="site-header" id="site-header">
     <div class="header-logo-bar container">
-      <a class="brand" href="./" aria-label="Top Sarkari Jobs Home">
+      <a class="brand" href="/" aria-label="Top Sarkari Jobs Home">
         <picture>
-          <source srcset="image-40x40.webp 1x, image-80x80.webp 2x" type="image/webp">
-          <img src="image.webp" alt="Top Sarkari Jobs Logo" class="brand-logo" width="40" height="40" decoding="async" fetchpriority="high" loading="eager">
+          <source srcset="/image-40x40.webp 1x, /image-80x80.webp 2x" type="image/webp">
+          <img src="/image.webp" alt="Top Sarkari Jobs Logo" class="brand-logo" width="40" height="40" decoding="async" fetchpriority="high" loading="eager">
         </picture>
         <div class="brand-text">
           <span class="brand-title">TOP <span>SARKARI</span> JOBS</span>
@@ -450,7 +450,7 @@ body{font-family:'Noto Sans','Noto Sans Devanagari',-apple-system,BlinkMacSystem
 
     <!-- Desktop Nav -->
     <nav class="desktop-nav" aria-label="Primary navigation">
-      <a class="nav-link active" href="./"><i class="fa-solid fa-house"></i> HOME</a>
+      <a class="nav-link" href="/"><i class="fa-solid fa-house"></i> HOME</a>
 
       <div class="nav-dd" data-dd>
         <button class="nav-link nav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dd-menu-jobs">
@@ -475,7 +475,7 @@ body{font-family:'Noto Sans','Noto Sans Devanagari',-apple-system,BlinkMacSystem
         <div class="nav-dd-menu" role="menu" id="dd-menu-admit">
           <a role="menuitem" href="/section/admit-card/" class="nav-dd-item"><i class="fa-solid fa-id-card"></i> Admit Card</a>
           <a role="menuitem" href="/section/results/" class="nav-dd-item"><i class="fa-solid fa-trophy"></i> Latest Result</a>
-          <a role="menuitem" href="/section/results/" class="nav-dd-item"><i class="fa-solid fa-key"></i> Answer Key</a>
+          <a role="menuitem" href="/section/answer-key/" class="nav-dd-item"><i class="fa-solid fa-key"></i> Answer Key</a>
         </div>
       </div>
 
@@ -1239,6 +1239,29 @@ body{font-family:'Noto Sans','Noto Sans Devanagari',-apple-system,BlinkMacSystem
   <!-- ============================================================
        FOOTER
   ============================================================ -->
+  <style id="tsj-footer-css">
+/* Shared footer (all pages). "footer.site-footer" outranks styles.css / homepage.css. */
+footer.site-footer{display:block;width:100%;margin-top:20px;border:0;padding:0 0 env(safe-area-inset-bottom,0px);background:linear-gradient(135deg,#0d2257 0%,#1a3c8f 100%);color:rgba(255,255,255,.8);text-align:left}
+footer.site-footer .container{max-width:1220px;margin:0 auto;padding:0 14px}
+footer.site-footer .footer-grid{display:grid;grid-template-columns:1fr;gap:18px;padding:20px 0 16px;margin:0}
+footer.site-footer .footer-title{font-size:.95rem;font-weight:900;color:#fff;margin-bottom:8px}
+footer.site-footer .footer-sub{font-size:.76rem;opacity:.8;margin:0 0 6px;line-height:1.6}
+footer.site-footer .footer-social{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+footer.site-footer .footer-social a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:1.3rem;background:rgba(255,255,255,.92);border-radius:10px;margin-right:2px}
+footer.site-footer .footer-links-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+footer.site-footer .footer-links-list a{display:flex;align-items:center;min-height:40px;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.85);text-decoration:none}
+footer.site-footer .footer-links-list a:hover{color:#fff;text-decoration:underline}
+footer.site-footer .footer-contact p{font-size:.78rem;color:rgba(255,255,255,.85);margin:0 0 6px;overflow-wrap:anywhere}
+footer.site-footer .footer-contact p i{width:16px}
+footer.site-footer .footer-wa{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:8px;background:#25d366;color:#fff;font-size:.8rem;font-weight:800;text-decoration:none}
+footer.site-footer .dmca-badge{display:inline-block;background:#6b7280;color:#fff;font-size:.6rem;font-weight:800;padding:2px 6px;border-radius:4px}
+footer.site-footer .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:12px 0 14px;margin:0;font-size:.7rem;line-height:1.6;color:rgba(255,255,255,.75);text-align:center}
+@media (min-width:768px){
+footer.site-footer .footer-grid{grid-template-columns:2fr 1.6fr 1.2fr;gap:28px}
+}
+/* Room below the text for the floating chat button and the mobile bottom bar. */
+@media (max-width:900px){footer.site-footer .footer-bottom{padding-bottom:140px}body{padding-bottom:max(62px,calc(62px + env(safe-area-inset-bottom,0px)))}}
+</style>
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -1278,6 +1301,9 @@ body{font-family:'Noto Sans','Noto Sans Devanagari',-apple-system,BlinkMacSystem
             <p><i class="fa-solid fa-location-dot"></i> Location: India</p>
           </div>
           <div style="margin-top:10px;">
+            <a class="footer-wa" href="https://www.whatsapp.com/channel/0029Vb2rMdsHbFUyxUBfKk0T" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Join WhatsApp Channel</a>
+          </div>
+          <div style="margin-top:10px;">
             <span class="dmca-badge">DMCA PROTECTED</span>
           </div>
         </div>
@@ -1290,7 +1316,7 @@ body{font-family:'Noto Sans','Noto Sans Devanagari',-apple-system,BlinkMacSystem
 
   <!-- Mobile bottom nav -->
   <nav class="mobile-bottom-bar" aria-label="Mobile navigation">
-    <a href="./" class="active"><span class="bnav-ic"><i class="fa-solid fa-house"></i></span><span>Home</span></a>
+    <a href="/"><span class="bnav-ic"><i class="fa-solid fa-house"></i></span><span>Home</span></a>
     <a href="/section/latest-jobs/"><span class="bnav-ic"><i class="fa-solid fa-briefcase"></i></span><span>Jobs</span></a>
     <a href="/section/admit-card/"><span class="bnav-ic"><i class="fa-solid fa-id-card"></i></span><span>Admit Card</span></a>
     <a href="/section/results/"><span class="bnav-ic"><i class="fa-solid fa-trophy"></i></span><span>Results</span></a>

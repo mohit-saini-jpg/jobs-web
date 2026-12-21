@@ -196,3 +196,8 @@ Template:
 
 ## OG images step CI me fail: "Playwright does not support chromium on ubuntu26.04-x64" (2026-12-20)
 Root cause: `ubuntu-latest` Playwright 1.58 se naya. Fix: `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64`, install fail ho to `og_images.py` system Chrome use karta hai. Step `continue-on-error` hai, isliye hara dikh kar bhi fail ho sakta hai: log dekho.
+
+### Inner pages ka header/footer home se alag (2026-12-21)
+- Symptom: "SARKARI" orange nahi, alag subtitle, lamba/do-column footer, desktop par hamburger, footer edit ke baad bhi purana.
+- Root cause: home ka markup `index.html` me alag copy, baaki pages `header.html`/`footer.html`; tool/policy pages ke apne footer; `styles.css` `.icon-btn`/`.site-header` override; footer fetch `force-cache`.
+- Fix: ek source + `scripts/sync_header_footer.py`; guard `scripts/test_header_footer.py`.

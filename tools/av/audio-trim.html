@@ -173,6 +173,8 @@
 <meta name="twitter:description" content="Trim or cut any audio file online for free with a live waveform editor. Drag to select, live preview, fade in/out, undo/redo, export as WAV or MP3. 100% in-browser, no upload."/>
 </head>
 <body>
+<div id="headerPlaceholder"></div>
+<script src="/tsj-init.js" defer></script>
 <nav class="navbar"><div class="nav-inner"><button class="nav-back" onclick="history.length>1?history.back():location.href=(document.querySelector('.nav-tools-link')||{}).href||'/tools/'" title="Back" aria-label="Go back" style="height:34px;border-radius:17px;border:1.5px solid var(--line);background:var(--mist);cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:center;color:var(--muted);font-size:.8rem;font-weight:700;flex-shrink:0;margin-right:2px;padding:0 12px 0 11px"><i class="fa-solid fa-arrow-left"></i><span>Back</span></button>
   <a class="nav-brand" href="/">TopSarkariJobs</a>
   <span class="nav-sep">›</span><a class="nav-crumb" href="/tools/">Tools</a>
@@ -318,15 +320,7 @@
 <div id="tsj-tool-share" style="margin:16px 15px"></div>
 <link rel="stylesheet" href="/tools-share.css">
 <script src="/tools-share.js" defer></script>
-<footer class="tool-footer">
-  <div>© 2026 <strong style="color:white">TopSarkariJobs.com</strong> — Sabhi Tools Bilkul Free Hain</div>
-  <div style="margin-top:6px">
-    <a href="/tools/">All Tools</a>
-    <a href="/about/">About</a>
-    <a href="/privacy/">Privacy Policy</a>
-    <a href="/contact/">Contact</a>
-  </div>
-</footer>
+
 
 <script>
 (function(){
@@ -768,4 +762,6 @@ $('reset-btn').addEventListener('click', ()=>{
 </script>
 <script src="/tsj-chat.js" defer></script>
 <script src="/tools/tool-ui.js?v=2" defer></script>
+<div id="footerPlaceholder"></div>
+<script src="/tsj-footer-init.js" defer></script>
 </body></html>

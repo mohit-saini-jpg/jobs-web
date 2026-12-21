@@ -3,6 +3,15 @@
 (function(){
   var h=document.getElementById('headerPlaceholder');
   if(!h) return;
+  // Hand-written pages (tools, policy pages) do not ship these; the shared header needs both.
+  if(!document.querySelector('link[href*="/fonts/fa/"]')){
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/fonts/fa/all.min.css';
+    document.head.appendChild(l);
+  }
+  if(!document.querySelector('script[src*="tsj-menu.js"]')){
+    var m=document.createElement('script'); m.src='/tsj-menu.js'; m.defer=true;
+    document.head.appendChild(m);
+  }
   // The browser keeps header.html for the hour that vercel.json allows, so an edited
   // header reaches returning visitors within an hour. Asking every time cost a request per page.
   fetch('/header.html')

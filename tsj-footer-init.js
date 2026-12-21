@@ -3,7 +3,7 @@
 (function(){
   var f=document.getElementById('footerPlaceholder');
   if(!f) return;
-  fetch('/footer.html',{cache:'force-cache'})
+  fetch('/footer.html')
     .then(function(r){return r.ok?r.text():null})
     .catch(function(){return null})
     .then(function(t){if(t&&f)f.outerHTML=t;});

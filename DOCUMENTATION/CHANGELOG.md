@@ -73,3 +73,4 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 - 2026-12-20: OG images CI fix (ubuntu26.04 par Playwright), naya `og-images.yml`
 - 2026-12-20: OG design v3 (bada text/logo/character), TEMPLATE_VERSION 3; sample approval baaki
 - 2026-12-20: OG content type-wise (Result Declared/Admit Card Released/कुल पद/अंतिम तिथि, walk-in, syllabus, state hub, Page N) + status pages ke og/twitter title-description, og:image:type. TEMPLATE_VERSION 4. Approval baaki.
+- 2026-12-21: Header, mobile menu, footer ab poori site par home wale (`scripts/sync_header_footer.py`, test `scripts/test_header_footer.py`). Mobile footer ek column, TSJ AI button ke neeche jagah. Answer Key menu link `/section/answer-key/`. "Browse More" ke 2 repeat buttons hataye.

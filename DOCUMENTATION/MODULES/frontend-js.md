@@ -45,3 +45,11 @@ Templates: `header.html`, `footer.html` (JS se har page me). CSS: `styles.css`,
 | `checkVersion()` | `tsj-version.js` | naya version? cache saaf | () -> None | `version.json` fetch | `clearAllCaches()` / load | network, cache | - | careful | - |
 | `networkFirstHTML()` | `sw.js` | HTML pehle network se | request -> Response | fallback cache | / fetch event | cache | offline fallback | careful | - |
 | `init()` | `job-form-widget.js` | widget lagana (switch on ho to) | () -> None | `api/jfw-status.js` check | `render()` / load | network, DOM | - | careful | - |
+
+## Ek header/footer poori site par (2026-12-21)
+
+- Source: `header.html` (promo, top bar, header, mobile menu, bottom nav) aur `footer.html` (footer + `#tsj-footer-css`).
+- Badalne ke baad: `python scripts/sync_header_footer.py` (home `index.html` me copy + haath wale pages par placeholder). `--check` sirf batata hai.
+- Haath wala page apna `<header class="site-header">`/`<footer>`/`#mobileMenu` na rakhe; sync hata deta hai.
+- Test: `python scripts/test_header_footer.py --shots out.png` (5 page type, 375px + 1280px).
+- Home ka header CSS `homepage.css` me, baaki pages ka `header.html` `<style>` me: ek badlo to doosra bhi.

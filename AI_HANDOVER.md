@@ -76,6 +76,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-21: Poori site par home wala header/menu/footer (local commit, push baaki owner ki haan par). Source `header.html`/`footer.html`, phir `python scripts/sync_header_footer.py`. Doc: MODULES/frontend-js.md.
 - 2026-12-20: Per-page OG share images ban gaye (local tests pass), push baaki. Branch `og-images` + `/og/` rewrite + pipeline step. Doc: MODULES/og-images.md
 - 2026-12-20: FJA education page ka "New Edu Updates" box ab scrape hota hai (`parse_new_updates`, section `new-edu-updates`; `/education/` par sabse upar, listings me pehle). Har state ki top 50 ke baad bhi 180 din tak ki admission/counselling/registration/form rows (admission items 158 -> 585). `/section/admissions/`: jinki last date baaki (`education_filter.last_apply_date`) wo upar, card par Last Date. Footer/menu me Blog link. Test: `scripts/test_education_box.py`.
 - 2026-12-20: Blog live: `scripts/build_blog.py` (`content/blog/<slug>.md` -> `/blog/`, `sitemap-blog.xml`), naya `build-blog.yml` (content/blog push par pages bana kar commit), `auto-update-jobs.yml`/`generate-static-pages.yml`/`local_pipeline.py` me step, `seo_crawl.py` `/blog/` bhi jaanchta hai. Pehli 3 posts: BPSC AEDO, CAPF SI LDCE, DLSA Narnaul PLV. Posts AIOS likhta hai.
@@ -115,6 +116,8 @@ python -m py_compile <file> ; node --check <file>
 - 2026-12-08: `CODE_MAP.md`; `ai_html_enricher.py` band; PDF-based `scripts/extract_facts.py`.
 
 ## 8. Pending (top)
+
+- Header/footer commit push karna (generated pages par crawl wala static footer nav agle regen me badlega).
 
 Poori list: `DOCUMENTATION/PENDING_TASKS.md`. Agli chat: `DOCUMENTATION/NEXT_CHAT_PROMPTS.md` Prompt 3.
 - OG images: push ke baad pipeline chale, phir live `/og/` 200 + image/jpeg aur FB/LinkedIn/Telegram preview check.
