@@ -16,6 +16,9 @@
 /reports
 /exports
 /data/site-scan.json
+# Source-leak hardening: root JSON copy is build-input only (site fetches /data/ copy); GSC state is internal.
+/Complete_Jobs_Full_Data.json
+/data/gsc_index_state.json
 # Pages whose address redirects (written by scripts/clean_pages.py, do not edit below)
 /education/andhra-pradesh/aknu-results-2026-key-highlights/index.html
 /education/andhra-pradesh/andhra-pradesh-icet-results-2026-key-highlights/index.html
