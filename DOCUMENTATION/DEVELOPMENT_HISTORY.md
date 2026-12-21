@@ -98,3 +98,4 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
 - 2026-12-20: OG design v3 (bada text/logo/character), TEMPLATE_VERSION 3; sample approval baaki
 - 2026-12-20: OG content type-wise (Result Declared/Admit Card Released/कुल पद/अंतिम तिथि, walk-in, syllabus, state hub, Page N) + status pages ke og/twitter title-description, og:image:type. TEMPLATE_VERSION 4. Approval baaki.
 - 2026-12-21: Shared header/footer: partial `header.html`/`footer.html` home se port, sync script home + static/tool pages par lagata hai. `footer.html` fetch se `force-cache` hataya.
+- 2026-12-21: TSJ AI upgrade: `tsj-query.js` retrieval, `api/_llm.js`, test `scripts/test_tsj_ai.js`.

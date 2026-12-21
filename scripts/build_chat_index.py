@@ -27,6 +27,7 @@ Run from repo root:  python3 scripts/build_chat_index.py
 import json
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_URL = 'https://www.topsarkarijobs.com'
@@ -219,14 +220,70 @@ def canonical_slug(job, title, slug_registry=None):
 
 
 def norm_date(d):
+    """ISO date, or '' — free text like "Soon" must never look like a date."""
     d = str(d or '').strip()
-    if not d:
-        return ''
-    m = re.match(r'^(\d{1,2})[-/](\d{1,2})[-/](\d{4})', d)
+    m = re.match(r'^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})', d)
     if m:
-        return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
-    m = re.match(r'^(\d{4})-(\d{2})-(\d{2})', d)
-    return d[:10] if m else d[:20]
+        y, mo, dd = m.group(3), int(m.group(2)), int(m.group(1))
+    else:
+        m = re.match(r'^(\d{4})-(\d{2})-(\d{2})', d)
+        if not m:
+            return ''
+        y, mo, dd = m.group(1), int(m.group(2)), int(m.group(3))
+    return f'{y}-{mo:02d}-{dd:02d}' if 1 <= mo <= 12 and 1 <= dd <= 31 else ''
+
+
+# Third-party source names never reach the public index.
+_SOURCE_RE = re.compile(r'(https?://)?(www\.)?(free\s*job\s*alert|sarkari\s*results?\s*(shine)?|sarkari\s*network|sarkari\s*exam)(\.[a-z]{2,4})*', re.I)
+
+
+def scrub(text):
+    out = _SOURCE_RE.sub(' ', str(text or ''))
+    out = re.sub(r'\(\s*\)', ' ', out)
+    return re.sub(r'\s+', ' ', out).strip(' -|:,')
+
+
+_CAT_TYPE = {
+    'SR_Result': 'result', 'FJA_Result': 'result', 'SR_Admit_Card': 'admit', 'FJA_Admit_Card': 'admit',
+    'SR_Answer_Key': 'answer', 'FJA_Answer_Key': 'answer', 'SR_Syllabus': 'syllabus',
+    'FJA_Syllabus': 'syllabus', 'SR_Admission': 'admission', 'ADMISSIONS': 'admission',
+}
+_TITLE_TYPE = [
+    ('admit', r'admit card|hall ticket|call letter|exam city'),
+    ('answer', r'answer key'),
+    ('result', r'\bresults?\b|merit list|cut ?off|score ?card'),
+    ('syllabus', r'syllabus|exam pattern'),
+    ('admission', r'admission|counsell?ing'),
+    ('scheme', r'yojana|yojna|\bscheme\b'),
+]
+
+
+def item_type(category, title, default='job'):
+    if category in _CAT_TYPE:
+        return _CAT_TYPE[category]
+    low = title.lower()
+    for ty, rx in _TITLE_TYPE:
+        if re.search(rx, low):
+            return ty
+    return default
+
+
+# Used only when sections-index.json has no qualification tag for a job.
+_QUAL_TEXT = [
+    ('10TH_Pass', r'\b10th\b|\bmatric|\bsslc\b|class (10|x)\b'),
+    ('8TH_Pass', r'\b8th\b|class (8|viii)\b'),
+    ('12TH_Pass', r'\b12th\b|10\+2|\bintermediate\b|\bhsc\b'),
+    ('ITI', r'\biti\b'),
+    ('Diploma', r'\bdiploma\b'),
+    ('B_Tech_BE', r'\bb\.? ?tech\b|\bb\.e\b'),
+    ('Any_Post_Graduate', r'post[ -]?graduat|master.?s? degree'),
+    ('Any_Graduate', r'(?<!post )(?<!post-)\bgraduat|bachelor|\bany degree\b'),
+]
+
+
+def qual_from_text(text):
+    low = str(text or '').lower()
+    return [k for k, rx in _QUAL_TEXT if re.search(rx, low)]
 
 
 def parse_age_range(job):
@@ -299,7 +356,8 @@ def main():
     seen_slugs = set()
     out = []
 
-    def add(title, org, category, date, slug, ty='job', age=None, ql=None, q=''):
+    def add(title, org, category, last, slug, ty='job', age=None, ql=None, q='', posted='', loc=''):
+        title, org = scrub(title), scrub(org)
         if not title or not slug:
             return
         if _disk_slugs and slug not in _disk_slugs:
@@ -307,17 +365,18 @@ def main():
         if slug in seen_slugs:
             return
         seen_slugs.add(slug)
-        rec = {
-            't': title[:160],
-            'o': (org or '')[:100],
-            'c': (category or '')[:60],
-            'd': norm_date(date),
-            'u': f'/jobs/{slug}/',
-            'ty': ty,
-        }
+        rec = {'t': title[:160], 'u': f'/jobs/{slug}/', 'ty': ty}
+        if org:
+            rec['o'] = org[:80]
+        if norm_date(last):
+            rec['d'] = norm_date(last)     # application last date only
+        if norm_date(posted):
+            rec['p'] = norm_date(posted)
+        if loc and scrub(loc).lower() not in ('india', 'all india'):
+            rec['l'] = scrub(loc)[:40]
         if age:
             rec['age'] = age
-        if ql:
+        if ql and ty == 'job':
             rec['ql'] = ql
         if q:
             rec['q'] = q[:200]
@@ -329,9 +388,12 @@ def main():
         if not title:
             continue
         slug = canonical_slug(j, title, slug_registry)
-        date = j.get('important_dates', {}).get('last_date', '') if isinstance(j.get('important_dates'), dict) else ''
-        add(title, j.get('organization', ''), j.get('category', ''), date or j.get('postDate', ''), slug,
-            ty='job', age=parse_age_range(j), ql=qual_map.get(slug), q=eligibility_text(j))
+        imp = j.get('important_dates') if isinstance(j.get('important_dates'), dict) else {}
+        cat = j.get('category', '')
+        add(title, j.get('organization', ''), cat, imp.get('last_date', ''), slug,
+            ty=item_type(cat, title), age=parse_age_range(j),
+            ql=qual_map.get(slug) or qual_from_text(eligibility_text(j) + ' ' + title),
+            posted=j.get('postDate', ''), loc=j.get('job_location', '') or j.get('state', ''))
 
     # freejobalert_unified.deduped_jobs
     for j in (cj.get('freejobalert_unified', {}) or {}).get('deduped_jobs', []) or []:
@@ -343,8 +405,11 @@ def main():
         imp = j.get('important_dates', {}) or {}
         date = imp.get('last_date_to_apply', '') or imp.get('last_date', '')
         qual = j.get('qualification', {}) or {}
-        add(title, bd.get('organization_name', ''), j.get('category', ''), date, slug,
-            ty='job', ql=qual_map.get(slug), q=str(qual.get('details', ''))[:200])
+        cat = j.get('category', '')
+        add(title, bd.get('organization_name', ''), cat, date, slug, ty=item_type(cat, title),
+            ql=qual_map.get(slug) or qual_from_text(str(qual.get('details', '')) + ' ' + title),
+            posted=j.get('postDate', '') or bd.get('post_date', ''),
+            loc=bd.get('job_location', ''))
 
     # education_jobs.sections[].items[]
     for sec in (cj.get('education_jobs', {}) or {}).get('sections', []) or []:
@@ -354,7 +419,8 @@ def main():
             if not title:
                 continue
             slug = canonical_slug(it, title, slug_registry)
-            add(title, it.get('organization', ''), cat, it.get('postDate', '') or it.get('date', ''), slug, ty='education')
+            add(title, it.get('organization', ''), cat, '', slug, ty=item_type('', title, 'education'),
+                posted=it.get('postDate', '') or it.get('date', ''))
 
     job_count = len(out)
 
@@ -375,7 +441,7 @@ def main():
                 if not name or not slug:
                     continue
                 before = len(out)
-                add(name, '', sec_title, '', slug, ty=ty)
+                add(name, '', sec_title, '', slug, ty=item_type('', name, ty))
                 if len(out) > before:
                     du_count += 1
 
@@ -389,14 +455,14 @@ def main():
 
     # State-wise job hub pages
     state_count = 0
-    state_dir = os.path.join(ROOT, 'state')
+    state_dir = os.path.join(ROOT, 'state-jobs')   # /state/<slug>/ only redirects here
     if os.path.isdir(state_dir):
         for slug in sorted(os.listdir(state_dir)):
             name = STATE_NAMES.get(slug)
             if not name or not os.path.isfile(os.path.join(state_dir, slug, 'index.html')):
                 continue
             out.append({'t': f'{name} Government Jobs', 'o': '', 'c': 'State', 'd': '',
-                        'u': f'/state/{slug}/', 'ty': 'state'})
+                        'u': f'/state-jobs/{slug}/', 'ty': 'state'})
             state_count += 1
 
     # District-wise job hub pages
@@ -416,6 +482,8 @@ def main():
             dist_count += 1
 
     out_path = os.path.join(ROOT, 'chat-search-index.json')
+    if '--out' in sys.argv:
+        out_path = sys.argv[sys.argv.index('--out') + 1]
     with open(out_path, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
     print(f'chat-search-index.json: {len(out)} items ({job_count} jobs, {du_count} scheme/link/pdf posts, '

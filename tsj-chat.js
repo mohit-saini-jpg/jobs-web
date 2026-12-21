@@ -11,6 +11,7 @@ window.__TSJ_CHAT_LOADED = true;
 var SEARCH_INDEX_URL = '/chat-search-index.json';
 var FUSE_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/fuse.js/7.0.0/fuse.min.js';
 var JSPDF_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+var QUERY_JS = '/tsj-query.js?v=1';
 var CHAT_API = '/api/chat';
 var DB_NAME = 'tsj_ai_db', DB_STORE = 'conversations', DB_VERSION = 1;
 
@@ -284,6 +285,7 @@ function ensureSearchIndex(){
   return Promise.all([
     fetch(SEARCH_INDEX_URL).then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; }),
     loadScript(FUSE_CDN).catch(function(){}),
+    loadScript(QUERY_JS).catch(function(){}),
   ]).then(function(res){
     state.searchIndex = res[0] || [];
     if(window.Fuse && state.searchIndex.length){
@@ -327,106 +329,27 @@ function findToolLink(query){
   return null;
 }
 
-/* ============================== PROFILE-BASED JOB FILTER ============================== */
-// "Meri age 21 hai aur B.A pass hoon, job batao" style queries need every
-// matching job LISTED, not a single fuzzy title match — so instead of Fuse,
-// this filters the full index by qualification-category tags ('ql', reused
-// from sections-index.json's own classification) and, when stated, the
-// user's age against each job's ageLimit range.
-var AGE_RE = /\b(?:age|umar|umr)\D{0,6}(\d{2})\b|\b(\d{2})\s*(?:saal|sal|years?|yrs?)(?:\s*(?:ki|ka|old|age))?\b/i;
-function extractAge(q){
-  var m = AGE_RE.exec(q);
-  if(!m) return null;
-  var n = parseInt(m[1]||m[2], 10);
-  return (n>=14 && n<=70) ? n : null;
-}
-var QUALIFICATION_PATTERNS = [
-  [/\bb\.?\s?a\.?\s*pass\b|(?:^|\s)ba(?:\s|$)/i, ['B_A','Any_Graduate','B_Com']],
-  [/\bb\.?\s?com\b/i, ['B_Com','Any_Graduate']],
-  [/\bb\.?\s?sc\b/i, ['B_Sc','Any_Graduate']],
-  [/\bgraduate\b|\bgraduation\b|स्नातक(?!ोत्तर)|\bsnatak\b/i, ['Any_Graduate','Any_Bachelors_Degree']],
-  [/\bpost.?graduate\b|\bpost.?graduation\b|\bmasters?\b|\bpg\b|स्नातकोत्तर|\bsnatakottar\b/i, ['Any_Post_Graduate','Any_Masters_Degree']],
-  [/\bb\.?\s?tech\b|\bb\.?\s?e\.?\b|\bengineering\b/i, ['B_Tech_BE']],
-  [/\bdiploma\b/i, ['Diploma']],
-  [/\biti\b/i, ['ITI']],
-  // Voice-to-text input produces spoken Hindi ("dasvin pass ke liye job
-  // bataen") rather than the ASCII "10th" a typed query would use — without
-  // these, a voice query matched nothing at all and the widget silently
-  // fell through to web-only answers with zero site citations.
-  // Note: no trailing \b after a Devanagari run — \b only fires at a
-  // word/non-word transition, and Devanagari characters aren't \w, so a
-  // boundary can never be found right after one (confirmed: matched fine
-  // without the trailing \b, silently failed 100% of the time with it).
-  [/\b10\s?वीं|दसवीं|\bdasvi[nm]?\b|\bdaswi[nm]?\b/i, ['10TH_Pass']],
-  [/\b8\s?वीं|आठवीं|\baathvi[nm]?\b|\bathvi[nm]?\b/i, ['8TH_Pass']],
-  [/\b12\s?वीं|बारहवीं|\bbarvi[nm]?\b|\bbarahvi[nm]?\b/i, ['12TH_Pass','Intermediate']],
-  [/\b10th\b|\bmatric\b/i, ['10TH_Pass']],
-  [/\b8th\b/i, ['8TH_Pass']],
-  [/\b12th\b|\bintermediate\b|\bhsc\b/i, ['12TH_Pass','Intermediate']],
-  [/\bmba\b|\bpgdm\b/i, ['MBA_PGDM']],
-  [/\bmca\b/i, ['MCA']],
-  [/\bbca\b/i, ['BCA']],
-  [/\bllb\b/i, ['LLB']],
-  [/\bllm\b/i, ['LLM']],
-  [/\bb\.?\s?ed\b/i, ['B_Ed']],
-  [/\bmbbs\b/i, ['MBBS']],
-  [/\bbds\b/i, ['BDS']],
-  [/\bm\.?\s?sc\b/i, ['M_Sc']],
-  [/\bm\.?\s?com\b/i, ['M_Com']],
-  [/\bm\.?\s?a\.?\s*pass\b|(?:^|\s)ma(?:\s|$)/i, ['MA','M_A']],
-  [/\bphd\b|\bm\.?\s?phil\b/i, ['MPhil_PhD']],
-  [/\bgnm\b/i, ['GNM']],
-  [/\banm\b/i, ['ANM']],
-];
-// Qualification category -> its /section/{slug}/ browse-all hub page
-// (matches generate_all.py's FJA_CAT_MAP/SARK_CAT_MAP / build_chat_index.py's
-// SECTIONS list) — so a "10th pass job" query surfaces both the individual
-// matching jobs AND the category page to browse the full current list.
-var QUAL_SECTION_SLUG = {
-  '10TH_Pass':'10th-pass-jobs', '8TH_Pass':'8th-pass', '12TH_Pass':'12th-pass-jobs',
-  'Diploma':'diploma-jobs', 'ITI':'iti-jobs', 'B_Tech_BE':'btech-jobs',
-  'Any_Graduate':'graduation-jobs', 'Any_Post_Graduate':'post-graduation-jobs',
-  'B_Com':'ba-pass', 'B_A':'ba-pass',
-};
-function detectProfileQuery(query){
-  var quals = [];
-  QUALIFICATION_PATTERNS.forEach(function(pair){
-    if(pair[0].test(query)){
-      pair[1].forEach(function(k){ if(quals.indexOf(k)===-1) quals.push(k); });
-    }
-  });
-  if(!quals.length) return null;
-  return {age: extractAge(query), quals: quals};
-}
-function profileSearch(profile){
-  if(!state.searchIndex) return [];
-  var age = profile.age, quals = profile.quals;
-  var matches = state.searchIndex.filter(function(it){
-    if(it.ty !== 'job' || !it.ql || !it.ql.length) return false;
-    var qualHit = false;
-    for(var i=0;i<it.ql.length;i++){ if(quals.indexOf(it.ql[i]) !== -1){ qualHit = true; break; } }
-    if(!qualHit) return false;
-    if(age && it.age && it.age.length===2 && (age < it.age[0] || age > it.age[1])) return false;
-    return true;
-  });
-  matches.sort(function(a,b){ return (b.d||'').localeCompare(a.d||''); });
-  var jobResults = matches.slice(0, 18).map(function(it){
-    return {title:it.t, org:it.o, category:it.c, date:it.d, url:it.u, type:it.ty};
-  });
-  var sectionSlugs = [];
-  quals.forEach(function(q){
-    var slug = QUAL_SECTION_SLUG[q];
-    if(slug && sectionSlugs.indexOf(slug) === -1) sectionSlugs.push(slug);
-  });
-  var sectionResults = sectionSlugs.map(function(slug){
-    var found = null;
-    for(var i=0;i<state.searchIndex.length;i++){
-      var it = state.searchIndex[i];
-      if(it.ty === 'section' && it.u === '/section/'+slug+'/'){ found = it; break; }
-    }
-    return found ? {title:found.t, org:'', category:'Section', date:'', url:found.u, type:'section'} : null;
-  }).filter(Boolean);
-  return sectionResults.concat(jobResults).slice(0, 20);
+/* ============================== LIST ANSWERS ============================== */
+// "10th pass", "UP police", "admit card" etc. are answered right here from the
+// site index (tsj-query.js): no AI call, so nothing can be invented.
+function showList(list, offset){
+  var result = window.TSJQuery.filter(state.searchIndex, list);
+  var msg = {id: uid(), role:'assistant', ts: Date.now(), content: window.TSJQuery.format(result, list, offset, state.searchIndex)};
+  state.messages.push(msg);
+  renderMessage(msg);
+  saveConversation();
+  var next = offset + window.TSJQuery.PAGE_SIZE;
+  state.list = next < result.items.length ? {query: list, offset: next} : null;
+  var old = $('#tsj-more-wrap');
+  if(old) old.remove();
+  if(state.list){
+    var el = document.createElement('div');
+    el.id = 'tsj-more-wrap';
+    el.className = 'tsj-msg-wrap';
+    el.innerHTML = '<div style="padding-left:34px"><button type="button" class="tsj-sugg-btn" data-more="1">Aur dikhao ('+(result.items.length - next)+' baaki)</button></div>';
+    $('#tsj-body').appendChild(el);
+  }
+  scrollToBottom();
 }
 
 /* ============================== CSS ============================== */
@@ -668,7 +591,7 @@ function detectNeedsWebSearch(query, siteMatches){
 async function sendMessage(text){
   text = String(text||'').trim();
   if(!text || state.streaming) return;
-  if(text.length > 2000){ text = text.slice(0,2000); }
+  if(text.length > 800){ text = text.slice(0,800); }
 
   var toolMatch = findToolLink(text);
 
@@ -680,17 +603,24 @@ async function sendMessage(text){
   saveConversation();
 
   await ensureSearchIndex();
-  var profileQuery = detectProfileQuery(text);
-  var profileMatches = profileQuery ? profileSearch(profileQuery) : [];
-  var siteMatches = profileMatches.length ? profileMatches : localSearch(text);
-  if(!profileMatches.length && toolMatch && siteMatches.every(function(m){ return m.url !== toolMatch.url; })){
-    // Let the AI itself know about the deep-link too (not just the button
-    // rendered after streaming), so it can mention/cite it if relevant.
-    // The hybrid (BM25+Fuse) search now often finds the same tool on its
-    // own too — only prepend here if it isn't already in the results.
+  var Q = window.TSJQuery;
+  var parsed = null, related = [];
+  if(Q && state.searchIndex && state.searchIndex.length){
+    if(state.list && Q.isMore(text)){ showList(state.list.query, state.list.offset); return; }
+    parsed = Q.parse(text);
+    if(parsed.hasFilter){
+      var found = Q.filter(state.searchIndex, parsed);
+      // Keywords that match nothing are left to the AI / fuzzy search.
+      if(parsed.list && (found.items.length || !parsed.kw.length)){ showList(parsed, 0); return; }
+      related = found.items.slice(0, 8).map(function(it){
+        return {title:it.t, org:it.o, date:it.d, url:it.u, type:it.ty, score: parsed.kw.length ? 0.1 : 0.5};
+      });
+    }
+  }
+  var siteMatches = related.length ? related : localSearch(text);
+  if(toolMatch && siteMatches.every(function(m){ return m.url !== toolMatch.url; })){
     siteMatches = [{title:toolMatch.label, org:'', category:'Tool', date:'', url:toolMatch.url, type:'tool'}].concat(siteMatches).slice(0,8);
   }
-  var needsWebSearch = profileMatches.length ? false : detectNeedsWebSearch(text, siteMatches);
 
   renderTyping();
   state.streaming = true;
@@ -701,11 +631,9 @@ async function sendMessage(text){
   var fullText = '';
 
   var payload = {
-    messages: state.messages.map(function(m){ return {role:m.role, content:m.content}; }),
+    // Short history only: long lists would blow the server's size limits.
+    messages: state.messages.slice(-8).map(function(m){ return {role:m.role, content:String(m.content).slice(0, m.role==='user'?800:1500)}; }),
     siteMatches: siteMatches,
-    needsWebSearch: needsWebSearch,
-    profile: state.profile,
-    profileQuery: profileMatches.length ? profileQuery : null,
   };
 
   try{
@@ -981,6 +909,7 @@ function wireEvents(){
   });
   $('#tsj-body').addEventListener('click', function(e){
     var sugg = e.target.closest('.tsj-sugg-btn');
+    if(sugg && sugg.dataset.more){ if(state.list) showList(state.list.query, state.list.offset); return; }
     if(sugg && sugg.dataset.q){ sendMessage(sugg.dataset.q); return; }
     var act = e.target.closest('.tsj-act-btn');
     if(act){

@@ -22,3 +22,4 @@ Naya faisla neeche jodo: tareekh, faisla, kyun. Purana faisla badle to naya likh
 | 15 Dec 2026 | microsoft/TokenEconomizer abhi nahi | asli + maintained, par CCO jaisa hi kaam; ek saath do lagaye to bachat naap nahi sakte |
 | 15 Dec 2026 | `DOCUMENTATION/KNOWN_FIXES.md` + CLAUDE.md SMART WORKING MODE; AI khud push kare | owner ka nirdesh; bug dobara na aaye |
 | 20 Dec 2026 | OG images Playwright se, `og-images` branch me (main/Vercel deploy me nahi), playwright==1.58.0 (Apache-2.0) | Pillow me Hindi shaping nahi; purana edge function (api og) Hobby CPU limit par hataya tha; deploy storage bachani hai |
+- 2026-12-21: Chat me Tavily web search aur general-knowledge jawab band (owner: sirf site ke facts). LLM APIs: Groq, Gemini, Cerebras, Mistral, OpenRouter, SiliconFlow; ek key per provider, naya package nahi.

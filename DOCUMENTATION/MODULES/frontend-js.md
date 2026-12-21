@@ -18,6 +18,7 @@ padta hai (sirf manual full regen me terser se). `index.html` min wali file leta
 | `faq-init.js` | FAQ accordion | detail pages | yes |
 | `job-form-widget.js` | "Form Filling Request" widget -> `api/submit-lead.js` | job pages | careful: leads |
 | `tsj-chat.js` | AI chat widget -> `api/chat.js` | tools, kai pages | careful |
+| `tsj-query.js` | chat ke list sawal (10th pass, UP police, admit card...) index se, bina AI; 10 per reply + "Aur dikhao" | `tsj-chat.js` load karta hai (`?v=` badhao) | careful |
 | `tsj-version.js` | version check, update toast | kai pages | careful: cache |
 | `sw.js` | service worker (cache) | saari site | **careful: purana content atak sakta hai** |
 | `data/sw.js` | sw ki purani copy | - | careful |
@@ -41,7 +42,7 @@ Templates: `header.html`, `footer.html` (JS se har page me). CSS: `styles.css`,
 | `doSearch()` | `smart-search.js` | query par results | query -> None | `scoreItem()` rank | `detectQueryType()` / input event | DOM | - | careful | browser |
 | `resolveJobUrl()` | `smart-search.js` | job ka asli URL (slug) | job -> url | `canonicalSlug()` | / results | - | - | careful: slug match | - |
 | `initMenu()` | `tsj-menu.js` | menu chalu | () -> None | offcanvas, dropdown | `openMenu()` / page load | DOM | - | careful | browser |
-| `sendMessage()` | `tsj-chat.js` | chat sawal bhejna | text -> None | local BM25 search, phir `api/chat.js` | `localSearch()` / UI | network, IndexedDB | - | careful | browser |
+| `sendMessage()` | `tsj-chat.js` | chat sawal bhejna | text -> None | list sawal: `TSJQuery` se seedha jawab; baaki: retrieval + `api/chat.js` | `showList()`, `localSearch()` / UI | network, IndexedDB | - | careful | `node scripts/test_tsj_ai.js` |
 | `checkVersion()` | `tsj-version.js` | naya version? cache saaf | () -> None | `version.json` fetch | `clearAllCaches()` / load | network, cache | - | careful | - |
 | `networkFirstHTML()` | `sw.js` | HTML pehle network se | request -> Response | fallback cache | / fetch event | cache | offline fallback | careful | - |
 | `init()` | `job-form-widget.js` | widget lagana (switch on ho to) | () -> None | `api/jfw-status.js` check | `render()` / load | network, DOM | - | careful | - |
