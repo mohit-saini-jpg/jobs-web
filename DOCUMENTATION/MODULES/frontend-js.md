@@ -53,3 +53,5 @@ Templates: `header.html`, `footer.html` (JS se har page me). CSS: `styles.css`,
 - Haath wala page apna `<header class="site-header">`/`<footer>`/`#mobileMenu` na rakhe; sync hata deta hai.
 - Test: `python scripts/test_header_footer.py --shots out.png` (5 page type, 375px + 1280px).
 - Home ka header CSS `homepage.css` me, baaki pages ka `header.html` `<style>` me: ek badlo to doosra bhi.
+
+Files: `scripts/sync_header_footer.py` (sync), `scripts/test_header_footer.py` (check).
