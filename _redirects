@@ -4947,9 +4947,7 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/si-met-recruitment-2026-apply-offline-for-4-professor-and-nursing-professor-post/  /jobs/si-met-recruitment-2026-apply-offline-for-9-assistant-professor-lecturer-posts/  301
 
 # ══ SARK→FJA cross-source dedup (same job, different title) ══
-/jobs/bel-ghaziabad-trainee-engineer-recruitment-2026-for-155-post/  /jobs/bel-recruitment-2026-apply-online-for-155-trainee-engineer-trainee-officer-posts/  301
 /jobs/uksssc-293-graduate-level-posts-online-form/  /jobs/uksssc-graduate-level-recruitment-2026-293-group-c-vacancies-apply-online-by-10/  301
-/jobs/india-exim-bank-management-trainee-manager-recruitment-2026-apply-online-for-120/  /jobs/exim-bank-management-trainee-and-manager-recruitment-2026-apply-online-for-120-p/  301
 
 # Auto-fixed broken links (1) — 2026-12-15
 
@@ -6553,6 +6551,12 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 # == Duplicate listing merge 2026-12-18 (same page, old slug) ==
 /section/important-csc-link/  /section/importantcsc-link/  301
 /section/important-csc-pdf/  /section/importantcsc-pdf/  301
+
+# == Duplicate merge (dedupe_canonical.py) ==
+
+# == Duplicate merge (dedupe_canonical.py) ==
+
+# == Duplicate merge (dedupe_canonical.py) ==
 
 # == Duplicate merge (dedupe_canonical.py) ==
 
