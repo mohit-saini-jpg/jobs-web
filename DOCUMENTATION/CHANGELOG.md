@@ -75,3 +75,5 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 - 2026-12-20: OG content type-wise (Result Declared/Admit Card Released/कुल पद/अंतिम तिथि, walk-in, syllabus, state hub, Page N) + status pages ke og/twitter title-description, og:image:type. TEMPLATE_VERSION 4. Approval baaki.
 - 2026-12-21: Header, mobile menu, footer ab poori site par home wale (`scripts/sync_header_footer.py`, test `scripts/test_header_footer.py`). Mobile footer ek column, TSJ AI button ke neeche jagah. Menu links theek: Results -> `/section/results/`, Answer Key -> `/section/answer-key/`. "Browse More" ke 2 repeat buttons hataye.
 - 2026-12-21: TSJ AI: list sawal index se (poori list, bina AI), jawab sirf site data se, free-tier provider fallback (`api/_llm.js`), Tavily web search hataya, rate limit + SSRF fix.
+
+- 2026-12-21: `.vercelignore` ab root `Complete_Jobs_Full_Data.json` + `data/gsc_index_state.json` serve nahi karta. TSJ AI branch `main` me merge, chat index dobara bana.

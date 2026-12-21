@@ -42,3 +42,4 @@ Vercel env vars (sirf naam): `GROQ_API_KEY`, `GEMINI_API_KEY`, `CEREBRAS_API_KEY
 
 - `view.html`, `education-detail.html`, `job.html` ke rule `vercel.json` me mat daalo; warna `middleware.js` ke rule chhup jaate hain.
 - `.vercelignore` me `.py`, `.md`, `scripts/`, `scraper/` deploy se bahar.
+- Test: `scripts/test_tsj_ai.js` (`node` se chalao) (TSJ AI list queries, provider fallback, API guards).
