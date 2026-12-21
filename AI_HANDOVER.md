@@ -76,6 +76,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-21: TSJ AI: list sawal index se (`tsj-query.js`), LLM fallback `api/_llm.js`, sirf site ke facts. Is session ki branch par commit, merge/push baaki. Test `node scripts/test_tsj_ai.js`.
 - 2026-12-21: Poori site par home wala header/menu/footer (local commit, push baaki owner ki haan par). Source `header.html`/`footer.html`, phir `python scripts/sync_header_footer.py`. Doc: MODULES/frontend-js.md.
 - 2026-12-20: Per-page OG share images ban gaye (local tests pass), push baaki. Branch `og-images` + `/og/` rewrite + pipeline step. Doc: MODULES/og-images.md
 - 2026-12-20: FJA education page ka "New Edu Updates" box ab scrape hota hai (`parse_new_updates`, section `new-edu-updates`; `/education/` par sabse upar, listings me pehle). Har state ki top 50 ke baad bhi 180 din tak ki admission/counselling/registration/form rows (admission items 158 -> 585). `/section/admissions/`: jinki last date baaki (`education_filter.last_apply_date`) wo upar, card par Last Date. Footer/menu me Blog link. Test: `scripts/test_education_box.py`.
@@ -117,6 +118,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 8. Pending (top)
 
+- TSJ AI branch merge ke baad `python scripts/build_chat_index.py` chala kar `chat-search-index.json` commit karo (purane index me result/admit type nahi). Owner: Vercel me LLM keys daalo.
 - Header/footer commit push karna (generated pages par crawl wala static footer nav agle regen me badlega).
 
 Poori list: `DOCUMENTATION/PENDING_TASKS.md`. Agli chat: `DOCUMENTATION/NEXT_CHAT_PROMPTS.md` Prompt 3.

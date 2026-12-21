@@ -201,3 +201,4 @@ Root cause: `ubuntu-latest` Playwright 1.58 se naya. Fix: `PLAYWRIGHT_HOST_PLATF
 - Symptom: "SARKARI" orange nahi, alag subtitle, lamba/do-column footer, desktop par hamburger, footer edit ke baad bhi purana.
 - Root cause: home ka markup `index.html` me alag copy, baaki pages `header.html`/`footer.html`; tool/policy pages ke apne footer; `styles.css` `.icon-btn`/`.site-header` override; footer fetch `force-cache`.
 - Fix: ek source + `scripts/sync_header_footer.py`; guard `scripts/test_header_footer.py`.
+- TSJ AI "10th pass" par sirf 1 job + bana hua pay/age: qualification tag sirf `sections-index.json` se aata tha, prompt general knowledge allow karta tha. Fix: builder me text se fallback tag, list sawal `tsj-query.js` se, prompt sirf site data. Guard: `node scripts/test_tsj_ai.js`.

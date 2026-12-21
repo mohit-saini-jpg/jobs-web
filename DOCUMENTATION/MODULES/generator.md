@@ -16,7 +16,7 @@ Isme `main()` nahi hai: code file ke top level par chalta hai.
 | `build_redirect_map.py` | 301 map | `_redirects` -> `redirect-map.js`, `redirect-map-query.js` | auto-update, regen | **CRITICAL: purane URL** |
 | `build_gone_map.py` | 410 map | `_gone_urls.txt` -> `gone-map.js` | auto-update, regen | **CRITICAL** |
 | `scripts/build_job_index.py` | `/all-jobs/` list pages, `llms-full.txt` | job pages -> `all-jobs/`, `data/seo-quality-report.json` | auto-update | careful |
-| `scripts/build_chat_index.py` | chat widget ka search index | data -> `chat-search-index.json` | auto-update | careful |
+| `scripts/build_chat_index.py` | chat ka search index (type, last date, post date, qualification, location; source naam hata kar) | data -> `chat-search-index.json` | auto-update | careful |
 | `.github/workflows/generate_version.js` | cache version bump | -> `version.json`, `sw.js` | auto-update, regen | careful: users ko purana cache |
 
 ## Key functions (`generate_all.py`)
