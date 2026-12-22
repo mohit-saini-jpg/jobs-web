@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-12-21T04:13:56.974381+00:00",
+  "timestamp": "2026-12-22T05:50:00.384404+00:00",
   "mode": "changed-only",
   "dry_run": false,
-  "files_scanned": 22063,
+  "files_scanned": 22269,
   "issues_found_by_check": {
-    "job_facts": 9428,
-    "seo_policy": 20615,
-    "jobposting_schema": 275,
-    "slug_validate": 22,
+    "job_facts": 9528,
+    "seo_policy": 20823,
+    "jobposting_schema": 282,
+    "slug_validate": 24,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 29822,
+  "issues_auto_fixed": 30135,
   "unfixable": [
     {
       "file": "jobs/1-2026-5/index.html",
@@ -53,6 +53,12 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Chennai/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/10-new-tripura-govt-jobs-2026-apply-online/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
     },
     {
       "file": "jobs/1218-new-haryana-govt-jobs-2026-apply-online/index.html",
@@ -355,10 +361,10 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/anna-university-cybersecurity-internship-recruitment-2026-apply-online/index.html",
+      "file": "jobs/anna-university-senior-project-associate-i-recruitment-2026-apply-offline/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (CEG/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
+      "reason": "region differs on weak/bad signal (Chennai - 600025/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/ansi-human-ecologist-recruitment-2026-apply-offline/index.html",
@@ -385,6 +391,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/anna-university-cybersecurity-internship-recruitment-2026-apply-online/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (CEG/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
+    },
+    {
       "file": "jobs/ap-govt-jobs-2026-andhra-pradesh-government-jobs/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -398,6 +410,24 @@
     },
     {
       "file": "jobs/ap-inter-2nd-year-supplementary-result-2026-released-at-resultsbieapgovin/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/arunachal-pradesh-govt-jobs-2026-government-jobs-in-arunachal-pradesh/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/arya-college-jind-recruitment-2026-free-application-form-and-apply/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/assam-govt-jobs-2026-government-jobs-in-assam/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -434,24 +464,6 @@
     },
     {
       "file": "jobs/army-station-canteen-kanpur-cantt-bharti-2026-apply-ofline/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/arunachal-pradesh-govt-jobs-2026-government-jobs-in-arunachal-pradesh/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/arya-college-jind-recruitment-2026-free-application-form-and-apply/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/assam-govt-jobs-2026-government-jobs-in-assam/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -739,12 +751,6 @@
       "reason": "region differs on weak/bad signal (Chennai/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/civil-court-sheikhpura-recruitment-2026-apply-offline-for-3-stenographer-clerk-a/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Sheikhpura/ -> Bihar/800001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/clat-common-law-admission-test-2027-apply-online-form-2026/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -755,6 +761,18 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/comedk-uget-2026-admit-card-released/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/copa-dy-chief-engineer-recruitment-2027-apply-offline/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Kochi/ -> Kerala/695001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/coe-iks-iit-bhu-dkitar-heritage-chair-recruitment-2026-apply-online/index.html",
@@ -775,18 +793,6 @@
       "reason": "region differs on weak/bad signal (Khagaria district/ -> Bihar/800001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/comedk-uget-2026-admit-card-released/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/copa-dy-chief-engineer-recruitment-2027-apply-offline/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Kochi/ -> Kerala/695001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/cseet-june-2026-result-key-dates/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -803,6 +809,12 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Mumbai-400001/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/cutn-guest-faculty-physical-education-and-sports-recruitment-2026-apply-online-f/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Tamil Nadu/600001 [L3]) — manual review"
     },
     {
       "file": "jobs/cwc-recruitment-2026-apply-offline-for-3-chairperson-member-posts/index.html",
@@ -859,6 +871,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/dfccil-advisorsafetywdfc-recruitment-2026-apply-offline/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Noida/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
+    },
+    {
       "file": "jobs/dgfscdhg-laboratory-technician-grade-i-recruitment-2026-apply-offline/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -895,19 +913,7 @@
       "reason": "region differs on weak/bad signal (Uttar Pradesh/ -> Telangana/500001 [L3]) — manual review"
     },
     {
-      "file": "jobs/dhse-kerala-plus-two-say-application-2026/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/dhs-tiruppur-recruitment-2026-apply-offline-for-12-deo-trauma-registry-assistant/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Uttar Pradesh/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/dhs-tiruppur-recruitment-2026-apply-offline-for-6-consultant-therapeutic-assista/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Uttar Pradesh/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
@@ -917,6 +923,18 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/dhse-kerala-plus-two-say-application-2026/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/district-court-madhepura-stenographer-recruitment-2026-apply-offline/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Madhepura/ -> Bihar/800001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/dlsa-aligarh-peshkar-recruitment-2026-apply-offline/index.html",
@@ -973,13 +991,7 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/family-id-dob-verification-update-2026-id/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/faridabad-police-spo-recruitment-2026-notification-out-apply-now/index.html",
+      "file": "jobs/esic-model-hospital-chandigarh-recruitment-2026-check-eligibility-how-to-apply/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -997,7 +1009,13 @@
       "reason": "region differs on weak/bad signal (Etawah/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/esic-model-hospital-chandigarh-recruitment-2026-check-eligibility-how-to-apply/index.html",
+      "file": "jobs/family-id-dob-verification-update-2026-id/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/faridabad-police-spo-recruitment-2026-notification-out-apply-now/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1045,6 +1063,18 @@
       "reason": "region differs on weak/bad signal (Greater Noida/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
     },
     {
+      "file": "jobs/goa-govt-jobs-2026-government-jobs-in-goa/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/goa-university-pg-admission-2026/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/govt-hospital-karnal-recruitment-2026-apply-offline/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -1061,24 +1091,6 @@
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
-    },
-    {
-      "file": "jobs/goa-govt-jobs-2026-government-jobs-in-goa/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/goa-university-pg-admission-2026/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/great-sherlock-efms-electrical-safety-officer-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Nagpur-440010/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/gu-research-associate-recruitment-2026-apply-online/index.html",
@@ -1207,12 +1219,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/haryana-roadways-recruitment-2026-iti/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/haryana-anganwadi-supervisor-recruitment-2026-check-full-details/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -1244,6 +1250,12 @@
     },
     {
       "file": "jobs/haryana-cet-9000-1-2026/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-roadways-recruitment-2026-iti/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1315,6 +1327,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/hpsc-recruitment-2026-45/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/hrce-district-trustee-committee-member-recruitment-2027-apply-offline/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -1327,19 +1345,13 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/hssc-exam-calendar-2026/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/hprca-recruitment-2026-all-updates/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
     },
     {
-      "file": "jobs/hpsc-recruitment-2026-45/index.html",
+      "file": "jobs/hssc-exam-calendar-2026/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1357,22 +1369,10 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/icar-ciba-recruitment-2026-apply-online-for-4-young-professional-ii-young-profes/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Chennai/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/icar-iari-field-workers-recruitment-2026-apply-online/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
-    },
-    {
-      "file": "jobs/icar-nbfgr-research-assistant-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Lakshadweep/ -> Kerala/695001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/icmr-nirwoh-recruitment-2026-apply-online-for-junior-consultant-consultant-senio/index.html",
@@ -1381,16 +1381,16 @@
       "reason": "region differs on weak/bad signal (Mumbai/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
+      "file": "jobs/iiit-sri-city-project-lead-recruitment-2026-apply-online/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Andhra Pradesh/520001 [L_DISTRICT]) — manual review"
+    },
+    {
       "file": "jobs/iiest-shibpur-junior-research-fellow-mechanical-engineering-recruitment-2026-app/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Howrah-711 103/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/iift-corporate-relations-placement-coordinator-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/iiit-nagpur-project-engineer-recruitment-2026-apply-online/index.html",
@@ -1399,16 +1399,22 @@
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/iiit-sri-city-project-lead-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Andhra Pradesh/520001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/iim-indore-safety-manager-recruitment-2026-apply-online/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (on the rolls of a manpower agency/ -> Madhya Pradesh/462001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/iim-kozhikode-junior-accounting-assistant-recruitment-2026-apply-online/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Kerala/695001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/iim-lucknow-research-assistant-recruitment-2026-apply-online/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/iim-raipur-gynaecologist-recruitment-2026-apply-online/index.html",
@@ -1513,6 +1519,12 @@
       "reason": "region differs on weak/bad signal (IIT Roorkee/ -> Uttarakhand/248001 [L_DISTRICT]) — manual review"
     },
     {
+      "file": "jobs/iit-roorkee-project-scientistfellow-recruitment-2026-apply-online/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (IIT Roorkee/ -> Uttarakhand/248001 [L_DISTRICT]) — manual review"
+    },
+    {
       "file": "jobs/iit-tirupati-junior-research-fellow-computer-science-and-engineering-recruitment/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -1529,6 +1541,12 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/imu-public-relations-officer-recruitment-2026-apply-online/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Chennai/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/india-post-patiala-pli-agent-recruitment-2026/index.html",
@@ -1571,6 +1589,12 @@
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
+    },
+    {
+      "file": "jobs/iom-recruitment-2026-apply-offline-for-4-programme-assistant-programme-lead-and/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Chennai/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/irctc-consultant-recruitment-2026-apply-offline/index.html",
@@ -1687,18 +1711,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/josaa-2026-counselling-quick-overview/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/josaa-round-3-seat-allotment-result-2026-complete-schedule-and-guide/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/jnpa-deputy-general-manager-recruitment-2026-apply-online/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -1709,6 +1721,18 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Navi Mumbai/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/josaa-2026-counselling-quick-overview/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/josaa-round-3-seat-allotment-result-2026-complete-schedule-and-guide/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
     },
     {
       "file": "jobs/karnataka-police-ksp-armed-police-constable-recruitment-2026-notification-out-ap/index.html",
@@ -1777,6 +1801,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/krishi-yantra-subsidy-yojana-2026-50/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/korea-district-nhm-recruitment-2026-notification-out-100-vacancies-apply-offline/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -1799,12 +1829,6 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Belapur / Madgaon / Verna / Ratnagiri/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/krishi-yantra-subsidy-yojana-2026-50/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
     },
     {
       "file": "jobs/kurukshetra-health-department-recruitment-2026-apply-offline/index.html",
@@ -1898,6 +1922,12 @@
     },
     {
       "file": "jobs/latest-jharkhand-government-jobs/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/latest-lakshadweep-government-jobs/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1999,12 +2029,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/mahila-group-loan-scheme-2026-90/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/manipur-govt-jobs-2026-government-jobs-in-manipur/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2012,6 +2036,12 @@
     },
     {
       "file": "jobs/manipur-horticulture-department-recruitment-2026-apply-online-for-282-peon-chowk/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/mahila-group-loan-scheme-2026-90/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2095,13 +2125,13 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/national-insurance-nicl-assistant-recruitment-2026-admit-card/index.html",
-      "check": "job_facts",
+      "file": "jobs/nagapattinam-district-social-welfare-department-district-mission-coordinator-rec/index.html",
+      "check": "jobposting_schema",
       "severity": "non_critical",
-      "reason": "no official link"
+      "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/neet-mds-cut-off-2026/index.html",
+      "file": "jobs/national-insurance-nicl-assistant-recruitment-2026-admit-card/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2111,6 +2141,12 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/neet-mds-cut-off-2026/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
     },
     {
       "file": "jobs/nec-deputy-adviser-recruitment-2026-apply-offline/index.html",
@@ -2123,12 +2159,6 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Panchkula/ -> Haryana/122001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/nit-jamshedpur-project-intern-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (NIT Jamshedpur/ -> Jharkhand/834001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/nit-kurukshetra-junior-research-fellow-recruitment-2026-apply-online/index.html",
@@ -2173,16 +2203,22 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/npcil-stipendiary-trainee-recruitment-2026-apply-online-for-255-posts/index.html",
+      "file": "jobs/nta-icar-aieea-pg-and-phd-2026-answer-key/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
     },
     {
-      "file": "jobs/nrb-recruitment-2026-apply-online-for-4-office-assistant-domain-expert-and-more/index.html",
-      "check": "jobposting_schema",
+      "file": "jobs/nta-ugc-net-june-2026-download-answer-key/index.html",
+      "check": "job_facts",
       "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Pune 411048/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/npcil-stipendiary-trainee-recruitment-2026-apply-online-for-255-posts/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
     },
     {
       "file": "jobs/nsc-recruitment-2026-apply-offline-for-2-deputy-director-general-assistant-direc/index.html",
@@ -2204,18 +2240,6 @@
     },
     {
       "file": "jobs/nta-csir-ugc-net-june-2026-answer-key/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/nta-icar-aieea-pg-and-phd-2026-answer-key/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/nta-ugc-net-june-2026-download-answer-key/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2245,22 +2269,10 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/panchkula-health-department-volunteer-vacancy-2026-free-application-form-apply-n/index.html",
-      "check": "job_facts",
+      "file": "jobs/one-stop-centre-nagapattinam-security-ii-recruitment-2026-apply-offline/index.html",
+      "check": "jobposting_schema",
       "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/panipat-health-department-volunteer-vacancy-2026-free-application-form-apply-now/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/panipat-police-spo-recruitment-2026-notification-out-apply-now/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
+      "reason": "region differs on weak/bad signal (Nagapattinam District/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/osmania-university-time-table-2026-for-bhmct-bctca-cbcs-main-backlog-examination/index.html",
@@ -2276,6 +2288,24 @@
     },
     {
       "file": "jobs/osssc-recruitment-2026-all-updates/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/panchkula-health-department-volunteer-vacancy-2026-free-application-form-apply-n/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/panipat-health-department-volunteer-vacancy-2026-free-application-form-apply-now/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/panipat-police-spo-recruitment-2026-notification-out-apply-now/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2303,12 +2333,6 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Pathanamthitta/ -> Kerala/695001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/pathanamthitta-district-court-recruitment-2026-apply-offline-for-6-office-attend/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Pathanamthitta district/ -> Kerala/695001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/patna-high-court-computer-operator-cum-typist-recruitment-2026-answer-key/index.html",
@@ -2389,25 +2413,7 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/railway-rrb-non-technical-popular-categories-ntpc-102-under-graduate-12th-level/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/rajasthan-bstc-admit-card-2026-out/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/railway-group-d-recruitment-2026-2730/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/railway-rrb-isolated-categories-various-posts-cen-082025-recruitment-2026-answer/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2425,6 +2431,24 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/railway-group-d-recruitment-2026-2730/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/railway-rrb-isolated-categories-various-posts-cen-082025-recruitment-2026-answer/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/railway-rrb-non-technical-popular-categories-ntpc-102-under-graduate-12th-level/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/rajasthan-staff-selection-board-rssb-common-eligibility-test-cet-102-senior-seco/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2432,12 +2456,6 @@
     },
     {
       "file": "jobs/rajasthan-van-mitra-vacancy-2026-80000-van-mitra-apply-now/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/rcfl-management-trainee-recruitment-2026-apply-online-for-94-post/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2461,10 +2479,10 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/repco-home-finance-recruitment-2026-apply-online-for-manager-senior-manager-post/index.html",
-      "check": "jobposting_schema",
+      "file": "jobs/rcfl-management-trainee-recruitment-2026-apply-online-for-94-post/index.html",
+      "check": "job_facts",
       "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Corporate Office / Bangalore / Ahmedabad/ -> Karnataka/560001 [L_DISTRICT]) — manual review"
+      "reason": "no official link"
     },
     {
       "file": "jobs/rgb-civil-engineer-recruitment-2026-apply-offline/index.html",
@@ -2495,6 +2513,12 @@
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
+    },
+    {
+      "file": "jobs/sail-recruitment-2026-apply-online-for-12-young-professional-project-engineer-an/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Chandrapur/ -> Delhi/110001 [L3]) — manual review"
     },
     {
       "file": "jobs/sainik-school-korukonda-recruitment-2026-apply-offline-for-2-ldc-craft-workshop/index.html",
@@ -2533,16 +2557,16 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/seepz-sez-recruitment-2026-apply-offline-for-6-superintendent-preventive-officer/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Mumbai/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/senior-citizen-rules-2026/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
+    },
+    {
+      "file": "jobs/seepz-sez-recruitment-2026-apply-offline-for-6-superintendent-preventive-officer/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Mumbai/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/sgpgims-junior-research-assistant-recruitment-2026-apply-offline/index.html",
@@ -2599,12 +2623,6 @@
       "reason": "region differs on weak/bad signal (Kochi/ -> Kerala/695001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/ssc-jsa-ldc-ldce-2025-notification-out-apply-online-for-149-group-c-posts-in-12/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/ssc-mts-result-2026-7-948/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2612,6 +2630,12 @@
     },
     {
       "file": "jobs/state-bank-of-india-sbi-apprentices-recruitment-2026-result-for-7150-post/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/ssc-jsa-ldc-ldce-2025-notification-out-apply-online-for-149-group-c-posts-in-12/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2681,12 +2705,6 @@
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
-    },
-    {
-      "file": "jobs/tiss-senior-accounts-executive-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/tmc-kolkata-fellowship-recruitment-2026-apply-online/index.html",
@@ -2761,12 +2779,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/uoa-research-assistant-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Prayagraj/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/up-anganwadi-recruitment-2026-apply-online-for-263-anganwadi-worker-helper-pos/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2827,12 +2839,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/upsssc-up-technical-assistant-group-c-recruitment-2026-answer-key-for-2759-post/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/upsssc-stenographer-recruitment-2023-result-skill-test-exam-admit-card-2026-for/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2845,13 +2851,19 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/uttar-pradesh-govt-jobs-vacancy-2026-apply-online-for-latest-up-govt-jobs-noti/index.html",
+      "file": "jobs/upsssc-up-technical-assistant-group-c-recruitment-2026-answer-key-for-2759-post/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
     },
     {
       "file": "jobs/uttar-pradesh-up-bed-admissions-2026-result-online-counselling-choice-filling-sc/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/uttar-pradesh-govt-jobs-vacancy-2026-apply-online-for-latest-up-govt-jobs-noti/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2888,6 +2900,36 @@
     },
     {
       "file": "jobs/what-is-ccmn-counselling-2026/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/yamuna-nagar-health-department-vacancy-2026-apply-now/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/yamuna-nagar-tubewell-operator-jalkarmi-vacancy-2026-apply-now/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/yamuna-nagar-tubewell-operator-jalkarmi-vacancy-2026-apply-offline/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/yamuna-nagar-tubewell-operator-recruitment-2026-free-application-form-apply/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/yamunanagar-tubewell-operator-bharti-2026-10-pass-apply-offline/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2948,36 +2990,6 @@
     },
     {
       "file": "jobs/whatsapp-username-feature-2026-how-to-create/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/yamuna-nagar-health-department-vacancy-2026-apply-now/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/yamuna-nagar-tubewell-operator-jalkarmi-vacancy-2026-apply-now/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/yamuna-nagar-tubewell-operator-jalkarmi-vacancy-2026-apply-offline/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/yamuna-nagar-tubewell-operator-recruitment-2026-free-application-form-apply/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/yamunanagar-tubewell-operator-bharti-2026-10-pass-apply-offline/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -3058,6 +3070,12 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
+      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/davv-result-2026/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
       "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-accidental-treatment-yojana-form/index.html"
     },
     {
@@ -3106,13 +3124,19 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-antyodaya-parivar-utthan-yojana-form/index.html"
+      "reason": "validate [WARN]  2 page(s): source box name \"Quick Overview\" in a heading, e.g. jobs/davv-result-2026/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
       "reason": "validate [WARN]  1 page(s): JobPosting employer is the default \"Government of India\", e.g. jobs/uttar-pradesh-atal-awasiya-vidyalaya-samiti-prayagraj-admission-offline-form-202/index.html"
+    },
+    {
+      "file": "",
+      "check": "slug_validate",
+      "severity": "non_critical",
+      "reason": "validate [WARN]  1 page(s): year twice in title, e.g. jobs/nta-niftee-2027-2027-28-exam-date-at-a-glance/index.html"
     },
     {
       "file": "",
@@ -3217,12 +3241,6 @@
       "reason": "page on disk not in any sitemap: /category/study/mdes/"
     },
     {
-      "file": "category/study/mfa/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /category/study/mfa/"
-    },
-    {
       "file": "category/study/mhs/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -3265,10 +3283,10 @@
       "reason": "page on disk not in any sitemap: /category/study/pgp/"
     },
     {
-      "file": "jobs/9-new-tripura-govt-jobs-2026-apply-online/index.html",
+      "file": "jobs/10-new-tripura-govt-jobs-2026-apply-online/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/9-new-tripura-govt-jobs-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/10-new-tripura-govt-jobs-2026-apply-online/"
     },
     {
       "file": "jobs/acpc-gujarat-b-tech-mock-allotment-result-2026-to-be-released-on-june-17-at-guja/index.html",
@@ -3371,12 +3389,6 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/bcece-2026-round-2-seat-allotment-result-quick-overview/"
-    },
-    {
-      "file": "jobs/bel-ghaziabad-trainee-engineer-recruitment-2026-for-155-post/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/bel-ghaziabad-trainee-engineer-recruitment-2026-for-155-post/"
     },
     {
       "file": "jobs/bfuhs-result-2026-baba-farid-university-of-health-sciences-b-sc-nursing-results/index.html",
@@ -3503,12 +3515,6 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/cg-vyapam-pre-d-el-ed-answer-key-2026-download-link-objection-process-marking-sc/"
-    },
-    {
-      "file": "jobs/coconut-development-board-recruitment-2026-apply-online-for-35-group-a-b-and-c-p/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/coconut-development-board-recruitment-2026-apply-online-for-35-group-a-b-and-c-p/"
     },
     {
       "file": "jobs/college-of-education-morigaon-b-ed-merit-list-2026-quick-overview/index.html",
@@ -3697,12 +3703,6 @@
       "reason": "page on disk not in any sitemap: /jobs/iiser-mohali-library-professional-recruitment-2026-check-eligibility-ffa638515d/"
     },
     {
-      "file": "jobs/india-exim-bank-management-trainee-manager-recruitment-2026-apply-online-for-120/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/india-exim-bank-management-trainee-manager-recruitment-2026-apply-online-for-120/"
-    },
-    {
       "file": "jobs/jaiib-exam-date-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -3737,12 +3737,6 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/jharkhand-bed-round-1-seat-allotment-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/jharkhand-govt-jobs-vacancy-2026-government-jobs-in-jharkhand/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/jharkhand-govt-jobs-vacancy-2026-government-jobs-in-jharkhand/"
     },
     {
       "file": "jobs/jharkhand-iti-admission-2026/index.html",
@@ -4297,12 +4291,6 @@
       "reason": "page on disk not in any sitemap: /jobs/rajasthan-govt-jobs-2026-new-vacancy-in-rajasthan/"
     },
     {
-      "file": "jobs/rajasthan-rpsc-state-and-sub-services-combined-comp-exam-recruitment-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/rajasthan-rpsc-state-and-sub-services-combined-comp-exam-recruitment-2026/"
-    },
-    {
       "file": "jobs/rajasthan-university-result-2026/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
@@ -4319,6 +4307,42 @@
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/rgu-date-sheet-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/rms-cet-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/rms-cet-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/rsos-result-2026-key-details/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/rsos-result-2026-key-details/"
+    },
+    {
+      "file": "jobs/ruhs-cuet-round-1-seat-allotment-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ruhs-cuet-round-1-seat-allotment-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/rvunl-recruitment-2026-short-notice-apply-online-for-2005-junior-engineer-junior/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/rvunl-recruitment-2026-short-notice-apply-online-for-2005-junior-engineer-junior/"
+    },
+    {
+      "file": "jobs/scert-assam-deled-1st-allotment-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/scert-assam-deled-1st-allotment-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/sgbau-ug-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/sgbau-ug-result-2026-quick-overview/"
     }
   ],
   "critical_unfixable": 0,
@@ -4327,5 +4351,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               103 urls [ok]"
   ],
-  "duration_sec": 312.3
+  "duration_sec": 281.3
 }
