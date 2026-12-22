@@ -315,7 +315,8 @@ function readChangedJobUrls() {
 function readPriorityJobUrls() {
   try {
     const d = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'priority-urls.json'), 'utf8'));
-    return (d.urls || []).filter((x) => x.type === 'job').map((x) => x.url);
+    // deadline (validThrough) sabse nazdeek pehle: list build_priority_sitemap.py me pehle se isi order me hai
+    return (d.urls || []).filter((x) => x.type === 'job').sort((a, b) => String(a.deadline || '9999').localeCompare(String(b.deadline || '9999'))).map((x) => x.url);
   } catch (e) {
     return [];
   }

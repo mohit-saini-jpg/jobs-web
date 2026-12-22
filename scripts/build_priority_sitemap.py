@@ -88,26 +88,27 @@ def collect(listed=None):
                 stale.add(nu)
             if not lm or lm < cutoff:
                 continue
-        out.append((nu, kind, lm or ""))
+        vt = sm._VT_RE.search(head)
+        out.append((nu, kind, lm or "", vt.group(1) if vt else ""))
         stats[kind] = stats.get(kind, 0) + 1
     return out, stats, stale
 
 
 def write(items):
-    items = sorted(items, key=lambda x: (x[2], x[0]), reverse=True)
+    items = sorted(items, key=lambda x: (x[2], x[0]), reverse=True)  # sitemap: naya lastmod pehle
     hubs = [f"{sm.BASE}{h}" for h in HUBS if sm.servable(f"{sm.BASE}{h}")]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for h in hubs:  # hub ki lastmod nahi (rozana badalti hai, asli tareekh pata nahi) -> chhodi
         lines.append(f'  <url><loc>{h}</loc><changefreq>daily</changefreq><priority>1.0</priority></url>')
-    for u, kind, lm in items:
+    for u, kind, lm, _dl in items:
         tag = f"<lastmod>{lm}</lastmod>" if lm else ""
         lines.append(f'  <url><loc>{u}</loc>{tag}<changefreq>daily</changefreq><priority>0.9</priority></url>')
     lines.append("</urlset>")
     with open(os.path.join(sm.ROOT, "sitemap-priority.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     with open(os.path.join(sm.ROOT, "data", "priority-urls.json"), "w", encoding="utf-8") as f:
-        json.dump({"date": TODAY, "urls": [{"url": u, "type": k, "lastmod": lm} for u, k, lm in items]},
+        json.dump({"date": TODAY, "urls": [{"url": u, "type": k, "lastmod": lm, "deadline": dl} for u, k, lm, dl in sorted(items, key=lambda x: (x[3] or "9999", x[0]))]},
                   f, separators=(",", ":"))
     return len(hubs)
 
