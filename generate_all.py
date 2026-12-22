@@ -11357,7 +11357,7 @@ def _build_home_active():
         return bool(i) and (not i['last'] or i['last'] >= _ha.TODAY)
     def _ld_tag(slug):
         i = _info.get(slug) or {}
-        return _ha._tag('Last Date', _ha.nice_date(i['last'])) if i.get('last') else ''
+        return _ha.info_fact(i)
     used = _ha.Used()
     cards = []
     def _add(label, url, color, rows, limit, wide=False):
@@ -11375,31 +11375,33 @@ def _build_home_active():
             out.append((_sl, _t, _ha.latest_date_in(_sj.get('postDate') or _sj.get('listing_date')), _sj))
         out.sort(key=lambda x: x[2] or '', reverse=True)
         return out
+    def _sfact(sj, label, iso):
+        return _ha.fact(safe(sj.get('organization', ''))[:40], safe(sj.get('totalPost', '')), label, iso or '')
     def _fresh_enough(post, days):
         a = _ha.days_ago(post) if post else None
         return a is None or a <= days
     stats = {}
     # 1) Latest Jobs: 20 active, newest first
     stats['latest'] = _add('Latest Jobs', '/section/latest-jobs/', '#1a56db',
-                           [('/jobs/%s/' % r['slug'], r['title'], _ha._tag('Last Date', _ha.nice_date(r['last']))) for r in _open], 20)
+                           [('/jobs/%s/' % r['slug'], r['title'], _ha.fact(r['org'], r['posts'], 'Last Date', r['last'], r['loc'])) for r in _open], 20)
     # 2) Result: 5 current
     stats['result'] = _add('Result', '/section/results/', '#9b1c1c',
-                           [('/jobs/%s/' % sl, t, _ha._tag('Posted', _ha.nice_date(p)) if p else '')
-                            for sl, t, p, _ in _sark('SR_Result') if _fresh_enough(p, 30)], 5)
+                           [('/jobs/%s/' % sl, t, _sfact(sj, 'Posted', p))
+                            for sl, t, p, sj in _sark('SR_Result') if _fresh_enough(p, 30)], 5)
     # 3) Admit Card: 10, exam date nikli nahi (maloom nahi to recency)
     _ac = []
     for sl, t, p, sj in _sark('SR_Admit_Card'):
         _ex = _ha.latest_date_in((sj.get('importantDates') or {}).get('examDate'))
         if _ex:
             if _ex < _ha.TODAY: continue
-            _ac.append(('/jobs/%s/' % sl, t, _ha._tag('Exam', _ha.nice_date(_ex))))
+            _ac.append(('/jobs/%s/' % sl, t, _sfact(sj, 'Exam', _ex)))
         elif _fresh_enough(p, 45):
-            _ac.append(('/jobs/%s/' % sl, t, _ha._tag('Posted', _ha.nice_date(p)) if p else ''))
+            _ac.append(('/jobs/%s/' % sl, t, _sfact(sj, 'Posted', p)))
     stats['admit'] = _add('Admit Card', '/section/admit-card/', '#1e3a5f', _ac, 10)
     # 4) Answer Key: 10 current
     stats['key'] = _add('Answer Key', '/section/answer-key/', '#713f12',
-                        [('/jobs/%s/' % sl, t, _ha._tag('Posted', _ha.nice_date(p)) if p else '')
-                         for sl, t, p, _ in _sark('SR_Answer_Key') if _fresh_enough(p, 45)], 10)
+                        [('/jobs/%s/' % sl, t, _sfact(sj, 'Posted', p))
+                         for sl, t, p, sj in _sark('SR_Answer_Key') if _fresh_enough(p, 45)], 10)
     # 5) Admission: 10 active
     stats['admission'] = _add('Admission', '/section/admissions/', '#14532d',
                               [('/jobs/%s/' % _a['slug'], _a['title'], _ld_tag(_a['slug']))
@@ -11430,7 +11432,7 @@ def _build_home_active():
         _u, _t = safe(_it.get('url', '')), safe(_it.get('title', ''))
         _m = re.match(r'/jobs/([^/]+)/$', _u)
         if _u and _t and (not _m or _ok(_m.group(1))):
-            _fr_rows.append((_u, _t[:80], _ha._tag('', _it.get('category', ''))))
+            _fr_rows.append((_u, _t[:80], _it.get('category', '')))
     _fr, _fn = _ha.card('⚡ Fresh & New : Just Added', '', '#0d9488', _fr_rows, used, 10, wide=True, footer=False)
     if _fr: cards.append(_fr)
     stats['fresh'] = _fn
@@ -11474,7 +11476,7 @@ if __import__('os').path.exists(_idx_path):
     _idx_new = _re.sub(r'sections-index\.json\?v=\d+', f'sections-index.json?v={_ver}', _idx)
     # Home: sirf active cards + hub cards (_build_home_active), purana JS-render block hata ke
     _ha_cards, _ha_hubs, _ha_open, _ha_stats, _ha_used = _build_home_active()
-    _new_blk = ('<div id="sr-dynamic-wrap">\n          <div id="sr-sections-grid" class="sr-sections-grid">' + _ha_cards + '</div>\n        </div>\n'
+    _new_blk = ('<div id="sr-dynamic-wrap"><style>.sr-fact{margin:0 0 0 28px;padding:0 0 5px;font-size:.72rem;line-height:1.3;color:#64748b}</style>\n          <div id="sr-sections-grid" class="sr-sections-grid">' + _ha_cards + '</div>\n        </div>\n'
                 '        <div id="dynamic-sections" class="dynamic-sections-row" style="display:none"></div>\n' + _ha_hubs)
     _idx_new, _n_blk = _re.subn(_HOME_BLOCK_RE, lambda _m: _new_blk, _idx_new, count=1, flags=_re.S)
     if not _n_blk: print("  [home] WARNING: sr-dynamic-wrap block not found; home not updated")

@@ -80,6 +80,7 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 
 - 2026-12-22: Home page sirf active items: Latest 20, Result 5, Admit 10, Answer Key 10, Admission 10, Upcoming 10, Offline 20, "Kal Last Date" 10, Fresh&New max 10; lambi lists ki jagah hub cards; ek href ek baar. `/section/last-date-reminder/` ab apne job data se (grouped by date + filter). Naya `home_active.py`, `generate_all.py:_build_home_active()`, test `scripts/test_home_active.py`.
 
+- 2026-12-22: Home 7 lists ab har row me title link + chhoti fact line (org / posts / location / last ya exam date), `home_active.fact()`; fact sirf saaf data se (lambi/toota text nahi). Test `test_home_active.py` fact-line check.
 - 2026-12-22: Index-priority: `sitemap-priority.xml` (sirf active pages, `scripts/build_priority_sitemap.py`), purane notice pages (>90 din) sitemap-jobs se bahar, `scripts/fix_orphan_urls.py` (1,036 purane 404 -> 63 301 + 973 410), `scripts/canonical_overview_dups.py`, `scripts/check_sitemap_urls.py` + validate `[sitemap-urls]`, Google/IndexNow order active-first. Doc: INDEXING_STRATEGY.md
 
 - 2026-12-22: 410 pipeline (abhi apply nahi): `scripts/gsc_candidates.py` + `scripts/gsc_keep_list.js` + workflow `gsc-keep-list.yml` (GSC impressions 16 mahine + URL Inspection -> report artifact), `scripts/apply_gsc_410.py` (haath se, `_gone_urls.txt` block; `build_gone_map.py`, `clean_pages.py`, `seo_pages.py` us block ko 410/deploy se bahar/link hata dete hain).
