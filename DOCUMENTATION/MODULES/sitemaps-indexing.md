@@ -8,6 +8,10 @@ index status lena, aur SEO reports.
 | File | Kaam | Input -> Output | Kaun chalata | Safe to modify |
 |---|---|---|---|---|
 | `scripts/build_sitemaps.py` | **mukhya sitemap** disk ke pages se | pages -> `sitemap*.xml`; `MAX_AGE_DAYS` None (har active job; expired bahar) | auto-update, delete-old | **CRITICAL** |
+| `scripts/build_priority_sitemap.py` | `sitemap-priority.xml` = sirf ACTIVE pages + `data/priority-urls.json` (Google/IndexNow order); `collect()` purane notice pages bhi batata | pages -> sitemap | `build_sitemaps.py` ke andar | careful |
+| `scripts/check_sitemap_urls.py` | har sitemap URL 200/indexable (404, 301, 410, noindex, canonical) | sitemaps -> exit 1 | validate.py `[sitemap-urls]` | safe |
+| `scripts/fix_orphan_urls.py` | purane URL bina page -> 301/410 (marker blocks `_redirects`/`_gone_urls.txt`) | -> rules | auto-update (map se pehle) | careful |
+| `scripts/canonical_overview_dups.py` | Quick Overview duplicate -> canonical original | pages | auto-update | careful |
 | `scripts/build_rss.py` | `feed.xml` (RSS 2.0, naye 100 jobs, sitemap-jobs-new se; title/desc page ka apna) | sitemap -> `feed.xml`; homepage `<link rel="alternate">` | auto-update (sitemaps ke baad) | safe |
 | `.github/workflows/build_sitemaps.py` | purani copy | same | sirf full regen | careful |
 | `.github/workflows/generate_sitemap.js` | job sitemap | `jobs-index.json` -> `sitemap-jobs.xml` | full regen | careful |
@@ -47,3 +51,6 @@ Secrets (sirf naam): `GOOGLE_INDEXING_SA_JSON`, `INDEXNOW_KEY`.
   indexable pages (noindex nahi). Key: secret `INDEXNOW_KEY`, warna root ki key file `<32hex>.txt` (abhi `81ee32a562315ef5f3b03a8cf23bb1e2.txt`).
 - `/jobs/` -> `/all-jobs/` 301 (`vercel.json` + `_redirects`).
 - Verification files root me (mat hatao): `yandex_b25f0e47d8c973d6.html` (Yandex Webmaster).
+
+## Index-priority (2026-12-22)
+Strategy + numbers: `DOCUMENTATION/INDEXING_STRATEGY.md`. Google submit order: badle -> naye -> priority list -> baaki naye first-seen; IndexNow: badle -> priority (3 din) -> hubs.

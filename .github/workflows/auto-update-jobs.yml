@@ -147,6 +147,11 @@ jobs:
       - name: Normalize schema datetimes to ISO-8601 + timezone (no missing-timezone warnings)
         run: python3 fix_schema_dates.py
 
+      # index-priority (2026-12-22): purane URL jinka page nahi (GSC "Not found" 404) -> 301 ya 410.
+      - name: Old URLs without a page -> 301 / 410 (no 404 left for Google)
+        continue-on-error: true
+        run: python3 scripts/fix_orphan_urls.py
+
       - name: Build Vercel edge redirect map from _redirects (historical 301s)
         run: python3 build_redirect_map.py
 
@@ -176,6 +181,11 @@ jobs:
       - name: Point duplicate job pages at one original
         continue-on-error: true
         run: python3 scripts/dedupe_canonical.py
+
+      # index-priority (2026-12-22): "<topic> Quick Overview" saathi page -> canonical original par (GSC crawled-not-indexed).
+      - name: Point overview duplicate pages at the original (canonical only)
+        continue-on-error: true
+        run: python3 scripts/canonical_overview_dups.py
 
       - name: Build /all-jobs/ listing pages (internal links for every open job)
         continue-on-error: true
@@ -465,6 +475,7 @@ jobs:
           git add all-jobs/ 2>/dev/null || true
           git add blog/ 2>/dev/null || true
           git add sitemap-blog.xml 2>/dev/null || true
+          git add sitemap-priority.xml 2>/dev/null || true   # sirf ACTIVE pages (build_priority_sitemap.py)
           git add llms-full.txt 2>/dev/null || true
           git add dailyupdates.json 2>/dev/null || true   # admin items + slugs (sync_daily_updates.py)
           # new hub pages go into the sitemap, so they must be committed too (else 404)

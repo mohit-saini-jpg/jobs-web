@@ -1,0 +1,39 @@
+# 410 candidate report (index-priority 2026-12-22). Sirf REPORT banata hai, kuch apply nahi karta.
+# Secret: GOOGLE_INDEXING_SA_JSON (service account Search Console me user hona chahiye). Artifact: gsc-410-report.
+name: GSC keep-list (410 candidates report)
+on:
+  workflow_dispatch:
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Candidates (old-source + expired 30d, on disk)
+        run: python3 scripts/gsc_candidates.py
+      - name: GSC check (impressions 16 months + URL Inspection)
+        env:
+          GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
+        run: node scripts/gsc_keep_list.js | tee gsc-keep-list.log
+      - name: Summary
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open('reports/gsc-410-report.json'))
+          print('### 410 candidates')
+          print(f"- candidates: {r['count_candidates']}, clear for 410: {r['count_clear']}, kept: {r['count_kept']}, not inspected: {r['unchecked']}")
+          print('- ' + r['note'])
+          print('\n10 samples:\n```\n' + '\n'.join(r['samples']) + '\n```')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gsc-410-report
+          path: reports/gsc-410-report.json

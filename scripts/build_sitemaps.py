@@ -296,6 +296,17 @@ def main():
     # Jobs — live (non-expired) only; see _is_expired_job / _fresh_job_urls.
     listed, skipped = quality_job_urls(urls_from_dir("jobs", exclude_expired=True))
     job_urls = _recent_job_urls(sorted(u for u, _ in listed))
+    # index-priority (2026-12-22): ACTIVE pages ki alag list + purane result/admit/answer-key/admission
+    # (>90 din) sitemap-jobs se bahar (page live + indexable, sirf crawl budget active par jata hai).
+    priority_items, stale = [], set()
+    try:
+        import build_priority_sitemap as _bp
+        priority_items, _pstats, stale = _bp.collect(listed)
+        before = len(job_urls)
+        job_urls = [u for u in job_urls if u.rstrip("/") + "/" not in stale]
+        print(f"Priority: {len(priority_items)} active {_pstats}; {before - len(job_urls)} stale notice pages left out of jobs sitemap")
+    except Exception as e:
+        print(f"WARNING: priority classification failed: {e}")
     print(f"Quality gate left out: {skipped['thin']} thin, {skipped['duplicate']} duplicate-title job pages")
     # Every job is in exactly one of the two files.
     fresh = _fresh_job_urls(job_urls)
@@ -365,7 +376,12 @@ def main():
 
     # THE ONLY INDEX — references child urlsets ONLY (never another index).
     # sitemap-jobs-new.xml deliberately FIRST: the freshest pages get seen first.
-    children = ["sitemap-jobs-new.xml", "sitemap-pages.xml", "sitemap-sections.xml",
+    # sitemap-priority.xml (sirf ACTIVE pages, scripts/build_priority_sitemap.py) sabse pehle.
+    children = []
+    if priority_items:
+        _bp.write(priority_items)
+        children.append("sitemap-priority.xml")
+    children += ["sitemap-jobs-new.xml", "sitemap-pages.xml", "sitemap-sections.xml",
                 "sitemap-jobs.xml", "sitemap-categories.xml",
                 "sitemap-states.xml", "sitemap-education.xml",
                 "sitemap-districts.xml"]
