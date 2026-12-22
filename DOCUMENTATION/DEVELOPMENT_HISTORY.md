@@ -107,3 +107,6 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
 - 2026-12-22: Index-priority session: GSC 4.6K discovered-not-indexed + 842 404 par crawl budget active pages par laga diya (priority sitemap, orphan 301/410, submit order). Details: DOCUMENTATION/INDEXING_STRATEGY.md
 
 - 2026-12-22: 410 for old-source + expired(30d) pages sirf GSC-clear par: report pehle, apply baad me. Local candidate ginti: expired 30d = 9,622; old-source pehchan 0 (`_scraped_from` host nahi mila). Doc: INDEXING_STRATEGY.md
+
+## 2026-12-22 gsc_keep_list fix
+Run 51005601639 showed utm_campaign impression rows not matching candidates (norm kept the query). Fixed, added unit test and a resumable inspection cache (only ~387 URLs were inspected in 40 min, sequentially).

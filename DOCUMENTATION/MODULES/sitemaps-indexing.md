@@ -54,3 +54,11 @@ Secrets (sirf naam): `GOOGLE_INDEXING_SA_JSON`, `INDEXNOW_KEY`.
 
 ## Index-priority (2026-12-22)
 Strategy + numbers: `DOCUMENTATION/INDEXING_STRATEGY.md`. Google submit order: badle -> naye -> priority list -> baaki naye first-seen; IndexNow: badle -> priority (3 din) -> hubs.
+
+## GSC 410 keep-list (2026-12-22)
+
+Files: `scripts/gsc_candidates.py` (candidate list), `scripts/gsc_keep_list.js` (GSC check), `.github/workflows/gsc-keep-list.yml` (manual run), `scripts/apply_gsc_410.py` (apply, only with `--yes`), `scripts/test_gsc_keep_list.js` (norm test).
+
+- `norm()` keeps only the path: host, `?query` (utm_campaign) and `#fragment` are dropped, so impression rows for `/jobs/x/?utm_campaign=..` match the real page.
+- URL Inspection runs with concurrency 4 and is resumable: results are stored in gsc-inspect-state.json under data/ (actions/cache, key `gsc-inspect-state-<run_id>`, restore-keys prefix, also uploaded in the artifact). A repeat run skips URLs already inspected. The report shows `seconds_per_url`, `inspected_this_run`, `inspected_total`.
+- Nothing is applied by the workflow. Apply is a separate manual step after the owner reads the report.
