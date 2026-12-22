@@ -108,6 +108,7 @@ Dhyaan: `scripts/validate.py` 13 Dec 2026 se roz ki pipeline me `verify_seo.py` 
 | `scripts/build_job_index.py` | `/all-jobs/` pages | job pages -> `all-jobs/`, `data/seo-quality-report.json` | auto-update | internal linking |
 | `scripts/build_chat_index.py` | chat search index | data -> `chat-search-index.json` | auto-update | chat widget |
 | `build_search_index.py` | homepage search index | `jobs-index.json` -> `search-index.json` | auto-update, regen | search |
+| `home_active.py` | home ke active cards + `/section/last-date-reminder/` body | `jobs/*/index.html` last date -> HTML | `generate_all.py` | home lists, last-date page |
 | `build_unindexed_feed.py` | homepage ka "Just Added" box: nayi, khuli jobs | job pages, GSC state -> `data/unindexed_feed.json` | auto-update, regen | wo box |
 | `build_redirect_map.py` | 301 map | `_redirects` -> `redirect-map.js`, `redirect-map-query.js` | auto-update, regen | **sab purane URL** |
 | `build_gone_map.py` | 410 map | `_gone_urls.txt` -> `gone-map.js` | auto-update, regen | zinda page 410 ho sakta hai |
