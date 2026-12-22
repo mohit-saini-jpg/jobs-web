@@ -212,3 +212,9 @@ Root cause: `ubuntu-latest` Playwright 1.58 se naya. Fix: `PLAYWRIGHT_HOST_PLATF
   Upcoming 10, Offline 20, Kal Last Date 10, Fresh&New max 10, ek href ek baar) + hub cards (tools-box style). Inline JS hata di.
   `/section/last-date-reminder/` ab apne data se, last date ke hisaab se grouped + date filter.
 - Guard: `scripts/test_home_active.py` (active-only, no duplicate href in main).
+
+### GSC "Not found (404)" 842 / purane /jobs/ slug 404 (2026-12-22)
+- Symptom: GSC 404 842; live `curl -sI` 404 un slug par jo `data/job-first-seen.json`/`posted_jobs.txt` me hain par `jobs/<slug>/` nahi.
+- Root cause: slug badla / page hata (title se bana slug kata, "-latest-jobs" suffix), na 301 bana na 410. Sitemap/internal link saaf the (live 7,427/7,445 = 200).
+- Fix: `scripts/fix_orphan_urls.py` roz: pakka match (kata slug / 0.85+ naam, same kism, same ginti) -> `_redirects` 301, baaki `_gone_urls.txt` 410 (apne marker blocks). 1,036 -> 63 + 973.
+- Guard: `scripts/check_sitemap_urls.py` (validate `[sitemap-urls]`); CI step pehle `build_redirect_map.py`.
