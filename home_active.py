@@ -32,6 +32,29 @@ _TXT_DATE = re.compile(r'(\d{1,2})(?:st|nd|rd|th)?\s*,?\s*([A-Za-z]{3,9})\.?,?\s
 _NUM_DATE = re.compile(r'(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4})')
 
 
+_TH_RE = re.compile(r'<th[^>]*>([^<]{2,40})</th>\s*<td[^>]*>([^<]{1,80})')
+_ORG_KEYS = ('organization', 'organisation', 'recruitment board', 'department', 'conducted by', 'board name')
+
+
+def fact(org='', posts='', label='', iso='', loc=''):
+    """Chhoti fact line: 'Org · 120 posts · Last Date: 5 Jan 2027'."""
+    org = str(org or '').strip()
+    parts = [org if 0 < len(org) <= 45 and ',' not in org and '\ufffd' not in org else '']
+    p = str(posts or '').strip()
+    if p and p not in ('0', '-'):
+        parts.append(p if re.search(r'[A-Za-z]', p) else p + (' post' if p == '1' else ' posts'))
+    if loc and loc.lower() not in str(org).lower():
+        parts.append(loc)
+    if iso:
+        parts.append('%s: %s' % (label, nice_date(iso)))
+    return ' \u00b7 '.join(x for x in parts if x)
+
+
+def info_fact(info, label='Last Date'):
+    i = info or {}
+    return fact(i.get('org', ''), i.get('posts', ''), label, i.get('last', ''), i.get('loc', ''))
+
+
 def e(s):
     return html.escape(str(s), quote=True)
 
@@ -54,8 +77,13 @@ def _read_page(root, slug):
         last = S.closing_date(page)
     except Exception:
         last = None
+    th = dict((S.plain(k).lower(), S.plain(v)) for k, v in _TH_RE.findall(page))
+    org = next((th[k] for k in _ORG_KEYS if th.get(k)), '')
+    posts = S.stat(page, 'Total Post') or S.stat(page, 'Vacancies') or th.get('total vacancies', '')
     return slug, {'title': S.shorten(S.plain(h1.group(1)), 90), 'last': last or '',
-                  'is_job': '"JobPosting"' in page}
+                  'is_job': '"JobPosting"' in page, 'org': org if len(org) <= 45 and ',' not in org and '\ufffd' not in org else '',
+                  'posts': posts if re.fullmatch(r'\d[\d,]{0,7}', posts) else '',
+                  'loc': th.get('job location', '') if len(th.get('job location', '')) <= 32 and '\ufffd' not in th.get('job location', '') else ''}
 
 
 def scan_pages(root, slugs=None):
@@ -124,7 +152,8 @@ def nice_date(iso):
 # ---------------------------------------------------------------- html bits
 def _li(n, href, title, tag=''):
     return ('<li><a href="%s" class="sr-job-link"><span class="sr-num">%d</span>'
-            '<span class="sr-job-title">%s</span>%s</a></li>' % (e(href), n, e(title), tag))
+            '<span class="sr-job-title">%s</span></a>%s</li>'
+            % (e(href), n, e(title), '<p class="sr-fact">%s</p>' % e(tag) if tag else ''))
 
 
 def _tag(label, text):
@@ -204,7 +233,8 @@ def kal_last_date_card(open_rows, used, url='/section/last-date-reminder/', limi
             continue
         n += 1
         label = 'Kal' if r['last'] == tomorrow else nice_date(r['last'])
-        lis.append(_li(n, href, r['title'], _tag('Last Date', label)))
+        _f = fact(r.get('org', ''), r.get('posts', ''), loc=r.get('loc', ''))
+        lis.append(_li(n, href, r['title'], (_f + ' \u00b7 ' if _f else '') + 'Last Date: ' + label))
     if not lis:
         return ''
     used.seen.add(url)
