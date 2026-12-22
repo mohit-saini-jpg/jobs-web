@@ -140,7 +140,7 @@ src = open(os.path.join(ROOT, "scraper_sarkari.py"), encoding="utf-8").read()
 check("no SHINE_CATEGORY_URLS list", "SHINE_CATEGORY_URLS = [" not in src)
 check("no SHINE_LATEST_JOBS_URLS list", "SHINE_LATEST_JOBS_URLS = [" not in src)
 check("no shine fetch in main", "shine_get_job_links(" not in src.split("def sarkari_main")[1])
-check("offline box mapped", '"gb-container-e623eef5": "OFFLINE_FORM"' in src)
+check("offline box = normal SR job (filter makes Offline Form)", "\"gb-container-e623eef5\": \"SR_Latest_Jobs\"" in src)
 
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")

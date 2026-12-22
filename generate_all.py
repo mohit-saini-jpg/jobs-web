@@ -10269,21 +10269,50 @@ for cat_key, url_slug in FJA_CAT_MAP.items():
     write(str(ROOT/'section'/url_slug/'index.html'), build_listing_page(f"{lbl}", jobs, f"{BASE_URL}/section/{url_slug}/", []))
     sec_count += 1
 
-# Offline Form (2026-12-16): sarkariresultshine ka scrape band hai, isliye
-# Offline Form card + /section/offline-form/ freejobalert ki un jobs se bante
-# hain jinka apply mode Offline hai (title ya application_mode se). Purane
-# Offline Form detail pages SARK me rehte hain aur bante rehte hain.
-def _fja_offline_jobs(limit=None):
-    _out, _seen = [], set()
-    for _uj in ((CJ.get('freejobalert_unified') or {}).get('deduped_jobs') or []):
-        _bd = (_uj.get('basic_details') or {})
-        _t = safe(_bd.get('job_title', ''))
-        if not _t or _t in _seen: continue
-        _modes = (_t + ' ' + safe(_bd.get('application_mode', '') or _uj.get('apply_mode', ''))).lower()
-        if 'offline' not in _modes: continue
-        if not _page_exists_on_disk(get_canonical_slug(_uj)): continue
-        _seen.add(_t); _out.append(_uj)
-        if limit and len(_out) >= limit: break
+# Offline Form (2026-12-22): kisi dedicated scraped list se nahi, SAARI jobs se (upcoming jaisa filter).
+# offline_filter.classify(job) = offline: apply mode field / title ("apply offline", "offline form") /
+# how-to text. Pool: SR (Latest + Offline box ke items, ab normal jobs), FJA unified, purane records.
+# Sirf ACTIVE (last date aaj ya aage), sirf disk par bane page, ek recruitment ek baar (slug, title, ledger key).
+import offline_filter as _off_f
+_OFF_POOL = None
+def _offline_pool():
+    """SARK-shaped list (category OFFLINE_FORM), jaldi band hone wali pehle. '_job' = asli record."""
+    global _OFF_POOL
+    if _OFF_POOL is not None: return _OFF_POOL
+    _out, _seen_s, _seen_t, _seen_k = [], set(), set(), set()
+    _stats = {'sr': 0, 'fja': 0, 'old': 0, 'inactive': 0, 'dup': 0}
+    def _take(job, title, src):
+        title = safe(title)
+        if not title or _off_f.classify(job) != 'offline': return
+        if not _off_f.is_active(job): _stats['inactive'] += 1; return
+        _sl = get_canonical_slug(job)
+        if not _sl or not _page_exists_on_disk(_sl): return
+        _tk = re.sub(r'[^a-z0-9]+', ' ', title.lower()).strip()
+        _lk = (job.get('_ledger') or {}).get('key')
+        if _sl in _seen_s or _tk in _seen_t or (_lk and _lk in _seen_k): _stats['dup'] += 1; return
+        _seen_s.add(_sl); _seen_t.add(_tk)
+        if _lk: _seen_k.add(_lk)
+        _bd = job.get('basic_details') or {}
+        _stats[src] += 1
+        _out.append({
+            'category': 'OFFLINE_FORM', 'title': title, 'slug': _sl,
+            'organization': safe(_bd.get('organization_name', '') or job.get('organization', '') or job.get('department', '')),
+            'total_post': safe(_bd.get('total_vacancies', '') or job.get('total_post', '') or job.get('totalPost', '')),
+            'apply_mode': 'Offline',
+            'important_dates': {'last_date': safe(_upf.last_value(job))},
+            'important_links': dict(job.get('important_links') or {}) if isinstance(job.get('important_links'), dict) else {},
+            'useful_links': {}, 'status': '', '_job': job, '_sort': _off_f.sort_key(job)})
+    for _j in SARK:
+        if _j.get('category') in ('SR_Latest_Jobs', 'LATEST_JOBS NEW', 'OFFLINE_FORM'):
+            _take(_j, _j.get('title', ''), 'sr')
+    for _j in ((CJ.get('freejobalert_unified') or {}).get('deduped_jobs') or []):
+        _take(_j, (_j.get('basic_details') or {}).get('job_title', ''), 'fja')
+    for _j in _read_jobs_file(str(ROOT/'data'/'offline-form.json')):
+        _take(_j, _j.get('title', '') or _j.get('name', ''), 'old')
+    _out.sort(key=lambda x: x['_sort'])
+    _OFF_POOL = _out
+    print(f"  [OFFLINE] {len(_out)} active offline jobs (SR {_stats['sr']}, FJA {_stats['fja']}, old {_stats['old']}); "
+          f"{_stats['inactive']} expired, {_stats['dup']} duplicate hataye")
     return _out
 
 # Upcoming Jobs (2026-12-18): sarkarinetwork ka upcoming scrape band hai.
@@ -10377,23 +10406,7 @@ for cat_key, url_slug in SARK_CAT_MAP.items():
     if cat_key == 'ADMISSIONS':
         sark_jobs = _admission_pool()   # FJA education + keyword filter (2026-12-18)
     if cat_key == 'OFFLINE_FORM':
-        # SR Offline box items (category OFFLINE_FORM, Shine ke purane carry-forward nahi)
-        # pehle, phir FJA Offline jobs; same title dobara nahi (2026-12-22).
-        _sr_off_items = [j for j in sark_jobs if 'sarkariresultshine' not in str(j.get('_scraped_from', '')).lower()]
-        sark_jobs = [{   # FJA Offline jobs only (see note above), SARK-shaped
-            'category': 'OFFLINE_FORM',
-            'title': safe((_uj.get('basic_details') or {}).get('job_title', '')),
-            'slug': get_canonical_slug(_uj),
-            'organization': safe((_uj.get('basic_details') or {}).get('organization_name', '')),
-            'total_post': safe((_uj.get('basic_details') or {}).get('total_vacancies', '')),
-            'apply_mode': 'Offline',
-            'important_dates': (_uj.get('important_dates') or {}),
-            'important_links': (_uj.get('important_links') or {}),
-            'useful_links': {}, 'status': '',
-        } for _uj in _fja_offline_jobs()]
-        _off_seen = {re.sub(r'[^a-z0-9]+', ' ', safe(j.get('title', '')).lower()).strip() for j in _sr_off_items}
-        sark_jobs = _sr_off_items + [j for j in sark_jobs
-                                     if re.sub(r'[^a-z0-9]+', ' ', j['title'].lower()).strip() not in _off_seen]
+        sark_jobs = [{k: v for k, v in _o.items() if k not in ('_job', '_sort')} for _o in _offline_pool()]
 
     # ── FALLBACK: OFFLINE_FORM + LATEST_JOBS NEW + UPCOMING_JOBS + ADMISSIONS ─
     # SARK mein ye categories empty hain (SR block). Data 2 sources se lo:
@@ -11125,37 +11138,7 @@ print(f"  [ADMISSIONS] {len(_adm_items[:10])} items loaded (education filter)")
 # the authoritative, freshest source. Overwriting it unconditionally here with
 # an older FJA-based guess caused the homepage card to go stale while the
 # section page stayed fresh, since the two used different data sources.)
-sections_index['OFFLINE_FORM'] = [_si_item(get_canonical_slug(_fj), safe((_fj.get('basic_details') or {}).get('job_title', '')), _fj, 'OFFLINE_FORM')
-                                  for _fj in _fja_offline_jobs(10)]
-# SR Offline box items (2026-12-22) pehle, phir FJA Offline; same title dobara nahi.
-_sr_off_si = []
-for _so in SARK:
-    if _so.get('category') != 'OFFLINE_FORM' or 'sarkariresultshine' in str(_so.get('_scraped_from', '')).lower(): continue
-    _so_t = safe(_so.get('title', ''))
-    _so_sl = get_canonical_slug(_so) if _so_t else ''
-    if _so_t and _so_sl and _page_exists_on_disk(_so_sl):
-        _sr_off_si.append(_si_item(_so_sl, _so_t, _so, 'OFFLINE_FORM'))
-_sr_off_names = {re.sub(r'[^a-z0-9]+', ' ', x['name'].lower()).strip() for x in _sr_off_si}
-sections_index['OFFLINE_FORM'] = (_sr_off_si + [x for x in sections_index['OFFLINE_FORM']
-                                  if re.sub(r'[^a-z0-9]+', ' ', x['name'].lower()).strip() not in _sr_off_names])[:10]
-if not sections_index.get('OFFLINE_FORM'):
-    _offline_items = []; _offline_seen = set()
-    for _fj in (list(FJA.get('Latest_Notifications',[])) +
-                 list(FJA.get('Any_Graduate',[])) +
-                 list(FJA.get('10TH_Pass',[]))):
-        _bd2 = (_fj.get('basic_details') or {})
-        _ft = safe(_bd2.get('job_title',''))
-        if not _ft or _ft in _offline_seen: continue
-        if 'offline' not in _ft.lower(): continue
-        _sl2 = get_canonical_slug(_fj)
-        _imp2 = (_fj.get('important_dates') or {})
-        _ld2 = safe(_imp2.get('last_date_to_apply','') or _imp2.get('last_date',''))
-        _offline_items.append({'slug':_sl2,'name':_ft,'date':_ld2})
-        _offline_seen.add(_ft)
-        if len(_offline_items) >= 10: break
-    if _offline_items:
-        sections_index['OFFLINE_FORM'] = _offline_items
-
+sections_index['OFFLINE_FORM'] = [_si_item(_o['slug'], _o['title'], _o['_job'], 'OFFLINE_FORM') for _o in _offline_pool()[:10]]
 # ── LATEST_JOBS NEW: FALLBACK ONLY when SARK hasn't already populated it
 # above (same reasoning as OFFLINE_FORM immediately above).
 if not sections_index.get('LATEST_JOBS NEW'):
@@ -11504,10 +11487,9 @@ def _build_home_active():
                               for _u in _upcoming_pool()[0] if _ok(_u['slug'])], 5)
     # 7) Offline Form: 20 active, newest first
     _off = []
-    for _fj in _fja_offline_jobs(600):
-        _sl = get_canonical_slug(_fj)
-        if _ok(_sl):
-            _off.append((_seen_key(_seen, _sl), _sl, safe((_fj.get('basic_details') or {}).get('job_title', ''))))
+    for _o in _offline_pool():
+        if _ok(_o['slug']):
+            _off.append((_seen_key(_seen, _o['slug']), _o['slug'], _o['title']))
     _off.sort(reverse=True)
     stats['offline'] = _add('Offline Form', '/section/offline-form/', '#1e3a5f',
                             [('/jobs/%s/' % sl, t, _ld_tag(sl)) for _, sl, t in _off if t], 20)

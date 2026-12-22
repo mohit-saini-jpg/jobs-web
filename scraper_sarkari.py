@@ -113,7 +113,7 @@ SR_GB_CONTAINER_MAP = {
     "gb-container-b48dca36": "SR_Latest_Jobs",   # was SR_Admission (retired)
     "gb-container-51daea0e": "SR_Latest_Jobs",   # Important / extra latest
     "gb-container-62cc0772": "SR_Latest_Jobs",   # was SR_Admission 2nd (retired)
-    "gb-container-e623eef5": "OFFLINE_FORM",     # SR Offline box -> Offline Form section (2026-12-22)
+    "gb-container-e623eef5": "SR_Latest_Jobs",   # Outsourcing/Offline box: normal job; Offline Form = offline_filter.py (2026-12-22)
     "gb-container-46442b40": "SR_Latest_Jobs",   # Important 2nd
 }
 
@@ -8960,7 +8960,6 @@ def sarkari_main():
             "SR_Admit_Card":  25,
             "SR_Result":      25,
             "SR_Answer_Key":  20,
-            "OFFLINE_FORM":   30,   # SR Offline box (gb-container-e623eef5)
         }
         # ACTIVE_FILTER REMOVED — it silently skipped result/mains posts
         # (e.g. UPPSC LT Grade Result page) that had an old lastDateApplyOnline
@@ -9013,7 +9012,7 @@ def sarkari_main():
             try:
                 serial = item.get("serial", "")
                 print(f"    [{serial}] {item['title'][:70]}")
-                detail = sr_scrape_detail("SR_Latest_Jobs" if category == "OFFLINE_FORM" else category, item["url"])
+                detail = sr_scrape_detail(category, item["url"])
                 if not detail:
                     continue
                 # Active-filter: skip expired last_date for active categories
@@ -9034,10 +9033,6 @@ def sarkari_main():
                 detail = sr_stamp_category(detail, category,
                                            detail.get("title", ""),
                                            item.get("url", ""))
-                if category == "OFFLINE_FORM":
-                    # SR Offline box item: Offline Form section ka item (valid SR category
-                    # stamp ke baad override; generator OFFLINE_FORM ko Offline apply mode deta hai)
-                    detail["category"] = "OFFLINE_FORM"
                 from fja_parse_helpers import now_iso as _now_iso
                 detail["_last_checked"] = _now_iso()   # INTERNAL — needs_refresh()
                 _newly_scraped_by_url[item["url"]] = detail

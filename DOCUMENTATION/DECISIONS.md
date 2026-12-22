@@ -25,3 +25,4 @@ Naya faisla neeche jodo: tareekh, faisla, kyun. Purana faisla badle to naya likh
 - 2026-12-21: Chat me Tavily web search aur general-knowledge jawab band (owner: sirf site ke facts). LLM APIs: Groq, Gemini, Cerebras, Mistral, OpenRouter, SiliconFlow; ek key per provider, naya package nahi.
 - 2026-12-22: Home cards + Last Date Reminder job page ki apni last date (`seo_pages.closing_date`) se, scrape/`sections-index` se nahi (scrape dates galat/khaali; expire links home par nahi chahiye).
 - 2026-12-22: Dono source rakhe (SR + FJA), Shine band. Duplicate data stage par: org alias + advt/vacancy + last date key, SR primary. FJA-only bina last date/eligibility/apply link = sirf list. Ledger `data/job-ledger.json`; GitHub-hosted runner hi (self-hosted nahi). Duplicate par abhi canonical, 301 traffic dekh kar.
+- 2026-12-22: Offline Form dedicated scrape/list nahi, saari jobs par filter (`offline_filter.py`), Upcoming/Admission jaisa (owner).

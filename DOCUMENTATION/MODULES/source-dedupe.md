@@ -33,5 +33,8 @@ SR (sarkariresult) aur FJA (freejobalert) ek hi bharti alag title se dete hain (
 - `_find_fja_canonical` (purana title-fuzzy check) ab bhi chalta hai, par `primary` par nahi. `dedupe_canonical.py` heading-based aakhri safety net.
 
 ## Dhyaan
-- `scraper_sarkari.py` PC par chalta hai. Shine (sarkariresultshine) band: purane Shine items bina fetch carry forward. SR Offline box `gb-container-e623eef5` -> category `OFFLINE_FORM`.
+- `scraper_sarkari.py` PC par chalta hai. Shine (sarkariresultshine) band: purane Shine items bina fetch carry forward. SR Offline box `gb-container-e623eef5` ab normal `SR_Latest_Jobs` item hai.
+
+## Offline Form = filter (`offline_filter.py`)
+Dedicated list nahi. `offline_filter.classify(job)` -> offline/online/unknown (apply mode field, title "apply offline"/"offline form", how-to text; walk-in akela nahi). `generate_all.py::_offline_pool()`: SR + FJA + `data/offline-form.json`, sirf ACTIVE (last date aaj/aage), disk par page, ek recruitment ek baar (slug/title/ledger key). Home card (20), `/section/offline-form/`, `sections_index['OFFLINE_FORM']` teeno isi pool se. Test: `python scripts/test_offline_filter.py [--data]`.
 - Ledger/changed files `git add` hote hain: `merge-sr.yml`, `scraper-fja-education.yml` (reset --hard ke baad `scraper/job_ledger_run.py`).
