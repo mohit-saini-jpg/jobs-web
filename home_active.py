@@ -194,6 +194,43 @@ def card(label, url, color, rows, used, limit, wide=False, footer=True):
             % (style, color, e(label), ''.join(lis), foot)), n
 
 
+_PALETTE = ['#1a56db', '#9b1c1c', '#14532d', '#6d28d9', '#0f766e', '#b45309', '#be123c', '#1e3a5f', '#7c2d12', '#0369a1', '#4d7c0f', '#a21caf']
+_LBL_SPLIT = re.compile(r'\s+[-\u2013\u2014:|]\s+|\s+\ufffd\s+')
+
+
+def short_label(title, kind='job', limit=52):
+    """Apna page title chhota: 'UP Police SI Recruitment 2027 - Apply Online for 4543 Posts' -> 'UP Police SI Recruitment 2027 Apply Online'."""
+    t = re.sub(r'\s+', ' ', str(title)).strip()
+    parts = _LBL_SPLIT.split(t, maxsplit=1)
+    base = parts[0].strip()
+    low = (parts[1] if len(parts) > 1 else '').lower()
+    if kind == 'job':
+        if 'online' in low and 'online' not in base.lower():
+            base += ' Apply Online'
+        elif 'offline' in low and 'offline' not in base.lower():
+            base += ' Apply Offline'
+        elif 'walk' in low and 'walk' not in base.lower():
+            base += ' Walk-in'
+    return S.shorten(base, limit)
+
+
+def tiles_html(items):
+    """items: [(href, title, sub, kind)]. Plain-CSS rang-birange tiles, 4 col desktop / 2 col mobile, bina JS."""
+    if not items:
+        return ''
+    css = ('<style>.ft-wrap{grid-column:1/-1;margin:0 0 6px}.ft-h{font-size:.95rem;font-weight:800;color:#0d2257;margin:0 0 8px}'
+           '.ft-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}'
+           '.ft-tile{display:flex;flex-direction:column;justify-content:center;min-height:84px;padding:10px 12px;border-radius:12px;'
+           'color:#fff;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.15)}.ft-tile:hover{filter:brightness(1.1)}'
+           '.ft-t{font-weight:800;font-size:.86rem;line-height:1.25}.ft-s{font-size:.7rem;margin-top:4px;opacity:.95}'
+           '@media (max-width:640px){.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-t{font-size:.8rem}}</style>')
+    t = []
+    for i, (href, title, sub, kind) in enumerate(items):
+        t.append('<a class="ft-tile" href="%s" style="background:%s"><span class="ft-t">%s</span>%s</a>'
+                 % (e(href), _PALETTE[i % len(_PALETTE)], e(short_label(title, kind)), '<span class="ft-s">%s</span>' % e(sub) if sub else ''))
+    return css + '<div class="ft-wrap"><h2 class="ft-h">Hot Right Now</h2><div class="ft-grid">%s</div></div>' % ''.join(t)
+
+
 _A_RE = re.compile(r'<a\s[^>]*?href="([^"]*)"[^>]*>(.*?)</a>', re.S)
 
 

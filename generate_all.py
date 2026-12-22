@@ -11409,7 +11409,7 @@ def _build_home_active():
     # 6) Upcoming Jobs: 10
     stats['upcoming'] = _add('Upcoming Jobs', '/section/upcoming-jobs/', '#14532d',
                              [('/jobs/%s/' % _u['slug'], _u['title'], _ld_tag(_u['slug']))
-                              for _u in _upcoming_pool()[0] if _ok(_u['slug'])], 10)
+                              for _u in _upcoming_pool()[0] if _ok(_u['slug'])], 5)
     # 7) Offline Form: 20 active, newest first
     _off = []
     for _fj in _fja_offline_jobs(600):
@@ -11422,20 +11422,32 @@ def _build_home_active():
     # 8) Kal last date (apne data se)
     _kal = _ha.kal_last_date_card(_open, used)
     if _kal: cards.append(_kal)
-    # 9) Fresh & New: sirf wo links jo upar nahi aaye
-    try:
-        _feed = json.load(open(str(ROOT/'data'/'unindexed_feed.json'), encoding='utf-8')).get('items') or []
-    except Exception:
-        _feed = []
-    _fr_rows = []
-    for _it in _feed:
-        _u, _t = safe(_it.get('url', '')), safe(_it.get('title', ''))
-        _m = re.match(r'/jobs/([^/]+)/$', _u)
-        if _u and _t and (not _m or _ok(_m.group(1))):
-            _fr_rows.append((_u, _t[:80], _it.get('category', '')))
-    _fr, _fn = _ha.card('⚡ Fresh & New : Just Added', '', '#0d9488', _fr_rows, used, 10, wide=True, footer=False)
-    if _fr: cards.append(_fr)
-    stats['fresh'] = _fn
+    # 9) Featured tiles (card links ke baad bache hue hottest items; cards ke links dohrate nahi)
+    _tiles = []
+    _big = sorted((r for r in _open if str(r.get('posts', '')).replace(',', '').isdigit()),
+                  key=lambda r: -int(str(r['posts']).replace(',', '')))
+    _near = sorted((r for r in _open if r['last'] >= _ha.TODAY), key=lambda r: (r['last'], r['title']))
+    def _pick(rows, k, kind):
+        n = 0
+        for r in rows:
+            if n >= k: break
+            _h = '/jobs/%s/' % r['slug']
+            if not used.take(_h): continue
+            _tiles.append((_h, r['title'], _ha.fact(posts=r.get('posts', ''), label='Last Date', iso=r['last']), kind)); n += 1
+    _pick(_big, 5, 'job'); _pick(_near, 3, 'job')
+    for _cat, _kind, _k in (('SR_Result', 'Result', 2), ('SR_Admit_Card', 'Admit Card', 2)):
+        _n = 0
+        for sl, t, p, sj in _sark(_cat):
+            if _n >= _k: break
+            if _cat == 'SR_Admit_Card':
+                _ex = _ha.latest_date_in((sj.get('importantDates') or {}).get('examDate'))
+                if _ex and _ex < _ha.TODAY: continue
+            if not _fresh_enough(p, 30): continue
+            _h = '/jobs/%s/' % sl
+            if used.take(_h):
+                _tiles.append((_h, t, _kind, _kind.lower())); _n += 1
+    _tiles_html = _ha.tiles_html(_tiles)
+    stats['tiles'] = len(_tiles)
     # hub cards (tools-box jaisa), URL wahi
     def _cnt(k):
         _l = FJA.get(k)
@@ -11460,7 +11472,7 @@ def _build_home_active():
             ('Govt Scheme & Yojna', '/section/govt-scheme-yojna/', 'Yojna', 'fa-landmark', 'var(--blue)'),
             ('Today Updates', '/section/today-updates/', 'Aaj ke updates', 'fa-newspaper', 'var(--violet)')]),
     ], used)
-    return ''.join(cards), _hubs, _open, stats, used
+    return _tiles_html + ''.join(cards), _hubs, _open, stats, used
 
 def _seen_key(seen, slug):
     return seen.get(slug, '')
