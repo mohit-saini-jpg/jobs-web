@@ -591,7 +591,28 @@ REDIRECTS = load_redirects()
 _exists = {}
 
 
+def _forced_gone():
+    out, on = set(), False
+    try:
+        for line in open("_gone_urls.txt", encoding="utf-8", errors="ignore"):
+            line = line.strip()
+            if line.startswith("# == GSC-cleared 410"):
+                on = True
+            elif not line:
+                on = False
+            elif on:
+                out.add(line)
+    except OSError:
+        pass
+    return out
+
+
+FORCED_GONE = _forced_gone()
+
+
 def exists(path):
+    if path in FORCED_GONE or path.rstrip("/") + "/" in FORCED_GONE:
+        return False
     if path not in _exists:
         local = path.lstrip("/")
         _exists[path] = (path == "/" or os.path.isfile(local)
