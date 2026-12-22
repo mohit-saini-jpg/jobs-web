@@ -312,10 +312,10 @@
 "v": 2
 },
 "aiims-bathinda-recruitment-2026-walkin-for-5-project-technical-staff-project-tec": {
-"checked": "2026-12-21",
+"checked": "2026-12-22",
 "error": "HTTPSConnectionPool(host='aiimsbathinda.edu.in', port=443): Max retries exceeded with url: /images/Reqruitment/202612191",
 "pdf": "https://aiimsbathinda.edu.in/images/Reqruitment/20261219112603.pdf",
-"tries": 2,
+"tries": 3,
 "v": 2
 },
 "aiims-bhopal-health-economist-recruitment-2026-apply-online": {
@@ -641,10 +641,10 @@
 "v": 2
 },
 "aiims-jodhpur-project-research-scientist-i-recruitment-2026-walkin": {
-"checked": "2026-12-21",
+"checked": "2026-12-22",
 "error": "HTTPSConnectionPool(host='aiimsjodhpur.edu.in', port=443): Max retries exceeded with url: /recruitment/Research/2026/179",
 "pdf": "https://aiimsjodhpur.edu.in/recruitment/Research/2026/1797664649_PRS-I%20recruitment%20SARI%20(1).pdf",
-"tries": 2,
+"tries": 3,
 "v": 2
 },
 "aiims-jodhpur-project-research-scientist-ii-recruitment-2026-apply-online": {
@@ -1131,10 +1131,10 @@
 "v": 2
 },
 "andhra-university-dpiit-ipr-chair-professor-recruitment-2026-apply-offline": {
-"checked": "2026-12-21",
+"checked": "2026-12-22",
 "error": "HTTPSConnectionPool(host='www.andhrauniversity.edu.in', port=443): Max retries exceeded with url: /file-desk/updates/19-",
 "pdf": "https://www.andhrauniversity.edu.in/file-desk/updates/19-12-2026/6b2638dc97d1d.pdf",
-"tries": 2,
+"tries": 3,
 "v": 2
 },
 "andhra-university-incubation-council-recruitment-2026-apply-online-for-4-ceo-inn": {
@@ -1433,10 +1433,10 @@
 "v": 2
 },
 "aps-mathura-cantt-recruitment-2026-apply-offline-for-6-udc-ldc-and-more-posts": {
-"checked": "2026-12-21",
+"checked": "2026-12-22",
 "error": "HTTPSConnectionPool(host='www.apsmathuracantt.edu.in', port=443): Max retries exceeded with url: /army-public-school-11-",
 "pdf": "https://www.apsmathuracantt.edu.in/army-public-school-11-3-2020/pdf/QR%20for%20Adm%20&%20Gp%20D%20Staff.pdf",
-"tries": 1,
+"tries": 2,
 "v": 2
 },
 "apsc-assistant-accounts-officer-recruitment-2026-apply-online-for-12-posts": {
@@ -9475,10 +9475,10 @@
 "v": 2
 },
 "jjb-tamil-nadu-social-worker-member-recruitment-2026-apply-offline": {
-"checked": "2026-12-21",
+"checked": "2026-12-22",
 "error": "HTTPSConnectionPool(host='dsdcpimms.tn.gov.in', port=443): Max retries exceeded with url: /upload/2026/12/17/1797510058-",
 "pdf": "https://dsdcpimms.tn.gov.in/upload/2026/12/17/1797510058-4DV9Z.pdf",
-"tries": 2,
+"tries": 3,
 "v": 2
 },
 "jjm-project-manager-recruitment-2026-apply-offline": {
@@ -10736,10 +10736,10 @@
 "pdf": "https://mgug.ac.in/admin/uploads/pdfs/MGUG_6b10f505b827b.pdf"
 },
 "mguvv-recruitment-2026-apply-offline-for-4-guest-teacher-posts": {
-"checked": "2026-12-21",
-"error": "PDF too large",
+"checked": "2026-12-22",
+"error": "HTTPSConnectionPool(host='mguvv.ac.in', port=443): Max retries exceeded with url: /info/uploads/portal/news_notification",
 "pdf": "https://mguvv.ac.in/info/uploads/portal/news_notification/2026/12/news_226_d_2026_12_19_t_14_23_33_426_1797670413425_632540.pdf",
-"tries": 2,
+"tries": 3,
 "v": 2
 },
 "mha-police-reform-coordinator-recruitment-2026-apply-online": {
@@ -12714,10 +12714,10 @@
 "v": 2
 },
 "nsb-secretary-recruitment-2026-apply-offline": {
-"checked": "2026-12-21",
+"checked": "2026-12-22",
 "error": "HTTPSConnectionPool(host='vacancy.dopt.gov.in', port=443): Max retries exceeded with url: /Uploads/SPPORTSvSNck.pdf (Cau",
 "pdf": "https://vacancy.dopt.gov.in/Uploads/SPPORTSvSNck.pdf",
-"tries": 2,
+"tries": 3,
 "v": 2
 },
 "nsc-delhi-recruitment-2026-walk-in-for-5-trainee-craft-posts": {
@@ -12789,6 +12789,11 @@
 "age": "3.2 Age Criteria 14"
 },
 "pdf": "https://cdnbbsr.s3waas.gov.in/s3a381c2c35c9157f6b67fd07d5a200ae1/uploads/2026/11/202611231540740915.pdf",
+"v": 2
+},
+"nta-national-testing-agency-cuet-pg-admissions-online-form-2027": {
+"checked": "2026-12-22",
+"pdf": "https://nta.gov.in/uploads/CUET_PG_Information_Bulletin_db3ff863f3.pdf",
 "v": 2
 },
 "oav-kendeiposi-recruitment-2026-apply-offline-for-3-head-cook-assistant-cook-pos": {
@@ -13808,10 +13813,10 @@
 "v": 2
 },
 "sainik-school-chhingchhip-recruitment-2026-apply-offline-for-6-lab-assistant-tgt": {
-"checked": "2026-12-21",
+"checked": "2026-12-22",
 "error": "403 Client Error: Forbidden for url: https://sschhingchhip.mizoram.gov.in/uploads/attachments/2026/12/7e2855f4241a54ef61",
 "pdf": "https://sschhingchhip.mizoram.gov.in/uploads/attachments/2026/12/7e2855f4241a54ef61ff1542f91a3d33/new-dec-advt-1.pdf",
-"tries": 2,
+"tries": 3,
 "v": 2
 },
 "sainik-school-chittorgarh-tgt-recruitment-2026-apply-offline": {
@@ -16146,10 +16151,10 @@
 "v": 2
 },
 "vikram-dev-university-ombudsperson-recruitment-2026-apply-offline": {
-"checked": "2026-12-21",
+"checked": "2026-12-22",
 "error": "HTTPSConnectionPool(host='vikramdevuniversity.ac.in', port=443): Max retries exceeded with url: /API//writable/uploads/2",
 "pdf": "https://vikramdevuniversity.ac.in/API//writable/uploads/20261219/1797674018_41be21929358c65d0f0c.pdf",
-"tries": 2,
+"tries": 3,
 "v": 2
 },
 "vikram-dev-university-part-time-faculty-recruitment-2026-walkin": {
