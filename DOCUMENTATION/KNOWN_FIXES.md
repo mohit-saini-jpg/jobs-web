@@ -218,3 +218,9 @@ Root cause: `ubuntu-latest` Playwright 1.58 se naya. Fix: `PLAYWRIGHT_HOST_PLATF
 - Root cause: slug badla / page hata (title se bana slug kata, "-latest-jobs" suffix), na 301 bana na 410. Sitemap/internal link saaf the (live 7,427/7,445 = 200).
 - Fix: `scripts/fix_orphan_urls.py` roz: pakka match (kata slug / 0.85+ naam, same kism, same ginti) -> `_redirects` 301, baaki `_gone_urls.txt` 410 (apne marker blocks). 1,036 -> 63 + 973.
 - Guard: `scripts/check_sitemap_urls.py` (validate `[sitemap-urls]`); CI step pehle `build_redirect_map.py`.
+
+### SR aur FJA par ek hi bharti do page (alag title) [2026-12-22]
+- Symptom: "MDL Mazagon Dock Apprentice" (SR) aur "Mazagon Dock Apprentice" (FJA) dono pages; GSC discovered/crawled-not-indexed.
+- Root cause: cross-source guard sirf HTML ke baad `dedupe_canonical.py` (exact heading) aur title-fuzzy `_find_fja_canonical`; data stage par koi key nahi.
+- Fix: `scraper/recruitment_key.py` + `scraper/job_ledger.py` (role primary/secondary), `generate_all.py::_apply_source_dedupe`, `data/org-aliases.json`.
+- Verify: `python scripts/source_dedupe_report.py`, `python scripts/test_source_dedupe.py` | Prevent: naya org short naam `data/org-aliases.json` me; ledger test.

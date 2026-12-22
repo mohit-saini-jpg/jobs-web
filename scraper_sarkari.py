@@ -3,7 +3,7 @@
 # ================================================================
 # SCRAPER: Sarkari Data — scraper_sarkari.py
 # ================================================================
-# Sources : sarkariresultshine.com + sarkariresult.com + sarkarinetwork.com
+# Sources : sarkariresult.com (Shine band 2026-12-22, sarkarinetwork band 2026-12-18)
 # Writes  : merged_sarkari_data.json  (intermediate)
 # Output  : Updates "sarkari_data" in Complete_Jobs_Full_Data.json
 #           Baaki teen sources (fja, education, state) UNCHANGED rehte hain.
@@ -63,24 +63,7 @@ except Exception:
 # SETTINGS — Source 1: sarkariresultshine.com
 # =========================================================
 
-SHINE_CATEGORY_URLS = [
-    "https://sarkariresultshine.com/category/offline-form/",
-    "https://sarkariresultshine.com/category/offline-form/page/2/",
-    "https://sarkariresultshine.com/category/offline-form/page/3/"
-]
-
-SHINE_LATEST_JOBS_URLS = [
-    "https://sarkariresultshine.com/category/latest-jobs/",
-    "https://sarkariresultshine.com/category/latest-jobs/page/2/",
-    "https://sarkariresultshine.com/category/latest-jobs/page/3/",
-    "https://sarkariresultshine.com/category/latest-jobs/page/4/",
-    "https://sarkariresultshine.com/category/latest-jobs/page/5/",
-    "https://sarkariresultshine.com/category/latest-jobs/page/6/",
-    "https://sarkariresultshine.com/category/latest-jobs/page/7/",
-    "https://sarkariresultshine.com/category/latest-jobs/page/8/",
-    "https://sarkariresultshine.com/category/latest-jobs/page/9/",
-    "https://sarkariresultshine.com/category/latest-jobs/page/10/",
-]
+# SHINE_CATEGORY_URLS / SHINE_LATEST_JOBS_URLS hata diye (2026-12-22): Shine source band.
 
 SHINE_SOURCE_DOMAIN = "sarkariresultshine.com"
 SHINE_MAX_THREADS   = 25
@@ -130,7 +113,7 @@ SR_GB_CONTAINER_MAP = {
     "gb-container-b48dca36": "SR_Latest_Jobs",   # was SR_Admission (retired)
     "gb-container-51daea0e": "SR_Latest_Jobs",   # Important / extra latest
     "gb-container-62cc0772": "SR_Latest_Jobs",   # was SR_Admission 2nd (retired)
-    "gb-container-e623eef5": "SR_Latest_Jobs",   # Outsourcing/Offline Jobs
+    "gb-container-e623eef5": "OFFLINE_FORM",     # SR Offline box -> Offline Form section (2026-12-22)
     "gb-container-46442b40": "SR_Latest_Jobs",   # Important 2nd
 }
 
@@ -8928,174 +8911,18 @@ def sarkari_main():
         except Exception as _e:
             print(f"  [INCREMENTAL] could not load previous data: {_e}")
 
-    def _existing_offline_urls():
-        return {j.get("_scraped_from", "") for j in _existing_by_cat.get("OFFLINE_FORM", [])
-                if j.get("_scraped_from")}
-
-    def _existing_latestnew_urls():
-        return {j.get("_scraped_from", "") for j in _existing_by_cat.get("LATEST_JOBS NEW", [])
-                if j.get("_scraped_from")}
-
-    # ── Source 1: sarkariresultshine.com ──────────────────
-    print("\n[SOURCE 1] sarkariresultshine.com — Offline Form Jobs (Page-ordered, Top 30)")
-    print("-" * 60)
-
-    # Step 1: Collect ordered links across all 3 pages (sequence preserved)
-    all_shine_link_objs = []   # list of {"date": ..., "href": ..., "title": ...}
-    seen_href_global = set()
-
-    for cat in SHINE_CATEGORY_URLS:
-        print(f"\nGETTING: {cat}")
-        page_links = shine_get_job_links(cat)
-        for obj in page_links:
-            if obj["href"] not in seen_href_global:
-                seen_href_global.add(obj["href"])
-                all_shine_link_objs.append(obj)
-
-    print(f"\nTOTAL ORDERED SHINE LINKS (deduped): {len(all_shine_link_objs)}")
-
-    # Step 2: Limit to first 30 (page-sequence order exactly as seen on site)
-    shine_link_objs_top30 = all_shine_link_objs[:30]
-
-    # INCREMENTAL: split into already-scraped (carry forward, no re-fetch) vs new
-    _offline_existing_urls = _existing_offline_urls()
-    _shine_existing_items = {j["_scraped_from"]: j for j in _existing_by_cat.get("OFFLINE_FORM", [])
-                             if j.get("_scraped_from")}
-    # ORDER-PRESERVING INCREMENTAL: carry-forward items ko page order mein rakhna zaroori hai.
-    # Pehle code mein carry-forward items PEHLE aa jaate the, phir new items — is wajah se
-    # website ka original page order toot jaata tha. Ab FULL ordered list (top-30) maintain
-    # karke har position pe correct item rakhte hain.
-
-    # Build lookup of carry-forward items by URL
-    _shine_carry_by_url = {
-        obj["href"]: _shine_existing_items[obj["href"]]
-        for obj in shine_link_objs_top30
-        if obj["href"] in _offline_existing_urls
-    }
-    _shine_new_objs = [obj for obj in shine_link_objs_top30
-                       if obj["href"] not in _offline_existing_urls]
-    print(f"  [INCREMENTAL] Offline Form: {len(_shine_carry_by_url)} already scraped "
-          f"(skipped), {len(_shine_new_objs)} new to fetch")
-    print(f"PROCESSING {len(_shine_new_objs)} NEW LINKS:")
-    for i, obj in enumerate(_shine_new_objs, 1):
-        print(f"  [{i:02d}] {obj['date']}  |  {obj['title'][:70]}")
-
-    # Step 3: Scrape new detail pages IN ORDER using threads, then re-sort by original index
-    shine_results_by_href = {}
-    with ThreadPoolExecutor(max_workers=SHINE_MAX_THREADS) as executor:
-        future_to_idx = {
-            executor.submit(shine_scrape_job, obj["href"], obj["title"], obj["date"]): idx
-            for idx, obj in enumerate(_shine_new_objs)
-        }
-        for future in as_completed(future_to_idx):
-            idx = future_to_idx[future]
-            result = future.result()
-            if result:
-                result["sequence"] = idx + 1
-                shine_results_by_href[_shine_new_objs[idx]["href"]] = result
-
-    # Step 4: Re-assemble in ORIGINAL PAGE ORDER using the full top-30 list.
-    # Each position: carry-forward item OR freshly scraped item, in website order.
-    shine_jobs = []
-    for obj in shine_link_objs_top30:
-        href = obj["href"]
-        if href in _shine_carry_by_url:
-            shine_jobs.append(_shine_carry_by_url[href])
-        elif href in shine_results_by_href:
-            shine_jobs.append(shine_results_by_href[href])
-        # else: scrape failed — skip this position
-
-    # Deduplicate by title (keep first occurrence = earlier in page order)
-    seen_shine = set()
-    shine_dedup = []
-    for item in shine_jobs:
-        key = item.get("title", "").lower().strip()
-        if key and key not in seen_shine:
-            seen_shine.add(key)
-            shine_dedup.append(item)
-
-    # NO sort_jobs_latest() — order must stay as-is from page sequence
-    print(f"\nSHINE OFFLINE JOBS (page-ordered, top 30): {len(shine_dedup)}")
-    for i, job in enumerate(shine_dedup, 1):
-        print(f"  [{i:02d}] {job.get('listing_date','')}  {job.get('title','')[:70]}")
-
-
-    # -- Source 1b: sarkariresultshine.com -- Latest Jobs --
-    print("\n[SOURCE 1b] sarkariresultshine.com -- Latest Jobs (Page-ordered, Top 100)")
-    print("-" * 60)
-
-    # Step 1: Collect ordered links across all 10 pages (sequence preserved)
-    all_shine_lj_link_objs = []
-    seen_lj_href_global = set()
-
-    for cat_url in SHINE_LATEST_JOBS_URLS:
-        print(f"\nGETTING: {cat_url}")
-        page_links = shine_get_latest_job_links(cat_url)
-        for obj in page_links:
-            if obj["href"] not in seen_lj_href_global:
-                seen_lj_href_global.add(obj["href"])
-                all_shine_lj_link_objs.append(obj)
-
-    print(f"\nTOTAL ORDERED LATEST JOB LINKS (deduped): {len(all_shine_lj_link_objs)}")
-
-    # Step 2: Top 100 -- 10 pages x ~10 jobs/page
-    shine_lj_top100 = all_shine_lj_link_objs[:100]
-
-    # INCREMENTAL: skip already-scraped URLs, carry them forward as-is
-    _latestnew_existing_urls = _existing_latestnew_urls()
-    _lj_existing_items = {j["_scraped_from"]: j for j in _existing_by_cat.get("LATEST_JOBS NEW", [])
-                          if j.get("_scraped_from")}
-    # ORDER-PRESERVING INCREMENTAL: same fix as offline form — carry-forward items
-    # must NOT be pre-pended; they must sit at their original page positions.
-    _lj_carry_by_url = {
-        obj["href"]: _lj_existing_items[obj["href"]]
-        for obj in shine_lj_top100
-        if obj["href"] in _latestnew_existing_urls
-    }
-    _lj_new_objs = [obj for obj in shine_lj_top100
-                    if obj["href"] not in _latestnew_existing_urls]
-    print(f"  [INCREMENTAL] Latest Jobs New: {len(_lj_carry_by_url)} already scraped "
-          f"(skipped), {len(_lj_new_objs)} new to fetch")
-    print(f"PROCESSING {len(_lj_new_objs)} NEW LINKS:")
-    for i, obj in enumerate(_lj_new_objs, 1):
-        print(f"  [{i:03d}] {obj['date']}  |  {obj['title'][:70]}")
-
-    # Step 3: Scrape new detail pages via threads, preserve index
-    shine_lj_results_by_href = {}
-    with ThreadPoolExecutor(max_workers=SHINE_MAX_THREADS) as executor:
-        future_to_idx = {
-            executor.submit(shine_scrape_latest_job, obj["href"], obj["title"], obj["date"]): idx
-            for idx, obj in enumerate(_lj_new_objs)
-        }
-        for future in as_completed(future_to_idx):
-            idx = future_to_idx[future]
-            result = future.result()
-            if result:
-                result["sequence"] = idx + 1
-                shine_lj_results_by_href[_lj_new_objs[idx]["href"]] = result
-
-    # Step 4: Re-assemble in ORIGINAL PAGE ORDER using the full top-100 list.
-    shine_lj_jobs_ordered = []
-    for obj in shine_lj_top100:
-        href = obj["href"]
-        if href in _lj_carry_by_url:
-            shine_lj_jobs_ordered.append(_lj_carry_by_url[href])
-        elif href in shine_lj_results_by_href:
-            shine_lj_jobs_ordered.append(shine_lj_results_by_href[href])
-        # else: scrape failed — skip
-
-    # Deduplicate by title (keep first occurrence = earlier in page order)
-    seen_lj = set()
-    shine_lj_dedup = []
-    for item in shine_lj_jobs_ordered:
-        key = item.get("title", "").lower().strip()
-        if key and key not in seen_lj:
-            seen_lj.add(key)
-            shine_lj_dedup.append(item)
-
-    print(f"\nSHINE LATEST JOBS (page-ordered, top 100): {len(shine_lj_dedup)}")
-    for i, job in enumerate(shine_lj_dedup, 1):
-        print(f"  [{i:03d}] {job.get('listing_date','')}  {job.get('title','')[:70]}")
+    # ── Shine (sarkariresultshine.com) BAND (2026-12-22): owner decision ──────────
+    # Koi fetch nahi. Pichhle run ke Shine items (_scraped_from = sarkariresultshine)
+    # bina fetch aage jaate hain, taaki bane /jobs/<slug>/ URL zinda rahein; ye
+    # naye add nahi hote aur ledger/expiry se dheere dheere bahar ho jaate hain.
+    # Offline Form ab SR ke Offline box (gb-container-e623eef5) + FJA se aata hai.
+    def _carry_shine(cat):
+        return [j for j in _existing_by_cat.get(cat, [])
+                if "sarkariresultshine" in str(j.get("_scraped_from", "")).lower()]
+    shine_dedup = _carry_shine("OFFLINE_FORM")
+    shine_lj_dedup = _carry_shine("LATEST_JOBS NEW")
+    print(f"\nSHINE BAND: carry forward only (no fetch): offline={len(shine_dedup)} "
+          f"latest={len(shine_lj_dedup)}")
 
     # ── Source 2: sarkariresult.com ───────────────────────
     print("\n[SOURCE 2] sarkariresult.com — Homepage Center-Tables")
@@ -9133,6 +8960,7 @@ def sarkari_main():
             "SR_Admit_Card":  25,
             "SR_Result":      25,
             "SR_Answer_Key":  20,
+            "OFFLINE_FORM":   30,   # SR Offline box (gb-container-e623eef5)
         }
         # ACTIVE_FILTER REMOVED — it silently skipped result/mains posts
         # (e.g. UPPSC LT Grade Result page) that had an old lastDateApplyOnline
@@ -9185,7 +9013,7 @@ def sarkari_main():
             try:
                 serial = item.get("serial", "")
                 print(f"    [{serial}] {item['title'][:70]}")
-                detail = sr_scrape_detail(category, item["url"])
+                detail = sr_scrape_detail("SR_Latest_Jobs" if category == "OFFLINE_FORM" else category, item["url"])
                 if not detail:
                     continue
                 # Active-filter: skip expired last_date for active categories
@@ -9206,6 +9034,10 @@ def sarkari_main():
                 detail = sr_stamp_category(detail, category,
                                            detail.get("title", ""),
                                            item.get("url", ""))
+                if category == "OFFLINE_FORM":
+                    # SR Offline box item: Offline Form section ka item (valid SR category
+                    # stamp ke baad override; generator OFFLINE_FORM ko Offline apply mode deta hai)
+                    detail["category"] = "OFFLINE_FORM"
                 from fja_parse_helpers import now_iso as _now_iso
                 detail["_last_checked"] = _now_iso()   # INTERNAL — needs_refresh()
                 _newly_scraped_by_url[item["url"]] = detail
@@ -9284,9 +9116,12 @@ def sarkari_main():
     print(f"\nCARRY FORWARD (no fetch): upcoming={len(sn_jobs)} admissions={len(sn_admissions)}")
 
     # ── Merge into single JSON ────────────────────────────
-    all_jobs = list(shine_dedup) + list(shine_lj_dedup)
+    all_jobs = []
     for items in sr_data.values():
         all_jobs.extend(items)
+    # Shine carry-forward SR ke baad (SR Offline items section me upar rahein)
+    all_jobs.extend(shine_dedup)
+    all_jobs.extend(shine_lj_dedup)
     all_jobs.extend(sn_jobs)
     all_jobs.extend(sn_admissions)
 
@@ -9330,8 +9165,8 @@ def sarkari_main():
         "scraped_at": TODAY.strftime("%Y-%m-%d %H:%M:%S"),
         "total": len(sorted_jobs_list),
         "summary": {
-            "sarkariresultshine_offline_jobs_top30":    len(shine_dedup),
-            "sarkariresultshine_latest_jobs_top100":    len(shine_lj_dedup),
+            "shine_offline_carry_forward":    len(shine_dedup),
+            "shine_latest_carry_forward":    len(shine_lj_dedup),
             "sarkariresult_categories":                 {k: len(v) for k, v in sr_data.items()},
             "sarkariresult_total":                      sr_total,
             "upcoming_jobs":                            len(sn_jobs),
@@ -9347,8 +9182,8 @@ def sarkari_main():
     print("\n" + "=" * 60)
     print("SCRAPER FINISHED")
     print(f"TOTAL RECORDS : {len(sorted_jobs_list)}")
-    print(f"  SHINE OFFLINE  : {len(shine_dedup)} (page-ordered, top 30)")
-    print(f"  SHINE LATEST   : {len(shine_lj_dedup)} (page-ordered, top 100)")
+    print(f"  SHINE OFFLINE  : {len(shine_dedup)} (carry forward, no fetch)")
+    print(f"  SHINE LATEST   : {len(shine_lj_dedup)} (carry forward, no fetch)")
     print(f"  SR RECORDS     : {sr_total}")
     print(f"  SN UPCOMING    : {len(sn_jobs)}")
     print(f"  SN ADMISSIONS  : {len(sn_admissions)} (carry forward)")
@@ -9374,7 +9209,7 @@ if __name__ == "__main__":
     wait_for_internet("Sarkari")
 
     print("\n" + "="*60)
-    print("  SCRAPER: Sarkari (Shine + SR + SN)")
+    print("  SCRAPER: Sarkari (SR only)")
     print("="*60)
 
     error_str = ""

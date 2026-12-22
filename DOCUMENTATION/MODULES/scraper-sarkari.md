@@ -7,7 +7,9 @@ Line numbers: `DOCUMENTATION/FUNCTION_INDEX.md` me `scraper_sarkari.py` grep kar
 
 Entry: `sarkari_main()`. Do parser, har ek ka apna prefix:
 
-## 1. `shine_*`: sarkariresultshine.com
+## 1. `shine_*`: sarkariresultshine.com: BAND (2026-12-22)
+
+Owner decision: Shine scrape band. `SHINE_CATEGORY_URLS` / `SHINE_LATEST_JOBS_URLS` hata diye, `sarkari_main()` Shine se kuch fetch nahi karta. Purane `OFFLINE_FORM` / `LATEST_JOBS NEW` items (`_scraped_from` = sarkariresultshine) bina fetch carry forward (bane pages zinda). Offline Form ab SR ke Offline box (`gb-container-e623eef5`, ~10 items, category `OFFLINE_FORM`) + FJA Offline jobs se. `shine_*` helper functions file me bache hain (koi call nahi). Neeche ki table purani hai.
 
 | Kya | Detail |
 |---|---|

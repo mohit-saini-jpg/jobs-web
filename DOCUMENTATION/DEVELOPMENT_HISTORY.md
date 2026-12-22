@@ -105,3 +105,5 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
 - 2026-12-22: Home light + active-only (owner: expire jobs ke links crawl budget kha rahe the). `home_active.py` jobs pages ki last date padhta hai (poori site ~3 min), cards `_build_home_active()` me. Inline JS (TSJ9) hata di. Last Date Reminder scrape se hata ke apne data par.
 
 - 2026-12-22: Index-priority session: GSC 4.6K discovered-not-indexed + 842 404 par crawl budget active pages par laga diya (priority sitemap, orphan 301/410, submit order). Details: DOCUMENTATION/INDEXING_STRATEGY.md
+
+- 2026-12-22: Source dedupe session (owner: duplicate/thin pages kam, active jobs last date se pehle index). Shine band, data-stage recruitment key + ledger, FJA quality gate, change-only note. Dry-run current data: 18 SR=FJA duplicate, 469 FJA-only gate fail (eligibility 402, apply link 69). Details: DOCUMENTATION/MODULES/source-dedupe.md

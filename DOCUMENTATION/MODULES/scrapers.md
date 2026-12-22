@@ -69,3 +69,4 @@ Columns: naam | file | purpose | params -> return | logic | calls / called-by | 
 - `keep_extra_admission_row()`: top 50 ke baad 180 din tak ki admission rows.
 - `education_filter.last_apply_date()`: detail table ki "Last Date" row; `/section/admissions/` me active upar.
 - Test: `scripts/test_education_box.py` (box order, extra admission rows, last date).
+- Source dedupe (SR=FJA key, ledger, Shine band): [source-dedupe](source-dedupe.md).

@@ -28,6 +28,7 @@ Detail: `DOCUMENTATION/ARCHITECTURE.md`, pipeline order `CODE_MAP.md` section 2.
 | Module | Doc | Ek line |
 |---|---|---|
 | scrapers | `DOCUMENTATION/MODULES/scrapers.md` | data lana; FJA GitHub par, sarkari PC par |
+| source-dedupe | `DOCUMENTATION/MODULES/source-dedupe.md` | SR=FJA recruitment key, ledger, change-only |
 | generator | `DOCUMENTATION/MODULES/generator.md` | `generate_all.py` saare pages; maps, index |
 | page-fixers | `DOCUMENTATION/MODULES/page-fixers.md` | bane HTML ki safai, schema, noindex |
 | ai-facts | `DOCUMENTATION/MODULES/ai-facts.md` | official PDF se tathya (Groq) |
@@ -76,6 +77,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-22: Source dedupe (data stage): Shine scrape band, SR Offline box -> Offline Form; `scraper/recruitment_key.py` (org alias + advt/vacancy + last date) + `scraper/job_ledger.py` (`data/job-ledger.json`): SR=FJA ek page (SR primary), FJA-only bina last date/eligibility/apply link = sirf list, badla job par "Updated ..." + dateModified. Dry-run: `python scripts/source_dedupe_report.py`. Test `python scripts/test_source_dedupe.py`. Doc: MODULES/source-dedupe.md.
 - 2026-12-22: Index-priority: `sitemap-priority.xml` (active-only) + `data/priority-urls.json`, orphan 404 -> 301/410 (`scripts/fix_orphan_urls.py`), submit order active-first, `scripts/check_sitemap_urls.py` guard. Doc: DOCUMENTATION/INDEXING_STRATEGY.md.
 - 2026-12-22: Home page sirf active items + hub cards, ek href ek baar; `/section/last-date-reminder/` apne job data se (`home_active.py`, `_build_home_active()` generate_all.py). Test `python scripts/test_home_active.py` (generate ke baad). Doc: MODULES/generator.md
 - 2026-12-21: header/footer + TSJ AI + `.vercelignore` hardening `main` me merge (local). Push baaki: GitHub ne repo "disabled" bataya (git 403).
@@ -121,6 +123,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 8. Pending (top)
 
+- Source dedupe: pehli workflow run ledger baseline banayegi (kuch "new/changed" nahi dikhega). Uske baad `data/source-dup-map.json` dekho; duplicate par traffic na ho to 301 (abhi sirf canonical). `data/changed-urls.json` ko indexnow/google script padhe (index-priority session).
 - TSJ AI branch merge ke baad `python scripts/build_chat_index.py` chala kar `chat-search-index.json` commit karo (purane index me result/admit type nahi). Owner: Vercel me LLM keys daalo.
 - Header/footer commit push karna (generated pages par crawl wala static footer nav agle regen me badlega).
 

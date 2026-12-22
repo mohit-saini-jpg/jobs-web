@@ -42,7 +42,38 @@ def read(path):
         return f.read()
 
 
+def apply_source_map():
+    """Data-stage duplicate (SR=FJA recruitment key, data/source-dup-map.json): duplicate page ka canonical
+    original URL par. Sirf canonical (301 tab jab traffic na ho: GSC dekh kar, haath se). Safe to run again."""
+    import json
+    import os
+    if not os.path.exists("data/source-dup-map.json"):
+        return
+    try:
+        pairs = json.load(open("data/source-dup-map.json", encoding="utf-8")).get("dup_to_original", {})
+    except Exception:
+        return
+    done = 0
+    for dup, orig in pairs.items():
+        dpath, opath = "jobs/%s/index.html" % dup, "jobs/%s/index.html" % orig
+        if dup == orig or not (os.path.exists(dpath) and os.path.exists(opath)):
+            continue
+        page = read(dpath)
+        m = CANON_RE.search(page)
+        target = BASE + "/jobs/%s/" % orig
+        if not m or m.group(2) == target or 'content="noindex' in page:
+            continue
+        page = CANON_RE.sub(lambda mm: mm.group(1) + target + mm.group(3), page, count=1)
+        page = SHARED_RE.sub(lambda mm: mm.group(1) + target + mm.group(2), page)
+        done += 1
+        if "--dry-run" not in sys.argv:
+            with open(dpath, "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
+                f.write(page)
+    print("Source duplicate (SR=FJA): %d pages now point to the original (canonical)" % done)
+
+
 def main():
+    apply_source_map()
     paths = (glob.glob("jobs/*/index.html") + glob.glob("state/**/index.html", recursive=True)
              + glob.glob("education/*/*/index.html"))
     groups = collections.defaultdict(list)

@@ -737,6 +737,18 @@ def merge_into_json(source: str, fresh_data: dict, scraper_error: str = ""):
         },
     }
 
+    # ── Step 6b: Job ledger (2026-12-22): cross-source recruitment key, FJA quality gate,
+    # change hash (sirf ACTIVE job), expired SR hatao. Fail ho to merge nahi rukta. ──
+    try:
+        import job_ledger
+        _lrep = job_ledger.process(merged)
+        print(f"  [LEDGER] new={len(_lrep['new'])} changed={len(_lrep['changed'])} "
+              f"SR=FJA pairs={_lrep['pairs']} list_only={_lrep['list_only']} "
+              f"expired_dropped={_lrep['expired_dropped']} ledger={_lrep['ledger_size']}"
+              f"{' (baseline)' if _lrep.get('bootstrap') else ''}")
+    except Exception as _le:
+        print(f"  [LEDGER] skipped (merge safe): {_le}")
+
     # ── Step 7: AWS key strip + write ────────────────────────
     merged = _strip_aws_keys(merged)
     with open(FINAL_OUTPUT, "w", encoding="utf-8") as f:

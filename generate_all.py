@@ -1627,7 +1627,7 @@ def _page_content_hash(job_obj):
     separately) PLUS the template version, so renderer changes invalidate the hash."""
     def _clean(obj):
         if isinstance(obj, dict):
-            return {k: _clean(v) for k, v in sorted(obj.items()) if not k.startswith('ai_')}
+            return {k: _clean(v) for k, v in sorted(obj.items()) if not k.startswith('ai_') and k not in ('_ledger', '_listing_url')}   # ledger/list-only note page body nahi: pehli baar sab pages rewrite na hon
         if isinstance(obj, list):
             return [_clean(v) for v in obj]
         return obj
@@ -5042,6 +5042,8 @@ def build_schemas(job_obj, canon_url, breadcrumbs, slug=None):
         elif _loc_city:
             _address['addressLocality'] = _loc_city
         _lu_norm = norm_date(bd.get('last_updated', ''))
+        if slug and slug in _UPDATE_NOTES:
+            _lu_norm = _UPDATE_NOTES[slug][0]    # ledger: asli badlav ki date -> dateModified
         _lu_iso  = _lu_norm or date_posted
         jp = {'@context':'https://schema.org','@type':'JobPosting','title':title,
               'description':desc,'datePosted':date_posted_iso,
@@ -6185,11 +6187,16 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
     # above because this code path also runs for non-JobPosting content
     # types, e.g. Result/Admit Card pages, where that branch never ran.)
     _lu_norm = norm_date(bd.get('last_updated', ''))
+    _upd_what = ''
+    if slug in _UPDATE_NOTES:
+        _lu_norm, _upd_what = _UPDATE_NOTES[slug][0], _UPDATE_NOTES[slug][1]
     _lu_iso = _lu_norm or TODAY
     try:
         _byline_date = date.fromisoformat(_lu_iso).strftime('%d %B %Y').lstrip('0')
     except Exception:
         _byline_date = _lu_iso
+    if _upd_what:
+        _byline_date = f"{_byline_date} - {_upd_what}"
     import urllib.parse as _uparse
     _raw_url = canon_url
     # Build rich, attractive share message (WhatsApp / Telegram / X) — format
@@ -8041,6 +8048,62 @@ _before_rm = len(SARK)
 SARK = [j for j in SARK if j.get('category') not in _REMOVED_CATS]
 if _before_rm != len(SARK):
     print(f"  [remove] dropped {_before_rm - len(SARK)} item(s) from retired categories {sorted(_REMOVED_CATS)}")
+
+# ── SOURCE DEDUPE (2026-12-22): data-stage recruitment key (scraper/recruitment_key.py + job_ledger.py) ──
+# Scraper merge har record par rec['_ledger'] likhta hai: role = primary (SR, FJA bhi hai) | secondary (FJA, SR hai)
+# | solo | list_only (FJA-only, last date/eligibility/apply link me se kuch nahi) | nodate.
+#   secondary -> uska page nahi banta; SR primary page banta hai. Dono me jo page pehle se disk par purana hai
+#   wahi original URL: SR content usi URL par aata hai (URL kabhi nahi toota). Doosra (agar disk par hai) canonical
+#   -> data/source-dup-map.json -> scripts/dedupe_canonical.py.
+#   list_only -> naya page nahi (purana page chalta rehta hai); lists me official link se dikhta hai.
+_SRC_DUP_MAP = {}
+_UPDATE_NOTES = {}   # slug -> (iso date, what changed) : "Updated: ..." line + JSON-LD dateModified
+def _apply_source_dedupe():
+    try:
+        _fs = json.load(open(ROOT/'data'/'job-first-seen.json', encoding='utf-8'))
+    except Exception:
+        _fs = {}
+    _by_key = {}
+    for _sj in SARK:
+        _lg = _sj.get('_ledger') or {}
+        if _lg.get('role') == 'primary' and _lg.get('key'):
+            _by_key[_lg['key']] = _sj
+    _nsec = _nlist = _nmap = 0
+    for _fj in ((CJ.get('freejobalert_unified') or {}).get('deduped_jobs') or []):
+        _lg = _fj.get('_ledger') or {}
+        _role = _lg.get('role')
+        if _role == 'secondary':
+            _sj = _by_key.get(_lg.get('primary_key'))
+            if not _sj:
+                continue
+            _s_sr, _s_fj = get_canonical_slug(_sj), get_canonical_slug(_fj)
+            _lg['skip_page'] = True
+            _nsec += 1
+            if not _s_sr or not _s_fj or _s_sr == _s_fj:
+                continue
+            _on_sr = (ROOT/'jobs'/_s_sr/'index.html').exists()
+            _on_fj = (ROOT/'jobs'/_s_fj/'index.html').exists()
+            # original = purana page (job-first-seen), sirf ek disk par ho to wahi; dono nahi to SR
+            if _on_fj and (not _on_sr or _fs.get(_s_fj, '9999') < _fs.get(_s_sr, '9999')):
+                _sj['_canonical_slug'] = _s_fj
+                _orig, _dup, _dup_disk = _s_fj, _s_sr, _on_sr
+            else:
+                _fj['_canonical_slug'] = _s_sr
+                _orig, _dup, _dup_disk = _s_sr, _s_fj, _on_fj
+            if _dup_disk:
+                _SRC_DUP_MAP[_dup] = _orig
+                _nmap += 1
+        elif _role == 'list_only':
+            _nlist += 1
+            _il = _fj.get('important_links') if isinstance(_fj.get('important_links'), dict) else {}
+            for _k in ('apply_online', 'apply_link', 'official_website', 'application_form'):
+                _u = str(_il.get(_k) or '').strip()
+                if re.match(r"^https?://[^\s'\"<>\\]+$", _u) and not is_blocked(_u):
+                    _fj['_listing_url'] = _u
+                    break
+    print(f"  [source-dedupe] secondary (FJA, SR primary) {_nsec}, list-only (gate fail) {_nlist}, "
+          f"duplicate page -> canonical {_nmap}")
+_apply_source_dedupe()
 # education_jobs can be either:
 # - dict with 'sections' key: {"sections": [...]}  (old format)
 # - list directly: [...]                            (new format from updated scraper)
@@ -8605,9 +8668,16 @@ for cat, jobs_list in FJA.items():
         # IMPORTANT: this only affects DETAIL-PAGE creation. Category LISTING
         # pages are built separately and still show the job under every relevant
         # category, all linking to this one canonical URL. JSON order preserved.
+        _lg_j = job.get('_ledger') or {}
+        if _lg_j.get('skip_page'):
+            continue    # SR primary page isi recruitment ka page hai (source dedupe)
+        if _lg_j.get('role') == 'list_only' and not (ROOT/'jobs'/slug/'index.html').exists():
+            continue    # quality gate fail: naya page nahi, sirf list (purana page ho to chalta rahe)
         if _is_dup_job(slug, title)[0]:
             continue
         _mark_job(slug, title, cat); job['category'] = cat
+        if _lg_j.get('updated_on'):
+            _UPDATE_NOTES[slug] = (_lg_j['updated_on'], _lg_j.get('updated_what', ''))
         canon = f"{BASE_URL}/jobs/{slug}/"
         # R9 FIX: Breadcrumb uses correct qualification hierarchy
         _bc_lbl, _bc_url = get_best_bc_category(cat, job)
@@ -8900,7 +8970,8 @@ for job in SARK:
     # ── CROSS-SOURCE DEDUP CHECK: before marking or writing ──────────────────
     # If FJA already has a canonical page for same job (by exam codes),
     # add redirect instead of creating duplicate page.
-    _fja_canon_now = _find_fja_canonical(title)
+    _lg_s = job.get('_ledger') or {}
+    _fja_canon_now = None if _lg_s.get('role') == 'primary' else _find_fja_canonical(title)   # primary: data key pehle hi SR ko original maan chuka
     if _fja_canon_now and _fja_canon_now != slug:
         # SARK job = same job as FJA. Record redirect; delete SARK page if exists.
         _dedup_sark_slugs[slug] = _fja_canon_now   # tracked for cleanup below
@@ -8911,6 +8982,8 @@ for job in SARK:
         continue   # skip mark + write: FJA page is the canonical
 
     _mark_job(slug, title, job.get('category',''))
+    if _lg_s.get('updated_on'):
+        _UPDATE_NOTES[slug] = (_lg_s['updated_on'], _lg_s.get('updated_what', ''))
 
     # Build important_links — _prepare_il handles dict/_labels/list/all_official_links
     il = _prepare_il(job)
@@ -10302,6 +10375,9 @@ for cat_key, url_slug in SARK_CAT_MAP.items():
     if cat_key == 'ADMISSIONS':
         sark_jobs = _admission_pool()   # FJA education + keyword filter (2026-12-18)
     if cat_key == 'OFFLINE_FORM':
+        # SR Offline box items (category OFFLINE_FORM, Shine ke purane carry-forward nahi)
+        # pehle, phir FJA Offline jobs; same title dobara nahi (2026-12-22).
+        _sr_off_items = [j for j in sark_jobs if 'sarkariresultshine' not in str(j.get('_scraped_from', '')).lower()]
         sark_jobs = [{   # FJA Offline jobs only (see note above), SARK-shaped
             'category': 'OFFLINE_FORM',
             'title': safe((_uj.get('basic_details') or {}).get('job_title', '')),
@@ -10313,6 +10389,9 @@ for cat_key, url_slug in SARK_CAT_MAP.items():
             'important_links': (_uj.get('important_links') or {}),
             'useful_links': {}, 'status': '',
         } for _uj in _fja_offline_jobs()]
+        _off_seen = {re.sub(r'[^a-z0-9]+', ' ', safe(j.get('title', '')).lower()).strip() for j in _sr_off_items}
+        sark_jobs = _sr_off_items + [j for j in sark_jobs
+                                     if re.sub(r'[^a-z0-9]+', ' ', j['title'].lower()).strip() not in _off_seen]
 
     # ── FALLBACK: OFFLINE_FORM + LATEST_JOBS NEW + UPCOMING_JOBS + ADMISSIONS ─
     # SARK mein ye categories empty hain (SR block). Data 2 sources se lo:
@@ -11046,6 +11125,17 @@ print(f"  [ADMISSIONS] {len(_adm_items[:10])} items loaded (education filter)")
 # section page stayed fresh, since the two used different data sources.)
 sections_index['OFFLINE_FORM'] = [_si_item(get_canonical_slug(_fj), safe((_fj.get('basic_details') or {}).get('job_title', '')), _fj, 'OFFLINE_FORM')
                                   for _fj in _fja_offline_jobs(10)]
+# SR Offline box items (2026-12-22) pehle, phir FJA Offline; same title dobara nahi.
+_sr_off_si = []
+for _so in SARK:
+    if _so.get('category') != 'OFFLINE_FORM' or 'sarkariresultshine' in str(_so.get('_scraped_from', '')).lower(): continue
+    _so_t = safe(_so.get('title', ''))
+    _so_sl = get_canonical_slug(_so) if _so_t else ''
+    if _so_t and _so_sl and _page_exists_on_disk(_so_sl):
+        _sr_off_si.append(_si_item(_so_sl, _so_t, _so, 'OFFLINE_FORM'))
+_sr_off_names = {re.sub(r'[^a-z0-9]+', ' ', x['name'].lower()).strip() for x in _sr_off_si}
+sections_index['OFFLINE_FORM'] = (_sr_off_si + [x for x in sections_index['OFFLINE_FORM']
+                                  if re.sub(r'[^a-z0-9]+', ' ', x['name'].lower()).strip() not in _sr_off_names])[:10]
 if not sections_index.get('OFFLINE_FORM'):
     _offline_items = []; _offline_seen = set()
     for _fj in (list(FJA.get('Latest_Notifications',[])) +
@@ -11520,6 +11610,19 @@ if __import__('os').path.exists(_idx_path):
 import time as _time
 _save_first_seen()   # C1: persist datePosted map for stable rebuilds
 _save_slug_registry()  # Persist slug registry (title-change proof)
+# Change-only pipeline (2026-12-22): badle (ledger) jobs ke URL + source-duplicate canonical map likho.
+# data/changed-urls.json: IndexNow / Google Indexing me sirf naye-badle URL (index-priority session padhe).
+# data/source-dup-map.json: {duplicate-slug: original-slug} -> scripts/dedupe_canonical.py canonical lagata hai.
+try:
+    _ch_urls = [f"{BASE_URL}/jobs/{_s}/" for _s in sorted(_UPDATE_NOTES) if (ROOT/'jobs'/_s/'index.html').exists()]
+    with open(ROOT/'data'/'changed-urls.json', 'w', encoding='utf-8') as _cf:
+        json.dump({'date': TODAY, 'urls': _ch_urls, 'notes': {s: list(v) for s, v in sorted(_UPDATE_NOTES.items())}},
+                  _cf, ensure_ascii=False, indent=1)
+    with open(ROOT/'data'/'source-dup-map.json', 'w', encoding='utf-8') as _cf:
+        json.dump({'date': TODAY, 'dup_to_original': dict(sorted(_SRC_DUP_MAP.items()))}, _cf, ensure_ascii=False, indent=1)
+    print(f"  [source-dedupe] changed URLs {len(_ch_urls)}, duplicate->original {len(_SRC_DUP_MAP)} written")
+except Exception as _e:
+    print(f"  [source-dedupe] file write skipped: {_e}")
 
 # ── One HTML = One URL: prune any cross-source duplicate pages ────────────────
 # Same recruitment can come from sarkari + state + education with DIFFERENT
