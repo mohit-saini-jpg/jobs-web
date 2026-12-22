@@ -32,6 +32,29 @@ _TXT_DATE = re.compile(r'(\d{1,2})(?:st|nd|rd|th)?\s*,?\s*([A-Za-z]{3,9})\.?,?\s
 _NUM_DATE = re.compile(r'(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4})')
 
 
+_TH_RE = re.compile(r'<th[^>]*>([^<]{2,40})</th>\s*<td[^>]*>([^<]{1,80})')
+_ORG_KEYS = ('organization', 'organisation', 'recruitment board', 'department', 'conducted by', 'board name')
+
+
+def fact(org='', posts='', label='', iso='', loc=''):
+    """Chhoti fact line: 'Org · 120 posts · Last Date: 5 Jan 2027'."""
+    org = str(org or '').strip()
+    parts = [org if 0 < len(org) <= 45 and ',' not in org and '\ufffd' not in org else '']
+    p = str(posts or '').strip()
+    if p and p not in ('0', '-'):
+        parts.append(p if re.search(r'[A-Za-z]', p) else p + (' post' if p == '1' else ' posts'))
+    if loc and loc.lower() not in str(org).lower():
+        parts.append(loc)
+    if iso:
+        parts.append('%s: %s' % (label, nice_date(iso)))
+    return ' \u00b7 '.join(x for x in parts if x)
+
+
+def info_fact(info, label='Last Date'):
+    i = info or {}
+    return fact(i.get('org', ''), i.get('posts', ''), label, i.get('last', ''), i.get('loc', ''))
+
+
 def e(s):
     return html.escape(str(s), quote=True)
 
@@ -54,8 +77,13 @@ def _read_page(root, slug):
         last = S.closing_date(page)
     except Exception:
         last = None
+    th = dict((S.plain(k).lower(), S.plain(v)) for k, v in _TH_RE.findall(page))
+    org = next((th[k] for k in _ORG_KEYS if th.get(k)), '')
+    posts = S.stat(page, 'Total Post') or S.stat(page, 'Vacancies') or th.get('total vacancies', '')
     return slug, {'title': S.shorten(S.plain(h1.group(1)), 90), 'last': last or '',
-                  'is_job': '"JobPosting"' in page}
+                  'is_job': '"JobPosting"' in page, 'org': org if len(org) <= 45 and ',' not in org and '\ufffd' not in org else '',
+                  'posts': posts if re.fullmatch(r'\d[\d,]{0,7}', posts) else '',
+                  'loc': th.get('job location', '') if len(th.get('job location', '')) <= 32 and '\ufffd' not in th.get('job location', '') else ''}
 
 
 def scan_pages(root, slugs=None):
@@ -124,7 +152,8 @@ def nice_date(iso):
 # ---------------------------------------------------------------- html bits
 def _li(n, href, title, tag=''):
     return ('<li><a href="%s" class="sr-job-link"><span class="sr-num">%d</span>'
-            '<span class="sr-job-title">%s</span>%s</a></li>' % (e(href), n, e(title), tag))
+            '<span class="sr-job-title">%s</span></a>%s</li>'
+            % (e(href), n, e(title), '<p class="sr-fact">%s</p>' % e(tag) if tag else ''))
 
 
 def _tag(label, text):
@@ -163,6 +192,43 @@ def card(label, url, color, rows, used, limit, wide=False, footer=True):
     return ('<div class="sr-card"%s><div class="sr-card-head" style="background:%s"><div class="left">'
             '<span class="sr-section-title">%s</span></div></div><ul class="sr-job-list">%s</ul>%s</div>'
             % (style, color, e(label), ''.join(lis), foot)), n
+
+
+_PALETTE = ['#1a56db', '#9b1c1c', '#14532d', '#6d28d9', '#0f766e', '#b45309', '#be123c', '#1e3a5f', '#7c2d12', '#0369a1', '#4d7c0f', '#a21caf']
+_LBL_SPLIT = re.compile(r'\s+[-\u2013\u2014:|]\s+|\s+\ufffd\s+')
+
+
+def short_label(title, kind='job', limit=52):
+    """Apna page title chhota: 'UP Police SI Recruitment 2027 - Apply Online for 4543 Posts' -> 'UP Police SI Recruitment 2027 Apply Online'."""
+    t = re.sub(r'\s+', ' ', str(title)).strip()
+    parts = _LBL_SPLIT.split(t, maxsplit=1)
+    base = parts[0].strip()
+    low = (parts[1] if len(parts) > 1 else '').lower()
+    if kind == 'job':
+        if 'online' in low and 'online' not in base.lower():
+            base += ' Apply Online'
+        elif 'offline' in low and 'offline' not in base.lower():
+            base += ' Apply Offline'
+        elif 'walk' in low and 'walk' not in base.lower():
+            base += ' Walk-in'
+    return S.shorten(base, limit)
+
+
+def tiles_html(items):
+    """items: [(href, title, sub, kind)]. Plain-CSS rang-birange tiles, 4 col desktop / 2 col mobile, bina JS."""
+    if not items:
+        return ''
+    css = ('<style>.ft-wrap{grid-column:1/-1;margin:0 0 6px}.ft-h{font-size:.95rem;font-weight:800;color:#0d2257;margin:0 0 8px}'
+           '.ft-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}'
+           '.ft-tile{display:flex;flex-direction:column;justify-content:center;min-height:84px;padding:10px 12px;border-radius:12px;'
+           'color:#fff;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.15)}.ft-tile:hover{filter:brightness(1.1)}'
+           '.ft-t{font-weight:800;font-size:.86rem;line-height:1.25}.ft-s{font-size:.7rem;margin-top:4px;opacity:.95}'
+           '@media (max-width:640px){.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-t{font-size:.8rem}}</style>')
+    t = []
+    for i, (href, title, sub, kind) in enumerate(items):
+        t.append('<a class="ft-tile" href="%s" style="background:%s"><span class="ft-t">%s</span>%s</a>'
+                 % (e(href), _PALETTE[i % len(_PALETTE)], e(short_label(title, kind)), '<span class="ft-s">%s</span>' % e(sub) if sub else ''))
+    return css + '<div class="ft-wrap"><h2 class="ft-h">Hot Right Now</h2><div class="ft-grid">%s</div></div>' % ''.join(t)
 
 
 _A_RE = re.compile(r'<a\s[^>]*?href="([^"]*)"[^>]*>(.*?)</a>', re.S)
@@ -204,7 +270,8 @@ def kal_last_date_card(open_rows, used, url='/section/last-date-reminder/', limi
             continue
         n += 1
         label = 'Kal' if r['last'] == tomorrow else nice_date(r['last'])
-        lis.append(_li(n, href, r['title'], _tag('Last Date', label)))
+        _f = fact(r.get('org', ''), r.get('posts', ''), loc=r.get('loc', ''))
+        lis.append(_li(n, href, r['title'], (_f + ' \u00b7 ' if _f else '') + 'Last Date: ' + label))
     if not lis:
         return ''
     used.seen.add(url)

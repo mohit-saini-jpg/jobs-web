@@ -108,3 +108,6 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
 
 - 2026-12-22: Source dedupe session (owner: duplicate/thin pages kam, active jobs last date se pehle index). Shine band, data-stage recruitment key + ledger, FJA quality gate, change-only note. Dry-run current data: 18 SR=FJA duplicate, 469 FJA-only gate fail (eligibility 402, apply link 69). Details: DOCUMENTATION/MODULES/source-dedupe.md
 - 2026-12-22: 410 for old-source + expired(30d) pages sirf GSC-clear par: report pehle, apply baad me. Local candidate ginti: expired 30d = 9,622; old-source pehchan 0 (`_scraped_from` host nahi mila). Doc: INDEXING_STRATEGY.md
+
+## 2026-12-22 gsc_keep_list fix
+Run 51005601639 showed utm_campaign impression rows not matching candidates (norm kept the query). Fixed, added unit test and a resumable inspection cache (only ~387 URLs were inspected in 40 min, sequentially).

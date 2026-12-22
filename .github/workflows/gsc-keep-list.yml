@@ -19,10 +19,22 @@ jobs:
           node-version: '20'
       - name: Candidates (old-source + expired 30d, on disk)
         run: python3 scripts/gsc_candidates.py
+      - name: Restore inspection state (resume)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/gsc-inspect-state.json
+          key: gsc-inspect-state-${{ github.run_id }}
+          restore-keys: gsc-inspect-state-
       - name: GSC check (impressions 16 months + URL Inspection)
         env:
           GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
         run: node scripts/gsc_keep_list.js | tee gsc-keep-list.log
+      - name: Save inspection state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/gsc-inspect-state.json
+          key: gsc-inspect-state-${{ github.run_id }}
       - name: Summary
         run: |
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
@@ -30,10 +42,13 @@ jobs:
           r = json.load(open('reports/gsc-410-report.json'))
           print('### 410 candidates')
           print(f"- candidates: {r['count_candidates']}, clear for 410: {r['count_clear']}, kept: {r['count_kept']}, not inspected: {r['unchecked']}")
+          print(f"- inspected this run: {r['inspected_this_run']} ({r['seconds_per_url']} s/URL), total inspected so far: {r['inspected_total']}")
           print('- ' + r['note'])
           print('\n10 samples:\n```\n' + '\n'.join(r['samples']) + '\n```')
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: gsc-410-report
-          path: reports/gsc-410-report.json
+          path: |
+            reports/gsc-410-report.json
+            data/gsc-inspect-state.json

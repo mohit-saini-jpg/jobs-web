@@ -19,6 +19,16 @@ const INSPECT_CAP = Number(process.env.INSPECT_CAP || 1800);   // URL Inspection
 const TIME_BUDGET_MS = 40 * 60 * 1000;
 const START = Date.now();
 
+// URL -> sirf path (host, ?query, #fragment hata do). utm_campaign wale URL bhi asli page se match hon.
+function norm(u) {
+  let p = String(u).replace(/^https?:\/\/(www\.)?topsarkarijobs\.com/i, '').split('#')[0].split('?')[0];
+  return p.replace(/\/+$/, '') + '/';
+}
+if (require.main !== module) { module.exports = { norm }; return; }
+
+const STATE_FILE = process.env.INSPECT_STATE || 'data/gsc-inspect-state.json';   // actions/cache se restore hota hai
+const CONCURRENCY = Number(process.env.INSPECT_CONCURRENCY || 4);
+
 let SA;
 try { SA = JSON.parse(process.env.GOOGLE_INDEXING_SA_JSON || ''); } catch (e) { console.error('GOOGLE_INDEXING_SA_JSON missing/invalid'); process.exit(1); }
 const b64 = (x) => Buffer.from(x).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -46,8 +56,6 @@ async function token() {
   if (r.status !== 200) { console.error('token failed', r.status); process.exit(1); }
   return JSON.parse(r.body).access_token;
 }
-
-function norm(u) { return u.replace(/^https?:\/\/(www\.)?topsarkarijobs\.com/, '').replace(/\/+$/, '') + '/'; }
 
 async function analyticsPages(tok) {
   const end = new Date(); const start = new Date(); start.setMonth(start.getMonth() - 16);
@@ -82,19 +90,41 @@ async function inspect(tok, url) {
   const withImp = await analyticsPages(tok);
   if (!withImp) { console.error('No analytics data: nothing is cleared (rule: no GSC data = keep).'); process.exit(1); }
   const kept = {}, clear = [];
+  let state = {};
+  try { state = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch (e) { /* pehli run */ }
+  const prior = Object.keys(state).length;
   let queue = [];
   for (const u of urls) { if (withImp.has(norm(u))) kept[u] = 'has-impressions'; else queue.push(u); }
-  console.log(`candidates ${urls.length}; kept by analytics ${urls.length - queue.length}; to inspect ${queue.length}`);
-  let n = 0, unchecked = 0;
-  for (const u of queue) {
-    if (n >= INSPECT_CAP || Date.now() - START > TIME_BUDGET_MS) { unchecked++; kept[u] = 'not-inspected'; continue; }
-    n++;
-    const r = await inspect(tok, u);
-    if (r.err) { kept[u] = 'inspect-failed-' + r.err; if (r.err === 429) { n = INSPECT_CAP; } continue; }
-    if (r.verdict !== 'PASS' && /unknown to Google|(crawled|discovered) - currently not indexed/i.test(r.state)) clear.push(u); else kept[u] = 'google-knows:' + r.state;
+  console.log(`candidates ${urls.length}; kept by analytics ${urls.length - queue.length}; to inspect ${queue.length}; already inspected in earlier runs ${queue.filter((u) => state[u]).length}`);
+  const verdictOf = (r) => (r.verdict !== 'PASS' && /unknown to Google|(crawled|discovered) - currently not indexed/i.test(r.state)) ? 'clear' : 'google-knows:' + r.state;
+  const todo = queue.filter((u) => !state[u]);
+  let n = 0, stop = false, done = 0, errs = 0;
+  const t0 = Date.now();
+  async function worker() {
+    while (!stop) {
+      const u = todo.shift();
+      if (!u) return;
+      if (n >= INSPECT_CAP || Date.now() - START > TIME_BUDGET_MS) { stop = true; todo.unshift(u); return; }
+      n++;
+      const r = await inspect(tok, u);
+      if (r.err) { errs++; kept[u] = 'inspect-failed-' + r.err; if (r.err === 429) stop = true; continue; }
+      state[u] = { s: r.state, v: r.verdict, d: new Date().toISOString().slice(0, 10) };
+      done++;
+    }
   }
+  await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+  const secs = (Date.now() - t0) / 1000;
+  const perUrl = done ? +(secs / done).toFixed(2) : 0;
+  fs.mkdirSync(require('path').dirname(STATE_FILE), { recursive: true });
+  fs.writeFileSync(STATE_FILE, JSON.stringify(state));
+  let unchecked = 0;
+  for (const u of queue) {
+    if (state[u]) { const v = verdictOf({ state: state[u].s, verdict: state[u].v }); if (v === 'clear') clear.push(u); else kept[u] = v; }
+    else if (!kept[u]) { unchecked++; kept[u] = 'not-inspected'; }
+  }
+  console.log(`inspected this run ${done} in ${secs.toFixed(0)}s (${perUrl}s/URL, concurrency ${CONCURRENCY}), errors ${errs}, total in state ${Object.keys(state).length} (was ${prior})`);
   const rep = { date: new Date().toISOString().slice(0, 10), count_candidates: urls.length, count_clear: clear.length,
-    count_kept: Object.keys(kept).length, unchecked, reasons: cands,
+    count_kept: Object.keys(kept).length, unchecked, inspected_this_run: done, seconds_per_url: perUrl, inspected_total: Object.keys(state).length, reasons: cands,
     note: 'Backlinks not checked (not in GSC API). Clear = no impressions/clicks in 16 months AND URL not indexed (unknown / crawled / discovered-not-indexed).',
     samples: clear.slice(0, 10), clear, kept };
   fs.mkdirSync('reports', { recursive: true });
