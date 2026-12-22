@@ -11343,6 +11343,128 @@ def _render_fresh_updates_card(root_path):
         '</div>'
     )
 
+# ── HOME + LAST DATE REMINDER (2026-12-22): sirf ACTIVE items, server-rendered links ──
+# Home par sirf wahi jobs/items jinki last date (ya exam date) nikli nahi; ek href ek hi baar.
+# Lambi qualification/department/scheme lists ki jagah chhote hub cards (URL wahi). Last Date
+# Reminder ab scrape se nahi: hamare apne job pages ki last date se (home_active.py).
+def _build_home_active():
+    import home_active as _ha
+    _info = _ha.scan_pages(str(ROOT))
+    _seen = _ha.load_first_seen(str(ROOT))
+    _open = _ha.open_jobs(_info, _seen)
+    def _ok(slug):   # page hai + indexable + last date (agar maloom) nikli nahi
+        i = _info.get(slug)
+        return bool(i) and (not i['last'] or i['last'] >= _ha.TODAY)
+    def _ld_tag(slug):
+        i = _info.get(slug) or {}
+        return _ha._tag('Last Date', _ha.nice_date(i['last'])) if i.get('last') else ''
+    used = _ha.Used()
+    cards = []
+    def _add(label, url, color, rows, limit, wide=False):
+        html_, n = _ha.card(label, url, color, rows, used, limit, wide)
+        if html_: cards.append(html_)
+        return n
+    def _sark(cat):
+        out = []
+        for _sj in SARK:
+            if _sj.get('category') != cat: continue
+            _t = safe(_sj.get('title', ''))
+            if not _t: continue
+            _sl = get_canonical_slug(_sj); _sl = _dedup_sark_slugs.get(_sl, _sl)
+            if _sl not in _info: continue
+            out.append((_sl, _t, _ha.latest_date_in(_sj.get('postDate') or _sj.get('listing_date')), _sj))
+        out.sort(key=lambda x: x[2] or '', reverse=True)
+        return out
+    def _fresh_enough(post, days):
+        a = _ha.days_ago(post) if post else None
+        return a is None or a <= days
+    stats = {}
+    # 1) Latest Jobs: 20 active, newest first
+    stats['latest'] = _add('Latest Jobs', '/section/latest-jobs/', '#1a56db',
+                           [('/jobs/%s/' % r['slug'], r['title'], _ha._tag('Last Date', _ha.nice_date(r['last']))) for r in _open], 20)
+    # 2) Result: 5 current
+    stats['result'] = _add('Result', '/section/results/', '#9b1c1c',
+                           [('/jobs/%s/' % sl, t, _ha._tag('Posted', _ha.nice_date(p)) if p else '')
+                            for sl, t, p, _ in _sark('SR_Result') if _fresh_enough(p, 30)], 5)
+    # 3) Admit Card: 10, exam date nikli nahi (maloom nahi to recency)
+    _ac = []
+    for sl, t, p, sj in _sark('SR_Admit_Card'):
+        _ex = _ha.latest_date_in((sj.get('importantDates') or {}).get('examDate'))
+        if _ex:
+            if _ex < _ha.TODAY: continue
+            _ac.append(('/jobs/%s/' % sl, t, _ha._tag('Exam', _ha.nice_date(_ex))))
+        elif _fresh_enough(p, 45):
+            _ac.append(('/jobs/%s/' % sl, t, _ha._tag('Posted', _ha.nice_date(p)) if p else ''))
+    stats['admit'] = _add('Admit Card', '/section/admit-card/', '#1e3a5f', _ac, 10)
+    # 4) Answer Key: 10 current
+    stats['key'] = _add('Answer Key', '/section/answer-key/', '#713f12',
+                        [('/jobs/%s/' % sl, t, _ha._tag('Posted', _ha.nice_date(p)) if p else '')
+                         for sl, t, p, _ in _sark('SR_Answer_Key') if _fresh_enough(p, 45)], 10)
+    # 5) Admission: 10 active
+    stats['admission'] = _add('Admission', '/section/admissions/', '#14532d',
+                              [('/jobs/%s/' % _a['slug'], _a['title'], _ld_tag(_a['slug']))
+                               for _a in _admission_pool() if _ok(_a['slug'])], 10)
+    # 6) Upcoming Jobs: 10
+    stats['upcoming'] = _add('Upcoming Jobs', '/section/upcoming-jobs/', '#14532d',
+                             [('/jobs/%s/' % _u['slug'], _u['title'], _ld_tag(_u['slug']))
+                              for _u in _upcoming_pool()[0] if _ok(_u['slug'])], 10)
+    # 7) Offline Form: 20 active, newest first
+    _off = []
+    for _fj in _fja_offline_jobs(600):
+        _sl = get_canonical_slug(_fj)
+        if _ok(_sl):
+            _off.append((_seen_key(_seen, _sl), _sl, safe((_fj.get('basic_details') or {}).get('job_title', ''))))
+    _off.sort(reverse=True)
+    stats['offline'] = _add('Offline Form', '/section/offline-form/', '#1e3a5f',
+                            [('/jobs/%s/' % sl, t, _ld_tag(sl)) for _, sl, t in _off if t], 20)
+    # 8) Kal last date (apne data se)
+    _kal = _ha.kal_last_date_card(_open, used)
+    if _kal: cards.append(_kal)
+    # 9) Fresh & New: sirf wo links jo upar nahi aaye
+    try:
+        _feed = json.load(open(str(ROOT/'data'/'unindexed_feed.json'), encoding='utf-8')).get('items') or []
+    except Exception:
+        _feed = []
+    _fr_rows = []
+    for _it in _feed:
+        _u, _t = safe(_it.get('url', '')), safe(_it.get('title', ''))
+        _m = re.match(r'/jobs/([^/]+)/$', _u)
+        if _u and _t and (not _m or _ok(_m.group(1))):
+            _fr_rows.append((_u, _t[:80], _ha._tag('', _it.get('category', ''))))
+    _fr, _fn = _ha.card('⚡ Fresh & New : Just Added', '', '#0d9488', _fr_rows, used, 10, wide=True, footer=False)
+    if _fr: cards.append(_fr)
+    stats['fresh'] = _fn
+    # hub cards (tools-box jaisa), URL wahi
+    def _cnt(k):
+        _l = FJA.get(k)
+        return ('%d jobs' % len(_l)) if isinstance(_l, list) and _l else 'Dekho'
+    _hubs = _ha.hub_cards([
+        ('Qualification Wise Jobs', 'fa-graduation-cap', [
+            ('10th Pass Jobs', '/section/10th-pass-jobs/', _cnt('10TH_Pass'), 'fa-book', 'var(--red)'),
+            ('12th Pass Jobs', '/section/12th-pass-jobs/', _cnt('12TH_Pass'), 'fa-book-open', 'var(--green)'),
+            ('Diploma Jobs', '/section/diploma-jobs/', _cnt('Diploma'), 'fa-certificate', 'var(--amber)'),
+            ('ITI Jobs', '/section/iti-jobs/', _cnt('ITI'), 'fa-screwdriver-wrench', 'var(--navy)'),
+            ('B.Tech / B.E. Jobs', '/section/btech-jobs/', _cnt('B_Tech_BE'), 'fa-microchip', 'var(--green)'),
+            ('Any Graduate Jobs', '/section/graduation-jobs/', _cnt('Any_Graduate'), 'fa-user-graduate', 'var(--blue)'),
+            ('Post Graduate Jobs', '/section/post-graduation-jobs/', _cnt('Any_Post_Graduate'), 'fa-award', 'var(--red)')]),
+        ('Department Wise Jobs', 'fa-building-columns', [
+            ('Railway Jobs', '/section/railway-jobs/', _cnt('Railway_Jobs'), 'fa-train', 'var(--navy)'),
+            ('Police / Defence', '/section/police-jobs/', _cnt('Police_Defence'), 'fa-shield-halved', 'var(--green)'),
+            ('Teaching / Faculty', '/section/teaching-jobs/', _cnt('Teaching_Faculty'), 'fa-chalkboard-user', 'var(--amber)'),
+            ('Bank Jobs', '/section/bank-jobs/', _cnt('Bank_Jobs'), 'fa-building-columns', 'var(--navy)'),
+            ('Medical / Hospital', '/section/healthcare-jobs/', _cnt('Medical_Hospital'), 'fa-user-doctor', 'var(--red)')]),
+        ('More Updates & Schemes', 'fa-layer-group', [
+            ('Latest Notifications', '/section/latest-notifications/', _cnt('Latest_Notifications'), 'fa-bell', 'var(--blue)'),
+            ('Govt Scheme & Yojna', '/section/govt-scheme-yojna/', 'Yojna', 'fa-landmark', 'var(--blue)'),
+            ('Today Updates', '/section/today-updates/', 'Aaj ke updates', 'fa-newspaper', 'var(--violet)')]),
+    ], used)
+    return ''.join(cards), _hubs, _open, stats, used
+
+def _seen_key(seen, slug):
+    return seen.get(slug, '')
+
+_HOME_BLOCK_RE = r'<div id="sr-dynamic-wrap">.*?(?=\s*<!-- BROWSE JOBS BY CATEGORY)'
+
 # Update version string in index.html to bust cache + inject pre-rendered cards
 _ver = __import__('datetime').datetime.now().strftime('%Y%m%d%H%M')
 _idx_path = str(ROOT/'index.html')
@@ -11350,11 +11472,33 @@ if __import__('os').path.exists(_idx_path):
     _idx = open(_idx_path, encoding='utf-8').read()
     import re as _re
     _idx_new = _re.sub(r'sections-index\.json\?v=\d+', f'sections-index.json?v={_ver}', _idx)
-    _sr_cards_html = _render_homepage_sr_cards(sections_index) + _render_fresh_updates_card(ROOT)
-    _idx_new = _re.sub(
-        r'(<div id="sr-sections-grid" class="sr-sections-grid">)(.*?)(</div>\s*</div>\s*<div id="dynamic-sections")',
-        lambda _m: _m.group(1) + _sr_cards_html + _m.group(3),
-        _idx_new, count=1, flags=_re.S)
+    # Home: sirf active cards + hub cards (_build_home_active), purana JS-render block hata ke
+    _ha_cards, _ha_hubs, _ha_open, _ha_stats, _ha_used = _build_home_active()
+    _new_blk = ('<div id="sr-dynamic-wrap">\n          <div id="sr-sections-grid" class="sr-sections-grid">' + _ha_cards + '</div>\n        </div>\n'
+                '        <div id="dynamic-sections" class="dynamic-sections-row" style="display:none"></div>\n' + _ha_hubs)
+    _idx_new, _n_blk = _re.subn(_HOME_BLOCK_RE, lambda _m: _new_blk, _idx_new, count=1, flags=_re.S)
+    if not _n_blk: print("  [home] WARNING: sr-dynamic-wrap block not found; home not updated")
+    print("  [home] active cards:", _ha_stats, "| open jobs:", len(_ha_open))
+    # Tools box: ek href ek hi baar (CSC Link tile ab apne hub par; tool tiles alag anchor)
+    _idx_new = _idx_new.replace('<a href="/section/importantcsc-pdf/" class="tool-btn"><i class="fa-solid fa-link"',
+                                '<a href="/section/importantcsc-link/" class="tool-btn"><i class="fa-solid fa-link"', 1)
+    _idx_new = _idx_new.replace('<a href="/tools/" class="tool-btn"><i class="fa-solid fa-image"',
+                                '<a href="/tools/#image" class="tool-btn"><i class="fa-solid fa-image"', 1)
+    _idx_new = _idx_new.replace('<a href="/tools/" class="tool-btn"><i class="fa-solid fa-file-pdf"',
+                                '<a href="/tools/#pdf" class="tool-btn"><i class="fa-solid fa-file-pdf"', 1)
+    # Tools box ke baad FAQ/SEO text: jo link upar aa chuka wo plain text (ek href ek baar)
+    _t0 = _idx_new.find('<!-- SEO CONTENT -->'); _t1 = _idx_new.find('</main>')
+    if 0 <= _t0 < _t1:
+        for _u in _re.findall(r'<a\s[^>]*?href="([^"]*)"', _idx_new[_idx_new.find('<div class="sec-card">', _idx_new.find('FREE TOOLS')-200):_t0]):
+            _ha_used.seen.add(_u)
+        _idx_new = _idx_new[:_t0] + __import__('home_active').dedupe_links(_idx_new[_t0:_t1], _ha_used) + _idx_new[_t1:]
+    # Last Date Reminder section page: apne job data se, last date ke hisaab se (URL wahi)
+    try:
+        write(str(ROOT/'section'/'last-date-reminder'/'index.html'), build_listing_page(
+            'Last Date Reminder', [], f"{BASE_URL}/section/last-date-reminder/", [],
+            top_html=__import__('home_active').last_date_page_html(_ha_open), render_cards=False))
+    except Exception as _ld_err:
+        print(f"  [last-date] skipped: {_ld_err}")
     # Home "Sarkari Jobs by Category" bar: real counts + links to /category/ pages
     if _CAT_COUNTS:
         for _nm, _cs in (('Railway Jobs', 'railway-jobs'), ('Bank Jobs', 'bank-jobs'), ('Police Jobs', 'police-jobs'),

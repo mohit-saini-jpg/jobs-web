@@ -202,3 +202,13 @@ Root cause: `ubuntu-latest` Playwright 1.58 se naya. Fix: `PLAYWRIGHT_HOST_PLATF
 - Root cause: home ka markup `index.html` me alag copy, baaki pages `header.html`/`footer.html`; tool/policy pages ke apne footer; `styles.css` `.icon-btn`/`.site-header` override; footer fetch `force-cache`.
 - Fix: ek source + `scripts/sync_header_footer.py`; guard `scripts/test_header_footer.py`.
 - TSJ AI "10th pass" par sirf 1 job + bana hua pay/age: qualification tag sirf `sections-index.json` se aata tha, prompt general knowledge allow karta tha. Fix: builder me text se fallback tag, list sawal `tsj-query.js` se, prompt sirf site data. Guard: `node scripts/test_tsj_ai.js`.
+
+### Home page par expire/purani links, JS-only lists, bhaari page [2026-12-22]
+- Root cause: home cards `sections-index.json` (har section max 10, scrape wali dates) se bante the, last date check nahi tha;
+  inline JS (TSJ9) 24 cards dobara render karta tha; Last Date Reminder scrape ka data tha; lambi qualification/department/
+  scheme lists home ko bhaari + duplicate links se bharti thi (Google ko expire jobs ke links dikhte the).
+- Fix: `home_active.py` har `jobs/<slug>/index.html` ki apni last date (`seo_pages.closing_date`) se active jobs nikalta hai;
+  `generate_all.py:_build_home_active()` cards banata hai (Latest 20, Result 5, Admit 10, Answer Key 10, Admission 10,
+  Upcoming 10, Offline 20, Kal Last Date 10, Fresh&New max 10, ek href ek baar) + hub cards (tools-box style). Inline JS hata di.
+  `/section/last-date-reminder/` ab apne data se, last date ke hisaab se grouped + date filter.
+- Guard: `scripts/test_home_active.py` (active-only, no duplicate href in main).

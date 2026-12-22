@@ -101,3 +101,5 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
 - 2026-12-21: TSJ AI upgrade: `tsj-query.js` retrieval, `api/_llm.js`, test `scripts/test_tsj_ai.js`.
 
 - 2026-12-21: Release merge: header/footer + TSJ AI + origin/main. `git fetch` par GitHub "Your repository is disabled" (403).
+
+- 2026-12-22: Home light + active-only (owner: expire jobs ke links crawl budget kha rahe the). `home_active.py` jobs pages ki last date padhta hai (poori site ~3 min), cards `_build_home_active()` me. Inline JS (TSJ9) hata di. Last Date Reminder scrape se hata ke apne data par.

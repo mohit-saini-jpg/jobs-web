@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+home_active.py -- home page + /section/last-date-reminder/ ke liye SIRF active items.
+
+Kyun: job page ki value last date ke baad khatam. Home page Google ka sabse bada
+crawl entry point hai, isliye wahan sirf wahi links jinki last date nikli nahi,
+server-rendered <a href> (JS par depend nahi), aur ek href sirf ek baar.
+
+Data: har jobs/<slug>/index.html se apni last date (seo_pages.closing_date, wahi
+jo build_unindexed_feed use karta hai). Scrape wala Last_Date_Reminder data nahi.
+
+generate_all.py se call hota hai (import nahi karta ye module generate_all ko).
+"""
+import html
+import json
+import os
+import re
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(_HERE, 'scripts'))
+import seo_pages as S  # noqa: E402
+
+TODAY = S.TODAY
+_CANON_RE = re.compile(r'<link\s+rel="canonical"\s+href="([^"]+)"')
+_MONTHS = {m: i + 1 for i, m in enumerate(
+    ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
+_TXT_DATE = re.compile(r'(\d{1,2})(?:st|nd|rd|th)?\s*,?\s*([A-Za-z]{3,9})\.?,?\s*(\d{4})')
+_NUM_DATE = re.compile(r'(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4})')
+
+
+def e(s):
+    return html.escape(str(s), quote=True)
+
+
+# ---------------------------------------------------------------- scan pages
+def _read_page(root, slug):
+    """(slug, info) ; info = None agar page nahi / noindex / kisi aur page ki copy."""
+    try:
+        with open(os.path.join(root, 'jobs', slug, 'index.html'), encoding='utf-8', errors='ignore') as f:
+            page = f.read()
+    except OSError:
+        return slug, None
+    h1 = S.H1_RE.search(page)
+    if not h1 or 'content="noindex' in page:
+        return slug, None
+    canon = _CANON_RE.search(page)
+    if canon and not canon.group(1).endswith('/jobs/%s/' % slug):
+        return slug, None
+    try:
+        last = S.closing_date(page)
+    except Exception:
+        last = None
+    return slug, {'title': S.shorten(S.plain(h1.group(1)), 90), 'last': last or '',
+                  'is_job': '"JobPosting"' in page}
+
+
+def scan_pages(root, slugs=None):
+    """{slug: info} -- sab jobs/*/index.html (ya diye gaye slugs) ek baar padhke."""
+    if slugs is None:
+        slugs = [d for d in os.listdir(os.path.join(root, 'jobs'))
+                 if os.path.isfile(os.path.join(root, 'jobs', d, 'index.html'))]
+    out = {}
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        for slug, info in ex.map(lambda s: _read_page(root, s), slugs):
+            if info:
+                out[slug] = info
+    return out
+
+
+def load_first_seen(root):
+    try:
+        with open(os.path.join(root, 'data', 'job-first-seen.json'), encoding='utf-8') as f:
+            return {k: str(v)[:10] for k, v in json.load(f).items()}
+    except (OSError, ValueError):
+        return {}
+
+
+def open_jobs(info, first_seen):
+    """Active job list (JobPosting + last date aaj ya baad ki), naya pehle."""
+    rows = [dict(slug=s, **i) for s, i in info.items()
+            if i['is_job'] and i['last'] and i['last'] >= TODAY]
+    rows.sort(key=lambda r: (first_seen.get(r['slug'], ''), r['last']), reverse=True)
+    return rows
+
+
+# ---------------------------------------------------------------- date helper
+def latest_date_in(text):
+    """Text ki sabse badi date (ISO) ya None. '23-24 December 2026' -> 2026-12-24."""
+    best = None
+    s = str(text or '')
+    cands = []
+    for d, mon, y in _TXT_DATE.findall(s):
+        m = _MONTHS.get(mon[:3].lower())
+        if m:
+            cands.append((int(y), m, int(d)))
+    for d, m, y in _NUM_DATE.findall(s):
+        cands.append((int(y), int(m), int(d)))
+    for y, m, d in cands:
+        try:
+            iso = date(y, m, d).isoformat()
+        except ValueError:
+            continue
+        if best is None or iso > best:
+            best = iso
+    return best
+
+
+def days_ago(iso):
+    try:
+        return (date.fromisoformat(TODAY) - date.fromisoformat(iso)).days
+    except (TypeError, ValueError):
+        return None
+
+
+def nice_date(iso):
+    d = date.fromisoformat(iso)
+    return '%d %s %d' % (d.day, d.strftime('%b'), d.year)
+
+
+# ---------------------------------------------------------------- html bits
+def _li(n, href, title, tag=''):
+    return ('<li><a href="%s" class="sr-job-link"><span class="sr-num">%d</span>'
+            '<span class="sr-job-title">%s</span>%s</a></li>' % (e(href), n, e(title), tag))
+
+
+def _tag(label, text):
+    return '<span class="sr-job-date">%s<b>%s</b></span>' % (e(label + ': ' if label else ''), e(text)) if text else ''
+
+
+class Used:
+    """Ek page par ek href ek hi baar."""
+    def __init__(self, seen=()):
+        self.seen = set(seen)
+
+    def take(self, href):
+        if not href or href in self.seen:
+            return False
+        self.seen.add(href)
+        return True
+
+
+def card(label, url, color, rows, used, limit, wide=False, footer=True):
+    """rows: [(slug_or_href, title, tag_html)]. Sirf wahi jo abhi tak page par nahi aaye."""
+    lis, n = [], 0
+    for href, title, tag in rows:
+        if n >= limit:
+            break
+        if not used.take(href):
+            continue
+        n += 1
+        lis.append(_li(n, href, title, tag))
+    if not lis:
+        return '', 0
+    style = ' style="grid-column:1/-1"' if wide else ''
+    foot = ''
+    if footer:
+        used.seen.add(url)
+        foot = '<div class="sr-card-footer"><a href="%s" class="sr-sub-link">View All %s &rarr;</a></div>' % (e(url), e(label))
+    return ('<div class="sr-card"%s><div class="sr-card-head" style="background:%s"><div class="left">'
+            '<span class="sr-section-title">%s</span></div></div><ul class="sr-job-list">%s</ul>%s</div>'
+            % (style, color, e(label), ''.join(lis), foot)), n
+
+
+_A_RE = re.compile(r'<a\s[^>]*?href="([^"]*)"[^>]*>(.*?)</a>', re.S)
+
+
+def dedupe_links(fragment, used):
+    """Text ke andar ke links (FAQ, SEO text): jo href page par pehle aa chuka use plain text bana do."""
+    def sub(m):
+        return m.group(0) if used.take(m.group(1)) else m.group(2)
+    return _A_RE.sub(sub, fragment)
+
+
+def hub_cards(groups, used):
+    """groups: [(heading, icon, [(label, url, sub, icon, color)])]. tools-box jaisa style."""
+    out = []
+    for heading, icon, tiles in groups:
+        t = []
+        for label, url, sub, ic, color in tiles:
+            if not used.take(url):
+                continue
+            t.append('<a href="%s" class="tool-btn"><i class="fa-solid %s" style="color:%s;"></i><span>%s</span>'
+                     '<small style="font-size:.6rem;color:var(--muted);">%s</small></a>' % (e(url), ic, color, e(label), e(sub)))
+        if t:
+            out.append('<div class="sec-card"><div class="sec-head teal"><div class="left"><i class="fa-solid %s"></i> %s</div></div>'
+                       '<div class="tools-grid">%s</div></div>' % (icon, e(heading), ''.join(t)))
+    return ''.join(out)
+
+
+def kal_last_date_card(open_rows, used, url='/section/last-date-reminder/', limit=10):
+    """'Kal last date': kal ki last date wale top 10; kam hon to agli nazdeek dates, date label ke saath."""
+    tomorrow = (date.fromisoformat(TODAY) + timedelta(days=1)).isoformat()
+    pool = sorted((r for r in open_rows if r['last'] >= tomorrow), key=lambda r: (r['last'], r['title']))
+    lis, n = [], 0
+    for r in pool:
+        href = '/jobs/%s/' % r['slug']
+        if n >= limit:
+            break
+        if not used.take(href):
+            continue
+        n += 1
+        label = 'Kal' if r['last'] == tomorrow else nice_date(r['last'])
+        lis.append(_li(n, href, r['title'], _tag('Last Date', label)))
+    if not lis:
+        return ''
+    used.seen.add(url)
+    return ('<div class="sr-card"><div class="sr-card-head" style="background:#e11d48"><div class="left">'
+            '<span class="sr-section-title">Kal Last Date</span></div></div><ul class="sr-job-list">%s</ul>'
+            '<div class="sr-card-footer"><a href="%s" class="sr-sub-link">All Last Date Reminders &rarr;</a></div></div>'
+            % (''.join(lis), e(url)))
+
+
+# ---------------------------------------------------------------- last-date page
+def last_date_page_html(open_rows):
+    """/section/last-date-reminder/ ka body: active jobs last date ke hisaab se (aaj se aage), date filter ke saath."""
+    groups = {}
+    for r in open_rows:
+        groups.setdefault(r['last'], []).append(r)
+    today = date.fromisoformat(TODAY)
+    parts = []
+    for iso in sorted(groups):
+        d = date.fromisoformat(iso)
+        diff = (d - today).days
+        tag = {0: ' &middot; Aaj', 1: ' &middot; Kal'}.get(diff, ' &middot; %d din baaki' % diff)
+        rows = sorted(groups[iso], key=lambda r: r['title'])
+        lis = ''.join('<li><a href="/jobs/%s/">%s</a></li>' % (e(r['slug']), e(r['title'])) for r in rows)
+        parts.append('<section class="ld-day" data-date="%s"><h2>%s, %s%s <span>(%d jobs)</span></h2><ul>%s</ul></section>'
+                     % (iso, d.strftime('%a'), nice_date(iso), tag, len(rows), lis))
+    first, last = (min(groups), max(groups)) if groups else (TODAY, TODAY)
+    css = ('<style>.ld-wrap{margin:0 10px 18px}.ld-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;'
+           'background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;margin:0 0 14px}'
+           '.ld-bar label{font-size:.78rem;font-weight:700;color:#0d2257}.ld-bar input{padding:6px 8px;border:1px solid #cbd5e1;'
+           'border-radius:8px;font-size:.85rem}.ld-bar button{padding:6px 12px;border:0;border-radius:8px;background:#0d2257;'
+           'color:#fff;font-weight:700;font-size:.8rem;cursor:pointer}.ld-bar button.alt{background:#64748b}'
+           '.ld-day{border:1px solid #e5e7eb;border-radius:12px;margin:0 0 10px;background:#fff;content-visibility:auto;'
+           'contain-intrinsic-size:0 220px}.ld-day h2{font-size:.95rem;margin:0;padding:9px 12px;background:#fff1f2;color:#9f1239;'
+           'border-radius:12px 12px 0 0}.ld-day h2 span{font-weight:500;color:#64748b;font-size:.78rem}'
+           '.ld-day ul{list-style:none;margin:0;padding:6px 12px 8px}.ld-day li{padding:5px 0;border-bottom:1px dashed #e5e7eb;'
+           'font-size:.86rem;line-height:1.35}.ld-day li:last-child{border:0}.ld-day a{color:#1a56db;text-decoration:none}'
+           '.ld-day a:hover{text-decoration:underline}</style>')
+    bar = ('<div class="ld-bar"><label for="ldFrom">Se</label><input type="date" id="ldFrom" min="%s" max="%s" value="%s">'
+           '<label for="ldTo">Tak</label><input type="date" id="ldTo" min="%s" max="%s">'
+           '<button type="button" id="ldKal">Kal</button><button type="button" id="ldWeek">7 din</button>'
+           '<button type="button" class="alt" id="ldAll">Sab</button><span id="ldCount" style="font-size:.78rem;color:#64748b"></span></div>'
+           % (first, last, first, first, last))
+    js = ('<script>(function(){var d=document.querySelectorAll(".ld-day"),f=document.getElementById("ldFrom"),'
+          't=document.getElementById("ldTo"),c=document.getElementById("ldCount");'
+          'function iso(n){var x=new Date();x.setDate(x.getDate()+n);return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)}'
+          'function run(){var a=f.value||"",b=t.value||"9999",n=0;for(var i=0;i<d.length;i++){var v=d[i].getAttribute("data-date"),'
+          'ok=v>=a&&v<=b;d[i].style.display=ok?"":"none";if(ok)n+=d[i].querySelectorAll("li").length}c.textContent=n+" jobs"}'
+          'function set(a,b){f.value=a;t.value=b;run()}'
+          'f.onchange=t.onchange=run;document.getElementById("ldAll").onclick=function(){set("","")};'
+          'document.getElementById("ldKal").onclick=function(){set(iso(1),iso(1))};'
+          'document.getElementById("ldWeek").onclick=function(){set(iso(0),iso(7))};set("","")})();</script>')
+    intro = ('<p style="margin:0 10px 12px;color:#475569;font-size:.88rem">Sirf wahi sarkari jobs jinki last date aaj ya aage ki hai, '
+             'last date ke hisaab se. Total <b>%d</b> active jobs, <b>%d</b> alag last dates.</p>' % (len(open_rows), len(groups)))
+    return css + intro + '<div class="ld-wrap">' + bar + ''.join(parts) + '</div>' + js

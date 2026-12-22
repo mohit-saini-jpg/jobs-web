@@ -12,6 +12,7 @@ Isme `main()` nahi hai: code file ke top level par chalta hai.
 | `generate_all.py` | mukhya generator | main data, `dailyupdates.json`, registry -> `jobs/`, `education/`, `state/`, `district/`, `category/`, `qualification/`, `section/`, `state-jobs/`, `vle/`, `index.html` cards, `jobs-index.json`, `sections-index.json`, `_redirects`, `version.json`, `data/slug-registry.json`, `data/job-first-seen.json` | auto-update, full regen | **CRITICAL; never import** |
 | `update_sections_index.py` | homepage lists dobara | main data -> `sections-index.json`, `index.html` | auto-update | careful |
 | `build_search_index.py` | homepage search index | `jobs-index.json` -> `search-index.json` | auto-update, regen | careful |
+| `home_active.py` | home active cards + last-date page | `jobs/*/index.html` last date, `data/job-first-seen.json` -> cards HTML | `generate_all.py` | careful |
 | `build_unindexed_feed.py` | homepage "Just Added" box | job pages, GSC state -> `data/unindexed_feed.json` | auto-update, regen | careful |
 | `build_redirect_map.py` | 301 map | `_redirects` -> `redirect-map.js`, `redirect-map-query.js` | auto-update, regen | **CRITICAL: purane URL** |
 | `build_gone_map.py` | 410 map | `_gone_urls.txt` -> `gone-map.js` | auto-update, regen | **CRITICAL** |
@@ -109,3 +110,6 @@ Walk-through (upar se neeche, header-wise): `DOCUMENTATION/GENERATE_ALL_WALKTHRO
   `.job-card` filter se kaam karta hai.
 
 - 2026-12-19: Admission pool (`_admission_pool`) FJA education ke asli order me: `_EDU_CAT_ITEMS` items par `_rank` (source position), pool `_rank` se sort. Education category/state pages section order = source order.
+
+## Home active-only (2026-12-22)
+`generate_all.py:_build_home_active()` -> `index.html` (`<div id="sr-dynamic-wrap">` se `<!-- BROWSE JOBS BY CATEGORY` tak poora replace; har run safe). Cards: Latest 20, Result 5, Admit 10 (exam date nikli to hata), Answer Key 10, Admission 10, Upcoming 10, Offline 20, Kal Last Date 10, Fresh&New <=10 (sirf naye links). Hub cards (qualification/department/more) tools-box style. FAQ/SEO text ke dohre links plain text. `scan_pages` har job page padhta hai (~3 min). `/section/last-date-reminder/` = `last_date_page_html` (`render_cards=False`, date filter JS). Test: `scripts/test_home_active.py`.

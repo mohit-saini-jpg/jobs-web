@@ -77,3 +77,5 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 - 2026-12-21: TSJ AI: list sawal index se (poori list, bina AI), jawab sirf site data se, free-tier provider fallback (`api/_llm.js`), Tavily web search hataya, rate limit + SSRF fix.
 
 - 2026-12-21: `.vercelignore` ab root `Complete_Jobs_Full_Data.json` + `data/gsc_index_state.json` serve nahi karta. TSJ AI branch `main` me merge, chat index dobara bana.
+
+- 2026-12-22: Home page sirf active items: Latest 20, Result 5, Admit 10, Answer Key 10, Admission 10, Upcoming 10, Offline 20, "Kal Last Date" 10, Fresh&New max 10; lambi lists ki jagah hub cards; ek href ek baar. `/section/last-date-reminder/` ab apne job data se (grouped by date + filter). Naya `home_active.py`, `generate_all.py:_build_home_active()`, test `scripts/test_home_active.py`.
