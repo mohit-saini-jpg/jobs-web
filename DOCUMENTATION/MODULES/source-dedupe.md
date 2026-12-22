@@ -1,6 +1,6 @@
 # Module: source-dedupe (recruitment key + job ledger)
 
-Files: `scraper/recruitment_key.py`, `scraper/job_ledger.py`, `scraper/job_ledger_run.py`, `data/org-aliases.json`,
+Files: `offline_filter.py`, `scripts/test_offline_filter.py`, `scraper/recruitment_key.py`, `scraper/job_ledger.py`, `scraper/job_ledger_run.py`, `data/org-aliases.json`,
 `data/job-ledger.json` (ledger), `data/changed-jobs.json` (is run ke new/changed), `data/source-dup-map.json` + `data/changed-urls.json`
 (generator likhta hai), `scripts/source_dedupe_report.py` (dry-run), `scripts/test_source_dedupe.py` (test).
 Line numbers: `DOCUMENTATION/FUNCTION_INDEX.md` grep.
