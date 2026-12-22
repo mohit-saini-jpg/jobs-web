@@ -83,3 +83,6 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 - 2026-12-22: Index-priority: `sitemap-priority.xml` (sirf active pages, `scripts/build_priority_sitemap.py`), purane notice pages (>90 din) sitemap-jobs se bahar, `scripts/fix_orphan_urls.py` (1,036 purane 404 -> 63 301 + 973 410), `scripts/canonical_overview_dups.py`, `scripts/check_sitemap_urls.py` + validate `[sitemap-urls]`, Google/IndexNow order active-first. Doc: INDEXING_STRATEGY.md
 
 - 2026-12-22: 410 pipeline (abhi apply nahi): `scripts/gsc_candidates.py` + `scripts/gsc_keep_list.js` + workflow `gsc-keep-list.yml` (GSC impressions 16 mahine + URL Inspection -> report artifact), `scripts/apply_gsc_410.py` (haath se, `_gone_urls.txt` block; `build_gone_map.py`, `clean_pages.py`, `seo_pages.py` us block ko 410/deploy se bahar/link hata dete hain).
+
+## 2026-12-22 gsc_keep_list: norm strips query/fragment, resumable inspection
+- `scripts/gsc_keep_list.js`: `norm()` drops `?...` and `#...`; inspection state cached across runs; concurrency; per-URL speed in report. Test: `scripts/test_gsc_keep_list.js`. Workflow `.github/workflows/gsc-keep-list.yml` restores/saves the state cache.
