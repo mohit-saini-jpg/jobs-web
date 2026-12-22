@@ -89,7 +89,33 @@ if (CF && fs.existsSync(CF)) {
   if (changedUrls.length) jobUrls = [];
 }
 
-const ALL_URLS = [...new Set([...BASE_URLS, ...changedUrls, ...jobUrls])].slice(0, 10000);
+// index-priority (2026-12-22): ACTIVE pages pehle. data/priority-urls.json (build_priority_sitemap.py)
+// me jo page pichhle FRESH_DAYS din me badla (lastmod) wo bhi jata hai, taaki badle result/admit card
+// bhi pahunche. Expired/noindex/redirect/410 URL kabhi nahi: priority list me wo hain hi nahi, aur
+// changedUrls me noindex upar hi chhant diye gaye; redirect/410 source yahan filter hote hain.
+const FRESH_DAYS = 3;
+let priorityUrls = [];
+try {
+  const d = JSON.parse(fs.readFileSync('data/priority-urls.json', 'utf8'));
+  const cut = new Date(Date.now() - FRESH_DAYS * 86400000).toISOString().slice(0, 10);
+  priorityUrls = (d.urls || []).filter((x) => x.lastmod && x.lastmod >= cut).map((x) => x.url);
+  console.log(`📋 ${priorityUrls.length} active URLs changed in last ${FRESH_DAYS} days (priority list)`);
+} catch (e) { /* list optional */ }
+
+const DEAD = new Set();
+for (const name of ['_redirects', '_gone_urls.txt']) {
+  try {
+    for (const line of fs.readFileSync(name, 'utf8').split(/\r?\n/)) {
+      const t = line.trim().split(/\s+/)[0];
+      if (t && t.startsWith('/')) DEAD.add(t.replace(/\/+$/, '') + '/');
+    }
+  } catch (e) { /* missing file */ }
+}
+const alive = (u) => !DEAD.has(u.replace(SITE, '').replace(/\/+$/, '') + '/') || u === `${SITE}/`;
+
+// Order: badle active pages -> priority list -> hubs -> baaki recent.
+const ALL_URLS = [...new Set([...changedUrls, ...priorityUrls, ...BASE_URLS, ...jobUrls])]
+  .filter(alive).slice(0, 10000);
 console.log(`📡 Submitting ${ALL_URLS.length} URLs to IndexNow...`);
 
 // ── Build IndexNow payload ─────────────────────────────────────────────

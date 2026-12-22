@@ -76,6 +76,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-22: Index-priority: `sitemap-priority.xml` (active-only) + `data/priority-urls.json`, orphan 404 -> 301/410 (`scripts/fix_orphan_urls.py`), submit order active-first, `scripts/check_sitemap_urls.py` guard. Doc: DOCUMENTATION/INDEXING_STRATEGY.md. Push baaki jab tak validate pass.
 - 2026-12-21: header/footer + TSJ AI + `.vercelignore` hardening `main` me merge (local). Push baaki: GitHub ne repo "disabled" bataya (git 403).
 - 2026-12-21: TSJ AI: list sawal index se (`tsj-query.js`), LLM fallback `api/_llm.js`, sirf site ke facts. Is session ki branch par commit, merge/push baaki. Test `node scripts/test_tsj_ai.js`.
 - 2026-12-21: Poori site par home wala header/menu/footer (local commit, push baaki owner ki haan par). Source `header.html`/`footer.html`, phir `python scripts/sync_header_footer.py`. Doc: MODULES/frontend-js.md.

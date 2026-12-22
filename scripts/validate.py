@@ -254,6 +254,20 @@ if _conf:
 if not _home and not _conf:
     print('  OK redirects')
 
+# -- Sitemap URLs (index-priority 2026-12-22): har sitemap URL 200 + indexable --
+# 404 / 301 / 410 / noindex / canonical-elsewhere URL sitemap me = crawl budget barbad. scripts/check_sitemap_urls.py.
+print('\n[sitemap-urls] every sitemap URL answers 200 and is indexable')
+try:
+    import subprocess as _sp
+    _r = _sp.run([sys.executable, 'scripts/check_sitemap_urls.py', '--quiet'], capture_output=True, text=True, timeout=600)
+    _out = _r.stdout.strip().splitlines()
+    if _r.returncode:
+        err('sitemap has bad URLs: ' + ' | '.join(l.strip() for l in _out[1:-1]) + ' -- run scripts/check_sitemap_urls.py')
+    else:
+        print('  OK ' + (_out[0] if _out else ''))
+except Exception as _e:
+    warn(f'sitemap-urls check skipped: {_e}')
+
 # ── Summary ────────────────────────────────────────────────────────────────────
 print()
 print(f'VALIDATION SUMMARY:')

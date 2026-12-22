@@ -202,3 +202,9 @@ Root cause: `ubuntu-latest` Playwright 1.58 se naya. Fix: `PLAYWRIGHT_HOST_PLATF
 - Root cause: home ka markup `index.html` me alag copy, baaki pages `header.html`/`footer.html`; tool/policy pages ke apne footer; `styles.css` `.icon-btn`/`.site-header` override; footer fetch `force-cache`.
 - Fix: ek source + `scripts/sync_header_footer.py`; guard `scripts/test_header_footer.py`.
 - TSJ AI "10th pass" par sirf 1 job + bana hua pay/age: qualification tag sirf `sections-index.json` se aata tha, prompt general knowledge allow karta tha. Fix: builder me text se fallback tag, list sawal `tsj-query.js` se, prompt sirf site data. Guard: `node scripts/test_tsj_ai.js`.
+
+### GSC "Not found (404)" 842 / purane /jobs/ slug 404 (2026-12-22)
+- Symptom: GSC 404 842; live `curl -sI` 404 un slug par jo `data/job-first-seen.json`/`posted_jobs.txt` me hain par `jobs/<slug>/` nahi.
+- Root cause: slug badla / page hata (title se bana slug kata, "-latest-jobs" suffix), na 301 bana na 410. Sitemap/internal link saaf the (live 7,427/7,445 = 200).
+- Fix: `scripts/fix_orphan_urls.py` roz: pakka match (kata slug / 0.85+ naam, same kism, same ginti) -> `_redirects` 301, baaki `_gone_urls.txt` 410 (apne marker blocks). 1,036 -> 63 + 973.
+- Guard: `scripts/check_sitemap_urls.py` (validate `[sitemap-urls]`); CI step pehle `build_redirect_map.py`.

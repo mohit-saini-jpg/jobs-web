@@ -101,3 +101,5 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
 - 2026-12-21: TSJ AI upgrade: `tsj-query.js` retrieval, `api/_llm.js`, test `scripts/test_tsj_ai.js`.
 
 - 2026-12-21: Release merge: header/footer + TSJ AI + origin/main. `git fetch` par GitHub "Your repository is disabled" (403).
+
+- 2026-12-22: Index-priority session: GSC 4.6K discovered-not-indexed + 842 404 par crawl budget active pages par laga diya (priority sitemap, orphan 301/410, submit order). Details: DOCUMENTATION/INDEXING_STRATEGY.md

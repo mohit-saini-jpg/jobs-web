@@ -77,3 +77,5 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 - 2026-12-21: TSJ AI: list sawal index se (poori list, bina AI), jawab sirf site data se, free-tier provider fallback (`api/_llm.js`), Tavily web search hataya, rate limit + SSRF fix.
 
 - 2026-12-21: `.vercelignore` ab root `Complete_Jobs_Full_Data.json` + `data/gsc_index_state.json` serve nahi karta. TSJ AI branch `main` me merge, chat index dobara bana.
+
+- 2026-12-22: Index-priority: `sitemap-priority.xml` (sirf active pages, `scripts/build_priority_sitemap.py`), purane notice pages (>90 din) sitemap-jobs se bahar, `scripts/fix_orphan_urls.py` (1,036 purane 404 -> 63 301 + 973 410), `scripts/canonical_overview_dups.py`, `scripts/check_sitemap_urls.py` + validate `[sitemap-urls]`, Google/IndexNow order active-first. Doc: INDEXING_STRATEGY.md
