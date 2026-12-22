@@ -1622,7 +1622,7 @@ _HASH_RE = re.compile(r'<!-- TSJ_HASH:([0-9a-f]{16}) -->')
 # 20261216.2 — SEO hub links (_hub_links_html: category/state/qualification) har job page par.
 TEMPLATE_VERSION = '20261216.2-hublinks'
 
-def _page_content_hash(job_obj):
+def _page_content_hash(job_obj, extra=None):
     """16-char MD5 of body-feeding job fields (ai_* excluded — those are patched
     separately) PLUS the template version, so renderer changes invalidate the hash."""
     def _clean(obj):
@@ -1632,6 +1632,8 @@ def _page_content_hash(job_obj):
             return [_clean(v) for v in obj]
         return obj
     raw = TEMPLATE_VERSION + '\x00' + json.dumps(_clean(job_obj), sort_keys=True, ensure_ascii=False, default=str)
+    if extra:   # ledger 'Updated: date - what': dikhne wali line badli to page dobara likhe (data wahi rahe tab bhi)
+        raw += '\x00' + json.dumps(extra, ensure_ascii=False, default=str)
     return hashlib.md5(raw.encode('utf-8')).hexdigest()[:16]
 
 _AI_MARKER = '<!-- tsj-ai-enriched -->'
@@ -6367,7 +6369,7 @@ def build_detail_page(job_obj, slug, canon_url, breadcrumbs, badge_label='Govt J
     # own title is in Hindi — see _english_headline().
     _og_img_job = _dyn_og_image(_english_headline(title, slug), _og_type, org if org and org != 'Government of India' else '')
 
-    _content_sig = _page_content_hash(job_obj)
+    _content_sig = _page_content_hash(job_obj, _UPDATE_NOTES.get(slug))
     return f'''<!DOCTYPE html>
 <html lang="en-IN">
 <head>
