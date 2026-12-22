@@ -53,6 +53,10 @@ for label in ('Latest Jobs', 'Result', 'Admit Card', 'Answer Key', 'Admission', 
         rows, facts = m.group(0).count('<li>'), m.group(0).count('class="sr-fact"')
         check(rows and facts >= rows * 0.8, '%s: %d rows, %d with fact line' % (label, rows, facts))
 
+nt = home.count('class="ft-tile"')
+check(8 <= nt <= 12, 'featured tiles: %d (8-12)' % nt)
+check('Fresh &amp; New' not in home and 'Fresh & New : Just Added' not in home, 'Fresh & New list removed')
+
 ld = open('section/last-date-reminder/index.html', encoding='utf-8').read()
 dates = re.findall(r'class="ld-day" data-date="(\d{4}-\d\d-\d\d)"', ld)
 check(bool(dates) and dates == sorted(dates) and dates[0] >= H.TODAY, 'last-date page: %d dates, ascending, from today' % len(dates))
