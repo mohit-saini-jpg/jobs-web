@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22T05:50:00.384404+00:00",
+  "timestamp": "2026-12-22T07:33:21.953848+00:00",
   "mode": "changed-only",
   "dry_run": false,
   "files_scanned": 22269,
@@ -7,7 +7,7 @@
     "job_facts": 9528,
     "seo_policy": 20823,
     "jobposting_schema": 282,
-    "slug_validate": 24,
+    "slug_validate": 22,
     "sitemap_sync": 200
   },
   "issues_auto_fixed": 30135,
@@ -295,6 +295,18 @@
       "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Jammu & Kashmir/180001 [L3]) — manual review"
     },
     {
+      "file": "jobs/aiish-recruitment-2026-apply-offline-for-2-stores-and-purchase-officer-assistant/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Mysore/ -> Karnataka/560001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/aiish-recruitment-2026-apply-offline-for-3-assistant-audit-officer-assistant-adm/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Mysore/ -> Karnataka/560001 [L_DISTRICT]) — manual review"
+    },
+    {
       "file": "jobs/air-force-station-amritsar-bharti-2026-apply-now/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -325,18 +337,6 @@
       "reason": "region differs on weak/bad signal (Prayagraj/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/aiish-recruitment-2026-apply-offline-for-2-stores-and-purchase-officer-assistant/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Mysore/ -> Karnataka/560001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/aiish-recruitment-2026-apply-offline-for-3-assistant-audit-officer-assistant-adm/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Mysore/ -> Karnataka/560001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/ambala-tubewell-operator-jalkarmi-vacancy-2026-apply-now/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -359,6 +359,12 @@
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
+    },
+    {
+      "file": "jobs/anna-university-cybersecurity-internship-recruitment-2026-apply-online/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (CEG/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/anna-university-senior-project-associate-i-recruitment-2026-apply-offline/index.html",
@@ -389,12 +395,6 @@
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
-    },
-    {
-      "file": "jobs/anna-university-cybersecurity-internship-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (CEG/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/ap-govt-jobs-2026-andhra-pradesh-government-jobs/index.html",
@@ -961,13 +961,13 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/drdo-lrde-paid-internship-2026-27-75-seats-bebtechmemtechmsc-apply-by-1-july/index.html",
+      "file": "jobs/du-b-tech-first-allotment-list-2026-key-highlights-at-a-glance/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
     },
     {
-      "file": "jobs/du-b-tech-first-allotment-list-2026-key-highlights-at-a-glance/index.html",
+      "file": "jobs/drdo-lrde-paid-internship-2026-27-75-seats-bebtechmemtechmsc-apply-by-1-july/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -986,12 +986,6 @@
     },
     {
       "file": "jobs/epi-recruitment-2026-apply-online-for-14-assistant-manager-senior-manager-posts/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/esic-model-hospital-chandigarh-recruitment-2026-check-eligibility-how-to-apply/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1016,6 +1010,12 @@
     },
     {
       "file": "jobs/faridabad-police-spo-recruitment-2026-notification-out-apply-now/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/esic-model-hospital-chandigarh-recruitment-2026-check-eligibility-how-to-apply/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1063,18 +1063,6 @@
       "reason": "region differs on weak/bad signal (Greater Noida/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/goa-govt-jobs-2026-government-jobs-in-goa/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/goa-university-pg-admission-2026/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/govt-hospital-karnal-recruitment-2026-apply-offline/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -1088,6 +1076,18 @@
     },
     {
       "file": "jobs/gps-model-town-sonepat-helper-vacancy-2026-check-eligibility-how-to-apply/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/goa-govt-jobs-2026-government-jobs-in-goa/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/goa-university-pg-admission-2026/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1112,54 +1112,6 @@
     },
     {
       "file": "jobs/hal-management-design-trainee-recruitment-2026-short-notice-apply-online-for-1/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/haryana-electric-tractor-subsidy-scheme-2026-5/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/haryana-family-id-income-verification-update-2026-ppp/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/haryana-govt-hospital-recruitment-2026-1000-vacancies-can-be-filled-through-hkrn/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/haryana-govt-jobs-2026-government-jobs-in-haryana/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/haryana-group-d-promotion-portal-2026/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/haryana-health-department-dbc-vacancy-2026-790-posts-notification-che-c7f03d5f33/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/haryana-health-department-dbc-vacancy-2026-790-posts-notification-check-for-dist/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/haryana-hssc-group-c-recruitment-2026-apply-online-for-1238-warder-assistant-sup/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1214,6 +1166,54 @@
     },
     {
       "file": "jobs/haryana-roadways-group-d-vacancy-2026-chowkidar-helper-other-460-posts/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-electric-tractor-subsidy-scheme-2026-5/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-family-id-income-verification-update-2026-ppp/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-govt-hospital-recruitment-2026-1000-vacancies-can-be-filled-through-hkrn/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-govt-jobs-2026-government-jobs-in-haryana/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-group-d-promotion-portal-2026/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-health-department-dbc-vacancy-2026-790-posts-notification-che-c7f03d5f33/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-health-department-dbc-vacancy-2026-790-posts-notification-check-for-dist/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/haryana-hssc-group-c-recruitment-2026-apply-online-for-1238-warder-assistant-sup/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1381,16 +1381,16 @@
       "reason": "region differs on weak/bad signal (Mumbai/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/iiit-sri-city-project-lead-recruitment-2026-apply-online/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Andhra Pradesh/520001 [L_DISTRICT]) — manual review"
-    },
-    {
       "file": "jobs/iiest-shibpur-junior-research-fellow-mechanical-engineering-recruitment-2026-app/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Howrah-711 103/ -> West Bengal/700001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/iiit-sri-city-project-lead-recruitment-2026-apply-online/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Madhya Pradesh/ -> Andhra Pradesh/520001 [L_DISTRICT]) — manual review"
     },
     {
       "file": "jobs/iiit-nagpur-project-engineer-recruitment-2026-apply-online/index.html",
@@ -1681,12 +1681,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/jat-regimental-centre-bareilly-cantt-recruitment-2026-download-free-form-apply/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/jharkhand-b-ed-entrance-exam-2026-overview/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -1694,6 +1688,12 @@
     },
     {
       "file": "jobs/jharkhand-govt-jobs-vacancy-2026-government-jobs-in-jharkhand/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/jat-regimental-centre-bareilly-cantt-recruitment-2026-download-free-form-apply/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2029,6 +2029,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/mahila-group-loan-scheme-2026-90/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/manipur-govt-jobs-2026-government-jobs-in-manipur/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2036,12 +2042,6 @@
     },
     {
       "file": "jobs/manipur-horticulture-department-recruitment-2026-apply-online-for-282-peon-chowk/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/mahila-group-loan-scheme-2026-90/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2203,6 +2203,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/npcil-stipendiary-trainee-recruitment-2026-apply-online-for-255-posts/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/nta-icar-aieea-pg-and-phd-2026-answer-key/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2210,12 +2216,6 @@
     },
     {
       "file": "jobs/nta-ugc-net-june-2026-download-answer-key/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/npcil-stipendiary-trainee-recruitment-2026-apply-online-for-255-posts/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2413,24 +2413,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/rajasthan-bstc-admit-card-2026-out/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/rajasthan-bstc-syllabus-2026/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/rajasthan-govt-jobs-2026-new-vacancy-in-rajasthan/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/railway-group-d-recruitment-2026-2730/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2444,6 +2426,24 @@
     },
     {
       "file": "jobs/railway-rrb-non-technical-popular-categories-ntpc-102-under-graduate-12th-level/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/rajasthan-bstc-admit-card-2026-out/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/rajasthan-bstc-syllabus-2026/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/rajasthan-govt-jobs-2026-new-vacancy-in-rajasthan/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2707,6 +2707,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/tnea-rank-list-2026-overview/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/tmc-kolkata-fellowship-recruitment-2026-apply-online/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -2717,12 +2723,6 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Mumbai/ -> Maharashtra/400001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/tnea-rank-list-2026-overview/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
     },
     {
       "file": "jobs/ts-inter-1st-year-supplementary-results-2026-out-today-tgbie-ipase-marks-memo-at/index.html",
@@ -2857,13 +2857,13 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/uttar-pradesh-up-bed-admissions-2026-result-online-counselling-choice-filling-sc/index.html",
+      "file": "jobs/uttar-pradesh-govt-jobs-vacancy-2026-apply-online-for-latest-up-govt-jobs-noti/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
     },
     {
-      "file": "jobs/uttar-pradesh-govt-jobs-vacancy-2026-apply-online-for-latest-up-govt-jobs-noti/index.html",
+      "file": "jobs/uttar-pradesh-up-bed-admissions-2026-result-online-counselling-choice-filling-sc/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2882,24 +2882,6 @@
     },
     {
       "file": "jobs/wbjee-counselling-2026-date-complete-schedule/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/west-bengal-govt-job-vacancy-2026-apply-online/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/what-has-jkbose-changed/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/what-is-ccmn-counselling-2026/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2930,6 +2912,24 @@
     },
     {
       "file": "jobs/yamunanagar-tubewell-operator-bharti-2026-10-pass-apply-offline/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/west-bengal-govt-job-vacancy-2026-apply-online/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/what-has-jkbose-changed/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/what-is-ccmn-counselling-2026/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -3070,12 +3070,6 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/davv-result-2026/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
       "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-labour-accidental-treatment-yojana-form/index.html"
     },
     {
@@ -3124,19 +3118,13 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [WARN]  2 page(s): source box name \"Quick Overview\" in a heading, e.g. jobs/davv-result-2026/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-antyodaya-parivar-utthan-yojana-form/index.html"
     },
     {
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
       "reason": "validate [WARN]  1 page(s): JobPosting employer is the default \"Government of India\", e.g. jobs/uttar-pradesh-atal-awasiya-vidyalaya-samiti-prayagraj-admission-offline-form-202/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
-      "reason": "validate [WARN]  1 page(s): year twice in title, e.g. jobs/nta-niftee-2027-2027-28-exam-date-at-a-glance/index.html"
     },
     {
       "file": "",
@@ -3283,16 +3271,58 @@
       "reason": "page on disk not in any sitemap: /category/study/pgp/"
     },
     {
-      "file": "jobs/10-new-tripura-govt-jobs-2026-apply-online/index.html",
+      "file": "jobs/about-jee-main-2026-admit-card/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/10-new-tripura-govt-jobs-2026-apply-online/"
+      "reason": "page on disk not in any sitemap: /jobs/about-jee-main-2026-admit-card/"
+    },
+    {
+      "file": "jobs/about-the-calicut-university-bmmc-iii-sem-revaluation-result/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/about-the-calicut-university-bmmc-iii-sem-revaluation-result/"
+    },
+    {
+      "file": "jobs/abvmu-up-cahet-result-2026-pg-allied-healthcare-result-declared-check-scorecard/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/abvmu-up-cahet-result-2026-pg-allied-healthcare-result-declared-check-scorecard/"
     },
     {
       "file": "jobs/acpc-gujarat-b-tech-mock-allotment-result-2026-to-be-released-on-june-17-at-guja/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/acpc-gujarat-b-tech-mock-allotment-result-2026-to-be-released-on-june-17-at-guja/"
+    },
+    {
+      "file": "jobs/acpc-gujcet-merit-list-2026-out-download-home-state-and-all-india-ranks-at-gujac/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/acpc-gujcet-merit-list-2026-out-download-home-state-and-all-india-ranks-at-gujac/"
+    },
+    {
+      "file": "jobs/acpdc-diploma-admission-2026-important-dates/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/acpdc-diploma-admission-2026-important-dates/"
+    },
+    {
+      "file": "jobs/adikavi-nannaya-university-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/adikavi-nannaya-university-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/aeee-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aeee-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/aeee-second-seat-allotment-result-2026-out-today-download-link-release-time-admi/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aeee-second-seat-allotment-result-2026-out-today-download-link-release-time-admi/"
     },
     {
       "file": "jobs/afms-bsc-nursing-admission-online-form/index.html",
@@ -3307,10 +3337,34 @@
       "reason": "page on disk not in any sitemap: /jobs/agra-university-b-ed-1st-year-result-2026-quick-overview/"
     },
     {
+      "file": "jobs/aiapget-2026-answer-key-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aiapget-2026-answer-key-quick-overview/"
+    },
+    {
       "file": "jobs/aiapget-notification-2026-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/aiapget-notification-2026-overview/"
+    },
+    {
+      "file": "jobs/aibe-21-answer-key-2026-download-pdf-check-release-date-passing-marks-result/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aibe-21-answer-key-2026-download-pdf-check-release-date-passing-marks-result/"
+    },
+    {
+      "file": "jobs/aibe-21-final-answer-key-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aibe-21-final-answer-key-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/aibe-21-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aibe-21-result-2026-quick-overview/"
     },
     {
       "file": "jobs/aibe-22-registration-2026-quick-overview/index.html",
@@ -3319,16 +3373,280 @@
       "reason": "page on disk not in any sitemap: /jobs/aibe-22-registration-2026-quick-overview/"
     },
     {
+      "file": "jobs/aiims-b-sc-nursing-result-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aiims-b-sc-nursing-result-2026/"
+    },
+    {
+      "file": "jobs/aiims-bsc-nursing-admit-card-2025-released-aiimsexamsacin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aiims-bsc-nursing-admit-card-2025-released-aiimsexamsacin/"
+    },
+    {
+      "file": "jobs/aiims-bsc-nursing-admit-card-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aiims-bsc-nursing-admit-card-2026-overview/"
+    },
+    {
+      "file": "jobs/aiims-bsc-nursing-admit-card-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aiims-bsc-nursing-admit-card-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/aiims-paramedical-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aiims-paramedical-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/aima-mat-admit-card-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aima-mat-admit-card-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/aima-ugat-admit-card-2026-key-details/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aima-ugat-admit-card-2026-key-details/"
+    },
+    {
       "file": "jobs/air-force-station-recruitment-chandigarh-2026-check-eligibility-detai-ffa638515d/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/air-force-station-recruitment-chandigarh-2026-check-eligibility-detai-ffa638515d/"
     },
     {
+      "file": "jobs/aissee-sainik-school-cut-off-marks-2025-released-examsntaacin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aissee-sainik-school-cut-off-marks-2025-released-examsntaacin/"
+    },
+    {
+      "file": "jobs/aknu-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aknu-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/aktu-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aktu-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/aku-bpharm-1st-semester-result-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aku-bpharm-1st-semester-result-2026-overview/"
+    },
+    {
+      "file": "jobs/aku-result-2026-bpharm-1st-3rd-4th-semester-result-released-at-resultsakuexamnet/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aku-result-2026-bpharm-1st-3rd-4th-semester-result-released-at-resultsakuexamnet/"
+    },
+    {
+      "file": "jobs/alagappa-university-phd-course-work-result-2026-overview-table/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/alagappa-university-phd-course-work-result-2026-overview-table/"
+    },
+    {
+      "file": "jobs/alagappa-university-supplementary-examination-june-2026-result-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/alagappa-university-supplementary-examination-june-2026-result-quick-overview/"
+    },
+    {
+      "file": "jobs/all-india-bar-examination-aibe-21th-final-answer-key/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/all-india-bar-examination-aibe-21th-final-answer-key/"
+    },
+    {
+      "file": "jobs/allahabad-high-court-research-associates-ra-recruitment-2026-admit-card/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/allahabad-high-court-research-associates-ra-recruitment-2026-admit-card/"
+    },
+    {
+      "file": "jobs/allahabad-state-university-online-form-2026-admission-ug-pg-course/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/allahabad-state-university-online-form-2026-admission-ug-pg-course/"
+    },
+    {
+      "file": "jobs/allahabad-university-au-pravesh-pgat-i-and-pgat-ii-admissions-2026-result/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/allahabad-university-au-pravesh-pgat-i-and-pgat-ii-admissions-2026-result/"
+    },
+    {
+      "file": "jobs/allahabad-university-au-prvesh-pgat-i-and-pgat-ii-admissions-2026-result-online/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/allahabad-university-au-prvesh-pgat-i-and-pgat-ii-admissions-2026-result-online/"
+    },
+    {
+      "file": "jobs/allahabad-university-ba-part-ii-result-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/allahabad-university-ba-part-ii-result-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/allahabad-university-bvoc-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/allahabad-university-bvoc-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/allahabad-university-mds-ii-sem-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/allahabad-university-mds-ii-sem-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/allahabad-university-pgat-admit-card-2026-key-details/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/allahabad-university-pgat-admit-card-2026-key-details/"
+    },
+    {
+      "file": "jobs/allahabad-university-pgat-exam-schedule-2026-released-exams-to-be-held-from-june/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/allahabad-university-pgat-exam-schedule-2026-released-exams-to-be-held-from-june/"
+    },
+    {
+      "file": "jobs/allahabad-university-result-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/allahabad-university-result-2026-overview/"
+    },
+    {
+      "file": "jobs/allahabad-university-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/allahabad-university-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/andhra-pradesh-icet-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/andhra-pradesh-icet-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/andhra-university-1st-and-4th-sem-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/andhra-university-1st-and-4th-sem-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/andhra-university-bpharmacy-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/andhra-university-bpharmacy-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/andhra-university-btech-6th-sem-supplementary-result-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/andhra-university-btech-6th-sem-supplementary-result-2026-overview/"
+    },
+    {
       "file": "jobs/andhra-university-exam-result-2026-out/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/andhra-university-exam-result-2026-out/"
+    },
+    {
+      "file": "jobs/andhra-university-mba-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/andhra-university-mba-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/andhra-university-pharm-d-6th-year-result-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/andhra-university-pharm-d-6th-year-result-2026-overview/"
+    },
+    {
+      "file": "jobs/andhra-university-result-2026-overview-table/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/andhra-university-result-2026-overview-table/"
+    },
+    {
+      "file": "jobs/andhra-university-result-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/andhra-university-result-2026-overview/"
+    },
+    {
+      "file": "jobs/andhra-university-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/andhra-university-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/andhra-university-supplementary-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/andhra-university-supplementary-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/anna-university-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/anna-university-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/anna-university-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/anna-university-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/anna-university-results-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/anna-university-results-2026-overview/"
+    },
+    {
+      "file": "jobs/ap-barch-2026-tentative-merit-list-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-barch-2026-tentative-merit-list-quick-overview/"
+    },
+    {
+      "file": "jobs/ap-class-10-result-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-class-10-result-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/ap-deecet-2026-result/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-deecet-2026-result/"
+    },
+    {
+      "file": "jobs/ap-deecet-hall-ticket-2026-out-download-admit-card-at-apdeecetapcfssin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-deecet-hall-ticket-2026-out-download-admit-card-at-apdeecetapcfssin/"
+    },
+    {
+      "file": "jobs/ap-eamcet-2026-counselling-phase-1-overview-table/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-eamcet-2026-counselling-phase-1-overview-table/"
     },
     {
       "file": "jobs/ap-eamcet-2026-mpc-final-phase-registration-web-options-quick-overview/index.html",
@@ -3343,10 +3661,214 @@
       "reason": "page on disk not in any sitemap: /jobs/ap-eamcet-2026-phase-1-seat-allotment-result-quick-overview/"
     },
     {
+      "file": "jobs/ap-eamcet-answer-key-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-eamcet-answer-key-2026-overview/"
+    },
+    {
       "file": "jobs/ap-eamcet-final-phase-seat-allotment-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/ap-eamcet-final-phase-seat-allotment-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/ap-eamcet-hall-ticket-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-eamcet-hall-ticket-2026-overview/"
+    },
+    {
+      "file": "jobs/ap-eamcet-result-2026-expected-today-rank-card-download-steps-counselling-update/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-eamcet-result-2026-expected-today-rank-card-download-steps-counselling-update/"
+    },
+    {
+      "file": "jobs/ap-eamcet-result-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-eamcet-result-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/ap-eamcet-result-2026-link-direct-website-to-check-ap-eapcet-scorecard/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-eamcet-result-2026-link-direct-website-to-check-ap-eapcet-scorecard/"
+    },
+    {
+      "file": "jobs/ap-eamcet-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-eamcet-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/ap-eamcet-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-eamcet-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/ap-ecet-2026-answer-key-out-direct-official-link/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-ecet-2026-answer-key-out-direct-official-link/"
+    },
+    {
+      "file": "jobs/ap-ecet-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-ecet-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/ap-edcet-answer-key-2026-out/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-edcet-answer-key-2026-out/"
+    },
+    {
+      "file": "jobs/ap-icet-2026-answer-key-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-icet-2026-answer-key-overview/"
+    },
+    {
+      "file": "jobs/ap-icet-2026-result-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-icet-2026-result-highlights/"
+    },
+    {
+      "file": "jobs/ap-inter-2nd-year-supplementary-result-2026-released-at-resultsbieapgovin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-inter-2nd-year-supplementary-result-2026-released-at-resultsbieapgovin/"
+    },
+    {
+      "file": "jobs/ap-inter-supplementary-hall-ticket-2026-out/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-inter-supplementary-hall-ticket-2026-out/"
+    },
+    {
+      "file": "jobs/ap-lawcet-2026-provisional-answer-key-released/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-lawcet-2026-provisional-answer-key-released/"
+    },
+    {
+      "file": "jobs/ap-lawcet-results-2026-out-today-direct-link-to-check-rank-card/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-lawcet-results-2026-out-today-direct-link-to-check-rank-card/"
+    },
+    {
+      "file": "jobs/ap-polycet-2026-answer-key-out-download-preliminary-key-pdf-objection-last-date/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-polycet-2026-answer-key-out-download-preliminary-key-pdf-objection-last-date/"
+    },
+    {
+      "file": "jobs/ap-polycet-hall-ticket-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-polycet-hall-ticket-2026-overview/"
+    },
+    {
+      "file": "jobs/ap-polycet-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-polycet-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/ap-polycet-round-1-seat-allotment-result-2026-check-date-direct-link-at-polyceta/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-polycet-round-1-seat-allotment-result-2026-check-date-direct-link-at-polyceta/"
+    },
+    {
+      "file": "jobs/ap-polycet-round-1-seat-allotment-result-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-polycet-round-1-seat-allotment-result-2026-overview/"
+    },
+    {
+      "file": "jobs/ap-rgukt-iiit-merit-list-2026-key-highlights-at-a-glance/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-rgukt-iiit-merit-list-2026-key-highlights-at-a-glance/"
+    },
+    {
+      "file": "jobs/ap-sbtet-diploma-results-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-sbtet-diploma-results-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/ap-sbtet-diploma-results-2026-released-for-c23-c20-c16-schemes-direct-download-l/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-sbtet-diploma-results-2026-released-for-c23-c20-c16-schemes-direct-download-l/"
+    },
+    {
+      "file": "jobs/ap-sbtet-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-sbtet-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/ap-ssc-supplementary-exam-hall-tickets-2026-out/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-ssc-supplementary-exam-hall-tickets-2026-out/"
+    },
+    {
+      "file": "jobs/ap-ssc-supplementary-result-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-ssc-supplementary-result-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/ap-tet-hall-ticket-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ap-tet-hall-ticket-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/appgcet-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/appgcet-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/appgecet-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/appgecet-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/appsc-departmental-tests-exam-date-2026-hall-ticket-download-schedule/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/appsc-departmental-tests-exam-date-2026-hall-ticket-download-schedule/"
+    },
+    {
+      "file": "jobs/apssb-cgle-2026-stenography-admit-card-hall-ticket-available-2228-june-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/apssb-cgle-2026-stenography-admit-card-hall-ticket-available-2228-june-2026/"
+    },
+    {
+      "file": "jobs/arunachal-university-result-2025/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/arunachal-university-result-2025/"
+    },
+    {
+      "file": "jobs/arunachal-university-results-2025/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/arunachal-university-results-2025/"
     },
     {
       "file": "jobs/assam-b-ed-cet-exam-date-2026-out-schedule-admit-card-exam-pattern/index.html",
@@ -3361,10 +3883,88 @@
       "reason": "page on disk not in any sitemap: /jobs/assam-b-ed-entrance-exam-admit-card-2026-quick-overview/"
     },
     {
+      "file": "jobs/assam-cee-2026-provisional-answer-key-released-what-you-need-to-know-right-now/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/assam-cee-2026-provisional-answer-key-released-what-you-need-to-know-right-now/"
+    },
+    {
+      "file": "jobs/assam-cee-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/assam-cee-result-2026-quick-overview/"
+    },
+    {
       "file": "jobs/assam-d-el-ed-result-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/assam-d-el-ed-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/assam-hs-1st-year-online-admission-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/assam-hs-1st-year-online-admission-2026/"
+    },
+    {
+      "file": "jobs/assam-hs-result-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/assam-hs-result-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/assam-hs-result-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/assam-hs-result-2026-overview/"
+    },
+    {
+      "file": "jobs/assam-hslc-compartment-result-2026-seba-declared-class-10-supplementary-result/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/assam-hslc-compartment-result-2026-seba-declared-class-10-supplementary-result/"
+    },
+    {
+      "file": "jobs/assam-hslc-rechecking-result-2026-out-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/assam-hslc-rechecking-result-2026-out-quick-overview/"
+    },
+    {
+      "file": "jobs/assam-iti-admission-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/assam-iti-admission-2026/"
+    },
+    {
+      "file": "jobs/assam-iti-round-3-seat-allotment-result-2026-overview-table/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/assam-iti-round-3-seat-allotment-result-2026-overview-table/"
+    },
+    {
+      "file": "jobs/assam-science-and-technology-university-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/assam-science-and-technology-university-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/assam-university-silchar-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/assam-university-silchar-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/atal-bihari-vajpayee-medical-university-abvmu-up-cnet-counselling-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/atal-bihari-vajpayee-medical-university-abvmu-up-cnet-counselling-2026/"
+    },
+    {
+      "file": "jobs/atma-2026-august-session-result-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/atma-2026-august-session-result-quick-overview/"
     },
     {
       "file": "jobs/atma-admit-card-2026-out/index.html",
@@ -3379,10 +3979,178 @@
       "reason": "page on disk not in any sitemap: /jobs/aueet-2026-phase-3-counselling-quick-overview/"
     },
     {
+      "file": "jobs/aueet-hall-ticket-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/aueet-hall-ticket-2026/"
+    },
+    {
+      "file": "jobs/avinashilingam-university-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/avinashilingam-university-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/ayush-university-m-sc-b-sc-phd-results-2026-declared/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ayush-university-m-sc-b-sc-phd-results-2026-declared/"
+    },
+    {
+      "file": "jobs/ayush-university-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/ayush-university-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/babasaheb-bhimrao-ambedkar-bihar-university-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/babasaheb-bhimrao-ambedkar-bihar-university-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/baihata-chariali-bed-merit-list-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/baihata-chariali-bed-merit-list-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/bank-of-baroda-bob-apprentices-recruitment-2026-admit-card-for-5000-post/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bank-of-baroda-bob-apprentices-recruitment-2026-admit-card-for-5000-post/"
+    },
+    {
+      "file": "jobs/bank-of-baroda-bob-office-assistant-peon-recruitment-2025-final-result-for-500-p/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bank-of-baroda-bob-office-assistant-peon-recruitment-2025-final-result-for-500-p/"
+    },
+    {
+      "file": "jobs/bank-of-india-boi-credit-officer-recruitment-2026-admit-card/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bank-of-india-boi-credit-officer-recruitment-2026-admit-card/"
+    },
+    {
+      "file": "jobs/baou-hall-ticket-2026-download-bdp-practical-theory-exam-admit-card-baoueduin/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/baou-hall-ticket-2026-download-bdp-practical-theory-exam-admit-card-baoueduin/"
+    },
+    {
+      "file": "jobs/barkatullah-university-bcom-bpes-and-pg-diploma-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/barkatullah-university-bcom-bpes-and-pg-diploma-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/barkatullah-university-bpharm-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/barkatullah-university-bpharm-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/barkatullah-university-btech-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/barkatullah-university-btech-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/barkatullah-university-exam-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/barkatullah-university-exam-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/barkatullah-university-mba-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/barkatullah-university-mba-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/barkatullah-university-result-2026-bu-bhopal-semester-result-released-at-bubhopa/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/barkatullah-university-result-2026-bu-bhopal-semester-result-released-at-bubhopa/"
+    },
+    {
       "file": "jobs/barkatullah-university-result-2026-out/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/barkatullah-university-result-2026-out/"
+    },
+    {
+      "file": "jobs/barkatullah-university-result-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/barkatullah-university-result-2026-overview/"
+    },
+    {
+      "file": "jobs/barkatullah-university-results-2026-key-highlights/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/barkatullah-university-results-2026-key-highlights/"
+    },
+    {
+      "file": "jobs/bbau-merit-list-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bbau-merit-list-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/bbau-pg-phase-1-merit-list-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bbau-pg-phase-1-merit-list-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/bbau-ug-merit-list-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bbau-ug-merit-list-2026-overview/"
+    },
+    {
+      "file": "jobs/bbau-ug-merit-list-2026-phase-2-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bbau-ug-merit-list-2026-phase-2-quick-overview/"
+    },
+    {
+      "file": "jobs/bbmku-fyugp-semester-2-result-2026-declared-check-online-now/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bbmku-fyugp-semester-2-result-2026-declared-check-online-now/"
+    },
+    {
+      "file": "jobs/bbmku-fyugp-ug-sem-3-result-2024-28-overview-table/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bbmku-fyugp-ug-sem-3-result-2024-28-overview-table/"
+    },
+    {
+      "file": "jobs/bbmku-result-2026-released-direct-link-to-check-ug-pg-semester-results/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bbmku-result-2026-released-direct-link-to-check-ug-pg-semester-results/"
+    },
+    {
+      "file": "jobs/bbmku-result-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bbmku-result-2026/"
+    },
+    {
+      "file": "jobs/bbmku-ug-1st-merit-list-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bbmku-ug-1st-merit-list-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/bbose-admit-card-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bbose-admit-card-2026-overview/"
     },
     {
       "file": "jobs/bcece-2026-round-2-seat-allotment-result-quick-overview/index.html",
@@ -3391,958 +4159,178 @@
       "reason": "page on disk not in any sitemap: /jobs/bcece-2026-round-2-seat-allotment-result-quick-overview/"
     },
     {
+      "file": "jobs/bcece-admit-card-2026-key-details/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bcece-admit-card-2026-key-details/"
+    },
+    {
+      "file": "jobs/bcece-iticat-result-2026-released-download-rank-card-merit-list-at-bceceboardbih/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bcece-iticat-result-2026-released-download-rank-card-merit-list-at-bceceboardbih/"
+    },
+    {
+      "file": "jobs/bcece-result-2026-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bcece-result-2026-overview/"
+    },
+    {
+      "file": "jobs/bceceb-dece-le-admission-result-2026-rank-card-released-by-bceceb/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bceceb-dece-le-admission-result-2026-rank-card-released-by-bceceb/"
+    },
+    {
+      "file": "jobs/bckv-ug-admission-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bckv-ug-admission-2026/"
+    },
+    {
+      "file": "jobs/beu-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/beu-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/bfuhs-bpt-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bfuhs-bpt-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/bfuhs-m-sc-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bfuhs-m-sc-result-2026-quick-overview/"
+    },
+    {
+      "file": "jobs/bfuhs-mpharm-and-pg-medical-result-2026/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bfuhs-mpharm-and-pg-medical-result-2026/"
+    },
+    {
+      "file": "jobs/bfuhs-pg-physiotherapy-result-2026-quick-overview/index.html",
+      "check": "sitemap_sync",
+      "severity": "non_critical",
+      "reason": "page on disk not in any sitemap: /jobs/bfuhs-pg-physiotherapy-result-2026-quick-overview/"
+    },
+    {
       "file": "jobs/bfuhs-result-2026-baba-farid-university-of-health-sciences-b-sc-nursing-results/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
       "reason": "page on disk not in any sitemap: /jobs/bfuhs-result-2026-baba-farid-university-of-health-sciences-b-sc-nursing-results/"
     },
     {
-      "file": "jobs/bihar-b-ed-6th-merit-list-2026-quick-overview/index.html",
+      "file": "jobs/bfuhs-result-2026-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/bihar-b-ed-6th-merit-list-2026-quick-overview/"
+      "reason": "page on disk not in any sitemap: /jobs/bfuhs-result-2026-overview/"
     },
     {
-      "file": "jobs/bihar-b-ed-7th-merit-list-2026-quick-overview/index.html",
+      "file": "jobs/bfuhs-results-2025/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/bihar-b-ed-7th-merit-list-2026-quick-overview/"
+      "reason": "page on disk not in any sitemap: /jobs/bfuhs-results-2025/"
     },
     {
-      "file": "jobs/bihar-b-ed-cet-2026-8th-merit-list-quick-overview/index.html",
+      "file": "jobs/bfuhs-results-2026-key-highlights/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/bihar-b-ed-cet-2026-8th-merit-list-quick-overview/"
+      "reason": "page on disk not in any sitemap: /jobs/bfuhs-results-2026-key-highlights/"
     },
     {
-      "file": "jobs/bihar-d-el-ed-merit-list-2026-quick-overview/index.html",
+      "file": "jobs/bfuhs-results-2026-overview-table/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/bihar-d-el-ed-merit-list-2026-quick-overview/"
+      "reason": "page on disk not in any sitemap: /jobs/bfuhs-results-2026-overview-table/"
     },
     {
-      "file": "jobs/bihar-dcece-2026-quick-overview/index.html",
+      "file": "jobs/bhakta-kavi-narsinh-mehta-university-results-2026-key-highlights/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/bihar-dcece-2026-quick-overview/"
+      "reason": "page on disk not in any sitemap: /jobs/bhakta-kavi-narsinh-mehta-university-results-2026-key-highlights/"
     },
     {
-      "file": "jobs/bihar-deled-counselling-2026-quick-overview/index.html",
+      "file": "jobs/bharathiar-university-result-2026-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/bihar-deled-counselling-2026-quick-overview/"
+      "reason": "page on disk not in any sitemap: /jobs/bharathiar-university-result-2026-overview/"
     },
     {
-      "file": "jobs/bihar-deled-exam-date-2026-out/index.html",
+      "file": "jobs/bharathiar-university-results-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/bihar-deled-exam-date-2026-out/"
+      "reason": "page on disk not in any sitemap: /jobs/bharathiar-university-results-2026-quick-overview/"
     },
     {
-      "file": "jobs/bihar-iti-cat-2026-2nd-round-allotment-result-quick-overview/index.html",
+      "file": "jobs/bharathidasan-university-result-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/bihar-iti-cat-2026-2nd-round-allotment-result-quick-overview/"
+      "reason": "page on disk not in any sitemap: /jobs/bharathidasan-university-result-2026-quick-overview/"
     },
     {
-      "file": "jobs/bitsat-2026-iteration-3-result-overview/index.html",
+      "file": "jobs/bhavans-college-merit-list-2026-check-1st-2nd-3rd-4th-5th-list-cut-off/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/bitsat-2026-iteration-3-result-overview/"
+      "reason": "page on disk not in any sitemap: /jobs/bhavans-college-merit-list-2026-check-1st-2nd-3rd-4th-5th-list-cut-off/"
     },
     {
-      "file": "jobs/calcutta-university-b-com-sem-1-result-2026-key-highlights/index.html",
+      "file": "jobs/bhiwani-pg-diploma-admission-online-form-big-update-2026/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/calcutta-university-b-com-sem-1-result-2026-key-highlights/"
+      "reason": "page on disk not in any sitemap: /jobs/bhiwani-pg-diploma-admission-online-form-big-update-2026/"
     },
     {
-      "file": "jobs/calcutta-university-ba-b-sc-semester-1-examinations-2025-overview-table/index.html",
+      "file": "jobs/bhiwani-pg-diploma-admission-online-form/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/calcutta-university-ba-b-sc-semester-1-examinations-2025-overview-table/"
+      "reason": "page on disk not in any sitemap: /jobs/bhiwani-pg-diploma-admission-online-form/"
     },
     {
-      "file": "jobs/calicut-university-b-ed-2nd-semester-result-2026-quick-overview/index.html",
+      "file": "jobs/bhu-chs-set-result-2026-out-download-class-9-11-scorecard-bhuonlinein/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/calicut-university-b-ed-2nd-semester-result-2026-quick-overview/"
+      "reason": "page on disk not in any sitemap: /jobs/bhu-chs-set-result-2026-out-download-class-9-11-scorecard-bhuonlinein/"
     },
     {
-      "file": "jobs/calicut-university-m-sc-2nd-semester-result-2026-quick-overview/index.html",
+      "file": "jobs/bhu-cuet-round-2-cut-off-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/calicut-university-m-sc-2nd-semester-result-2026-quick-overview/"
+      "reason": "page on disk not in any sitemap: /jobs/bhu-cuet-round-2-cut-off-2026-quick-overview/"
     },
     {
-      "file": "jobs/calicut-university-result-2026/index.html",
+      "file": "jobs/bhu-cuet-ug-third-merit-list-2026-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/calicut-university-result-2026/"
+      "reason": "page on disk not in any sitemap: /jobs/bhu-cuet-ug-third-merit-list-2026-overview/"
     },
     {
-      "file": "jobs/calicut-university-revaluation-result-2026/index.html",
+      "file": "jobs/bhu-ug-cut-off-2026-quick-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/calicut-university-revaluation-result-2026/"
+      "reason": "page on disk not in any sitemap: /jobs/bhu-ug-cut-off-2026-quick-overview/"
     },
     {
-      "file": "jobs/calicut-university-time-table-2026-out/index.html",
+      "file": "jobs/bhu-ug-spot-round-1-cut-off-2026-overview/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/calicut-university-time-table-2026-out/"
+      "reason": "page on disk not in any sitemap: /jobs/bhu-ug-spot-round-1-cut-off-2026-overview/"
     },
     {
-      "file": "jobs/categories-for-iit-m-tech-admission-without-gate-2026/index.html",
+      "file": "jobs/bihar-2-year-b-ed-admission-test-cet-bed-admissions-2026-1st-round-allotment-res/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/categories-for-iit-m-tech-admission-without-gate-2026/"
+      "reason": "page on disk not in any sitemap: /jobs/bihar-2-year-b-ed-admission-test-cet-bed-admissions-2026-1st-round-allotment-res/"
     },
     {
-      "file": "jobs/cg-vyapam-b-sc-nursing-2026-admit-card-out-today/index.html",
+      "file": "jobs/bihar-2-year-b-ed-admission-test-cet-bed-admissions-2026-2nd-round-allotment-res/index.html",
       "check": "sitemap_sync",
       "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/cg-vyapam-b-sc-nursing-2026-admit-card-out-today/"
-    },
-    {
-      "file": "jobs/cg-vyapam-pre-b-ed-admit-card-2026-key-details/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/cg-vyapam-pre-b-ed-admit-card-2026-key-details/"
-    },
-    {
-      "file": "jobs/cg-vyapam-pre-d-el-ed-answer-key-2026-download-link-objection-process-marking-sc/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/cg-vyapam-pre-d-el-ed-answer-key-2026-download-link-objection-process-marking-sc/"
-    },
-    {
-      "file": "jobs/college-of-education-morigaon-b-ed-merit-list-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/college-of-education-morigaon-b-ed-merit-list-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/comedk-2026-round-1-seat-allotment-result-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/comedk-2026-round-1-seat-allotment-result-quick-overview/"
-    },
-    {
-      "file": "jobs/comedk-counselling-2026-round-1-allotment-result-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/comedk-counselling-2026-round-1-allotment-result-quick-overview/"
-    },
-    {
-      "file": "jobs/comedk-uget-2026-counselling-round-4-schedule-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/comedk-uget-2026-counselling-round-4-schedule-quick-overview/"
-    },
-    {
-      "file": "jobs/dcece-2026-round-2-seat-allotment-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dcece-2026-round-2-seat-allotment-quick-overview/"
-    },
-    {
-      "file": "jobs/delhi-dsssb-new-latest-result-2026-delhi-district-court-assistant-result/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/delhi-dsssb-new-latest-result-2026-delhi-district-court-assistant-result/"
-    },
-    {
-      "file": "jobs/delhi-higher-judicial-services-hjs-recruitment-2026-admit-card/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/delhi-higher-judicial-services-hjs-recruitment-2026-admit-card/"
-    },
-    {
-      "file": "jobs/dhanamanjuri-university-result-2026-m-sc-4th-semester-results-out/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dhanamanjuri-university-result-2026-m-sc-4th-semester-results-out/"
-    },
-    {
-      "file": "jobs/dhe-haryana-pg-admission-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dhe-haryana-pg-admission-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/dibrugarh-university-b-com-4th-semester-result-2026-key-details/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dibrugarh-university-b-com-4th-semester-result-2026-key-details/"
-    },
-    {
-      "file": "jobs/dibrugarh-university-ba-b-com-2nd-semester-backlog-result-2026-key-details/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dibrugarh-university-ba-b-com-2nd-semester-backlog-result-2026-key-details/"
-    },
-    {
-      "file": "jobs/dr-mgr-medical-university-b-sc-nursing-3rd-semester-result-2026-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dr-mgr-medical-university-b-sc-nursing-3rd-semester-result-2026-overview/"
-    },
-    {
-      "file": "jobs/dsssb-result-exam-calendar-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/dsssb-result-exam-calendar-2026/"
-    },
-    {
-      "file": "jobs/du-btech-admission-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/du-btech-admission-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/du-pg-admission-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/du-pg-admission-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/goa-university-result-2025/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/goa-university-result-2025/"
-    },
-    {
-      "file": "jobs/gtu-result-2026-out/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/gtu-result-2026-out/"
-    },
-    {
-      "file": "jobs/gujarat-pgcet-2026-round-1-seat-allotment-result-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/gujarat-pgcet-2026-round-1-seat-allotment-result-quick-overview/"
-    },
-    {
-      "file": "jobs/gurugram-university-result-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/gurugram-university-result-2026/"
-    },
-    {
-      "file": "jobs/haryana-admission-2026-27-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/haryana-admission-2026-27-quick-overview/"
-    },
-    {
-      "file": "jobs/haryana-health-department-dbc-vacancy-2026-790-posts-notification-check-for-dist/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/haryana-health-department-dbc-vacancy-2026-790-posts-notification-check-for-dist/"
-    },
-    {
-      "file": "jobs/hpbose-deled-result-2026-himachal-pradesh-board-of-school-education-d-el-ed-resu/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/hpbose-deled-result-2026-himachal-pradesh-board-of-school-education-d-el-ed-resu/"
-    },
-    {
-      "file": "jobs/hpcet-2026-registration-open-apply-now-for-b-tech-bpharmacy-mba-more/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/hpcet-2026-registration-open-apply-now-for-b-tech-bpharmacy-mba-more/"
-    },
-    {
-      "file": "jobs/hptu-date-sheet-2026-out/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/hptu-date-sheet-2026-out/"
-    },
-    {
-      "file": "jobs/hpu-date-sheet-2025-download-himachal-pradesh-university-b-tech-exam-schedule-pd/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/hpu-date-sheet-2025-download-himachal-pradesh-university-b-tech-exam-schedule-pd/"
-    },
-    {
-      "file": "jobs/hssc-cet-group-d-syllabus-2026-download-pdf/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/hssc-cet-group-d-syllabus-2026-download-pdf/"
-    },
-    {
-      "file": "jobs/icar-cssri-karnal-recruitment-2026-check-posts-and-walk-in-details-now/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/icar-cssri-karnal-recruitment-2026-check-posts-and-walk-in-details-now/"
-    },
-    {
-      "file": "jobs/ignou-b-ed-entrance-exam-admit-card-2025-released-ignouacin/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/ignou-b-ed-entrance-exam-admit-card-2025-released-ignouacin/"
-    },
-    {
-      "file": "jobs/iim-cat-2026-registration-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iim-cat-2026-registration-quick-overview/"
-    },
-    {
-      "file": "jobs/iiser-iat-round-3-seat-allotment-result-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iiser-iat-round-3-seat-allotment-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/iiser-mohali-library-professional-recruitment-2026-check-eligibility-ffa638515d/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/iiser-mohali-library-professional-recruitment-2026-check-eligibility-ffa638515d/"
-    },
-    {
-      "file": "jobs/jaiib-exam-date-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/jaiib-exam-date-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/jceceb-result-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/jceceb-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/jee-main-2027-session-1-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/jee-main-2027-session-1-quick-overview/"
-    },
-    {
-      "file": "jobs/jenpas-ug-counselling-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/jenpas-ug-counselling-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/jenpas-ug-round-2-allotment-result-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/jenpas-ug-round-2-allotment-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/jharkhand-bed-round-1-seat-allotment-result-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/jharkhand-bed-round-1-seat-allotment-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/jharkhand-iti-admission-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/jharkhand-iti-admission-2026/"
-    },
-    {
-      "file": "jobs/josaa-round-3-seat-allotment-result-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/josaa-round-3-seat-allotment-result-2026/"
-    },
-    {
-      "file": "jobs/kakatiya-university-result-2026-check-pdc-llb-b-ed-bped-bpharmacy-marksheets-at/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kakatiya-university-result-2026-check-pdc-llb-b-ed-bped-bpharmacy-marksheets-at/"
-    },
-    {
-      "file": "jobs/kashmir-university-exam-result-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kashmir-university-exam-result-2026/"
-    },
-    {
-      "file": "jobs/kcet-2026-round-1-provisional-seat-allotment-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kcet-2026-round-1-provisional-seat-allotment-quick-overview/"
-    },
-    {
-      "file": "jobs/kcet-round-1-final-seat-allotment-result-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kcet-round-1-final-seat-allotment-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/kea-ugcet-ugneet-2026-seat-allotment-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kea-ugcet-ugneet-2026-seat-allotment-quick-overview/"
-    },
-    {
-      "file": "jobs/kerala-university-time-table-2026-out/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kerala-university-time-table-2026-out/"
-    },
-    {
-      "file": "jobs/knruhs-ug-results-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/knruhs-ug-results-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/kttv-ba-llb-result-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kttv-ba-llb-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/kurukshetra-university-date-sheet-2026-out/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kurukshetra-university-date-sheet-2026-out/"
-    },
-    {
-      "file": "jobs/kurukshetra-university-result-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kurukshetra-university-result-2026/"
-    },
-    {
-      "file": "jobs/kuu-exam-schedule-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/kuu-exam-schedule-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/lnmu-ug-admission-2026-30-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/lnmu-ug-admission-2026-30-quick-overview/"
-    },
-    {
-      "file": "jobs/maa-shakumbhari-university-result-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/maa-shakumbhari-university-result-2026/"
-    },
-    {
-      "file": "jobs/madras-university-time-table-2026-out/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/madras-university-time-table-2026-out/"
-    },
-    {
-      "file": "jobs/maharashtra-dse-2026-cap-round-1-seat-allotment-result-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/maharashtra-dse-2026-cap-round-1-seat-allotment-result-quick-overview/"
-    },
-    {
-      "file": "jobs/maharashtra-mtech-2026-round-1-seat-allotment-result-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/maharashtra-mtech-2026-round-1-seat-allotment-result-quick-overview/"
-    },
-    {
-      "file": "jobs/mcbu-result-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/mcbu-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/mcc-cw-delhi-quota-supplementary-list-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/mcc-cw-delhi-quota-supplementary-list-quick-overview/"
-    },
-    {
-      "file": "jobs/mckvie-admit-card-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/mckvie-admit-card-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/mea-internship-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/mea-internship-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/mht-cet-2026-round-2-seat-allotment-result-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/mht-cet-2026-round-2-seat-allotment-result-quick-overview/"
-    },
-    {
-      "file": "jobs/mkbu-result-2026-out-at-mkbhavunieduin-download-b-com-diploma-ma-and-b-sc-marksh/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/mkbu-result-2026-out-at-mkbhavunieduin-download-b-com-diploma-ma-and-b-sc-marksh/"
-    },
-    {
-      "file": "jobs/mlsu-pg-result-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/mlsu-pg-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/mumbai-university-result-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/mumbai-university-result-2026/"
-    },
-    {
-      "file": "jobs/munger-university-ug-semester-3-result-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/munger-university-ug-semester-3-result-quick-overview/"
-    },
-    {
-      "file": "jobs/neet-ss-notification-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/neet-ss-notification-2026/"
-    },
-    {
-      "file": "jobs/neet-ss-round-2-seat-allotment-result-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/neet-ss-round-2-seat-allotment-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/nehu-result-2025/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/nehu-result-2025/"
-    },
-    {
-      "file": "jobs/nest-result-2025/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/nest-result-2025/"
-    },
-    {
-      "file": "jobs/nielit-date-sheet-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/nielit-date-sheet-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/nmat-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/nmat-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/odisha-cpet-second-allotment-list-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/odisha-cpet-second-allotment-list-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/ojee-2026-counselling-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/ojee-2026-counselling-quick-overview/"
-    },
-    {
-      "file": "jobs/ojee-counselling-round-2-seat-allotment-result-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/ojee-counselling-round-2-seat-allotment-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/panjab-university-result-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/panjab-university-result-2026/"
-    },
-    {
-      "file": "jobs/panjab-university-results-2026-ba-1st-semester-m-sc-1st-and-3rd-semester-m-com-1/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/panjab-university-results-2026-ba-1st-semester-m-sc-1st-and-3rd-semester-m-com-1/"
-    },
-    {
-      "file": "jobs/pondicherry-university-result-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/pondicherry-university-result-2026/"
-    },
-    {
-      "file": "jobs/pondicherry-university-results-2026-mvsc-bvsc-ba-b-sc-bpes-ma-m-com-b-tech-decla/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/pondicherry-university-results-2026-mvsc-bvsc-ba-b-sc-bpes-ma-m-com-b-tech-decla/"
-    },
-    {
-      "file": "jobs/pre-deled-bstc-3rd-college-allotment-list-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/pre-deled-bstc-3rd-college-allotment-list-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/ptet-college-allotment-list-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/ptet-college-allotment-list-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/ptu-round-3-seat-allotment-result-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/ptu-round-3-seat-allotment-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/punjabi-university-date-sheet-2026-out/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/punjabi-university-date-sheet-2026-out/"
-    },
-    {
-      "file": "jobs/punjabi-university-patiala-date-sheet-2026-out/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/punjabi-university-patiala-date-sheet-2026-out/"
-    },
-    {
-      "file": "jobs/quick-overview-aiims-bsc-hons-nursing-2026-round-1-seat-allotment/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-aiims-bsc-hons-nursing-2026-round-1-seat-allotment/"
-    },
-    {
-      "file": "jobs/quick-overview-ap-ecet-2026-phase-1-seat-allotment/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-ap-ecet-2026-phase-1-seat-allotment/"
-    },
-    {
-      "file": "jobs/quick-overview-ap-rcet-2026-seat-allotment-result/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-ap-rcet-2026-seat-allotment-result/"
-    },
-    {
-      "file": "jobs/quick-overview-bcece-le-seat-allotment-result-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-bcece-le-seat-allotment-result-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-bhu-cuet-ug-round-1-allotment-result-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-bhu-cuet-ug-round-1-allotment-result-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-bseb-dummy-registration-card-2027/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-bseb-dummy-registration-card-2027/"
-    },
-    {
-      "file": "jobs/quick-overview-comedk-uget-2026-round-3-seat-allotment/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-comedk-uget-2026-round-3-seat-allotment/"
-    },
-    {
-      "file": "jobs/quick-overview-csab-2026-round-1-seat-allotment-result/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-csab-2026-round-1-seat-allotment-result/"
-    },
-    {
-      "file": "jobs/quick-overview-csab-dasa-seat-allotment-result-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-csab-dasa-seat-allotment-result-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-du-pg-csas-spot-round-2-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-du-pg-csas-spot-round-2-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-du-seat-allocation-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-du-seat-allocation-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-gujarat-polytechnic-round-1-allotment-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-gujarat-polytechnic-round-1-allotment-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-gujcet-counselling-round-2-result-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-gujcet-counselling-round-2-result-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-icar-round-4-seat-allotment-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-icar-round-4-seat-allotment-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-ipu-ug-spot-round-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-ipu-ug-spot-round-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-jharkhand-btech-round-1-seat-allotment-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-jharkhand-btech-round-1-seat-allotment-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-jnu-dop-admission-2026-27/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-jnu-dop-admission-2026-27/"
-    },
-    {
-      "file": "jobs/quick-overview-karnataka-dcet-2026-mock-allotment-result/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-karnataka-dcet-2026-mock-allotment-result/"
-    },
-    {
-      "file": "jobs/quick-overview-karnataka-dcet-2026-round-1-final-allotment/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-karnataka-dcet-2026-round-1-final-allotment/"
-    },
-    {
-      "file": "jobs/quick-overview-karnataka-ugcet-2026-round-2-mock-allotment/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-karnataka-ugcet-2026-round-2-mock-allotment/"
-    },
-    {
-      "file": "jobs/quick-overview-keam-2026-pharmacy-first-phase-allotment/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-keam-2026-pharmacy-first-phase-allotment/"
-    },
-    {
-      "file": "jobs/quick-overview-kerala-3-year-llb-admission-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-kerala-3-year-llb-admission-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-ks-dat-2026-first-seat-allotment/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-ks-dat-2026-first-seat-allotment/"
-    },
-    {
-      "file": "jobs/quick-overview-mah-mba-round-2-seat-allotment-result-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-mah-mba-round-2-seat-allotment-result-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-mah-mca-cap-round-3-seat-allotment-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-mah-mca-cap-round-3-seat-allotment-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-maharashtra-bsc-agriculture-cap-round-1-seat-allotment-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-maharashtra-bsc-agriculture-cap-round-1-seat-allotment-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-maharashtra-dse-cap-2026-round-3/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-maharashtra-dse-cap-2026-round-3/"
-    },
-    {
-      "file": "jobs/quick-overview-mht-cet-pharmacy-cap-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-mht-cet-pharmacy-cap-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-mp-neet-ug-counselling-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-mp-neet-ug-counselling-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-muj-bpharm-2026-admission/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-muj-bpharm-2026-admission/"
-    },
-    {
-      "file": "jobs/quick-overview-neet-mds-counselling-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-neet-mds-counselling-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-rgpv-mpharmacy-counselling-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-rgpv-mpharmacy-counselling-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-sams-odisha-pg-2026-round-1-seat-allotment-result/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-sams-odisha-pg-2026-round-1-seat-allotment-result/"
-    },
-    {
-      "file": "jobs/quick-overview-sams-odisha-pg-admission-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-sams-odisha-pg-admission-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-sav-class-6-admission-2027-28/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-sav-class-6-admission-2027-28/"
-    },
-    {
-      "file": "jobs/quick-overview-scert-assam-deled-pet-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-scert-assam-deled-pet-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-tancet-mba-provisional-allotment-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-tancet-mba-provisional-allotment-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-tancet-mba-tentative-allotment-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-tancet-mba-tentative-allotment-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-tancet-supplementary-counselling-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-tancet-supplementary-counselling-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-telangana-class-11-admission-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-telangana-class-11-admission-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-tg-icet-counselling-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-tg-icet-counselling-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-tg-pgecet-2026-round-1-seat-allotment/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-tg-pgecet-2026-round-1-seat-allotment/"
-    },
-    {
-      "file": "jobs/quick-overview-tnea-round-3-seat-allotment-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-tnea-round-3-seat-allotment-2026/"
-    },
-    {
-      "file": "jobs/quick-overview-up-deled-merit-list-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/quick-overview-up-deled-merit-list-2026/"
-    },
-    {
-      "file": "jobs/rajasthan-anm-admission-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/rajasthan-anm-admission-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/rajasthan-bstc-second-seat-allotment-list-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/rajasthan-bstc-second-seat-allotment-list-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/rajasthan-govt-jobs-2026-new-vacancy-in-rajasthan/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/rajasthan-govt-jobs-2026-new-vacancy-in-rajasthan/"
-    },
-    {
-      "file": "jobs/rajasthan-university-result-2026/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/rajasthan-university-result-2026/"
-    },
-    {
-      "file": "jobs/ralvv-pg-result-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/ralvv-pg-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/rgu-date-sheet-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/rgu-date-sheet-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/rms-cet-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/rms-cet-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/rsos-result-2026-key-details/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/rsos-result-2026-key-details/"
-    },
-    {
-      "file": "jobs/ruhs-cuet-round-1-seat-allotment-result-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/ruhs-cuet-round-1-seat-allotment-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/rvunl-recruitment-2026-short-notice-apply-online-for-2005-junior-engineer-junior/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/rvunl-recruitment-2026-short-notice-apply-online-for-2005-junior-engineer-junior/"
-    },
-    {
-      "file": "jobs/scert-assam-deled-1st-allotment-result-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/scert-assam-deled-1st-allotment-result-2026-quick-overview/"
-    },
-    {
-      "file": "jobs/sgbau-ug-result-2026-quick-overview/index.html",
-      "check": "sitemap_sync",
-      "severity": "non_critical",
-      "reason": "page on disk not in any sitemap: /jobs/sgbau-ug-result-2026-quick-overview/"
+      "reason": "page on disk not in any sitemap: /jobs/bihar-2-year-b-ed-admission-test-cet-bed-admissions-2026-2nd-round-allotment-res/"
     }
   ],
   "critical_unfixable": 0,
@@ -4351,5 +4339,5 @@
     "broken_links:   [ImportantCSC PDF] drive-google-com-dca2e21e",
     "build_sitemaps:   sitemap-pages.xml               103 urls [ok]"
   ],
-  "duration_sec": 281.3
+  "duration_sec": 496.2
 }

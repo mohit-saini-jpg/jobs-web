@@ -40,3 +40,8 @@ sitemap me crawl maang rahe the: ab sitemap se bahar. Agle export (`scripts/expo
 
 ## Haath se
 Agar GSC me "Not found" phir aaye: `python scripts/fix_orphan_urls.py --dry` (kitne naye), phir bina `--dry`; `python scripts/check_sitemap_urls.py`.
+
+## 410 safai (GSC-clear par hi)
+1. `.github/workflows/gsc-keep-list.yml` (haath se, Actions): `scripts/gsc_candidates.py` (old-source + last date 30+ din purani) -> `scripts/gsc_keep_list.js`: 16 mahine me koi impression/click = KEEP; baaki par URL Inspection, sirf "unknown to Google / crawled|discovered - currently not indexed" clear. Artifact `gsc-410-report` (ginti + 10 sample).
+2. Owner report dekhe, phir `python scripts/apply_gsc_410.py reports/gsc-410-report.json --yes`: `_gone_urls.txt` block, pipeline 410 + deploy se bahar + internal link hata + sitemap se bahar. File repo me.
+3. Backlinks GSC API me nahi: check nahi hote (report note). GSC data na mile to kuch clear nahi.

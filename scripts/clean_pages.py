@@ -116,6 +116,18 @@ def hide_redirected_pages():
         address = source.rstrip("/") + "/"
         if re.fullmatch(r"/[\w/-]+/", address) and target != address and os.path.isfile(address[1:] + "index.html"):
             hidden.add(address + "index.html\n")
+    try:  # GSC-cleared 410 pages (scripts/apply_gsc_410.py): file stays in the repo, not deployed
+        in_block = False
+        for line in open("_gone_urls.txt", encoding="utf-8", errors="ignore"):
+            line = line.strip()
+            if line.startswith("# == GSC-cleared 410"):
+                in_block = True
+            elif not line:
+                in_block = False
+            elif in_block and re.fullmatch(r"/[\w/-]+/", line) and os.path.isfile(line[1:] + "index.html"):
+                hidden.add(line + "index.html\n")
+    except OSError:
+        pass
     with open(".vercelignore", encoding="utf-8") as f:
         own = f.read().split(HIDE_MARK)[0].rstrip("\n") + "\n"
     with open(".vercelignore", "w", encoding="utf-8", newline="\n") as f:
