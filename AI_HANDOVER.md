@@ -76,6 +76,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-22: Index-priority: `sitemap-priority.xml` (active-only) + `data/priority-urls.json`, orphan 404 -> 301/410 (`scripts/fix_orphan_urls.py`), submit order active-first, `scripts/check_sitemap_urls.py` guard. Doc: DOCUMENTATION/INDEXING_STRATEGY.md.
 - 2026-12-22: Home page sirf active items + hub cards, ek href ek baar; `/section/last-date-reminder/` apne job data se (`home_active.py`, `_build_home_active()` generate_all.py). Test `python scripts/test_home_active.py` (generate ke baad). Doc: MODULES/generator.md
 - 2026-12-21: header/footer + TSJ AI + `.vercelignore` hardening `main` me merge (local). Push baaki: GitHub ne repo "disabled" bataya (git 403).
 - 2026-12-21: TSJ AI: list sawal index se (`tsj-query.js`), LLM fallback `api/_llm.js`, sirf site ke facts. Is session ki branch par commit, merge/push baaki. Test `node scripts/test_tsj_ai.js`.

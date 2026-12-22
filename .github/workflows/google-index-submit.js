@@ -296,6 +296,39 @@ function readNewestJobUrls() {
   return out;
 }
 
+// index-priority: git diff se aaye badle /jobs/<slug>/index.html (workflow: CHANGED_FILES file).
+function readChangedJobUrls() {
+  const out = [];
+  try {
+    const cf = process.env.CHANGED_FILES || '';
+    if (cf && fs.existsSync(cf)) {
+      for (const f of fs.readFileSync(cf, 'utf8').split(/\r?\n/)) {
+        const m = f.match(/^jobs\/([^/]+)\/index\.html$/);
+        if (m) out.push(`${SITE}/jobs/${m[1]}/`);
+      }
+    }
+  } catch (e) { /* optional */ }
+  return out;
+}
+
+// build_priority_sitemap.py ki list: sirf khuli job type, lastmod naya pehle.
+function readPriorityJobUrls() {
+  try {
+    const d = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'priority-urls.json'), 'utf8'));
+    // deadline (validThrough) sabse nazdeek pehle: list build_priority_sitemap.py me pehle se isi order me hai
+    return (d.urls || []).filter((x) => x.type === 'job').sort((a, b) => String(a.deadline || '9999').localeCompare(String(b.deadline || '9999'))).map((x) => x.url);
+  } catch (e) {
+    return [];
+  }
+}
+
+// Disk ke jobs, first-seen naya pehle (data/job-first-seen.json); tareekh nahi to aakhir me.
+function listAllJobSlugsNewestFirst() {
+  let fs_ = {};
+  try { fs_ = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'job-first-seen.json'), 'utf8')); } catch (e) { /* none */ }
+  return listAllJobSlugs().sort((a, b) => String(fs_[b] || '').localeCompare(String(fs_[a] || '')) || (a < b ? -1 : 1));
+}
+
 // Every /jobs/<slug>/ page currently on disk (for backlog coverage).
 function listAllJobSlugs() {
   try {
@@ -328,6 +361,13 @@ try {
     if (m) REDIRECT_SOURCES.add(m[1]);
   }
 } catch (e) { /* _redirects missing — cross-check simply skipped */ }
+// index-priority (2026-12-22): 410 (_gone_urls.txt) wale URL bhi kabhi nahi bhejte.
+try {
+  for (const line of fs.readFileSync(path.join(process.cwd(), '_gone_urls.txt'), 'utf8').split('\n')) {
+    const t = line.trim().split(/\s+/)[0];
+    if (t && !t.startsWith('#') && t.startsWith('/')) REDIRECT_SOURCES.add(t.replace(/\/+$/, '') + '/');
+  }
+} catch (e) { /* no gone list */ }
 
 // INDEXING FIX (2026-09-05): never spend the scarce 200/day quota on a job
 // whose application window has already closed. The backlog loop walks every
@@ -348,7 +388,8 @@ function isOpenJobPosting(slug) {
     const head = buf.toString('utf8', 0, n);
     const last = head.match(VT_RE);
     const canonical = head.match(CANONICAL_RE);
-    return JOB_RE.test(head) && !(last && last[1] < todayIST())
+    const noindex = /<meta\s+name=["']robots["'][^>]*noindex/i.test(head);
+    return JOB_RE.test(head) && !noindex && !(last && last[1] < todayIST())
       && (!canonical || canonical[1] === `${SITE}/jobs/${slug}/`);
   } catch (e) {
     return false;
@@ -389,11 +430,20 @@ function collectCandidates(state) {
   // 1. Hub / section pages (daily) — see SUBMIT_HUB_PAGES.
   if (SUBMIT_HUB_PAGES) HUB_PAGES.forEach((u) => add(u, null, 'hub'));
 
-  // 2. NEW job pages — newest first.
+  // 2a. index-priority (2026-12-22): is run me badle/naye ACTIVE job pages sabse pehle
+  //     (workflow CHANGED_FILES likhta hai). Expired/noindex isOpenJobPosting se bahar.
+  for (const url of readChangedJobUrls()) add(url, slugFromJobUrl(url), 'new');
+
+  // 2b. NEW job pages — newest first.
   for (const url of readNewestJobUrls()) add(url, slugFromJobUrl(url), 'new');
 
-  // 3. OLD backlog — job slugs on disk that were never submitted.
-  for (const slug of listAllJobSlugs()) {
+  // 3. Backlog: priority sitemap (data/priority-urls.json, naya lastmod pehle), phir baaki
+  //    khuli jobs naye first-seen se (pehle alphabetical thi: 'aaa..' jobs pehle ja rahi thi).
+  for (const url of readPriorityJobUrls()) {
+    const slug = slugFromJobUrl(url);
+    if (slug && !doneSlugs.has(slug)) add(url, slug, 'backlog');
+  }
+  for (const slug of listAllJobSlugsNewestFirst()) {
     if (doneSlugs.has(slug)) continue;
     add(`${SITE}/jobs/${slug}/`, slug, 'backlog');
   }

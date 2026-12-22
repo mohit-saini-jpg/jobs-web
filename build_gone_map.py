@@ -62,9 +62,16 @@ def file_exists_for_path(path):
 def main():
     redirects = load_redirects()
     candidates = []
+    forced = set()   # GSC-cleared block (apply_gsc_410.py): 410 even though the file is still in the repo
+    in_forced = False
     if os.path.exists(SRC):
         for line in open(SRC, encoding="utf-8", errors="ignore"):
             line = line.strip()
+            if line.startswith("# == GSC-cleared 410"):
+                in_forced = True
+                continue
+            if not line:
+                in_forced = False
             if not line or line.startswith("#"):
                 continue
             # tolerate a full URL (strip scheme+domain) or a bare path
@@ -72,6 +79,8 @@ def main():
                 line = urlparse(line).path
             if not line.startswith("/"):
                 continue
+            if in_forced:
+                forced.add(line)
             candidates.append(line)
 
     gone = []
@@ -91,7 +100,7 @@ def main():
             dropped_redirect += 1
             continue
 
-        if any(file_exists_for_path(v) for v in variants):
+        if path not in forced and any(file_exists_for_path(v) for v in variants):
             dropped_live += 1
             continue
 
