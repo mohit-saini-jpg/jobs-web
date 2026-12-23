@@ -4853,7 +4853,6 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 # ══ SARK→FJA cross-source dedup (same job, different title) ══
 
 # ══ SARK→FJA cross-source dedup (same job, different title) ══
-/jobs/supreme-court-of-india-sci-junior-court-attendant-jca-recruitment-2026-exam-for/  /jobs/supreme-court-of-india-junior-court-attendant-recruitment-2026-notification-out/  301
 
 # ══ SARK→FJA cross-source dedup (same job, different title) ══
 
@@ -6592,6 +6591,9 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 
 # == Duplicate merge (dedupe_canonical.py) ==
 
+
+# == Duplicate merge (dedupe_canonical.py) ==
+
 # ══ Auto: orphan slug 301 (scripts/fix_orphan_urls.py) ══
 /jobs/afms-bsc-nursing-admission-online-form-big-update-2026/  /jobs/afms-bsc-nursing-admission-online-form/  301
 /jobs/aiims-delhi-project-research-scientist-recruitment-2026-apply-online-latest-jobs/  /jobs/aiims-new-delhi-project-research-scientist-recruitment-2026-apply-online/  301
@@ -6675,6 +6677,7 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/ip-university-special-entrance-test-registration-quick-overview/  /jobs/ip-university-special-entrance-test-registration/  301
 /jobs/dibrugarh-university-bba-result-2026-quick-overview/  /jobs/dibrugarh-university-bba-result-2026/  301
 /jobs/mcc-neet-ug-2026-round-2-registration-quick-overview/  /jobs/mcc-neet-ug-2026-round-2-registration/  301
+/jobs/up-police-sub-inspector-si-various-post-recruitment-2026-27-apply-online-for-166/  /jobs/up-police-si-recruitment-2026-notification-out-for-1668-posts-apply-online/  301
 /jobs/punjabi-university-patiala-date-sheet-2026-quick-overview/  /jobs/punjabi-university-patiala-date-sheet-2026-out/  301
 /jobs/hpu-btech-bed-diploma-exam-datesheet-2026-quick-overview/  /jobs/hpu-b-tech-b-ed-diploma-exam-datesheet-2026/  301
 /jobs/hpu-b-tech-b-ed-diploma-exam-datesheet-2026-quick-overview/  /jobs/hpu-b-tech-b-ed-diploma-exam-datesheet-2026/  301
@@ -6792,6 +6795,7 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/chowgule-college-time-table-2026-27-quick-overview/  /jobs/chowgule-college-time-table-2026-27/  301
 /jobs/bfuhs-result-2026-quick-overview/  /jobs/bfuhs-result-2026/  301
 /jobs/icar-iimr-young-professional-i-recruitment-2026-walk-in/  /jobs/icar-iimr-young-professional-i-recruitment-2026-walkin/  301
+/jobs/reserve-bank-of-india-rbi-officers-grade-a-recruitment-2026-apply-online-for-40/  /jobs/rbi-grade-a-recruitment-2026-notification-out-apply-online-for-40-officer-posts/  301
 /jobs/skau-mdms-final-result-2026-quick-overview/  /jobs/skau-mdms-final-result-2026/  301
 /jobs/osmania-university-results-2026-quick-overview/  /jobs/osmania-university-results-2026/  301
 /jobs/raja-shankar-shah-university-time-table-2026-quick-overview/  /jobs/raja-shankar-shah-university-time-table-2026/  301
@@ -6890,6 +6894,7 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/dibrugarh-university-bcom-4th-semester-result-2026-key-details/  /jobs/dibrugarh-university-b-com-4th-semester-result-2026-key-details/  301
 /jobs/knruhs-phase-2-mbbs-allotment-2026-quick-overview/  /jobs/knruhs-phase-2-mbbs-allotment-2026/  301
 /jobs/ayush-university-mbbs-result-2026-quick-overview/  /jobs/ayush-university-mbbs-result-2026/  301
+/jobs/mdl-mazagon-recruitment-2026-apply-online-dock-apprentice-200-post/  /jobs/mazagon-dock-apprentice-recruitment-2026-27-apply-for-200-posts/  301
 /jobs/pubdet-counselling-2026-round-2-quick-overview/  /jobs/pubdet-counselling-2026-round-2/  301
 /jobs/rgpv-result-2026-quick-overview/  /jobs/rgpv-result-2026/  301
 /jobs/csab-dasa-seat-allotment-result-2026/  /jobs/quick-overview-csab-dasa-seat-allotment-result-2026/  301
@@ -6901,6 +6906,7 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/ggu-merit-list-2026-quick-overview/  /jobs/ggu-merit-list-2026/  301
 /jobs/gtu-mam-result-2026-quick-overview/  /jobs/gtu-mam-result-2026/  301
 /jobs/dr-mgr-medical-university-mbbs-results-2026-quick-overview/  /jobs/dr-mgr-medical-university-mbbs-results-2026/  301
+/jobs/ippb-junior-associate-and-assistant-manager-recruitment-2026-online-form-for-285/  /jobs/ippb-recruitment-2026-apply-online-for-285-assistant-manager-junior-associate-po/  301
 /jobs/sambalpur-university-m-sc-result-2026-quick-overview/  /jobs/sambalpur-university-msc-result-2026-quick-overview/  301
 /jobs/jammu-university-result-2026-quick-overview/  /jobs/jammu-university-result-2026/  301
 /jobs/hp-d-el-ed-exam-centres-2026-quick-overview/  /jobs/hp-d-el-ed-exam-centres-2026/  301
@@ -6910,6 +6916,7 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/pgimer-bsc-nursing-result-2026-quick-overview/  /jobs/pgimer-bsc-nursing-result-2026/  301
 /jobs/mumbai-university-result-2026-quick-overview/  /jobs/mumbai-university-result-2026/  301
 /jobs/quick-overview-mumbai-university-result-2026/  /jobs/mumbai-university-result-2026/  301
+/jobs/nta-allahabad-high-court-ro-aro-computer-assistant-2026-2ef7f42498/  /jobs/nta-allahabad-high-court-ro-aro-computer-assistant-2026/  301
 /jobs/mp-dte-counselling-2026-quick-overview/  /jobs/mp-dte-counselling-2026/  301
 /jobs/sits-b-tech-time-table-2026-quick-overview/  /jobs/sits-b-tech-time-table-2026/  301
 /jobs/ts-eamcet-2026-phase-1-allotment/  /jobs/ts-eamcet-2026-phase-1-allotment-quick-overview/  301
@@ -6941,6 +6948,7 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/jiwaji-university-b-sc-result-2026-quick-overview/  /jobs/jiwaji-university-bsc-result-2026-quick-overview/  301
 /jobs/kannur-university-hall-ticket-2026-quick-overview/  /jobs/kannur-university-hall-ticket-2026/  301
 /jobs/palamuru-university-results-2026-quick-overview/  /jobs/palamuru-university-results-2026/  301
+/jobs/join-indian-coast-guard-icg-as-assistant-commandant-general-duty-and-technical-b/  /jobs/indian-coast-guard-assistant-commandant-recruitment-2026-apply-online-for-170/  301
 /jobs/quick-overview-rajasthan-neet-ug-merit-list-2026/  /jobs/rajasthan-neet-ug-merit-list-2026/  301
 /jobs/iit-jam-2027-quick-overview/  /jobs/iit-jam-2027/  301
 /jobs/anna-university-academic-schedule-2027-quick-overview/  /jobs/anna-university-academic-schedule-2027/  301
@@ -7145,6 +7153,7 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/assam-bed-entrance-exam-admit-card-2026-quick-overview/  /jobs/assam-b-ed-entrance-exam-admit-card-2026-quick-overview/  301
 /jobs/cee-llb3-llb5-second-phase-provisional-allotment-list-quick-overview/  /jobs/cee-llb3-llb5-second-phase-provisional-allotment-list/  301
 /jobs/kvs-delhi-region-2nd-pre-board-2026-27-quick-overview/  /jobs/kvs-delhi-region-2nd-pre-board-2026-27/  301
+/jobs/nhpc-national-hydroelectric-power-corporation-of-india-apprentice-recruitment-20/  /jobs/nhpc-apprentice-recruitment-2026-27-apply-online-for-136-stenographer-computer-o/  301
 /jobs/dte-maharashtra-polytechnic-seat-allotment-result-2026-quick-overview/  /jobs/dte-maharashtra-polytechnic-seat-allotment-result-2026/  301
 /jobs/ecc-b-ed-date-sheet-2026-27-quick-overview/  /jobs/ecc-b-ed-date-sheet-2026-27/  301
 /jobs/manipur-neet-2026-rank-list-quick-overview/  /jobs/manipur-neet-2026-rank-list/  301
@@ -7164,7 +7173,9 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/coep-spot-round-2026-quick-overview/  /jobs/coep-spot-round-2026/  301
 /jobs/upes-b-tech-admission-2027-quick-overview/  /jobs/upes-b-tech-admission-2027/  301
 /jobs/hpbose-deled-result-2026-himachal-pradesh-board-of-school-education-deled-result/  /jobs/hpbose-deled-result-2026-himachal-pradesh-board-of-school-education-d-el-ed-resu/  301
+/jobs/bank-of-maharashtra-generalist-officers-recruitments-2026-apply-online-for-500-p/  /jobs/bank-of-maharashtra-generalist-officer-recruitment-2026-apply-online-for-500-pos/  301
 /jobs/tripura-university-bvoc-rubber-technology-result-2026-quick-overview/  /jobs/tripura-university-bvoc-rubber-technology-result-2026/  301
+/jobs/ssc-junior-engineer-je-recruitment-2026-apply-online-for-1748-post-c2ee320303/  /jobs/ssc-junior-engineer-je-recruitment-2026-apply-online-for-1748-post/  301
 /jobs/jnvu-admit-card-2026-quick-overview/  /jobs/jnvu-result-2026/  301
 /jobs/ts-eamcet-2026-phase-3-seat-allotment-result/  /jobs/ts-eamcet-2026-phase-3-seat-allotment-result-quick-overview/  301
 /jobs/andaman-nicobar-police-constable-recruitment-2026-notification-out-apply-online-for-495-group-b-ng-group-c-posts-diploma/  /jobs/andaman-nicobar-police-constable-recruitment-2026-notification-out-apply-online-for-495-group-b-ng-group-c-posts/  301
@@ -7353,6 +7364,7 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/bfuhs-ug-result-2026-quick-overview/  /jobs/bfuhs-ug-result-2026/  301
 /jobs/gujarat-neet-ug-counselling-2026-round-2-registration-quick-overview/  /jobs/gujarat-neet-ug-round-3-counselling-2026/  301
 /jobs/periyar-university-hall-ticket-2026-quick-overview/  /jobs/periyar-university-hall-ticket-2026/  301
+/jobs/common-law-admission-test-clat-2027-form-2026-2/  /jobs/common-law-admission-test-clat-2027-form-2026/  301
 /jobs/gujarat-polytechnic-round-1-allotment-2026/  /jobs/quick-overview-gujarat-polytechnic-round-1-allotment-2026/  301
 /jobs/karnataka-ugneet-2026-round-2-allotment-quick-overview/  /jobs/karnataka-ugneet-2026-round-2-allotment/  301
 /jobs/sams-odisha-pg-2026-round-1-seat-allotment-result/  /jobs/quick-overview-sams-odisha-pg-2026-round-1-seat-allotment-result/  301
@@ -7361,6 +7373,7 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/knruhs-mds-phase-1-seat-allotment-list-2026-quick-overview/  /jobs/knruhs-mds-phase-1-seat-allotment-list-2026/  301
 /jobs/ayush-neet-ug-counselling-2026-quick-overview/  /jobs/ayush-neet-ug-counselling-2026/  301
 /jobs/wb-hs-semester-3-exam-2027-quick-overview/  /jobs/wb-hs-semester-3-exam-2027/  301
+/jobs/upsssc-livestock-extension-officer-leo-main-examination-2026-apply-online-for-12/  /jobs/upsssc-livestock-extension-officer-leo-main-examination-2026-apply-on-bbc543f316/  301
 /jobs/ctuap-ug-time-table-2026-quick-overview/  /jobs/ctuap-ug-time-table-2026/  301
 /jobs/wbjee-bpharm-round-3-registration-2026/  /jobs/wbjee-bpharm-round-3-registration-2026-quick-overview/  301
 /jobs/kcet-2026-round-1-provisional-seat-allotment/  /jobs/kcet-2026-round-1-provisional-seat-allotment-quick-overview/  301
@@ -7398,12 +7411,14 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/haryana-neet-ug-counselling-2026-quick-overview/  /jobs/haryana-neet-ug-counselling-2026/  301
 /jobs/rajasthan-university-ma-result-2026-quick-overview/  /jobs/rajasthan-university-result-2026/  301
 /jobs/quick-overview-rajasthan-university-result-2026/  /jobs/rajasthan-university-result-2026/  301
+/jobs/upsssc-up-sachivalaya-vidhan-bhavan-guard-and-vidhan-bhavan-fireman-fire-guard-r/  /jobs/upsssc-up-sachivalaya-vidhan-bhavan-guard-and-vidhan-bhavan-fireman-fire-gu-2026/  301
 /jobs/hpu-date-sheet-2025-download-himachal-pradesh-university-btech-exam-schedule-pdf/  /jobs/hpu-date-sheet-2025-download-himachal-pradesh-university-b-tech-exam-schedule-pd/  301
 /jobs/ceed-2027-registration-quick-overview/  /jobs/ceed-2027-registration/  301
 /jobs/assam-bed-cet-exam-date-2026-out-schedule-admit-card-exam-pattern/  /jobs/assam-b-ed-cet-exam-date-2026-out-schedule-admit-card-exam-pattern/  301
 /jobs/jntuh-bpharmacy-results-2026-quick-overview/  /jobs/jntuh-bpharmacy-results-2026/  301
 /jobs/aec-end-semester-time-table-2026-quick-overview/  /jobs/aec-end-semester-time-table-2026/  301
 /jobs/ks-dat-2026-first-seat-allotment/  /jobs/quick-overview-ks-dat-2026-first-seat-allotment/  301
+/jobs/upsssc-veterinary-pharmacist-main-examination-2026-apply-online-for-1-b025bb263f/  /jobs/upsssc-veterinary-pharmacist-main-examination-2026-apply-online-for-1308-post/  301
 /jobs/quick-overview-odisha-neet-2026-round-1-provisional-allotment/  /jobs/odisha-neet-2026-round-1-provisional-allotment/  301
 /jobs/mdu-m-ed-2nd-sem-revised-date-sheet-2026-quick-overview/  /jobs/mdu-med-2nd-sem-revised-date-sheet-2026-quick-overview/  301
 /jobs/kea-ugneet-2026-quick-overview/  /jobs/kea-ugneet-2026/  301
@@ -7511,6 +7526,7 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/ipu-btech-2026-round-2-counselling-quick-overview/  /jobs/ipu-btech-2026-round-2-counselling/  301
 /jobs/nehu-history-2nd-semester-result-quick-overview/  /jobs/nehu-history-2nd-semester-result/  301
 /jobs/muj-bpharm-2026-admission/  /jobs/quick-overview-muj-bpharm-2026-admission/  301
+/jobs/indian-navy-10-2-b-tech-cadet-entry-2027-apply-online/  /jobs/indian-navy-102-btech-cadet-entry-recruitment-2026-27-apply-online-for-60-post/  301
 /jobs/sgbau-b-tech-result-2026-quick-overview/  /jobs/sgbau-btech-result-2026-quick-overview/  301
 /jobs/hngbu-b-sc-hons-maths-first-merit-list-2026-overview/  /jobs/hngbu-bsc-hons-maths-first-merit-list-2026-overview/  301
 /jobs/bihar-d-el-ed-spot-admission-2026-28-quick-overview/  /jobs/bihar-d-el-ed-spot-admission-2026-28/  301
@@ -7598,6 +7614,7 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/bihar-bed-7th-merit-list-2026-quick-overview/  /jobs/bihar-b-ed-7th-merit-list-2026-quick-overview/  301
 /jobs/mbbu-timetable-2026-quick-overview/  /jobs/mbbu-timetable-2026/  301
 /jobs/iust-b-sc-date-sheet-2026-quick-overview/  /jobs/iust-b-sc-date-sheet-2026/  301
+/jobs/pgimer-chandigarh-group-b-and-c-recruitment-2026-27-apply-online-for-47-posts/  /jobs/pgimer-chandigarh-group-b-and-c-recruitment-2026-online-form-for-47-post/  301
 /jobs/kashmir-university-mdms-result-2026-quick-overview/  /jobs/kashmir-university-mdms-result-2026/  301
 /jobs/odisha-ayush-ug-counselling-2026-round-1-quick-overview/  /jobs/odisha-ayush-ug-counselling-2026-round-1/  301
 /jobs/tnea-round-3-seat-allotment-2026/  /jobs/quick-overview-tnea-round-3-seat-allotment-2026/  301
