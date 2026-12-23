@@ -6594,6 +6594,9 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 
 # == Duplicate merge (dedupe_canonical.py) ==
 
+
+# == Duplicate merge (dedupe_canonical.py) ==
+
 # ══ Auto: orphan slug 301 (scripts/fix_orphan_urls.py) ══
 /jobs/afms-bsc-nursing-admission-online-form-big-update-2026/  /jobs/afms-bsc-nursing-admission-online-form/  301
 /jobs/aiims-delhi-project-research-scientist-recruitment-2026-apply-online-latest-jobs/  /jobs/aiims-new-delhi-project-research-scientist-recruitment-2026-apply-online/  301
@@ -6650,7 +6653,6 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/manit-bhopal-research-assistant-recruitment-2026-apply-online-latest-jobs/  /jobs/manit-bhopal-research-assistant-recruitment-2026-apply-online/  301
 /jobs/nielit-course-on-computer-concepts-ccc-online-form-2026/  /jobs/nielit-ccc-exam-2026-form-for-course-on-computer-concepts-ccc/  301
 /jobs/oavs-bhadrak-support-staff-recruitment-2026-apply-offline-for-warden-head-cook-a/  /jobs/oavs-bhadrak-support-staff-recruitment-2026-apply-offline-for-warden-head-cook-and-more-posts/  301
-/jobs/panjab-university-field-investigator-recruitment-2026-apply-offline-latest-jobs/  /jobs/panjab-university-field-investigator-recruitment-2026-walk-in/  301
 /jobs/rajasthan-state-eligibility-test-set-2026-apply-online/  /jobs/rajasthan-state-eligibility-test-set-2026/  301
 /jobs/rajasthan-state-eligibility-test-set-online-form/  /jobs/rajasthan-state-eligibility-test-set-2026/  301
 /jobs/sirsa-tubewell-operator-recruitment-2026-free-application-form-apply-now/  /jobs/sirsa-tubewell-operator-recruitment-2026-free-application-form-and-apply-now/  301
@@ -6823,7 +6825,6 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/csab-2026-round-1-seat-allotment-result/  /jobs/quick-overview-csab-2026-round-1-seat-allotment-result/  301
 /jobs/bharathiar-university-cdoe-odl-time-table-2026-quick-overview/  /jobs/bharathiar-university-cdoe-odl-time-table-2026/  301
 /jobs/mah-mba-round-2-seat-allotment-result-2026/  /jobs/quick-overview-mah-mba-round-2-seat-allotment-result-2026/  301
-/jobs/icar-cift-young-professional-ii-recruitment-2026-walk-in/  /jobs/icar-cift-young-professional-ii-recruitment-2026-walkin/  301
 /jobs/dhanamanjuri-university-result-2026-msc-4th-semester-results-out/  /jobs/dhanamanjuri-university-result-2026-m-sc-4th-semester-results-out/  301
 /jobs/deomornoi-b-ed-college-merit-list-2026-quick-overview/  /jobs/deomornoi-bed-college-merit-list-2026-quick-overview/  301
 /jobs/kurukshetra-university-pg-result-2026-quick-overview/  /jobs/kurukshetra-university-pg-result-2026/  301
@@ -7411,7 +7412,6 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/haryana-neet-ug-counselling-2026-quick-overview/  /jobs/haryana-neet-ug-counselling-2026/  301
 /jobs/rajasthan-university-ma-result-2026-quick-overview/  /jobs/rajasthan-university-result-2026/  301
 /jobs/quick-overview-rajasthan-university-result-2026/  /jobs/rajasthan-university-result-2026/  301
-/jobs/upsssc-up-sachivalaya-vidhan-bhavan-guard-and-vidhan-bhavan-fireman-fire-guard-r/  /jobs/upsssc-up-sachivalaya-vidhan-bhavan-guard-and-vidhan-bhavan-fireman-fire-gu-2026/  301
 /jobs/hpu-date-sheet-2025-download-himachal-pradesh-university-btech-exam-schedule-pdf/  /jobs/hpu-date-sheet-2025-download-himachal-pradesh-university-b-tech-exam-schedule-pd/  301
 /jobs/ceed-2027-registration-quick-overview/  /jobs/ceed-2027-registration/  301
 /jobs/assam-bed-cet-exam-date-2026-out-schedule-admit-card-exam-pattern/  /jobs/assam-b-ed-cet-exam-date-2026-out-schedule-admit-card-exam-pattern/  301
@@ -7682,3 +7682,16 @@ http://www.topsarkarijobs.com/*  https://www.topsarkarijobs.com/:splat  301
 /jobs/ycmou-result-2026/  /jobs/ycmou-result-2026-quick-overview/  301
 /jobs/quick-overview-wb-neet-ug-2026-counselling-round-1/  /jobs/wb-neet-ug-counselling-2026-round-2/  301
 /jobs/mp-ayush-counselling-2026-round-1-quick-overview/  /jobs/mp-ayush-counselling-2026-round-2/  301
+
+# Auto-fixed broken links (11) — 2026-12-23
+/jobs/aiims-nagpur-recruitment-2026-apply-online-for-4-project-research-scientist-proj/  /jobs/aiims-nagpur-recruitment-2026-apply-online-for-project-technical-support-iii-p/  301
+/jobs/aiims-new-delhi-project-technical-support-1-recruitment-2026-apply-online/  /jobs/aiims-new-delhi-project-technical-support-iii-recruitment-2026-apply-online/  301
+/jobs/aiims-new-delhi-project-technical-support-i-recruitment-2026-apply-online/  /jobs/aiims-new-delhi-project-technical-support-iii-recruitment-2026-apply-online/  301
+/jobs/iit-indore-recruitment-2026-apply-online-for-4-electrician-plumber-and-more-post/  /jobs/iit-indore-recruitment-2026-apply-online-for-12-junior-research-fellow-researc/  301
+/jobs/aiims-new-delhi-project-technical-support-recruitment-2026-apply-online/  /jobs/aiims-new-delhi-project-technical-support-iii-recruitment-2026-apply-online/  301
+/jobs/pau-young-professional-recruitment-2026-apply-offline-for-2-posts/  /jobs/pau-young-professional-recruitment-2026-apply-offline/  301
+/jobs/iit-delhi-recruitment-2026-apply-online-for-10-project-scientist-project-consult/  /jobs/iit-delhi-recruitment-2026-apply-online-for-10-project-scientist-project-manager/  301
+/jobs/sha-kerala-recruitment-2026-apply-online-for-17-office-assistant-executive-and-m/  /jobs/sha-kerala-recruitment-2026-apply-online-for-3-manager-medical-auditor-posts/  301
+/jobs/rvnl-recruitment-2026-apply-online-for-senior-deputy-general-manager-deputy-gene/  /jobs/rvnl-recruitment-2026-apply-online-for-senior-manager-manager-posts/  301
+/jobs/jipmer-recruitment-2026-apply-online-for-3-project-nurse-project-technical-suppo/  /jobs/jipmer-recruitment-2026-apply-online-for-3-project-technical-support-project-res/  301
+/jobs/nit-jalandhar-faculty-recruitment-2026-apply-online-for-86-professor-associate-p/  /jobs/nit-jalandhar-faculty-recruitment-2026-apply-online/  301

@@ -507,3 +507,7 @@
 - `xat-2027`  (skipped 2026-12-23)
 - `lpunest-2027`  (skipped 2026-12-23)
 - `ts-cpget-2026`  (skipped 2026-12-23)
+- `rimcee-2026`  (skipped 2026-12-23)
+- `xat-2027`  (skipped 2026-12-23)
+- `lpunest-2027`  (skipped 2026-12-23)
+- `ts-cpget-2026`  (skipped 2026-12-23)
