@@ -1,7 +1,7 @@
 # SEO Report (2026-12-23)
 
 Har run `scripts/seo_crawl.py --fix --report` apne aap banata hai (haath se mat badlo).
-Pages jaanche: 25289. Auto-fix chala: 49 pages. **Critical: 0**.
+Pages jaanche: 25289. Auto-fix chala: 40 pages. **Critical: 0**.
 
 ## Critical (validate.py inhe error maanta hai)
 

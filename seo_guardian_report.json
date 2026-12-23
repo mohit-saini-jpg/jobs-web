@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-12-23T05:08:46.006852+00:00",
+  "timestamp": "2026-12-23T10:37:00.356436+00:00",
   "mode": "changed-only",
   "dry_run": false,
   "files_scanned": 22465,
   "issues_found_by_check": {
-    "job_facts": 9588,
+    "job_facts": 9577,
     "seo_policy": 21020,
     "jobposting_schema": 284,
-    "slug_validate": 23,
+    "slug_validate": 22,
     "sitemap_sync": 200
   },
-  "issues_auto_fixed": 30389,
+  "issues_auto_fixed": 30378,
   "unfixable": [
     {
       "file": "jobs/1-2026-5/index.html",
@@ -367,30 +367,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/ap-eamcet-result-2026-link-direct-website-to-check-ap-eapcet-scorecard/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/ap-govt-jobs-2026-andhra-pradesh-government-jobs/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/ap-icet-2026/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/ap-inter-2nd-year-supplementary-result-2026-released-at-resultsbieapgovin/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/anna-university-cybersecurity-internship-recruitment-2026-apply-online/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -416,6 +392,30 @@
     },
     {
       "file": "jobs/ap-deecet-hall-ticket-2026-out-download-admit-card-at-apdeecetapcfssin/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/ap-eamcet-result-2026-link-direct-website-to-check-ap-eapcet-scorecard/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/ap-govt-jobs-2026-andhra-pradesh-government-jobs/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/ap-icet-2026/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/ap-inter-2nd-year-supplementary-result-2026-released-at-resultsbieapgovin/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -1771,18 +1771,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/kannur-university-assistant-engineer-recruitment-2026-apply-offline/index.html",
-      "check": "jobposting_schema",
-      "severity": "non_critical",
-      "reason": "region differs on weak/bad signal (Kannur/ -> Kerala/695001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/kanya-gurukul-mahavidyalaya-yamuna-nagar-recruitment-2026-apply-now/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/karnataka-2nd-puc-exam-3-admit-card-2026/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -1796,6 +1784,18 @@
     },
     {
       "file": "jobs/karnataka-govt-jobs-2026-government-jobs-in-karnataka/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/kannur-university-assistant-engineer-recruitment-2026-apply-offline/index.html",
+      "check": "jobposting_schema",
+      "severity": "non_critical",
+      "reason": "region differs on weak/bad signal (Kannur/ -> Kerala/695001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/kanya-gurukul-mahavidyalaya-yamuna-nagar-recruitment-2026-apply-now/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2281,18 +2281,6 @@
       "reason": "no official link"
     },
     {
-      "file": "jobs/osmania-university-time-table-2026-for-bhmct-bctca-cbcs-main-backlog-examination/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/osmania-university-time-table-2026-key-highlights/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/oil-india-contractual-logging-assistant-recruitment-2026-walk-in/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2315,6 +2303,18 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Nagapattinam District/ -> Tamil Nadu/600001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/osmania-university-time-table-2026-for-bhmct-bctca-cbcs-main-backlog-examination/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/osmania-university-time-table-2026-key-highlights/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
     },
     {
       "file": "jobs/osssc-recruitment-2026-all-updates/index.html",
@@ -2461,6 +2461,18 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/rajasthan-govt-jobs-2026-new-vacancy-in-rajasthan/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/rajasthan-staff-selection-board-rssb-common-eligibility-test-cet-102-senior-seco/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/railway-group-d-recruitment-2026-2730/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2474,18 +2486,6 @@
     },
     {
       "file": "jobs/rajasthan-van-mitra-vacancy-2026-80000-van-mitra-apply-now/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/rajasthan-govt-jobs-2026-new-vacancy-in-rajasthan/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/rajasthan-staff-selection-board-rssb-common-eligibility-test-cet-102-senior-seco/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -2719,6 +2719,12 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/tims-sanath-nagar-recruitment-2026-apply-offline-for-122-technician-and-administ/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/tgpsc-recruitment-2026-notification-out-apply-online-for-86-lecturers-and-senior/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2729,12 +2735,6 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Thrissur district/ -> Kerala/695001 [L_DISTRICT]) — manual review"
-    },
-    {
-      "file": "jobs/tims-sanath-nagar-recruitment-2026-apply-offline-for-122-technician-and-administ/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
     },
     {
       "file": "jobs/tmc-kolkata-fellowship-recruitment-2026-apply-online/index.html",
@@ -2785,12 +2785,6 @@
       "reason": "region differs on weak/bad signal (Uttar Pradesh/ -> Karnataka/560001 [L_DISTRICT]) — manual review"
     },
     {
-      "file": "jobs/university-of-allahabad-cuet-ncet-ba-bed-4-year-course-admission-2026-online-reg/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
       "file": "jobs/uidai-assistant-account-officer-recruitment-2027-apply-online/index.html",
       "check": "jobposting_schema",
       "severity": "non_critical",
@@ -2807,6 +2801,12 @@
       "check": "jobposting_schema",
       "severity": "non_critical",
       "reason": "region differs on weak/bad signal (Lucknow/ -> Uttar Pradesh/226001 [L_DISTRICT]) — manual review"
+    },
+    {
+      "file": "jobs/university-of-allahabad-cuet-ncet-ba-bed-4-year-course-admission-2026-online-reg/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
     },
     {
       "file": "jobs/up-anganwadi-recruitment-2026-apply-online-for-263-anganwadi-worker-helper-pos/index.html",
@@ -2935,6 +2935,36 @@
       "reason": "no official link"
     },
     {
+      "file": "jobs/yamuna-nagar-health-department-vacancy-2026-apply-now/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/yamuna-nagar-tubewell-operator-jalkarmi-vacancy-2026-apply-now/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/yamuna-nagar-tubewell-operator-jalkarmi-vacancy-2026-apply-offline/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/yamuna-nagar-tubewell-operator-recruitment-2026-free-application-form-apply/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
+      "file": "jobs/yamunanagar-tubewell-operator-bharti-2026-10-pass-apply-offline/index.html",
+      "check": "job_facts",
+      "severity": "non_critical",
+      "reason": "no official link"
+    },
+    {
       "file": "jobs/what-is-mp-dte-counselling-2026/index.html",
       "check": "job_facts",
       "severity": "non_critical",
@@ -2990,36 +3020,6 @@
     },
     {
       "file": "jobs/whatsapp-username-feature-2026-how-to-create/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/yamuna-nagar-health-department-vacancy-2026-apply-now/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/yamuna-nagar-tubewell-operator-jalkarmi-vacancy-2026-apply-now/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/yamuna-nagar-tubewell-operator-jalkarmi-vacancy-2026-apply-offline/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/yamuna-nagar-tubewell-operator-recruitment-2026-free-application-form-apply/index.html",
-      "check": "job_facts",
-      "severity": "non_critical",
-      "reason": "no official link"
-    },
-    {
-      "file": "jobs/yamunanagar-tubewell-operator-bharti-2026-10-pass-apply-offline/index.html",
       "check": "job_facts",
       "severity": "non_critical",
       "reason": "no official link"
@@ -3124,12 +3124,6 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [ERROR] source trace ['<li>Join WhatsApp</li>', '<li>Join Telegram</li>']: jobs/wb-neet-mds-2026-round-2/index.html"
-    },
-    {
-      "file": "",
-      "check": "slug_validate",
-      "severity": "non_critical",
       "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/indira-gandhi-national-disability-pension-form/index.html"
     },
     {
@@ -3154,7 +3148,7 @@
       "file": "",
       "check": "slug_validate",
       "severity": "non_critical",
-      "reason": "validate [WARN]  1 page(s): source box name \"Quick Overview\" in a heading, e.g. jobs/wb-neet-mds-2026-round-2/index.html"
+      "reason": "validate [ERROR] source trace ['https://sarkarinetwork.com', 'sarkarinetwork']: jobs/haryana-antyodaya-parivar-utthan-yojana-form/index.html"
     },
     {
       "file": "",
@@ -4375,5 +4369,5 @@
     "broken_links:   [Any_Graduate] si-met-assistant-recruitment-2026-apply-offline",
     "build_sitemaps:   sitemap-pages.xml               103 urls [ok]"
   ],
-  "duration_sec": 322.8
+  "duration_sec": 549.1
 }
