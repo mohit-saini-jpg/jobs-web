@@ -111,3 +111,6 @@ Format: `## YYYY-MM-DD: <kaam>`, phir: kya kiya, kyun, kya bacha, kaunsi files.
 
 ## 2026-12-22 gsc_keep_list fix
 Run 51005601639 showed utm_campaign impression rows not matching candidates (norm kept the query). Fixed, added unit test and a resumable inspection cache (only ~387 URLs were inspected in 40 min, sequentially).
+
+## 2026-12-23 galat "Closed"
+"Revised advertisement published" jaisi line extended last date ban rahi thi. Label ka rule alag file me, scraper aur generator dono use karte hain. 18 jobs badli.

@@ -7712,6 +7712,13 @@ print("Loading JSON data...")
 _load_first_seen(ROOT)   # C1: load persisted datePosted map
 _load_slug_registry(ROOT)  # Slug registry: title-change proof permanent slugs
 with open(CJ_FILE, encoding='utf-8') as f: CJ = json.load(f)
+# "Revised advertisement published" jaisi line ki tareekh extended_last_date ban gayi thi:
+# khuli bharti par "Closed" dikhta tha (2026-12-23). Rule: scraper/date_labels.py
+sys.path.append(str(ROOT / 'scraper'))
+from date_labels import drop_false_extension as _drop_false_extension  # noqa: E402
+_n_false_ext = sum(_drop_false_extension(_j) for _j in
+                   ((CJ.get('freejobalert_unified') or {}).get('deduped_jobs') or []) if isinstance(_j, dict))
+print(f"  [dates] {_n_false_ext} galat 'extended last date' hataye")
 
 # Capture FJA content_sections IMMEDIATELY after load — some later loops strip it
 # (and even _scraped_from) from job dicts. Key by URL + slug + normalized title so

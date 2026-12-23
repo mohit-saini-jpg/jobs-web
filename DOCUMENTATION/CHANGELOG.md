@@ -91,3 +91,4 @@ Append-only: naya entry sabse neeche jodo. Purani line kabhi mat badlo ya mitao
 - 2026-12-22: Home: "Fresh & New" list hata di (kaam 6 section cards me), Upcoming card 5 items, naya "Hot Right Now" featured tiles grid (12 tiles, 4 col desktop/2 mobile, plain CSS, bina JS; badi vacancy + nazdeek last date + top result/admit card; cards ke links dohrate nahi). `home_active.tiles_html`, `short_label`.
 
 - 2026-12-22: Offline Form ab filter: `offline_filter.py` + `_offline_pool()` (SR + FJA + purane records, active only, dedupe). `_fja_offline_jobs` hata. SR Offline box wapas normal SR_Latest_Jobs.
+- 2026-12-23: Khuli bhartiyon par galat "Closed" theek: `scraper/date_labels.py` (naya), `scraper/fja_parse_helpers.py`, `generate_all.py`; test `scripts/test_date_labels.py`.

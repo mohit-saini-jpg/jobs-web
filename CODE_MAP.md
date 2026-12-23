@@ -90,6 +90,7 @@ Dhyaan: `scripts/validate.py` 13 Dec 2026 se roz ki pipeline me `verify_seo.py` 
 | `scraper/scraper_district.py` | district scraper (ab library) | website -> `_temp_district.json` | unified import karta hai | district pages |
 | `scraper/scraper_education.py` | education notices | website -> `Education_Jobs.json`, merge | workflow | education pages |
 | `scraper/fja_parse_helpers.py` | common parsing | HTML -> fields | upar ke scrapers, `scraper_sarkari.py` | sabhi FJA field galat |
+| `scraper/date_labels.py` | "extended" date ka label | label -> last date hai ya nahi | `fja_parse_helpers.py`, `generate_all.py` | khuli bharti par "Closed" |
 | `scraper/scraper_merge.py` | sab data ek file me | temp files -> `Complete_Jobs_Full_Data.json` | har scraper, merge-sr | **poora data** mit ya dohra sakta hai |
 | `scraper/merge_sr_upload.py` | PC upload merge | `merged_sarkari_data.json` -> main data | merge-sr | SR jobs gayab |
 | `scraper/recruitment_key.py` | SR=FJA ek bharti ki key (org alias + advt/vacancy + last date) | JSON record -> facts/key, quality gate | `job_ledger`, `scripts/source_dedupe_report.py` | galat merge / duplicate page |

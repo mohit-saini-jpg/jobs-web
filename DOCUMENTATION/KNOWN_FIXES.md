@@ -224,3 +224,9 @@ Root cause: `ubuntu-latest` Playwright 1.58 se naya. Fix: `PLAYWRIGHT_HOST_PLATF
 - Root cause: cross-source guard sirf HTML ke baad `dedupe_canonical.py` (exact heading) aur title-fuzzy `_find_fja_canonical`; data stage par koi key nahi.
 - Fix: `scraper/recruitment_key.py` + `scraper/job_ledger.py` (role primary/secondary), `generate_all.py::_apply_source_dedupe`, `data/org-aliases.json`.
 - Verify: `python scripts/source_dedupe_report.py`, `python scripts/test_source_dedupe.py` | Prevent: naya org short naam `data/org-aliases.json` me; ledger test.
+
+### Khuli bharti par "Closed" / galat last date [2026-12-23]
+- Symptom: Chandur Railway Kotwal page par "16-12-2026 Closed", jabki form 31-12-2026 tak khula tha. Aise 18 jobs mile (17 "Closed", 1 par tenure ki tareekh).
+- Root cause: `extended_date_field()` har "revised / corrigendum / extendable" label ko `extended_last_date` bana deta tha ("Revised advertisement published"), aur generator use asli last date se pehle maanta hai.
+- Fix: `scraper/date_labels.py::is_deadline_label` (scraper me) + `drop_false_extension` (generate_all.py data load par, purane data ke liye).
+- Verify: `python scripts/test_date_labels.py` | Prevent: naya label galat pakde to us test ki YES/NO list me jodo.

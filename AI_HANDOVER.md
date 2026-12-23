@@ -77,6 +77,7 @@ python -m py_compile <file> ; node --check <file>
 
 ## 7. Latest update
 
+- 2026-12-23: Khuli bharti par galat "Closed": `scraper/date_labels.py` (scraper + generate_all.py). Test `python scripts/test_date_labels.py`.
 - 2026-12-22: Offline Form = filter `offline_filter.py` (`_offline_pool()` generate_all.py), active only, SR+FJA+old, dedupe. Test `python scripts/test_offline_filter.py`.
 - 2026-12-22: Source dedupe (data stage): Shine scrape band, SR Offline box -> Offline Form; `scraper/recruitment_key.py` (org alias + advt/vacancy + last date) + `scraper/job_ledger.py` (`data/job-ledger.json`): SR=FJA ek page (SR primary), FJA-only bina last date/eligibility/apply link = sirf list, badla job par "Updated ..." + dateModified. Dry-run: `python scripts/source_dedupe_report.py`. Test `python scripts/test_source_dedupe.py`. Doc: MODULES/source-dedupe.md.
 - 2026-12-22: Index-priority: `sitemap-priority.xml` (active-only) + `data/priority-urls.json`, orphan 404 -> 301/410 (`scripts/fix_orphan_urls.py`), submit order active-first, `scripts/check_sitemap_urls.py` guard. Doc: DOCUMENTATION/INDEXING_STRATEGY.md.

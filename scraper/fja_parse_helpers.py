@@ -24,6 +24,8 @@ import re
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urljoin, urlparse
 
+from date_labels import is_deadline_label
+
 
 # ============================================================
 # EXTENDED / REVISED DATES  (date-extension capture)
@@ -53,7 +55,8 @@ def extended_date_field(raw_key):
     if "interview" in k:                           return "revised_interview_date"
     if "fee" in k or "payment" in k:               return "extended_fee_payment_date"
     if "correction" in k or "edit" in k:           return "extended_correction_date"
-    return "extended_last_date"
+    # "Revised advertisement published: 16.12.2026" aakhri tareekh nahi hai (2026-12-23)
+    return "extended_last_date" if is_deadline_label(k) else ""
 
 
 def assign_important_date(important_dates: dict, raw_key: str, val: str, date_map: dict) -> bool:
